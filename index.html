@@ -703,6 +703,53 @@ body.hastabs .toast{bottom:calc(90px + env(safe-area-inset-bottom))}
 /* family sync */
 .famcode{font-size:clamp(22px,6.4vw,30px);text-align:center;letter-spacing:1px;background:#f3f8ff;border:3px dashed #9fd6f2;border-radius:16px;padding:10px 6px;margin:8px 0;user-select:all;-webkit-user-select:all}
 .sb{font:900 14px "Noto Sans TC",sans-serif}.sb.ok{color:#46a302}.sb.wait{color:#1592cf}.sb.off{color:#d23c42}
+
+/* ===== 接果果 ===== */
+.orch{position:relative;border-radius:28px;overflow:hidden;background:linear-gradient(#bfeaff,#e3f7d6 55%,#a6e081 56%,#8fd16a);border:4px solid var(--ink);box-shadow:0 6px 0 rgba(0,0,0,.18);touch-action:none;user-select:none;-webkit-user-select:none;height:60vh}
+.otree{position:absolute;left:0;top:0;width:100%;height:16%;pointer-events:none;z-index:2}
+.ogrnd{position:absolute;left:0;right:0;bottom:0;height:8%;background:#6dbb4f;border-top:3px solid #4f9a39}
+.olay{position:absolute;inset:0;pointer-events:none;z-index:3}
+.ofr{position:absolute;font-size:clamp(34px,9vw,54px);line-height:1;filter:drop-shadow(0 3px 0 rgba(0,0,0,.18));will-change:top,left,transform}
+.ofr.star{filter:drop-shadow(0 0 10px #fff27a) drop-shadow(0 3px 0 rgba(0,0,0,.18))}
+.ofr.splat{transition:opacity .45s,transform .45s;opacity:0;transform:translate(-50%,-30%) scale(1.3,.5)!important}
+.ocat{position:absolute;bottom:3%;transform:translateX(-50%);z-index:4;display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.ocat .kid{width:100%;height:auto;display:block;margin-top:-18%}
+.obsk{width:105%;position:relative;z-index:2;transition:width .25s}
+.ocat.big .obsk{width:155%;filter:drop-shadow(0 0 8px #ff9be6)}
+.obsk svg{width:100%;display:block}
+.obsk.bump{animation:bbump .25s}
+@keyframes bbump{50%{transform:translateY(5px) scaleX(1.05)}}
+.ocat.oops{animation:shake .4s}
+@keyframes shake{25%{margin-left:-8px}75%{margin-left:8px}}
+.opet{position:absolute;bottom:2%;z-index:3;pointer-events:none}
+.opet .pet{width:100%;height:auto;display:block}
+.opet.hop .pet{animation:phop .5s}
+@keyframes phop{40%{transform:translateY(-30%)}}
+/* ===== 套圈圈 ===== */
+.rtoss{position:relative;width:100%;aspect-ratio:1/1;border-radius:22px;overflow:hidden;background:linear-gradient(#6a3fb5,#4a2a8a 30%);border:4px solid var(--ink);touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+.rtoss::before{content:"";position:absolute;left:0;right:0;top:0;height:12%;background:repeating-linear-gradient(90deg,#fff 0 10%,#ff4f7b 10% 20%);border-bottom:4px solid var(--ink);border-radius:0 0 50% 50%/0 0 40% 40%;z-index:1}
+.rtable{position:absolute;inset:22% 0 0;background:linear-gradient(#d99a4e,#b87735);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%);box-shadow:inset 0 0 0 4px #2b2420}
+.rtable::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(#0000 0 22%,#8a5426 22% 23.5%)}
+.rpz{position:absolute;width:24%;transform:translate(-50%,-100%) scale(var(--s));transform-origin:50% 100%;pointer-events:none}
+.rpl .plush{width:100%;height:auto;display:block;margin-bottom:-12%}
+.rbase{height:14px;margin:0 14%;border-radius:50%;background:#7a4a1f;border:3px solid #2b2420}
+.rv{position:absolute;right:-8%;top:4%;background:#ffd23f;border:3px solid #2b2420;border-radius:12px;padding:0 6px;font:700 16px/1.3 Fredoka,sans-serif}
+.rpz.won .rpl{animation:phop .6s}
+.rpz.won .rv{background:#7fd36a}
+.raim{position:absolute;width:20%;transform:translate(-50%,-50%) scale(var(--s,1));pointer-events:none;z-index:60}
+.raim.p0::before{content:"▲";display:block;text-align:center;font-size:clamp(26px,7vw,40px);color:#ffd23f;-webkit-text-stroke:3px var(--ink);paint-order:stroke;transform:translateY(-10%)}
+.raim.p1{aspect-ratio:64/30;border-radius:50%;border:5px dashed #fff;box-shadow:0 0 12px #fff8}
+.rguide{position:absolute;top:14%;bottom:0;width:0;border-left:3px dashed #fff7;pointer-events:none;z-index:5}
+.rfly{position:absolute;width:20%;pointer-events:none;z-index:80;filter:drop-shadow(0 4px 0 rgba(0,0,0,.3))}
+.rfly svg{display:block;width:100%}
+.rfly.on{transform:translate(-50%,-50%) scale(var(--rs,.8))!important;animation:ringon .35s ease-out}
+@keyframes ringon{from{margin-top:-6%}}
+.rfly.miss{animation:ringoff .9s forwards}
+@keyframes ringoff{30%{margin-top:2%;margin-left:3%}100%{margin-top:8%;margin-left:12%;opacity:0}}
+.rrow{display:flex;align-items:center;gap:10px;margin-top:12px}
+.rleft{flex:1;display:flex;gap:4px;flex-wrap:wrap}
+.rleft i{width:40px}.rleft i svg{width:100%;display:block}.rleft i.used{opacity:.2}
+.rrow .btn{min-width:120px}
 /* ===== tablets (iPad) ===== */
 @media (min-width:700px){
  body{font-size:17px}
@@ -929,15 +976,15 @@ function plushSVG(p,cls='plush'){
 
 /* a pet lying down asleep: body stretched along the floor, head resting on its paws */
 function petSleepSVG(p,cls='pet sleeping'){
+ /* same 100x128 box and same head size as the standing pet, so it keeps the chibi proportions */
  const c=COLORS.includes(p.color)?p.color:COLORS[0],o='stroke="#2b2420" stroke-width="3"';
  const head=avatarSVG(Object.assign({},p,{sleep:1}),'').replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');
- return `<svg class="${cls}" viewBox="0 0 150 100" overflow="visible" aria-hidden="true">
-  <ellipse cx="78" cy="94" rx="62" ry="5" fill="#00000022"/>
-  <g class="sbody"><ellipse cx="128" cy="86" rx="10" ry="6" fill="${c}" ${o}/><ellipse cx="88" cy="74" rx="48" ry="20" fill="${c}" ${o}/><ellipse cx="88" cy="74" rx="48" ry="20" fill="url(#shade)"/>
-  <ellipse cx="84" cy="84" rx="26" ry="7" fill="#fff" opacity=".45"/><ellipse cx="112" cy="88" rx="11" ry="6" fill="${c}" ${o}/></g>
-  <g transform="translate(-6 22) scale(.66)">${head}</g>
-  <ellipse cx="34" cy="88" rx="13" ry="7" fill="${c}" ${o}/><ellipse cx="56" cy="89" rx="13" ry="7" fill="${c}" ${o}/>
-  <path d="M28 86v4M33 86v4M50 87v4M55 87v4" stroke="#2b2420" stroke-width="1.5" stroke-linecap="round" opacity=".5"/></svg>`;
+ return `<svg class="${cls}" viewBox="0 0 100 128" overflow="visible" aria-hidden="true">
+  <ellipse cx="56" cy="123" rx="44" ry="4.5" fill="#00000022"/>
+  <g class="sbody"><ellipse cx="96" cy="117" rx="8" ry="5.5" fill="${c}" ${o}/><ellipse cx="72" cy="106" rx="28" ry="15" fill="${c}" ${o}/><ellipse cx="72" cy="106" rx="28" ry="15" fill="url(#shade)"/><ellipse cx="74" cy="112" rx="14" ry="5" fill="#fff" opacity=".5"/><ellipse cx="82" cy="118" rx="8" ry="5.5" fill="${c}" ${o}/></g>
+  <g transform="translate(-6 40) scale(.86)">${head}</g>
+  <ellipse cx="24" cy="118" rx="8.5" ry="5.5" fill="${c}" ${o}/><ellipse cx="46" cy="118" rx="8.5" ry="5.5" fill="${c}" ${o}/>
+  <path d="M20 116v3.5M25 116v3.5M42 116v3.5M47 116v3.5" stroke="#2b2420" stroke-width="1.4" stroke-linecap="round" opacity=".5"/></svg>`;
 }
 /* ================= utilities ================= */
 const $=s=>document.querySelector(s);
@@ -1507,7 +1554,7 @@ const ACT={
    p.querySelector('[data-m=r]').onclick=()=>{try{const d=JSON.parse(p.querySelector('#rs').value.trim());if(!d||!Array.isArray(d.kids))throw 0;S=normalize(d);curId=null;save();closeModal();SFX.ok();parentOK=true;pkid=(S.kids[0]||{}).id;ptab='kids';render()}catch(e){p.querySelector('#rsm').textContent='這段文字不是有效的備份'}};
   });
  },
- say(el){const k=kid(),T={forest:`這裡是森林遊戲區。玩動物躲貓貓，點探出頭的小動物就加分，不要點睡覺的貓頭鷹喔。每拿到 ${thr('hide')} 分，就能換一枚代幣。`,night:`這裡是夜市遊樂場。投 ${S.settings.cost} 枚代幣，就可以玩夾娃娃機、撈金魚或彈珠台。夾到的娃娃會放進娃娃櫃，撈到的魚會放進魚缸，贏到的彩票可以去小商店買東西。`,stamps:`這是你的生活約定卡。做到和爸爸媽媽約定的事情，爸爸媽媽會幫你蓋章。集滿了就能換約定好的獎勵，還會得到一枚好習慣獎章。你現在有 ${k.stamps} 個章。`};speak(T[el.dataset.v])},
+ say(el){const k=kid(),T={forest:`這裡是森林遊戲區。可以玩動物躲貓貓，點探出頭的小動物，不要吵醒貓頭鷹；也可以玩接果果，左右移動籃子接水果，小心蜜蜂喔。分數夠高就能換代幣。`,night:`這裡是夜市遊樂場。投 ${S.settings.cost} 枚代幣，就可以玩夾娃娃機、撈金魚、彈珠台或套圈圈。夾到的娃娃會放進娃娃櫃，撈到的魚會放進魚缸，贏到的彩票可以去小商店買東西。`,stamps:`這是你的生活約定卡。做到和爸爸媽媽約定的事情，爸爸媽媽會幫你蓋章。集滿了就能換約定好的獎勵，還會得到一枚好習慣獎章。你現在有 ${k.stamps} 個章。`};speak(T[el.dataset.v])},
  locked(){SFX.sad();toast('這個要用彩票到小商店解鎖喔！')},
  pexit(){parentOK=false;go(kid()?'home':'title')}
 };
@@ -2226,6 +2273,156 @@ function hideGame(stage,ctx){
  raf=requestAnimationFrame(loop);
  return {stop};
 }
+/* ================= Level 1: 接果果 (catch falling fruit with a basket) ================= */
+const FRUIT_PIC=`<svg class="pic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#9be07a"/><rect width="100" height="40" fill="#bfeaff"/><ellipse cx="50" cy="6" rx="62" ry="22" fill="#4fae47" stroke="#2b2420" stroke-width="2"/><circle cx="24" cy="34" r="7" fill="#ff5a5f" stroke="#2b2420" stroke-width="2"/><circle cx="58" cy="44" r="7" fill="#ffb02e" stroke="#2b2420" stroke-width="2"/><circle cx="78" cy="26" r="6" fill="#b06de8" stroke="#2b2420" stroke-width="2"/><path d="M30 70h40l-5 20H35z" fill="#d99a4e" stroke="#2b2420" stroke-width="2.5" stroke-linejoin="round"/><path d="M31 76h38M33 83h34" stroke="#a8692b" stroke-width="2"/><ellipse cx="50" cy="70" rx="21" ry="4" fill="#b87735" stroke="#2b2420" stroke-width="2.5"/><circle cx="44" cy="67" r="5" fill="#ff5a5f" stroke="#2b2420" stroke-width="1.6"/><circle cx="55" cy="66" r="5" fill="#7fd36a" stroke="#2b2420" stroke-width="1.6"/></svg>`;
+const BASKET=`<svg class="bsk" viewBox="0 0 120 64" aria-hidden="true"><path d="M8 18h104l-12 40a6 6 0 0 1-6 4H26a6 6 0 0 1-6-4z" fill="#d99a4e" stroke="#2b2420" stroke-width="4" stroke-linejoin="round"/><path d="M14 32h92M18 45h84" stroke="#a8692b" stroke-width="3"/><path d="M40 20l-4 40M60 20v40M80 20l4 40" stroke="#a8692b" stroke-width="3"/><rect x="4" y="12" width="112" height="11" rx="5.5" fill="#b87735" stroke="#2b2420" stroke-width="4"/></svg>`;
+function fruitGame(stage,ctx){
+ const GAME=60,FRUITS=['🍎','🍊','🍋','🍌','🍇','🍓','🍑','🍒','🍐','🍉'];
+ let score=0,left=GAME,running=true,items=[],nextSpawn=.5,elapsed=0,lastT=performance.now(),raf=0,big=0,combo=0,tickSec=99,said10=false,recShown=false,coinShown=false;
+ const best0=ctx.best;
+ stage.innerHTML=`<div class="wrap">
+  <div class="sbar"><button class="btn round" data-x="quit" aria-label="離開">✕</button>
+   <div class="stat"><small>分數</small><b id="fS">0</b></div><div class="stat" id="fTb"><small>秒數</small><b id="fTm">60</b></div><div class="stat" id="fB"><small>最高分</small><b id="fBest">${best0}</b></div></div>
+  <p class="status" id="fSt">手指左右滑，用籃子接住水果！目標 ${ctx.target} 分換代幣</p>
+  <div class="orch" id="orch"><svg class="otree" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 0H410V70C380 100 350 80 330 96S280 110 250 92 200 112 170 94 120 108 90 92 40 104 -10 84z" fill="#4fae47" stroke="#2b2420" stroke-width="4"/><path d="M20 30q30 22 60 4M120 50q30 20 70 2M230 40q30 24 70 4M320 24q30 18 60 0" stroke="#3d9437" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+   <div class="ogrnd"></div><div class="olay" id="olay"></div>
+   <div class="ocat" id="ocat"><div class="obsk">${BASKET}</div>${kidSVG(kid().look)}</div><div class="opet" id="opet">${petSVG(kid().pet)}</div></div></div>`;
+ const field=stage.querySelector('#orch'),lay=stage.querySelector('#olay'),cat=stage.querySelector('#ocat'),pet=stage.querySelector('#opet'),bsk=cat.querySelector('.obsk');
+ const status=t=>stage.querySelector('#fSt').textContent=t;
+ let W=300,H=400,kx=.5,tx=.5,px=.3,petHop=0;
+ function fit(){
+  const top=field.getBoundingClientRect().top+stage.scrollTop,avail=window.innerHeight-top-Math.max(16,parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sab'))||16);
+  field.style.height=Math.max(340,Math.min(avail,900))+'px';W=field.clientWidth;H=field.clientHeight;
+  const cw=Math.max(84,Math.min(150,W*.24));cat.style.width=cw+'px';pet.style.width=cw*.55+'px';
+ }
+ const ro=new ResizeObserver(fit);ro.observe(stage);requestAnimationFrame(fit);
+ const toX=e=>{const r=field.getBoundingClientRect();return Math.max(.08,Math.min(.92,(e.clientX-r.left)/r.width))};
+ field.addEventListener('pointerdown',e=>{e.preventDefault();unlock();try{field.setPointerCapture(e.pointerId)}catch(_){}tx=toX(e)});
+ field.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')tx=toX(e)});
+ const key=e=>{if(e.key==='ArrowLeft')tx=Math.max(.08,kx-.18);if(e.key==='ArrowRight')tx=Math.min(.92,kx+.18)};document.addEventListener('keydown',key);
+ function spawn(){
+  const p=elapsed/GAME,r=Math.random();let kind='fruit',ch=FRUITS[Math.floor(Math.random()*FRUITS.length)];
+  if(elapsed>6&&r<.1+.06*p){kind='bee';ch='🐝'}
+  else if(r<.17+.06*p){kind='star';ch='⭐'}
+  else if(r<.21+.06*p&&elapsed>15&&!items.some(i=>i.kind==='clock')){kind='clock';ch='⏰'}
+  else if(r<.25+.06*p&&big<=0&&!items.some(i=>i.kind==='shroom')){kind='shroom';ch='🍄'}
+  const el=document.createElement('div');el.className='ofr '+kind;el.textContent=ch;lay.appendChild(el);
+  items.push({el,kind,x:.08+Math.random()*.84,y:-.06,v:(.24+.2*p)*(kind==='bee'?1.15:1)*(.85+Math.random()*.3),t:Math.random()*6,rot:(Math.random()-.5)*200});
+ }
+ function addScore(n){
+  score=Math.max(0,score+n);stage.querySelector('#fS').textContent=score;
+  if(score>best0&&score>+stage.querySelector('#fBest').textContent){stage.querySelector('#fBest').textContent=score;stage.querySelector('#fB').classList.add('rec');if(!recShown&&best0>0){recShown=true;status('新紀錄！');tone([784,988,1175,1568,1175,1568],.09,'square',.12)}}
+  if(!coinShown&&score>=ctx.target){coinShown=true;status('達到 '+ctx.target+' 分，可以拿代幣了！');SFX.coin();hop()}
+ }
+ const hop=()=>{pet.classList.remove('hop');void pet.offsetWidth;pet.classList.add('hop')};
+ const pc=(i)=>[i.x*100,i.y*100];
+ function caught(i){
+  const [x,y]=pc(i);
+  if(i.kind==='bee'){addScore(-3);combo=0;popAt(field,x,y,'−3','bad');SFX.bad();status('哎呀！被小蜜蜂撞到了 −3');cat.classList.remove('oops');void cat.offsetWidth;cat.classList.add('oops');return}
+  if(i.kind==='clock'){left+=5;popAt(field,x,y,'+5秒','time');tone([523,784,1047,1568],.09,'square',.12);status('時間 +5 秒！');hop();return}
+  if(i.kind==='shroom'){big=7;cat.classList.add('big');popAt(field,x,y,'大籃子！','rb');for(let k=0;k<6;k++)setTimeout(()=>tone([784+k*160],.06,'sine',.12),k*45);status('蘑菇魔法！籃子變大了');hop();return}
+  const n=i.kind==='star'?3:1;combo++;addScore(n);popAt(field,x,y,'+'+n,i.kind==='star'?'gold':'');
+  tone(i.kind==='star'?[1047,1319,1568]:[660+Math.min(combo,12)*40],.07,'triangle',.2);
+  bsk.classList.remove('bump');void bsk.offsetWidth;bsk.classList.add('bump');
+  if(combo%8===0){addScore(2);popAt(field,x,y-8,`連續 ${combo} 個！+2`,'rb');status(`好厲害！連續接到 ${combo} 個`);hop()}
+ }
+ function loop(t){
+  if(!running)return;
+  const dt=Math.min(.05,(t-lastT)/1000||0);lastT=t;elapsed+=dt;left-=dt;
+  if(big>0){big-=dt;if(big<=0){cat.classList.remove('big');status('籃子變回原來的大小了')}}
+  const sp=2.2*dt;kx+=Math.max(-sp,Math.min(sp,tx-kx));
+  const off=kx>.5?-.17:.17;px+=(kx+off-px)*Math.min(1,dt*3);
+  cat.style.left=kx*100+'%';pet.style.left=px*100+'%';pet.style.transform=`translateX(-50%) scaleX(${kx+off<px-.01?-1:1})`;
+  nextSpawn-=dt;if(nextSpawn<=0){spawn();const p=elapsed/GAME;nextSpawn=(.78-.36*p)+Math.random()*.35}
+  const cw=cat.offsetWidth*(big>0?1.55:1),bw=cw*1.05/2/W,lineY=1-(cat.offsetHeight*.98)/H;
+  for(const i of [...items]){
+   const py=i.y;i.t+=dt;i.y+=i.v*dt;
+   if(i.kind==='bee')i.x=Math.max(.05,Math.min(.95,i.x+Math.cos(i.t*5)*dt*.35));
+   i.el.style.left=i.x*100+'%';i.el.style.top=i.y*100+'%';i.el.style.transform=`translate(-50%,-50%) rotate(${i.kind==='bee'?Math.sin(i.t*10)*12:i.t*i.rot}deg)`;
+   if(py<lineY&&i.y>=lineY&&Math.abs(i.x-kx)<bw){caught(i);i.el.remove();items.splice(items.indexOf(i),1);continue}
+   if(i.y>.97){if(i.kind==='fruit'||i.kind==='star'){combo=0;i.el.classList.add('splat');const e=i.el;setTimeout(()=>e.remove(),500)}else i.el.remove();items.splice(items.indexOf(i),1)}
+  }
+  const sec=Math.max(0,Math.ceil(left));stage.querySelector('#fTm').textContent=sec;stage.querySelector('#fTb').classList.toggle('low',sec<=10);
+  if(sec<=10&&!said10){said10=true;status('最後 10 秒！衝啊！')}
+  if(sec<=5&&sec<tickSec&&sec>0){tickSec=sec;tone([sec===1?1320:990],.08,'square',.1)}if(sec>5)tickSec=99;
+  if(left<=0){stop();ctx.done({score});return}
+  raf=requestAnimationFrame(loop);
+ }
+ function stop(){running=false;cancelAnimationFrame(raf);ro.disconnect();document.removeEventListener('keydown',key);items.forEach(i=>i.el.remove());items=[]}
+ stage.querySelector('[data-x=quit]').onclick=async()=>{running=false;if(await confirmBox('要離開嗎？','現在離開不會拿到代幣喔','離開','繼續玩')){stop();ctx.quit()}else{running=true;lastT=performance.now();raf=requestAnimationFrame(loop)}};
+ music('forest',1.05);tone([523,659,784,1047],.12,'square',.12);
+ raf=requestAnimationFrame(loop);
+ return {stop};
+}
+
+/* ================= Level 2: 套圈圈 (ring toss) ================= */
+const RING_PIC=`<svg class="pic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#ff7ab0"/><path d="M0 0h100v16H0z" fill="#fff"/><path d="M0 0h12v16H0zM24 0h12v16H24zM48 0h12v16H48zM72 0h12v16H72zM96 0h4v16h-4z" fill="#ff4f7b"/><path d="M24 40H76L96 96H4z" fill="#c98a4b" stroke="#2b2420" stroke-width="2.5" stroke-linejoin="round"/><path d="M20 56H80M14 74H86" stroke="#a8692b" stroke-width="2"/><use href="#bunny" x="38" y="28" width="24" height="24"/><use href="#bear" x="14" y="56" width="26" height="26"/><use href="#frog" x="60" y="56" width="26" height="26"/><ellipse cx="50" cy="80" rx="15" ry="6" fill="none" stroke="#2b2420" stroke-width="5"/><ellipse cx="50" cy="80" rx="15" ry="6" fill="none" stroke="#ffd23f" stroke-width="3"/></svg>`;
+const RING_COLS=['#ffd23f','#7cf0ff','#7fd36a','#ff9be6','#ff8a3d'];
+const ringSVG=c=>`<svg viewBox="0 0 64 30" aria-hidden="true"><ellipse cx="32" cy="15" rx="27" ry="11" fill="none" stroke="#2b2420" stroke-width="8"/><ellipse cx="32" cy="15" rx="27" ry="11" fill="none" stroke="${c}" stroke-width="4.5"/><path d="M14 9q18-7 36 0" fill="none" stroke="#fff" stroke-width="1.6" opacity=".7"/></svg>`;
+function ringGame(stage,ctx){
+ const N=5,ROWS=[{y:34,xs:[33,50,67],s:.62,v:3},{y:56,xs:[25,50,75],s:.8,v:2},{y:80,xs:[17,50,83],s:1,v:1}];
+ const kinds=Object.keys(ALLP);
+ const prizes=[];ROWS.forEach((r,ri)=>r.xs.forEach(x=>prizes.push({x,y:r.y,s:r.s,v:r.v,row:ri,won:false,p:{animal:kinds[Math.floor(Math.random()*kinds.length)],color:COLORS[1+Math.floor(Math.random()*(COLORS.length-1))],acc:'none'}})));
+ let rings=N,tickets=0,phase=0,t=0,lockX=50,raf=0,last=performance.now(),paused=false,dead=false,flying=false;
+ arcadeBar(stage,'套圈圈','pink',`<div class="stat"><small>彩票</small><b id="rTx">0</b></div>`,
+  `<div class="rtoss" id="rt"><div class="rtable"></div>${prizes.map((q,i)=>`<div class="rpz" id="rp${i}" style="left:${q.x}%;top:${q.y}%;--s:${q.s};z-index:${10+q.row*10}"><div class="rpl">${plushSVG(q.p)}</div><div class="rbase"></div><span class="rv">${q.v}張</span></div>`).join('')}
+   <div class="rguide" id="rg"></div><div class="raim" id="ra"></div></div>
+   <div class="rrow"><div class="rleft" id="rl"></div><button class="btn big b-yellow" id="rbtn">停！</button></div>`);
+ const board=stage.querySelector('#rt'),aim=stage.querySelector('#ra'),guide=stage.querySelector('#rg'),rTx=stage.querySelector('#rTx'),btn=stage.querySelector('#rbtn'),st=x=>stage.querySelector('#aSt').textContent=x;
+ const bud=buddies(stage,{dark:true,hello:'套中後面的娃娃有 3 張喔！',idle:['看準了再按！','慢慢來～','後面的比較多張喔']});
+ const drawRings=()=>stage.querySelector('#rl').innerHTML=Array.from({length:N},(_,i)=>`<i class="${i>=rings?'used':''}">${ringSVG(RING_COLS[i])}</i>`).join('');drawRings();
+ const help=()=>st(phase===0?'第 1 步：箭頭左右跑，對準娃娃按「停！」':'第 2 步：圈圈前後跑，到娃娃那裡再按「丟！」');help();
+ const ax=()=>phase===0?50+38*Math.sin(t*1.6):lockX,ay=()=>phase===1?57+27*Math.sin(t*2.1-Math.PI/2):92;
+ function step(){
+  if(paused||dead||flying||rings<=0)return;unlock();
+  if(phase===0){lockX=ax();phase=1;t=0;tone([660,880],.07,'triangle',.18);btn.textContent='丟！';btn.classList.replace('b-yellow','b-red');help();return}
+  throwRing(lockX,ay());
+ }
+ btn.onclick=step;board.addEventListener('pointerdown',e=>{e.preventDefault();step()});
+ const sAt=y=>.55+(Math.max(30,Math.min(84,y))-30)/54*.45;
+ function throwRing(x,y){
+  flying=true;rings--;drawRings();const c=RING_COLS[N-1-rings];tone([392,523],.06,'triangle',.15);
+  const r=document.createElement('div');r.className='rfly';r.innerHTML=ringSVG(c);board.appendChild(r);
+  const t0=performance.now(),D=700,x0=50,y0=112,s0=1.25,s1=sAt(y);
+  const fly=now=>{
+   const k=Math.min(1,(now-t0)/D),e=1-(1-k)*(1-k);
+   const cx=x0+(x-x0)*e,cy=y0+(y-y0)*e-Math.sin(k*Math.PI)*34,sc=s0+(s1-s0)*e;
+   r.style.left=cx+'%';r.style.top=cy+'%';r.style.transform=`translate(-50%,-50%) scale(${sc}) rotateX(${(1-k)*360*2}deg)`;
+   if(k<1&&!dead)requestAnimationFrame(fly);else land(r,x,y);
+  };requestAnimationFrame(fly);
+ }
+ function land(r,x,y){
+  if(dead){r.remove();return}
+  let best=null,bd=9;
+  prizes.forEach((q,i)=>{if(q.won)return;const dx=Math.abs(q.x-x)/(9.5*q.s),dy=Math.abs(q.y-1-y)/8;const d=Math.max(dx,dy);if(d<1&&d<bd){bd=d;best=i}});
+  if(best!=null){
+   const q=prizes[best],el=stage.querySelector('#rp'+best);q.won=true;
+   r.style.left=q.x+'%';r.style.top=(q.y-1)+'%';r.style.zIndex=11+q.row*10;r.style.setProperty('--rs',q.s);r.classList.add('on');el.classList.add('won');
+   const v=Math.max(0,Math.min(q.v,TMAX-tickets));tickets+=v;
+   const br=el.getBoundingClientRect();for(let i=0;i<v;i++)flyTo(br,rTx,icon('ticket',''),i*120);setTimeout(()=>rTx.textContent=tickets,v*120+700);
+   popAt(board,q.x,q.y-14*q.s,v?`+${v}張`:'套中了！','gold');
+   if(q.v>=3){SFX.win();bud.mood('party',1400);bud.say('套中最後面的！好厲害！')}else{tone([784,1047,1319],.08,'triangle',.2);bud.mood('hop',700);bud.say(['套中了！','好準喔！','耶～'][Math.floor(Math.random()*3)])}
+   st(v?`套中了！得到 ${v} 張彩票`:'彩票已經拿滿 10 張了！');
+  }else{
+   r.classList.add('miss');setTimeout(()=>r.remove(),900);SFX.sad();
+   const near=prizes.some(q=>!q.won&&Math.max(Math.abs(q.x-x)/(9.5*q.s),Math.abs(q.y-1-y)/8)<1.7);
+   st(near?'好可惜！差一點點就套中了':'沒套中，下一個圈圈加油！');bud.say(near?'差一點點！':'沒關係，再試一次！');
+  }
+  phase=0;t=0;btn.textContent='停！';btn.classList.replace('b-red','b-yellow');
+  setTimeout(()=>{flying=false;if(rings<=0||prizes.every(q=>q.won)){dead=true;setTimeout(()=>{bud.remove();ctx.done({tickets})},900)}else help()},500);
+ }
+ function loop(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(!paused&&!flying&&!dead)t+=dt;
+  const x=ax(),y=ay();
+  aim.style.left=x+'%';aim.style.top=y+'%';aim.className='raim '+(phase?'p1':'p0');aim.style.setProperty('--s',phase?sAt(y):1);aim.hidden=flying||dead;
+  guide.style.left=x+'%';guide.hidden=flying||dead;
+  if(!dead)raf=requestAnimationFrame(loop);
+ }
+ quitBtn(stage,ctx,()=>tickets,v=>{if(v==='stop'){dead=true;cancelAnimationFrame(raf);bud.remove()}else{paused=v;last=performance.now()}});
+ music('night');raf=requestAnimationFrame(loop);
+ return {stop(){dead=true;cancelAnimationFrame(raf);bud.remove()}};
+}
 /* ticket economy: every coin spent in the night market pays out between 5 and 10 tickets */
 const TMIN=5,TMAX=10;
 /* ================= Level 2: 夜市遊戲 ================= */
@@ -2430,7 +2627,8 @@ function plinkoGame(stage,ctx){
 /* ================= registry ================= */
 const L1=[
  {id:'hide',name:'動物躲貓貓',desc:'點探出頭的小動物，別吵醒貓頭鷹',def:50,run:hideGame,
-  pic:`<svg class="pic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#8fd16a"/><path d="M-5 90C20 80 30 60 50 55S80 30 105 20" stroke="#f0d79a" stroke-width="10" fill="none"/><ellipse cx="72" cy="76" rx="26" ry="16" fill="#58bfe8" stroke="#2b2420" stroke-width="2"/><use href="#tree" transform="translate(22 26) scale(.5)"/><use href="#bunny" x="34" y="28" width="38" height="38"/><use href="#frog" x="60" y="58" width="26" height="26"/></svg>`}
+  pic:`<svg class="pic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#8fd16a"/><path d="M-5 90C20 80 30 60 50 55S80 30 105 20" stroke="#f0d79a" stroke-width="10" fill="none"/><ellipse cx="72" cy="76" rx="26" ry="16" fill="#58bfe8" stroke="#2b2420" stroke-width="2"/><use href="#tree" transform="translate(22 26) scale(.5)"/><use href="#bunny" x="34" y="28" width="38" height="38"/><use href="#frog" x="60" y="58" width="26" height="26"/></svg>`},
+ {id:'fruit',name:'接果果',desc:'左右移動籃子接水果，小心蜜蜂',def:40,run:fruitGame,pic:FRUIT_PIC}
 ];
 const L2=[
  {id:'claw',name:'夾娃娃機',desc:'對準娃娃按「抓！」，抓到換彩票',run:clawGame,
@@ -2438,7 +2636,8 @@ const L2=[
  {id:'fish',name:'撈金魚',desc:'用紙網撈魚，金魚最多彩票',run:fishGame,
   pic:`<svg class="pic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#2f86d6"/><circle cx="50" cy="52" r="40" fill="#5fc8ff" stroke="#000" stroke-width="3"/><use href="#fishR" x="20" y="34" width="34" height="20"/><use href="#fishG" x="46" y="58" width="34" height="20"/><use href="#fishB" x="52" y="26" width="28" height="17"/></svg>`},
  {id:'plinko',name:'彈珠台',desc:'放下彈珠，看它掉進幾張的格子',run:plinkoGame,
-  pic:`<svg class="pic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#2a1f4f"/>${[0,1,2,3].map(r=>[0,1,2,3,4].map(i=>`<circle cx="${14+i*18+(r%2)*9}" cy="${22+r*16}" r="3.5" fill="#ffd23f" stroke="#000"/>`).join('')).join('')}<circle cx="50" cy="12" r="6" fill="#ddd" stroke="#000" stroke-width="2"/>${['#ff5fa2','#7cc4ff','#ffd23f','#7cc4ff','#ff5fa2'].map((c,i)=>`<rect x="${4+i*19}" y="80" width="16" height="16" fill="${c}" stroke="#000" stroke-width="2"/>`).join('')}</svg>`}
+  pic:`<svg class="pic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#2a1f4f"/>${[0,1,2,3].map(r=>[0,1,2,3,4].map(i=>`<circle cx="${14+i*18+(r%2)*9}" cy="${22+r*16}" r="3.5" fill="#ffd23f" stroke="#000"/>`).join('')).join('')}<circle cx="50" cy="12" r="6" fill="#ddd" stroke="#000" stroke-width="2"/>${['#ff5fa2','#7cc4ff','#ffd23f','#7cc4ff','#ff5fa2'].map((c,i)=>`<rect x="${4+i*19}" y="80" width="16" height="16" fill="${c}" stroke="#000" stroke-width="2"/>`).join('')}</svg>`},
+ {id:'ring',name:'套圈圈',desc:'左右對準、再丟出去，套中娃娃拿彩票',run:ringGame,pic:RING_PIC}
 ];
 
 /* ================= runners & results ================= */
@@ -2496,7 +2695,6 @@ const FB_CONFIG={
   messagingSenderId:"852947745847",
   appId:"1:852947745847:web:9b34c5482ba92b242a13b2"
 };
-const FB_V='10.12.2';
 const SYNC={code:'',state:'off',last:0,fb:null,ref:null,unsub:null,pending:null,t:0,dev:''};
 try{SYNC.code=localStorage.getItem('park-family')||'';SYNC.dev=localStorage.getItem('park-dev')||('d'+Math.random().toString(36).slice(2,10));localStorage.setItem('park-dev',SYNC.dev)}catch(e){SYNC.dev='d'+Math.random().toString(36).slice(2,10)}
 const fbCfg=()=>{if(FB_CONFIG)return FB_CONFIG;try{return JSON.parse(localStorage.getItem('park-fbcfg')||'null')}catch(e){return null}};
@@ -2506,24 +2704,52 @@ const cleanCode=v=>{const s=String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'')
 function fbErr(e){
  const c=(e&&(e.code||e.message))||'',m=String(c);
  if(m==='nocfg')return '這台裝置還沒有 Firebase 設定';
- if(/operation-not-allowed|admin-restricted/.test(m))return '匿名登入還沒開啟（Authentication → 登入方式 → 匿名）';
+ if(/operation-not-allowed|admin-restricted|OPERATION_NOT_ALLOWED|ADMIN_ONLY/i.test(m))return '匿名登入還沒開啟（Authentication → 登入方式 → 匿名）';
  if(/unauthorized-domain|referer|api-key|API_KEY/i.test(m))return '這個網址沒有被授權（Authentication → 設定 → 已授權的網域）';
- if(/permission-denied/.test(m))return '安全規則擋住了，請確認 Firestore「規則」已貼上並按「發布」';
+ if(/permission-denied|PERMISSION_DENIED|insufficient permissions/i.test(m))return '安全規則擋住了，請確認 Firestore「規則」已貼上並按「發布」';
  if(/not-found|NOT_FOUND|database.*does not exist/i.test(m))return 'Firestore 資料庫還沒建立';
  if(/offline|unavailable|failed-precondition/i.test(m))return navigator.onLine?'連不到 Firestore，請確認資料庫已建立':'沒有網路';
- if(/import|module|fetch/i.test(m))return '無法下載 Firebase 程式，請確認網路';
+ if(/Failed to fetch|Load failed|NetworkError|import|module/i.test(m))return '連不到 Google 伺服器，請確認網路';
+ if(/API key/i.test(m))return 'API key 不正確，請確認 firebaseConfig';
  if(/network/i.test(m))return '網路連線失敗';
  return '連線失敗';
 }
-function fbErrFull(e){const c=(e&&(e.code||e.message))||'unknown';return fbErr(e)+'（'+String(c).slice(0,80)+'）'}
-async function fbInit(){
- if(SYNC.fb)return SYNC.fb;
+function fbErrFull(e){const c=(e&&(e.code||e.message))||'unknown';return fbErr(e)+'（'+String(c).slice(0,120)+'）'}
+/* REST version: no SDK download needed (works even where gstatic.com is blocked) */
+const AUTH={tok:'',exp:0,rt:''};
+try{AUTH.rt=localStorage.getItem('park-fbrt')||''}catch(e){}
+function httpErr(st,j){const m=(j&&j.error&&(j.error.message||j.error.status))||('HTTP '+st);const e=new Error(m);e.code=m;e.http=st;return e}
+async function fbToken(){
  const cfg=fbCfg();if(!cfg)throw new Error('nocfg');
- const base=`https://www.gstatic.com/firebasejs/${FB_V}/`;
- const [A,U,F]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-firestore.js')]);
- const app=A.initializeApp(cfg),auth=U.getAuth(app);
- await U.signInAnonymously(auth);
- SYNC.fb={F,db:F.getFirestore(app)};return SYNC.fb;
+ if(AUTH.tok&&Date.now()<AUTH.exp-60000)return AUTH.tok;
+ let r,j;
+ if(AUTH.rt){
+  r=await fetch('https://securetoken.googleapis.com/v1/token?key='+encodeURIComponent(cfg.apiKey),{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(AUTH.rt)});
+  j=await r.json().catch(()=>null);
+  if(r.ok&&j&&j.id_token){AUTH.tok=j.id_token;AUTH.rt=j.refresh_token||AUTH.rt;AUTH.exp=Date.now()+(+j.expires_in||3600)*1000;try{localStorage.setItem('park-fbrt',AUTH.rt)}catch(e){}return AUTH.tok}
+  AUTH.rt='';
+ }
+ r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key='+encodeURIComponent(cfg.apiKey),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({returnSecureToken:true})});
+ j=await r.json().catch(()=>null);
+ if(!r.ok||!j||!j.idToken)throw httpErr(r.status,j);
+ AUTH.tok=j.idToken;AUTH.rt=j.refreshToken;AUTH.exp=Date.now()+(+j.expiresIn||3600)*1000;try{localStorage.setItem('park-fbrt',AUTH.rt)}catch(e){}
+ return AUTH.tok;
+}
+const docURL=code=>`https://firestore.googleapis.com/v1/projects/${encodeURIComponent(fbCfg().projectId)}/databases/(default)/documents/families/${encodeURIComponent(code)}`;
+async function fsGet(code){
+ const tok=await fbToken();
+ const r=await fetch(docURL(code),{headers:{Authorization:'Bearer '+tok},cache:'no-store'});
+ const j=await r.json().catch(()=>null);
+ if(r.status===404){const m=j&&j.error&&j.error.message||'';if(/database/i.test(m))throw httpErr(404,j);return null}
+ if(!r.ok)throw httpErr(r.status,j);
+ const f=j.fields||{};
+ return {data:f.data&&f.data.stringValue||'',savedAt:+(f.savedAt&&(f.savedAt.integerValue||f.savedAt.doubleValue))||0,by:f.by&&f.by.stringValue||''};
+}
+async function fsSet(code,o){
+ const tok=await fbToken();
+ const body={fields:{data:{stringValue:o.data},savedAt:{integerValue:String(Math.round(o.savedAt))},by:{stringValue:o.by},updated:{timestampValue:new Date().toISOString()}}};
+ const r=await fetch(docURL(code),{method:'PATCH',headers:{Authorization:'Bearer '+tok,'Content-Type':'application/json'},body:JSON.stringify(body)});
+ if(!r.ok){const j=await r.json().catch(()=>null);throw httpErr(r.status,j)}
 }
 function syncStatus(st){SYNC.state=st;if(st==='ok')SYNC.last=Date.now();cloud=SYNC.code?'family':cloud;const el=document.getElementById('syncst');if(el)el.innerHTML=syncBadge()}
 function syncBadge(){const t=SYNC.last?new Date(SYNC.last):null,hm=t?`${t.getHours()}:${String(t.getMinutes()).padStart(2,'0')}`:'';
@@ -2536,29 +2762,33 @@ function applyRemote(nd){
 }
 stageClosedHook=()=>{if(SYNC.pending){const nd=SYNC.pending;SYNC.pending=null;setTimeout(()=>applyRemote(nd),50)}};
 setInterval(()=>{if(SYNC.pending&&$('#stage').hidden&&$('#modal').hidden){const nd=SYNC.pending;SYNC.pending=null;applyRemote(nd)}},3000);
+let pullBusy=false;
+async function syncPull(){
+ if(!SYNC.code||pullBusy)return;pullBusy=true;
+ try{const d=await fsGet(SYNC.code);
+  if(!d){await syncPush();return}
+  if(d.savedAt>(S.savedAt||0)&&d.by!==SYNC.dev){try{applyRemote(normalize(JSON.parse(d.data)))}catch(e){}SYNC.err='';syncStatus('ok')}
+  else if(d.savedAt<(S.savedAt||0))await syncPush();
+  else{SYNC.err='';syncStatus('ok')}
+ }catch(e){SYNC.err=fbErrFull(e);syncStatus(navigator.onLine?'error':'offline')}
+ finally{pullBusy=false}
+}
 async function syncStart(code){
  SYNC.code=code;try{localStorage.setItem('park-family',code)}catch(e){}
- syncStatus('connecting');
- const {F,db}=await fbInit();
- if(SYNC.unsub)SYNC.unsub();
- SYNC.ref=F.doc(db,'families',code);
- SYNC.unsub=F.onSnapshot(SYNC.ref,snap=>{
-  if(!snap.exists()){syncPush();return}
-  const d=snap.data();
-  if((d.savedAt||0)>(S.savedAt||0)&&d.by!==SYNC.dev){try{applyRemote(normalize(JSON.parse(d.data)))}catch(e){}}
-  else if((d.savedAt||0)<(S.savedAt||0)&&!snap.metadata.hasPendingWrites)syncPush();
-  syncStatus('ok');
- },e=>{SYNC.err=fbErrFull(e);syncStatus(navigator.onLine?'error':'offline')});
+ SYNC.ref=code;syncStatus('connecting');
+ await fbToken();
+ clearInterval(SYNC.unsub);SYNC.unsub=setInterval(()=>{if(!document.hidden)syncPull()},8000);
+ syncPull();
 }
 async function syncPush(){
- if(!SYNC.code||!SYNC.ref)return;
- try{const {F}=SYNC.fb;syncStatus('pushing');await F.setDoc(SYNC.ref,{data:JSON.stringify(S),savedAt:S.savedAt||Date.now(),by:SYNC.dev,updated:F.serverTimestamp()});SYNC.err='';syncStatus('ok');return true}
+ if(!SYNC.code)return false;
+ try{syncStatus('pushing');await fsSet(SYNC.code,{data:JSON.stringify(S),savedAt:S.savedAt||Date.now(),by:SYNC.dev});SYNC.err='';syncStatus('ok');return true}
  catch(e){SYNC.err=fbErrFull(e);syncStatus(navigator.onLine?'error':'offline');return false}
 }
 afterSave=()=>{if(!SYNC.code)return;clearTimeout(SYNC.t);SYNC.t=setTimeout(syncPush,1200)};
 window.addEventListener('online',()=>{if(SYNC.code){if(!SYNC.ref)syncStart(SYNC.code).catch(e=>{SYNC.err=fbErrFull(e);syncStatus('error')});else syncPush()}});
 window.addEventListener('offline',()=>{if(SYNC.code)syncStatus('offline')});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&SYNC.code&&SYNC.ref&&SYNC.state!=='ok')syncPush()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&SYNC.code)syncPull()});
 
 /* ---- parent-area card ---- */
 extraSettings=()=>{
@@ -2594,9 +2824,9 @@ Object.assign(ACT,{
    p.querySelector('[data-m=y]').onclick=async()=>{
     const code=cleanCode(p.querySelector('#fcode').value),err=p.querySelector('#ferr');if(!code){err.textContent='代碼格式不對，應該是 PARK- 加上 12 個英數字';return}
     err.style.color='var(--sub)';err.textContent='連線中…';
-    try{const {F,db}=await fbInit();const snap=await F.getDoc(F.doc(db,'families',code));
-     if(!snap.exists()){err.style.color='';err.textContent='找不到這個家庭代碼，請再確認一次';return}
-     const d=snap.data(),nd=normalize(JSON.parse(d.data));
+    try{const d=await fsGet(code);
+     if(!d){err.style.color='';err.textContent='找不到這個家庭代碼，請再確認一次';return}
+     const nd=normalize(JSON.parse(d.data));
      closeModal();
      if(!await confirmBox('加入這個家庭？',`共有 ${nd.kids.length} 位小朋友：${nd.kids.map(k=>esc(k.name)).join('、')}。<br>這台裝置原本的進度會被取代。`,'加入'))return;
      S=nd;S.savedAt=Math.max(S.savedAt||0,d.savedAt||0);try{localStorage.setItem(LS,JSON.stringify(S))}catch(_){}
@@ -2606,10 +2836,10 @@ Object.assign(ACT,{
   });
  },
  async famcopy(){try{await navigator.clipboard.writeText(SYNC.code);toast('已複製家庭代碼')}catch(e){toast(SYNC.code)}},
- famnow(){syncPush();toast('同步中…')},
+ famnow(){syncPull();toast('同步中…')},
  async famleave(){
   if(!await confirmBox('這台裝置停止同步？','這台的進度會保留在本機，但之後不會再和其他裝置同步。其他裝置不受影響。','停止同步'))return;
-  if(SYNC.unsub)SYNC.unsub();SYNC.unsub=null;SYNC.ref=null;SYNC.code='';SYNC.state='off';cloud='local';try{localStorage.removeItem('park-family')}catch(e){}render();
+  clearInterval(SYNC.unsub);SYNC.unsub=null;SYNC.ref=null;SYNC.code='';SYNC.state='off';cloud='local';try{localStorage.removeItem('park-family')}catch(e){}render();
  }
 });
 if(SYNC.code&&fbCfg()){cloud='family';setTimeout(()=>syncStart(SYNC.code).catch(e=>{SYNC.err=fbErrFull(e);syncStatus(navigator.onLine?'error':'offline')}),300)}
