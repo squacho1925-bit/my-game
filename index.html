@@ -2503,6 +2503,19 @@ const fbCfg=()=>{if(FB_CONFIG)return FB_CONFIG;try{return JSON.parse(localStorag
 const ALPH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 function newCode(){const a=new Uint32Array(12);crypto.getRandomValues(a);const s=[...a].map(n=>ALPH[n%ALPH.length]).join('');return `PARK-${s.slice(0,4)}-${s.slice(4,8)}-${s.slice(8)}`}
 const cleanCode=v=>{const s=String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/^PARK/,'');return s.length===12?`PARK-${s.slice(0,4)}-${s.slice(4,8)}-${s.slice(8)}`:''};
+function fbErr(e){
+ const c=(e&&(e.code||e.message))||'',m=String(c);
+ if(m==='nocfg')return '這台裝置還沒有 Firebase 設定';
+ if(/operation-not-allowed|admin-restricted/.test(m))return '匿名登入還沒開啟（Authentication → 登入方式 → 匿名）';
+ if(/unauthorized-domain|referer|api-key|API_KEY/i.test(m))return '這個網址沒有被授權（Authentication → 設定 → 已授權的網域）';
+ if(/permission-denied/.test(m))return '安全規則擋住了，請確認 Firestore「規則」已貼上並按「發布」';
+ if(/not-found|NOT_FOUND|database.*does not exist/i.test(m))return 'Firestore 資料庫還沒建立';
+ if(/offline|unavailable|failed-precondition/i.test(m))return navigator.onLine?'連不到 Firestore，請確認資料庫已建立':'沒有網路';
+ if(/import|module|fetch/i.test(m))return '無法下載 Firebase 程式，請確認網路';
+ if(/network/i.test(m))return '網路連線失敗';
+ return '連線失敗';
+}
+function fbErrFull(e){const c=(e&&(e.code||e.message))||'unknown';return fbErr(e)+'（'+String(c).slice(0,80)+'）'}
 async function fbInit(){
  if(SYNC.fb)return SYNC.fb;
  const cfg=fbCfg();if(!cfg)throw new Error('nocfg');
@@ -2514,7 +2527,7 @@ async function fbInit(){
 }
 function syncStatus(st){SYNC.state=st;if(st==='ok')SYNC.last=Date.now();cloud=SYNC.code?'family':cloud;const el=document.getElementById('syncst');if(el)el.innerHTML=syncBadge()}
 function syncBadge(){const t=SYNC.last?new Date(SYNC.last):null,hm=t?`${t.getHours()}:${String(t.getMinutes()).padStart(2,'0')}`:'';
- return {ok:`<span class="sb ok">● 已同步 ${hm}</span>`,connecting:'<span class="sb wait">● 連線中…</span>',pushing:'<span class="sb wait">● 上傳中…</span>',offline:'<span class="sb off">● 沒有網路，連上後會自動同步</span>',error:'<span class="sb off">● 同步失敗，請檢查網路或 Firebase 設定</span>',off:''}[SYNC.state]||''}
+ return {ok:`<span class="sb ok">● 已同步 ${hm}</span>`,connecting:'<span class="sb wait">● 連線中…</span>',pushing:'<span class="sb wait">● 上傳中…</span>',offline:'<span class="sb off">● 沒有網路，連上後會自動同步</span>',error:`<span class="sb off">● 同步失敗：${esc(SYNC.err||'請檢查網路或 Firebase 設定')}</span>`,off:''}[SYNC.state]||''}
 function applyRemote(nd){
  if(!$('#stage').hidden||!$('#modal').hidden){SYNC.pending=nd;return}
  S=nd;try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}
@@ -2535,15 +2548,15 @@ async function syncStart(code){
   if((d.savedAt||0)>(S.savedAt||0)&&d.by!==SYNC.dev){try{applyRemote(normalize(JSON.parse(d.data)))}catch(e){}}
   else if((d.savedAt||0)<(S.savedAt||0)&&!snap.metadata.hasPendingWrites)syncPush();
   syncStatus('ok');
- },()=>syncStatus(navigator.onLine?'error':'offline'));
+ },e=>{SYNC.err=fbErrFull(e);syncStatus(navigator.onLine?'error':'offline')});
 }
 async function syncPush(){
  if(!SYNC.code||!SYNC.ref)return;
- try{const {F}=SYNC.fb;syncStatus('pushing');await F.setDoc(SYNC.ref,{data:JSON.stringify(S),savedAt:S.savedAt||Date.now(),by:SYNC.dev,updated:F.serverTimestamp()});syncStatus('ok')}
- catch(e){syncStatus(navigator.onLine?'error':'offline')}
+ try{const {F}=SYNC.fb;syncStatus('pushing');await F.setDoc(SYNC.ref,{data:JSON.stringify(S),savedAt:S.savedAt||Date.now(),by:SYNC.dev,updated:F.serverTimestamp()});SYNC.err='';syncStatus('ok');return true}
+ catch(e){SYNC.err=fbErrFull(e);syncStatus(navigator.onLine?'error':'offline');return false}
 }
 afterSave=()=>{if(!SYNC.code)return;clearTimeout(SYNC.t);SYNC.t=setTimeout(syncPush,1200)};
-window.addEventListener('online',()=>{if(SYNC.code){if(!SYNC.ref)syncStart(SYNC.code).catch(()=>syncStatus('error'));else syncPush()}});
+window.addEventListener('online',()=>{if(SYNC.code){if(!SYNC.ref)syncStart(SYNC.code).catch(e=>{SYNC.err=fbErrFull(e);syncStatus('error')});else syncPush()}});
 window.addEventListener('offline',()=>{if(SYNC.code)syncStatus('offline')});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&SYNC.code&&SYNC.ref&&SYNC.state!=='ok')syncPush()});
 
@@ -2572,8 +2585,8 @@ Object.assign(ACT,{
  async famnew(){
   if(!await confirmBox('開啟家庭同步？','這台裝置目前的進度會成為全家共用的進度。','開啟'))return;
   const code=newCode();
-  try{await syncStart(code);await syncPush();SFX.win();toast('已開啟家庭同步！');render()}
-  catch(e){SYNC.code='';try{localStorage.removeItem('park-family')}catch(_){}SFX.bad();openModal(`<h2>無法連線</h2><p>${e&&e.message==='nocfg'?'還沒有 Firebase 設定。':'請確認網路，以及 Firebase 的「匿名登入」與「Firestore」都已開啟、安全規則已發布。'}</p><button class="btn big" data-m="ok">好</button>`,p=>p.querySelector('[data-m]').onclick=closeModal)}
+  try{await syncStart(code);if(!await syncPush())throw {pre:SYNC.err};SFX.win();toast('已開啟家庭同步！');render()}
+  catch(e){SYNC.code='';try{localStorage.removeItem('park-family')}catch(_){}SFX.bad();openModal(`<h2>無法連線</h2><p>${esc(e&&e.pre||fbErrFull(e))}</p><button class="btn big" data-m="ok">好</button>`,p=>p.querySelector('[data-m]').onclick=closeModal)}
  },
  famjoin(){
   openModal(`<h2>輸入家庭代碼</h2><p>在第一台裝置的家長區可以看到這組代碼</p><input class="inp" id="fcode" placeholder="PARK-XXXX-XXXX-XXXX" autocapitalize="characters" autocomplete="off" style="text-align:center;font-family:Fredoka,monospace"><p class="err" id="ferr"></p><div class="two"><button class="btn" data-m="n">取消</button><button class="btn b-green" data-m="y">加入</button></div>`,p=>{
@@ -2588,7 +2601,7 @@ Object.assign(ACT,{
      if(!await confirmBox('加入這個家庭？',`共有 ${nd.kids.length} 位小朋友：${nd.kids.map(k=>esc(k.name)).join('、')}。<br>這台裝置原本的進度會被取代。`,'加入'))return;
      S=nd;S.savedAt=Math.max(S.savedAt||0,d.savedAt||0);try{localStorage.setItem(LS,JSON.stringify(S))}catch(_){}
      await syncStart(code);SFX.win();toast('已加入家庭同步！');parentOK=true;render();
-    }catch(e){err.style.color='';err.textContent=e&&e.message==='nocfg'?'這台裝置還沒有 Firebase 設定':'連線失敗，請檢查網路後再試'}
+    }catch(e){err.style.color='';err.textContent=fbErrFull(e)}
    };
   });
  },
@@ -2599,7 +2612,7 @@ Object.assign(ACT,{
   if(SYNC.unsub)SYNC.unsub();SYNC.unsub=null;SYNC.ref=null;SYNC.code='';SYNC.state='off';cloud='local';try{localStorage.removeItem('park-family')}catch(e){}render();
  }
 });
-if(SYNC.code&&fbCfg()){cloud='family';setTimeout(()=>syncStart(SYNC.code).catch(()=>syncStatus(navigator.onLine?'error':'offline')),300)}
+if(SYNC.code&&fbCfg()){cloud='family';setTimeout(()=>syncStart(SYNC.code).catch(e=>{SYNC.err=fbErrFull(e);syncStatus(navigator.onLine?'error':'offline')}),300)}
 }
 </script>
 </body></html>
