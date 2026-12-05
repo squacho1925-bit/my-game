@@ -2541,7 +2541,7 @@ Object.assign(ACT,{speechtog(){S.settings.speech=!speechOn();save();const y=wind
 function shareSVG(svg,w,h){
  const defs=(document.querySelector('svg defs')||{}).innerHTML||'';
  let s=svg.replace(/^<svg/,`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${w}" height="${h}"`);
- s=s.replace(/(<svg[^>]*>)/,`$1<defs>${defs}</defs>`);
+ s=s.replace(/(<svg[^>]*>)/,`$1<style>.ec,.m1,.m3{display:none}</style><defs>${defs}</defs>`);
  return new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)});
 }
 async function makeShareCard(k){
