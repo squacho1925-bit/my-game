@@ -796,6 +796,49 @@ body.hastabs .toast{bottom:calc(90px + env(safe-area-inset-bottom))}
 .rwon div{width:72px;padding:6px 2px;border-radius:16px;background:#fff7e0;display:flex;flex-direction:column;align-items:center}
 .rwon .em{font-size:34px}.rwon small{font-size:12px;font-weight:800}
 .rwon .rare{background:#fff1a8;box-shadow:0 0 0 3px #ffd23f}
+.boxg{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:8px}
+.bx{background:#fff7e0;border-radius:16px;padding:8px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.bx>svg{width:64px;height:52px}.bx b{font-size:14px}.bx small{font-size:12px;color:var(--sub);font-weight:700}
+.bx.r3{background:#f2e6ff}.bx.r4{background:#fff1a8}
+.bxb{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:6px}.bxb .btn{padding:4px 8px;font-size:13px;min-height:0}
+.sharebtn{width:100%;margin-top:12px;background:linear-gradient(90deg,#ffe0ee,#e0f0ff)}
+.shimg{width:100%;max-height:52vh;object-fit:contain;border-radius:18px;box-shadow:0 4px 14px rgba(0,0,0,.15);margin:6px 0 10px;-webkit-touch-callout:default}
+.spk{animation:spk .7s}
+@keyframes spk{30%{background:#fff3a8;border-radius:8px;box-shadow:0 0 0 4px #fff3a8}}
+/* daily gift */
+.gbox{position:relative;height:150px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.gbox .glid{font-size:110px;line-height:1;animation:gwob 1.2s ease-in-out infinite}
+.gbox.open .glid{animation:gopen .45s ease-in forwards}
+@keyframes gwob{0%,70%,100%{transform:rotate(0)}78%{transform:rotate(-10deg)}86%{transform:rotate(9deg)}94%{transform:rotate(-4deg)}}
+@keyframes gopen{to{transform:scale(1.4);opacity:0}}
+.gitem .em{font-size:100px;display:block;animation:hnew .5s cubic-bezier(.3,1.6,.6,1)}
+/* holiday */
+.evbox{display:flex;align-items:center;justify-content:center;gap:10px;height:150px}
+.evbox .evf{width:170px;height:auto;animation:evsw 2s ease-in-out infinite}
+.evbox .evd{font-size:84px}
+@keyframes evsw{50%{transform:translateY(-8px) rotate(-4deg)}}
+/* first-play demo */
+.demo{position:relative;height:170px;margin:8px 0;border-radius:22px;background:linear-gradient(#e3f7ff,#d6f5c9);overflow:hidden;border:3px solid var(--ink)}
+.demo .em{position:absolute;font-size:52px;line-height:1}
+.demo .dHand{font-size:56px;z-index:3;filter:drop-shadow(0 3px 0 rgba(0,0,0,.2))}
+.h-tapA .dA{left:22%;top:30%;animation:peek 2s infinite}.h-tapA .dB{left:64%;top:34%;opacity:.8}
+.h-tapA .dHand{left:24%;top:58%;animation:tapA 2s infinite}
+@keyframes peek{0%,15%{transform:translateY(40px);opacity:0}30%,70%{transform:none;opacity:1}85%,100%{transform:scale(1.3);opacity:0}}
+@keyframes tapA{0%,40%{transform:translate(30px,30px)}55%{transform:none}62%{transform:scale(.85)}70%,100%{transform:none}}
+.h-swipe .dFall{left:44%;animation:fall 2.4s linear infinite}.h-swipe .dBsk{left:20%;bottom:8px;animation:bsk 2.4s ease-in-out infinite}
+.h-swipe .dBall{left:20%;top:10%;animation:bsk 2.4s ease-in-out infinite}
+.h-swipe .dHand{left:22%;bottom:-6px;animation:bsk 2.4s ease-in-out infinite}
+@keyframes fall{from{top:-50px}to{top:110px}}
+@keyframes bsk{0%,10%{transform:none}50%,100%{transform:translateX(min(46vw,190px))}}
+.h-tapB .dToy,.h-tapB .dGift{left:44%;bottom:12px}.h-tapB .dClaw{left:10%;top:6px;animation:claw 3s ease-in-out infinite}
+.h-tapB .dRing{left:10%;bottom:22px;font-size:40px;animation:claw 3s ease-in-out infinite}
+.h-tapB .dHand{right:10%;bottom:-6px;animation:tapB 1.5s infinite}
+@keyframes claw{0%{transform:none}40%,100%{transform:translateX(min(34vw,150px))}}
+@keyframes tapB{0%,60%,100%{transform:none}70%{transform:scale(.8) translateY(6px)}}
+.h-drag .dFish{left:58%;top:40%;animation:fsw 3s ease-in-out infinite}.h-drag .dNet{left:14%;top:30%;animation:net 3s ease-in-out infinite}
+.h-drag .dHand{left:20%;top:52%;animation:net 3s ease-in-out infinite}
+@keyframes fsw{0%,100%{transform:none}50%{transform:translateX(-20px)}}
+@keyframes net{0%,15%{transform:none}55%,75%{transform:translate(min(28vw,130px),10px)}100%{transform:none}}
 /* ===== tablets (iPad) ===== */
 @media (min-width:700px){
  body{font-size:17px}
@@ -1222,7 +1265,7 @@ const thr=id=>S.settings.thresholds[id]||(L1.find(g=>g.id===id)||{}).def||50;
 function log(txt,k){S.log.unshift({t:Date.now(),kid:k?k.name:'',txt});if(S.log.length>80)S.log.length=80}
 const LS='kid-park-save-v1';
 let docRef=null,cloud='local',writing=false,dirty=false,saveT=0;
-try{const r=localStorage.getItem(LS);if(r)S=normalize(JSON.parse(r))}catch(e){}
+try{const r=localStorage.getItem(LS);if(r)S=normalize(JSON.parse(r))}catch(e){/* never lose a save we could not read: keep a copy */try{const r=localStorage.getItem(LS);if(r)localStorage.setItem(LS+'-backup-'+Date.now(),r)}catch(_){}}
 let afterSave=null,extraSettings=()=>'',stageClosedHook=null;
 function save(){
  S.savedAt=Date.now();if(afterSave)afterSave();
@@ -1474,7 +1517,8 @@ const VIEWS={
    <button class="mini m2" data-act="go" data-v="cabinet">${dollSVG(k.inv.cab.dolls[0]||{a:'bear',c:'#b27a4a'})}<b>娃娃櫃<small>${k.inv.cab.dolls.length} 隻</small></b></button>
    <button class="mini m3" data-act="go" data-v="tank"><svg viewBox="0 0 60 36"><use href="#${(FISH[k.inv.tank.fish[0]]||FISH.C).s}"/></svg><b>魚缸<small>${k.inv.tank.fish.length} 條</small></b></button>
   </div>
-  ${g?`<div class="card goal" data-act="go" data-v="stamps"><span class="em">${esc(g.icon)}</span><div style="flex:1"><b>生活約定卡：${esc(g.name)}</b><div class="bar"><i style="width:${Math.min(100,k.stamps/g.need*100)}%"></i></div></div><span class="num" style="font-size:20px">${Math.min(k.stamps,g.need)}/${g.need}</span></div>`:''}</div></div>
+  ${g?`<div class="card goal" data-act="go" data-v="stamps"><span class="em">${esc(g.icon)}</span><div style="flex:1"><b>生活約定卡：${esc(g.name)}</b><div class="bar"><i style="width:${Math.min(100,k.stamps/g.need*100)}%"></i></div></div><span class="num" style="font-size:20px">${Math.min(k.stamps,g.need)}/${g.need}</span></div>`:''}
+  <button class="btn sharebtn" data-act="sharecard">📸 做一張我的成果卡</button></div></div>
   <p class="hint" id="hint">右上角的鎖是爸爸媽媽用的，要按住 2 秒</p></div>`;
  },
  forest(){
@@ -1533,6 +1577,7 @@ const VIEWS={
     ${st('dailyCap','每天代幣上限','控制遊戲時間，0 = 不限制',S.settings.dailyCap)}
     ${st('cost','夜市遊戲價格','玩一次要幾枚代幣',S.settings.cost)}</div>
    ${extraSettings()}
+   <div class="card" style="margin-top:14px"><div class="field"><label>點文字唸出來<small>小朋友點畫面上的字，就會唸給他聽</small></label><button class="btn sm ${S.settings.speech!==false?'b-green':''}" data-act="speechtog">${S.settings.speech!==false?'開啟中':'已關閉'}</button></div></div>
    <div class="card" style="margin-top:14px"><div class="field"><label>背景音樂<small>音效仍會保留</small></label><button class="btn sm ${musicOn?'b-green':''}" data-act="music">${musicOn?'開啟中':'已關閉'}</button></div>
     <div class="field"><label>家長密碼<small>進家長區、兌換獎勵時使用</small></label><button class="btn sm" data-act="chpin">變更</button></div>
     <div class="field"><label>資料存放<small>${esc(syncText())}</small></label></div>
@@ -1619,12 +1664,12 @@ const ACT={
   openModal(`<div class="mduo">${kidSVG(k.look)}${petSVG(k.pet)}</div><div style="font-size:64px;line-height:1">${esc(w.icon)}</div><h2>恭喜 ${esc(k.name)}！</h2><p>換到了「${esc(w.name)}」，還得到一枚好習慣獎章！</p><button class="btn big b-green" data-m="ok">好耶！</button>`,p=>{p.querySelector('[data-m]').onclick=closeModal});
   render();
  },
- play1(el){unlock();runL1(L1.find(x=>x.id===el.dataset.id))},
+ play1(el){unlock();const g=L1.find(x=>x.id===el.dataset.id);demoThen(g.id,()=>runL1(g))},
  async play2(el){
   unlock();const k=kid(),g=L2.find(x=>x.id===el.dataset.id),cost=S.settings.cost;
   if(k.coins<cost){SFX.sad();openModal(`<div class="mduo sad">${kidSVG(k.look)}${petSVG(k.pet)}</div><h2>代幣不夠喔</h2><p>先去森林遊戲區拿高分賺代幣吧！</p><div class="two"><button class="btn" data-m="n">好</button><button class="btn b-green" data-m="f">去森林</button></div>`,p=>{p.querySelector('[data-m=n]').onclick=closeModal;p.querySelector('[data-m=f]').onclick=()=>{closeModal();go('forest')}});return}
   if(!await confirmBox(g.name,`要投 ${cost} 枚代幣玩一次嗎？`,'投幣！','先不要'))return;
-  k.coins-=cost;log(`投了 ${cost} 枚代幣玩${g.name}`,k);save();SFX.coin();runL2(g);
+  k.coins-=cost;log(`投了 ${cost} 枚代幣玩${g.name}`,k);save();SFX.coin();demoThen(g.id,()=>runL2(g));
  },
  ptab(el){ptab=el.dataset.v;if(ptab==='dep'&&!depSel.length&&pkid)depSel=[pkid];render()},
  depkid(el){const id=el.dataset.id;depSel=depSel.includes(id)?depSel.filter(x=>x!==id):[...depSel,id];SFX.tap();keepDep();render()},
@@ -1877,8 +1922,20 @@ const FISH_ART={
 };
 const FISH_SIZE={R:19,B:18,K:27,C:15,Bl:19,P:15,G:18,Rb:19,Gp:13,Nt:12,Tg:18,Ds:18,Ar:30,St:12,Lf:20};
 const fishSVG=(t,cls='fishart')=>`<svg class="${cls}" viewBox="0 0 120 72" aria-hidden="true">${FISH_ART[t]||FISH_ART.R}</svg>`;
+
+/* holiday-only fish: an existing fish wearing something for the day */
+const EV_ART={
+ Xm:['R','<g transform="rotate(-16 26 12)"><path d="M14 18Q20 -2 38 6L42 18Z" fill="#e8343a" stroke="#8a1c1c" stroke-width="1.4"/><rect x="12" y="15" width="32" height="7" rx="3.5" fill="#fff" stroke="#c9c9c9"/><circle cx="39" cy="5" r="4.5" fill="#fff" stroke="#c9c9c9"/></g>'],
+ Hw:['B','<g transform="rotate(-14 26 14)"><path d="M16 20L26 0L36 20Z" fill="#7b4fd0" stroke="#2b1d5c" stroke-width="1.4"/><ellipse cx="26" cy="20" rx="15" ry="3.6" fill="#7b4fd0" stroke="#2b1d5c" stroke-width="1.4"/><rect x="19" y="14" width="14" height="3.4" fill="#ff9a4a"/></g><circle cx="98" cy="10" r="2" fill="#ff9a4a"/><circle cx="106" cy="60" r="2" fill="#ff9a4a"/>'],
+ Cny:['K','<circle cx="52" cy="38" r="9" fill="#e8343a" stroke="#ffd23f" stroke-width="2"/><text x="52" y="42.5" font-size="12" text-anchor="middle" fill="#ffd23f" font-weight="900" font-family="sans-serif">福</text><g fill="#ffd23f"><path d="M24 4l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z"/><path d="M8 20l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z"/></g>'],
+ Ny:['Rb','<g fill="#ffd23f" stroke="#c98a00" stroke-width=".8"><path d="M30 1l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M60 2l1.4 3.6 3.6 1.4-3.6 1.4-1.4 3.6-1.4-3.6-3.6-1.4 3.6-1.4z"/><path d="M8 14l1.4 3.6 3.6 1.4-3.6 1.4-1.4 3.6-1.4-3.6-3.6-1.4 3.6-1.4z"/></g><g stroke="#ff5a8a" stroke-width="1.6" stroke-linecap="round"><path d="M46 4l-2-3M50 3l1-3M42 6l-3-1"/></g>'],
+ Kd:['Gp','<g transform="translate(-4 9) rotate(-14 24 12)"><path d="M14 20L24 0L34 20Z" fill="#7cc4ff" stroke="#2b6ea8" stroke-width="1.3"/><path d="M18 12L30 12M16 17L32 17" stroke="#fff" stroke-width="2"/><circle cx="24" cy="1.5" r="3.5" fill="#ffd23f" stroke="#c98a00"/></g>'],
+ Db:['Bl','<path d="M22 20q-6-12 2-18M32 17q0-12 10-15" stroke="#ffd23f" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M22 20q-6-12 2-18M32 17q0-12 10-15" stroke="#c98a00" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M12 44q-8 4-10 12M14 46q-4 8-2 16" stroke="#ffd23f" stroke-width="1.8" fill="none" stroke-linecap="round"/>'],
+ Mf:['Nt','<ellipse cx="60" cy="36" rx="58" ry="30" fill="#fff6b0" opacity=".25"/><path d="M28 2a9 9 0 1 0 9 14a7 7 0 1 1-9-14z" fill="#ffe27a" stroke="#c9a227" stroke-width="1.2"/><circle cx="46" cy="6" r="1.5" fill="#fff6b0"/><circle cx="12" cy="10" r="1.2" fill="#fff6b0"/>']
+};
+Object.entries(EV_ART).forEach(([t,[base,extra]])=>{FISH_ART[t]=t==='Mf'?extra.split('/>')[0]+'/>'+FISH_ART[base]+extra.slice(extra.indexOf('/>')+2):FISH_ART[base]+extra;FISH_SIZE[t]=FISH_SIZE[base]+1});
 (function(){
- const ids={R:'fishR',B:'fishB',K:'fishK',C:'fishC',Bl:'fishBl',P:'fishP',G:'fishG',Rb:'fishRb',Gp:'fishGp',Nt:'fishNt',Tg:'fishTg',Ds:'fishDs',Ar:'fishAr',St:'fishSt',Lf:'fishLf'};
+ const ids={R:'fishR',B:'fishB',K:'fishK',C:'fishC',Bl:'fishBl',P:'fishP',G:'fishG',Rb:'fishRb',Gp:'fishGp',Nt:'fishNt',Tg:'fishTg',Ds:'fishDs',Ar:'fishAr',St:'fishSt',Lf:'fishLf'};Object.keys(EV_ART).forEach(t=>ids[t]='fish'+t);
  const defs=document.querySelector('svg defs');if(!defs)return;
  Object.values(ids).forEach(id=>{const o=document.getElementById(id);if(o)o.remove()});
  const html=FISH_GRAD+Object.entries(ids).map(([t,id])=>`<symbol id="${id}" viewBox="0 0 120 72">${FISH_ART[t]}</symbol>`).join('');
@@ -1895,7 +1952,8 @@ function invFix(inv,pet){
  i.cab.dolls=i.cab.dolls.map(d=>d&&d.t?d:{t:d&&d.g?(d.a==='bear'?'goldbear':(d.a||'bear')):((d&&d.a)||'bear')});
  if(!i.cab.dex)i.cab.dex=[...new Set(i.cab.dolls.map(d=>d.t))];
  i.tank=Object.assign({lv:0,own:[],on:[],fish:[],pos:{}},i.tank||{});if(!i.tank.pos)i.tank.pos={};
- if(!i.tank.dex)i.tank.dex=[...new Set(i.tank.fish)];if(i.tank.food==null){i.tank.food=80;i.tank.t=Date.now()}
+ if(!i.tank.dex)i.tank.dex=[...new Set(i.tank.fish)];
+ if(!i.cab.box)i.cab.box={};if(!i.tank.box)i.tank.box={};if(i.tank.food==null){i.tank.food=80;i.tank.t=Date.now()}
  if(!i.items)i.items={kibble:3,apple:2,soap:2,toyball:1};
  if(!i.giftFish){i.giftFish=1;i.items.fishfood=(i.items.fishfood||0)+3}
  return i;
@@ -1929,8 +1987,9 @@ const CARE=[['kibble','🥣','飼料',2,'food',{food:20}],['apple','🍎','蘋�
 const CARE_KIND={food:['餵食','🍖'],bath:['洗澡','🫧'],play:['玩耍','🎾']};
 function petTick(p){if(stageOf(p)===0){p.food=p.clean=p.joy=100;p.t=Date.now();return}const now=Date.now(),h=Math.max(0,(now-(p.t||now))/3.6e6);if(h>0.02){['food','clean','joy'].forEach(s=>p[s]=Math.max(0,Math.round((p[s]??80)-h*3)));p.t=now}}
 const ownsSpecies=(k,a)=>k.pets.some(p=>p.animal===a);
-function addDoll(d){const k=kid();if(!k)return false;const c=k.inv.cab,L=CAB.lv[c.lv];const isNew=!c.dex.includes(d.t);if(isNew){c.dex.push(d.t);announceNew(DOLLS[d.t].n,DOLLS[d.t].r)}if(c.dolls.length>=L.r*L.c)return false;c.dolls.push(d);return true}
-function addFish(t){const k=kid();if(!k)return false;const tk=k.inv.tank;if(!tk.dex.includes(t)){tk.dex.push(t);announceNew(FISH[t].n,FISH[t].r)}if(tk.fish.length>=TANK.lv[tk.lv].cap)return false;tk.fish.push(t);return true}
+/* returns 1 when it goes on display, 2 when the display is full and it goes into the storage box (nothing is ever lost) */
+function addDoll(d){const k=kid();if(!k)return 0;const c=k.inv.cab,L=CAB.lv[c.lv];const isNew=!c.dex.includes(d.t);if(isNew){c.dex.push(d.t);announceNew(DOLLS[d.t].n,DOLLS[d.t].r)}if(c.dolls.length>=L.r*L.c){c.box[d.t]=(c.box[d.t]||0)+1;return 2}c.dolls.push(d);return 1}
+function addFish(t){const k=kid();if(!k)return 0;const tk=k.inv.tank;if(!tk.dex.includes(t)){tk.dex.push(t);announceNew(FISH[t].n,FISH[t].r)}if(tk.fish.length>=TANK.lv[tk.lv].cap){tk.box[t]=(tk.box[t]||0)+1;return 2}tk.fish.push(t);return 1}
 function toast(msg){let t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';document.body.appendChild(t)}t.textContent=msg;t.classList.remove('on');void t.offsetWidth;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2200)}
 const emo=(e,cls='em')=>`<span class="${cls}" aria-hidden="true">${e}</span>`;
 /* plush dolls from the claw machine: rarer ones show up and stay in the claw less often */
@@ -1953,7 +2012,7 @@ Object.assign(VIEWS,{
   if(stab==='pet'){const full=houseFull(k),nx=HOUSE.lv[I.house.lv+1];body=`<div class="card upc pcap ${full?'full':''}"><div><b>🏠 ${HOUSE.lv[I.house.lv].n}住了 ${k.pets.length}/${petCap(k)} 隻</b><small>${full?(nx?`住滿了！升級成「${nx.n}」就能住 ${nx.pets} 隻`:'小屋住滿了'):'領養的寵物都會住進寵物小屋，可以幫牠取名字'}</small></div>${full&&nx?`<button class="btn b-purple" data-act="toshop" data-v="house">去升級</button>`:''}</div><div class="shopg">${PET_SHOP.map(([id,p])=>ownsSpecies(k,id)||!full?card(petSVG({animal:id,color:PET_DEF_COLOR[id]||'#ffffff',acc:'none'}),ALLP[id],p,ownsSpecies(k,id),'pet',id,'<span class="own">住在小屋</span>'):`<div class="item lockd"><div class="ip">${petSVG({animal:id,color:PET_DEF_COLOR[id]||'#ffffff',acc:'none'})}</div><b>${ALLP[id]}</b><span class="own">🔒 小屋滿了</span></div>`).join('')}</div>`}
   else if(stab==='care')body=`<p class="tip">寵物肚子餓、髒髒的時候，用這些照顧牠。用完就要再買喔</p>${Object.entries(CARE_KIND).map(([kd,[n,e]])=>`<h3 class="hsec2">${e} ${n}</h3><div class="shopg">${CARE.filter(x=>x[4]===kd).map(([id,em,nm,p,,fx])=>`<div class="item"><div class="ip">${emo(em)}</div><b>${nm}<small>${fxText(fx)}${I.items[id]?`・有 ${I.items[id]} 個`:''}</small></b><button class="btn sm b-yellow ${k.tickets<p?'poor':''}" data-act="buy" data-t="care" data-id="${id}">${icon('ticket','')}${p}</button></div>`).join('')}</div>`).join('')}`;
   else if(stab==='acc')body=`<div class="shopg">${ACC_SHOP.map(([id,p])=>card(petSVG({animal:k.pet.animal,color:k.pet.color,acc:id}),ACCS[id],p,I.acc.includes(id),'acc',id,k.pet.acc===id?'<span class="own">戴著中</span>':`<button class="btn sm b-green" data-act="wear" data-id="${id}">戴上</button>`)).join('')}</div>`;
-  else if(stab==='house')body=up(HOUSE,I.house.lv,'house')+`<div class="shopg">${HOUSE.items.map(([id,e,n,p,w])=>card(emo(e),n+`<small>${w==='w'?'掛牆上':'放地上'}</small>`,p,I.house.own.includes(id),'house',id,'<span class="own">已擁有</span>')).join('')}</div>`;
+  else if(stab==='house')body=up(HOUSE,I.house.lv,'house')+`<div class="shopg">${HOUSE.items.filter(x=>!x[5]).map(([id,e,n,p,w])=>card(emo(e),n+`<small>${w==='w'?'掛牆上':'放地上'}</small>`,p,I.house.own.includes(id),'house',id,'<span class="own">已擁有</span>')).join('')}</div>`;
   else if(stab==='cab')body=up(CAB,I.cab.lv,'cab')+`<h3 class="hsec2">櫃子顏色</h3><div class="shopg">${CAB.themes.map(([id,n,p,f,b])=>card(`<span class="thm" style="--f:${f};--b:${b.startsWith('#')?b:'#fff'};${b.startsWith('#')?'':`background:${b}`}"></span>`,n,p,I.cab.themes.includes(id),'theme',id,I.cab.theme===id?'<span class="own">使用中</span>':`<button class="btn sm b-green" data-act="usetheme" data-id="${id}">使用</button>`)).join('')}</div>
    <h3 class="hsec2">櫃子裝飾</h3><div class="shopg">${CAB.items.map(([id,e,n,p])=>card(emo(e),n,p,I.cab.own.includes(id),'cab',id,'<span class="own">已擁有</span>')).join('')}</div>`;
   else body=up(TANK,I.tank.lv,'tank')+`<h3 class="hsec2">🦐 魚飼料</h3><div class="shopg"><div class="item"><div class="ip">${emo('🦐')}</div><b>魚飼料<small>撒 5 次・飽足+35${I.items.fishfood?`・有 ${I.items.fishfood} 包`:''}</small></b><button class="btn sm b-yellow" data-act="buy" data-t="fishfood" data-id="fishfood">${icon('ticket','')}2</button></div></div><h3 class="hsec2">造景</h3><div class="shopg">${TANK.items.map(([id,e,n,p])=>card(emo(e),n,p,I.tank.own.includes(id),'tank',id,'<span class="own">已擁有</span>')).join('')}</div>`;
@@ -1991,7 +2050,8 @@ Object.assign(VIEWS,{
   <div class="cab" style="--f:${th[3]};--bg:${bg}"><div class="ctop">${C.on.map(id=>{const x=ITEM(CAB.items,id);return x?`<span>${x[1]}</span>`:''}).join('')||'<span class="ph">娃娃櫃</span>'}</div>
    <div class="shelves" style="grid-template-columns:repeat(${L.c},minmax(0,1fr))">${Array.from({length:cap},(_,i)=>{const d=C.dolls[i],D=d&&DOLLS[d.t];return `<div class="cell ${D&&D.r>=3?'rare':''}">${d?dollSVG(d):''}</div>`}).join('')}</div></div>
   <div class="card"><div class="cnt"><span>娃娃 <b>${C.dolls.length}/${cap}</b></span><span>裝飾 <b>${C.on.length}/${L.d}</b></span><button class="btn sm b-yellow" data-act="toshop" data-v="cab">去商店</button></div>
-   <p class="tip">${C.dolls.length>=cap?'櫃子滿了！到商店升級更大的櫃子':'娃娃只能從夜市的夾娃娃機夾到喔'}</p>
+   <p class="tip">${C.dolls.length>=cap?'櫃子滿了！再夾到的娃娃會放進收納箱，也可以到商店升級更大的櫃子':'娃娃只能從夜市的夾娃娃機夾到喔'}</p>
+   ${boxPanel('cab')}
    <details class="dex" ${dexOpen2?'open':''} data-dex="2"><summary>📖 娃娃圖鑑 <b>${C.dex.length}/${Object.keys(DOLLS).length}</b></summary><div class="dexg">${Object.entries(DOLLS).map(([t,D])=>{const got=C.dex.includes(t);return `<div class="dx ${got?'':'no'} r${D.r}">${dollSVG({t},'')}<b>${got?D.n:'？？？'}</b><small>${stars(D.r)} ${RARE[D.r]}</small></div>`}).join('')}</div></details>
    ${C.themes.length>1?`<div class="deco">${C.themes.map(id=>{const t=ITEM(CAB.themes,id);return `<button class="dc ${C.theme===id?'on':''}" data-act="usetheme" data-id="${id}"><span class="thm sm" style="--f:${t[3]};--b:${t[4].startsWith('#')?t[4]:'#fff'};${t[4].startsWith('#')?'':`background:${t[4]}`}"></span><small>${t[1]}</small></button>`}).join('')}</div>`:''}
    ${C.own.length?`<div class="deco">${C.own.map(id=>{const x=ITEM(CAB.items,id);return x?`<button class="dc ${C.on.includes(id)?'on':''}" data-act="place" data-t="cab" data-id="${id}">${x[1]}<small>${x[2]}</small></button>`:''}).join('')}</div>`:''}</div></div>`;
@@ -2009,9 +2069,10 @@ Object.assign(VIEWS,{
   <div class="card feedc"><div class="stt"><span>🦐</span><div><small>魚兒飽足 ${T.food<35?'・肚子餓了，游得好慢…':T.food>=80?'・精神很好！':''}</small><div class="bar bf"><i style="width:${T.food}%"></i></div></div></div>
    <div class="two" style="margin-top:8px"><button class="btn ${ff?'b-blue':''}" data-act="feedfish" ${T.fish.length?'':'disabled'}>🦐 撒飼料${ff?` ×${ff}`:''}</button><button class="btn" data-act="toshop" data-v="tank">買飼料</button></div></div>
   <div class="card" style="margin-top:14px"><div class="cnt"><span>魚 <b>${T.fish.length}/${L.cap}</b></span><span>裝飾 <b>${T.on.length}/${L.d}</b></span><button class="btn sm b-yellow" data-act="toshop" data-v="tank">去商店</button></div>
-   <p class="tip">${T.fish.length>=L.cap?'魚缸滿了！到商店升級更大的魚缸':'魚只能從夜市的撈金魚撈到喔'}・點水面會冒泡泡，點魚會轉圈圈</p>
+   <p class="tip">${T.fish.length>=L.cap?'魚缸滿了！再撈到的魚會先住進小水桶，也可以到商店升級更大的魚缸':'魚只能從夜市的撈金魚撈到喔'}・點水面會冒泡泡，點魚會轉圈圈</p>
+   ${boxPanel('tank')}
    ${T.fish.length?`<div class="fl">${Object.entries(FISH).map(([t,F])=>counts[t]?`<span class="fc"><svg viewBox="0 0 60 36"><use href="#${F.s}"/></svg>${F.n} ×${counts[t]}</span>`:'').join('')}</div>`:''}
-   <details class="dex" ${dexOpen?'open':''}><summary>📖 魚圖鑑 <b>${T.dex.length}/${Object.keys(FISH).length}</b></summary><div class="dexg">${Object.entries(FISH).map(([t,F])=>{const got=T.dex.includes(t);return `<div class="dx ${got?'':'no'} r${F.r}"><svg viewBox="0 0 60 36"><use href="#${F.s}"/></svg><b>${got?F.n:'？？？'}</b><small>${stars(F.r)} ${RARE[F.r]}</small></div>`}).join('')}</div></details>
+   <details class="dex" ${dexOpen?'open':''}><summary>📖 魚圖鑑 <b>${T.dex.length}/${Object.keys(FISH).length}</b></summary><div class="dexg">${Object.entries(FISH).map(([t,F])=>{const got=T.dex.includes(t);return `<div class="dx ${got?'':'no'} r${F.r}"><svg viewBox="0 0 60 36"><use href="#${F.s}"/></svg><b>${got?F.n:'？？？'}</b><small>${F.ev?`🎉 ${HOLI[F.ev].n}限定`:`${stars(F.r)} ${RARE[F.r]}`}</small></div>`}).join('')}</div>${(()=>{const nh=nextHoliday();return nh?`<p class="tip">🎉 下一個節日是「${HOLI[nh.h].n}」（${nh.t.getMonth()+1}/${nh.t.getDate()}），那天打開樂園就能拿到限定的${EVF[HOLI[nh.h].fish]}和裝飾！</p>`:''})()}</details>
    ${T.own.length?`<p class="tip">點裝飾放進魚缸・按住可以拖曳移動・拖到「收起來」就收回</p><div class="deco">${T.own.map(id=>{const x=ITEM(TANK.items,id);return x?`<button class="dc ${T.on.includes(id)?'on':''}" data-act="place" data-t="tank" data-id="${id}">${x[1]}<small>${x[2]}</small></button>`:''}).join('')}</div>`:''}</div></div>`;
  }
 });
@@ -2340,7 +2401,182 @@ function eatFlake(fl,f){tankFeed.flakes=tankFeed.flakes.filter(x=>x!==fl);fl.el.
  tone([400+Math.random()*200],.04,'sine',.08);const sc=$('#scene');if(sc&&Math.random()<.5)careHeart(sc,f.x,f.y-6,Math.random()<.5?'💖':'🫧');
  tankFeed.flakes.forEach(x=>{if(x.taken===f)x.taken=null});}
 
+/* ---- storage box: extra dolls / fish wait here; they can be swapped onto display or traded for tickets ---- */
+const BOX_RATE={1:1,2:2,3:4,4:6};
+const boxDef=t=>t==='cab'?{name:'收納箱',icon:'📦',unit:'隻',where:'櫃子',L:DOLLS,svg:x=>dollSVG({t:x},''),list:k=>k.inv.cab.dolls.map(d=>d.t),cap:k=>{const L=CAB.lv[k.inv.cab.lv];return L.r*L.c}}:{name:'小水桶',icon:'🪣',unit:'條',where:'魚缸',L:FISH,svg:x=>`<svg viewBox="0 0 60 36"><use href="#${FISH[x].s}"/></svg>`,list:k=>k.inv.tank.fish.slice(),cap:k=>TANK.lv[k.inv.tank.lv].cap};
+function boxPanel(t){
+ const k=kid(),B=boxDef(t),box=k.inv[t].box,on=B.list(k),cnt={};on.forEach(x=>cnt[x]=(cnt[x]||0)+1);
+ const types=Object.keys(B.L).filter(x=>cnt[x]||box[x]),inBox=Object.values(box).reduce((a,b)=>a+b,0);
+ if(!types.length)return '';
+ const all=Object.entries(box).reduce((a,[x,n])=>a+n*BOX_RATE[B.L[x].r],0);
+ return `<details class="dex boxp" ${boxOpen[t]?'open':''} data-box="${t}"><summary>${B.icon} ${B.name} <b>${inBox}</b></summary>
+  <p class="tip">${B.where}滿了的時候，多的會放在這裡，不會不見。可以換位置，也可以把重複的換成彩票（${B.name}裡的才能換，${B.where}裡的會留著）</p>
+  <div class="boxg">${types.map(x=>{const D=B.L[x],a=cnt[x]||0,b=box[x]||0;return `<div class="bx r${D.r}">${B.svg(x)}<b>${D.n}</b><small>${B.where} ${a}・箱子 ${b}</small>
+   <div class="bxb">${b?`<button class="btn sm" data-act="boxout" data-t="${t}" data-id="${x}">⬆ 拿出來</button>`:''}${a?`<button class="btn sm" data-act="boxin" data-t="${t}" data-id="${x}">⬇ 收起來</button>`:''}${b?`<button class="btn sm b-yellow" data-act="boxsell" data-t="${t}" data-id="${x}">換 ${BOX_RATE[D.r]} 張</button>`:''}</div></div>`}).join('')}</div>
+  ${inBox?`<button class="btn b-yellow" style="width:100%;margin-top:10px" data-act="boxsellall" data-t="${t}">${B.name}裡的全部換成彩票（${all} 張）</button>`:''}</details>`;
+}
+const boxOpen={};
+function boxRefresh(){const y=window.scrollY;render();window.scrollTo(0,y)}
+Object.assign(ACT,{
+ boxout(el){const k=kid(),t=el.dataset.t,x=el.dataset.id,B=boxDef(t),I=k.inv[t];boxOpen[t]=1;if(!I.box[x])return;
+  if(B.list(k).length>=B.cap(k)){SFX.sad();toast(`${B.where}滿了，先收起一${B.unit}吧`);return}
+  I.box[x]--;if(!I.box[x])delete I.box[x];if(t==='cab')I.dolls.push({t:x});else I.fish.push(x);save();SFX.ok();boxRefresh()},
+ boxin(el){const k=kid(),t=el.dataset.t,x=el.dataset.id,I=k.inv[t];boxOpen[t]=1;
+  const arr=t==='cab'?I.dolls:I.fish,i=arr.map(d=>t==='cab'?d.t:d).lastIndexOf(x);if(i<0)return;arr.splice(i,1);I.box[x]=(I.box[x]||0)+1;save();SFX.ok();boxRefresh()},
+ async boxsell(el){const k=kid(),t=el.dataset.t,x=el.dataset.id,B=boxDef(t),I=k.inv[t],D=B.L[x],v=BOX_RATE[D.r];boxOpen[t]=1;if(!I.box[x])return;
+  if(!await confirmBox(`用 1 ${B.unit}${D.n}換彩票？`,`可以換 ${v} 張彩票`,'換！','先不要'))return;
+  I.box[x]--;if(!I.box[x])delete I.box[x];k.tickets+=v;log(`用${D.n}換了 ${v} 張彩票`,k);save();SFX.ticket();toast(`換到 ${v} 張彩票！`);boxRefresh()},
+ async boxsellall(el){const k=kid(),t=el.dataset.t,B=boxDef(t),I=k.inv[t];boxOpen[t]=1;
+  const n=Object.values(I.box).reduce((a,b)=>a+b,0),v=Object.entries(I.box).reduce((a,[x,c])=>a+c*BOX_RATE[B.L[x].r],0);if(!n)return;
+  if(!await confirmBox(`把${B.name}裡的 ${n} ${B.unit}都換成彩票？`,`可以換 ${v} 張彩票，${B.where}裡的不會換掉`,'全部換！','先不要'))return;
+  I.box={};k.tickets+=v;log(`用${B.name}裡的 ${n} ${B.unit}換了 ${v} 張彩票`,k);save();SFX.win();confetti(40);toast(`換到 ${v} 張彩票！`);boxRefresh()}
+});
+document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.box)boxOpen[d.dataset.box]=d.open},true);
 function announceNew(name,r){setTimeout(()=>{toast(`📖 新發現！${name} 加入圖鑑`);tone([784,988,1175,1568],.08,'triangle',.16);if(r>=3)confetti(60)},900)}
+/* ================= holidays: things you can only get by opening the app on that day ================= */
+const LUNAR={2026:{cny:'2-17',db:'6-19',ma:'9-25'},2027:{cny:'2-6',db:'6-9',ma:'9-15'},2028:{cny:'1-26',db:'5-28',ma:'10-3'},2029:{cny:'2-13',db:'6-16',ma:'9-22'},2030:{cny:'2-3',db:'6-5',ma:'9-12'},2031:{cny:'1-23',db:'6-24',ma:'10-1'}};
+const HOLI={
+ ny:{n:'元旦',when:'1 月 1 日',d:()=>'1-1',fish:'Ny',deco:['ev_fw','🎆','新年煙火','w'],hi:'新年快樂！'},
+ cny:{n:'農曆新年',when:'大年初一',d:y=>LUNAR[y]&&LUNAR[y].cny,fish:'Cny',deco:['ev_hb','🧧','大紅包','w'],hi:'恭喜發財，新年快樂！'},
+ kid:{n:'兒童節',when:'4 月 4 日',d:()=>'4-4',fish:'Kd',deco:['ev_pn','🪅','派對彩球','f'],hi:'兒童節快樂！'},
+ db:{n:'端午節',when:'農曆五月初五',d:y=>LUNAR[y]&&LUNAR[y].db,fish:'Db',deco:['ev_zz','🐉','龍舟','f'],hi:'端午節快樂！'},
+ ma:{n:'中秋節',when:'農曆八月十五',d:y=>LUNAR[y]&&LUNAR[y].ma,fish:'Mf',deco:['ev_mc','🥮','月餅','f'],hi:'中秋節快樂！'},
+ hw:{n:'萬聖節',when:'10 月 31 日',d:()=>'10-31',fish:'Hw',deco:['ev_pk','🎃','南瓜燈','f'],hi:'不給糖就搗蛋！萬聖節快樂！'},
+ xm:{n:'聖誕節',when:'12 月 25 日',d:()=>'12-25',fish:'Xm',deco:['ev_xt','🎄','聖誕樹','f'],hi:'聖誕節快樂！'}
+};
+const EVF={Xm:'聖誕魚',Hw:'南瓜魚',Cny:'招財錦鯉',Ny:'煙火魚',Kd:'派對魚',Db:'龍舟魚',Mf:'月光魚'};
+Object.entries(HOLI).forEach(([h,H])=>{
+ FISH[H.fish]={s:'fish'+H.fish,n:EVF[H.fish],v:3,sp:12,w:0,r:4,ev:h};
+ HOUSE.items.push([H.deco[0],H.deco[1],H.deco[2],0,H.deco[3],h]);
+ HSIZE[H.deco[0]]=H.deco[3]==='w'?11:15;
+});
+function holidayToday(){const d=new Date(),md=(d.getMonth()+1)+'-'+d.getDate();return Object.keys(HOLI).find(h=>HOLI[h].d(d.getFullYear())===md)||null}
+function nextHoliday(){
+ const now=new Date();let best=null;
+ for(let add=0;add<2;add++){const y=now.getFullYear()+add;Object.entries(HOLI).forEach(([h,H])=>{const md=H.d(y);if(!md)return;const [m,dd]=md.split('-').map(Number),t=new Date(y,m-1,dd,23,59);if(t>=now&&(!best||t<best.t))best={h,t}})}
+ return best;
+}
+
+/* ================= daily gift: something worth up to 30 tickets, once a day ================= */
+function dailyGiftPick(k){
+ const I=k.inv,r=Math.random();
+ if(r<.25){
+  const list=[];
+  [['house',HOUSE.items],['cab',CAB.items],['tank',TANK.items]].forEach(([t,arr])=>arr.forEach(x=>{if(!x[5]&&x[3]>0&&x[3]<=30&&!I[t].own.includes(x[0]))list.push({k:t,id:x[0],em:x[1],n:x[2]})}));
+  if(list.length)return list[Math.floor(Math.random()*list.length)];
+ }
+ if(r<.4)return {k:'care',id:'fishfood',em:'🦐',n:'魚飼料',q:2};
+ const x=CARE[Math.floor(Math.random()*CARE.length)],q=x[3]<=4?2:1;
+ return {k:'care',id:x[0],em:x[1],n:x[2],q};
+}
+function giveItem(k,it){
+ const I=k.inv;
+ if(it.k==='care')I.items[it.id]=(I.items[it.id]||0)+(it.q||1);
+ else if(it.k==='fish')addFish(it.id);
+ else if(!I[it.k].own.includes(it.id)){I[it.k].own.push(it.id);tryPlace(it.k,it.id,true)}
+}
+const whereOf=t=>t==='house'?'寵物小屋':t==='cab'?'娃娃櫃':t==='tank'?'魚缸':'寵物小屋的照顧箱';
+function dailyCheck(){
+ const k=kid();if(!k||view!=='home'||!$('#modal').hidden||!$('#stage').hidden)return;
+ if(k.gifts&&k.gifts.length)return; // parent gifts first
+ const td=today(),h=holidayToday();
+ if(!k.ev)k.ev={};
+ if(h&&!k.ev[td]){
+  const H=HOLI[h];k.ev[td]=h;
+  const hasDeco=k.inv.house.own.includes(H.deco[0]);
+  if(!hasDeco){k.inv.house.own.push(H.deco[0]);tryPlace('house',H.deco[0],true)}else k.tickets+=10;
+  addFish(H.fish);log(`${H.n}限定禮物：${EVF[H.fish]}${hasDeco?'＋10 張彩票':'、'+H.deco[2]}`,k);save();
+  SFX.win();confetti(110);
+  openModal(`<div class="evbox">${fishSVG(H.fish,'fishart evf')}<span class="em evd">${H.deco[1]}</span></div><h2>${H.hi}</h2>
+   <p>今天是<b>${H.n}</b>，送你只有今天才拿得到的<br><b>${EVF[H.fish]}</b>${hasDeco?' 和 10 張彩票':` 和 <b>${H.deco[2]}</b>`}！</p><p class="tip">魚放進魚缸了${hasDeco?'':`，${H.deco[2]}放進寵物小屋了`}</p>
+   <button class="btn big b-green" data-m="ok">好開心！</button>`,p=>{p.querySelector('[data-m]').onclick=()=>{closeModal();setTimeout(dailyCheck,400)}});
+  speak(`${H.hi}送你${EVF[H.fish]}`);
+  return;
+ }
+ if(k.giftD!==td){
+  k.giftD=td;const it=dailyGiftPick(k);giveItem(k,it);log(`每日小禮物：${it.n}${it.q>1?' ×'+it.q:''}`,k);save();
+  openModal(`<div class="gbox" id="gbox"><div class="glid">🎁</div><div class="gitem" hidden><span class="em">${it.em}</span></div></div><h2 id="gh">今天的小禮物！</h2><p id="gp">點禮物盒打開看看</p><button class="btn big b-green" data-m="ok" style="visibility:hidden">收下了！</button>`,p=>{
+   const box=p.querySelector('#gbox');let opened=false;
+   const open=()=>{if(opened)return;opened=true;unlock();box.classList.add('open');SFX.win();confetti(50);
+    setTimeout(()=>{p.querySelector('.glid').hidden=true;p.querySelector('.gitem').hidden=false;p.querySelector('#gh').textContent=`是${it.n}${it.q>1?' ×'+it.q:''}！`;p.querySelector('#gp').textContent=`已經放進${whereOf(it.k)}了，明天再來拿新的禮物喔`;p.querySelector('[data-m]').style.visibility='visible'},450)};
+   box.onclick=open;p.querySelector('[data-m]').onclick=closeModal;
+  });
+ }
+}
+const _afterHome=AFTER.home;AFTER.home=()=>{_afterHome&&_afterHome();setTimeout(dailyCheck,900)};
+
+/* ================= first time playing a game: a short animated demo ================= */
+const DEMO={
+ hide:{t:'動物躲貓貓',say:'小動物探出頭的時候，快點牠！不要點睡覺的貓頭鷹喔',scene:'<span class="em dA">🐰</span><span class="em dB">🦉</span>',hand:'tapA'},
+ fruit:{t:'接果果',say:'手指在畫面上左右滑，用籃子接住掉下來的水果，小心蜜蜂',scene:'<span class="em dFall">🍎</span><span class="em dBsk">🧺</span>',hand:'swipe'},
+ claw:{t:'夾娃娃機',say:'用左右按鈕把爪子移到娃娃上面，再按夾！',scene:'<span class="em dClaw">🪝</span><span class="em dToy">🧸</span>',hand:'tapB'},
+ fish:{t:'撈金魚',say:'手指拖著紙網去撈魚，紙網泡水太久會破掉喔',scene:'<span class="em dFish">🐟</span><span class="em dNet">🥅</span>',hand:'drag'},
+ plinko:{t:'彈珠台',say:'左右拖曳選位置，放開手彈珠就會掉下去',scene:'<span class="em dBall">🔴</span>',hand:'swipe'},
+ ring:{t:'套圈圈',say:'第一下：箭頭跑到獎品下面時按停。第二下：圈圈跑到獎品那裡再按丟！',scene:'<span class="em dGift">🦴</span><span class="em dRing">⭕</span>',hand:'tapB'}
+};
+function demoThen(id,go){
+ const k=kid(),D=DEMO[id];if(!k||!D){go();return}
+ if(!k.seen)k.seen={};if(k.seen[id]){go();return}
+ openModal(`<h2>第一次玩「${D.t}」</h2><div class="demo h-${D.hand}">${D.scene}<span class="em dHand">👆</span></div><p class="dsay">${D.say}</p>
+  <div class="two"><button class="btn" data-m="say">🔊 再聽一次</button><button class="btn big b-green" data-m="go">我知道了！</button></div>`,p=>{
+  p.querySelector('[data-m=say]').onclick=()=>speak(D.say);
+  p.querySelector('[data-m=go]').onclick=()=>{k.seen[id]=1;save();closeModal();go()};
+ });
+ if(speechOn())speak(D.say);
+}
+
+/* ================= tap any text to hear it ================= */
+const speechOn=()=>S.settings.speech!==false;
+const SPEAK_SEL='.status,.tip,.hint,.title,h2,h3,.speech,.bub,.asay,.dsay,#mpanel p,.got2,.tfoot,.lbl p,.mc h3,.desc,.gd p,small';
+document.addEventListener('click',e=>{
+ if(!speechOn()||!canSpeak())return;
+ const el=e.target.closest(SPEAK_SEL);if(!el)return;
+ if(e.target.closest('button,a,input,textarea,select,[data-act],[data-m],summary')&&!el.matches('.lbl p,.mc h3,.desc,small'))return;
+ const t=(el.innerText||el.textContent||'').replace(/\s+/g,' ').trim();if(!t||t.length>160)return;
+ speak(t);el.classList.remove('spk');void el.offsetWidth;el.classList.add('spk');
+},true);
+Object.assign(ACT,{speechtog(){S.settings.speech=!speechOn();save();const y=window.scrollY;render();window.scrollTo(0,y);if(speechOn())speak('點文字就會唸給你聽')}});
+
+/* ================= share card ================= */
+function shareSVG(svg,w,h){
+ const defs=(document.querySelector('svg defs')||{}).innerHTML||'';
+ let s=svg.replace(/^<svg/,`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${w}" height="${h}"`);
+ s=s.replace(/(<svg[^>]*>)/,`$1<defs>${defs}</defs>`);
+ return new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)});
+}
+async function makeShareCard(k){
+ const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+ const font=(w,sz)=>`${w} ${sz}px "Fredoka","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif`;
+ const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#bfeaff');gr.addColorStop(.55,'#fff3d6');gr.addColorStop(1,'#ffd9e8');g.fillStyle=gr;g.fillRect(0,0,W,H);
+ g.fillStyle='#9be07a';g.beginPath();g.ellipse(W/2,760,640,170,0,0,Math.PI*2);g.fill();
+ for(let i=0;i<26;i++){g.fillStyle=['#ffd23f','#ff7ab0','#7cc4ff','#9be37a'][i%4];g.globalAlpha=.55;g.beginPath();g.arc((i*197)%W,(i*131)%420+30,6+(i%3)*4,0,7);g.fill()}g.globalAlpha=1;
+ g.textAlign='center';g.fillStyle='#2b2420';g.font=font(800,74);g.fillText(`${k.name} 的小動物樂園`,W/2,130);
+ const kidI=await shareSVG(kidSVG(k.look),300,390),petI=await shareSVG(petSVG(k.pet),260,333);
+ if(kidI)g.drawImage(kidI,250,350,300,390);if(petI)g.drawImage(petI,560,420,260,333);
+ g.font=font(700,40);g.fillStyle='#5a4a3a';g.fillText(`和 ${k.pet.name||ALLP[k.pet.animal]} 一起玩`,W/2,210);
+ const C=k.inv.cab,T=k.inv.tank,stats=[['🐾','寵物',k.pets.length+' 隻'],['🧸','娃娃圖鑑',`${C.dex.length}/${Object.keys(DOLLS).length}`],['🐠','魚圖鑑',`${T.dex.filter(f=>FISH[f]&&!FISH[f].ev).length}/${Object.values(FISH).filter(f=>!f.ev).length}`],['🏅','好習慣獎章',(k.medals||0)+' 個']];
+ stats.forEach((s,i)=>{const x=60+i*250,y=880;g.fillStyle='#fff';g.beginPath();g.roundRect(x,y,220,210,36);g.fill();g.strokeStyle='#2b2420';g.lineWidth=5;g.stroke();
+  g.font=font(400,64);g.fillText(s[0],x+110,y+82);g.font=font(800,44);g.fillStyle='#2b2420';g.fillText(s[2],x+110,y+144);g.font=font(700,28);g.fillStyle='#8a7a6a';g.fillText(s[1],x+110,y+186);g.fillStyle='#2b2420'});
+ const ev=T.dex.filter(f=>FISH[f]&&FISH[f].ev);
+ const best=Object.entries(k.best||{}).sort((a,b)=>b[1]-a[1])[0];
+ g.font=font(700,34);g.fillStyle='#5a4a3a';
+ g.fillText([best?`最高分 ${best[1]} 分`:'',ev.length?`節日限定魚 ${ev.length} 種`:''].filter(Boolean).join('・')||'每天都來照顧寵物喔！',W/2,1160);
+ g.fillStyle='#ff7ab0';g.beginPath();g.roundRect(W/2-250,1210,500,84,42);g.fill();g.fillStyle='#fff';g.font=font(800,40);g.fillText('🐾 小動物樂園',W/2,1265);
+ return new Promise(r=>c.toBlob(b=>r(b),'image/png'));
+}
+Object.assign(ACT,{async sharecard(){
+ const k=kid();if(!k)return;toast('正在做分享卡…');
+ const blob=await makeShareCard(k);if(!blob){toast('做不出圖片，請再試一次');return}
+ const url=URL.createObjectURL(blob),file=new File([blob],`${k.name}-小動物樂園.png`,{type:'image/png'});
+ openModal(`<h2>我的成果卡</h2><img class="shimg" src="${url}" alt="成果卡"><div class="two"><button class="btn" data-m="x">關閉</button><button class="btn big b-green" data-m="s">分享／儲存</button></div><p class="tip">iPhone 也可以長按圖片選「儲存影像」</p>`,p=>{
+  p.querySelector('[data-m=x]').onclick=closeModal;
+  p.querySelector('[data-m=s]').onclick=async()=>{
+   try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'小動物樂園',text:`${k.name} 的小動物樂園成果`});return}}catch(e){if(e&&e.name==='AbortError')return}
+   try{const dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;if(dl){await dl.save({filename:file.name,data:blob});toast('圖片已經儲存');return}}catch(e){toast('沒有儲存圖片');return}
+   const a=document.createElement('a');a.href=url;a.download=file.name;document.body.appendChild(a);a.click();a.remove();toast('圖片已經下載');
+  };
+ });
+}});
 /* ================= Level 1: 動物躲貓貓 ================= */
 function hideGame(stage,ctx){
  const GAME=60;
@@ -2695,7 +2931,7 @@ function clawGame(stage,ctx){
   setTimeout(()=>{
    p.el.remove();
    door.innerHTML=`<div class="got">${p.el.querySelector('svg').outerHTML}</div>`;
-   SFX.win();const ok=addDoll(p.doll);if(ok)won++;else full=true;const gv=Math.max(0,Math.min(p.v,TMAX-earned));st((ok?`出貨囉！${DOLLS[p.doll.t].n}放進娃娃櫃`:'出貨囉！（娃娃櫃滿了）')+(gv?`，還有 ${gv} 張彩票`:'，彩票已經拿滿 10 張了'));bud.mood('party',1400);bud.say(!ok?'娃娃櫃滿了，要升級囉！':p.gold?'哇！超稀有的耶！':'耶！放進娃娃櫃！');if(p.gold)confetti(50);
+   SFX.win();const ok=addDoll(p.doll);if(ok)won++;if(ok===2)full=true;const gv=Math.max(0,Math.min(p.v,TMAX-earned));st((ok===1?`出貨囉！${DOLLS[p.doll.t].n}放進娃娃櫃`:`出貨囉！櫃子滿了，${DOLLS[p.doll.t].n}先放進收納箱`)+(gv?`，還有 ${gv} 張彩票`:'，彩票已經拿滿 10 張了'));bud.mood('party',1400);bud.say(!ok?'娃娃櫃滿了，要升級囉！':p.gold?'哇！超稀有的耶！':'耶！放進娃娃櫃！');if(p.gold)confetti(50);
    giveTickets(p.v,door);
    setTimeout(()=>{makePrize(p.slot);state='ret';setC(null)},Math.max(900,p.v*110+500));
   },480);
@@ -2737,7 +2973,7 @@ function fishGame(stage,ctx){
   if(best&&Math.random()>CATCH[TYPES[best.type].r]){const T=TYPES[best.type];best.a=Math.atan2(best.y-y,best.x-x);best.boost=1.6;popAt(pool,x,y,'逃走了','bad');st(`差一點！${T.n}溜走了`);SFX.sad();if(T.r>=3)bud.say(`${T.n}好難撈喔！`);best=null}
   if(best){const T=TYPES[best.type];fish=fish.filter(f=>f!==best);const fr=best.el.getBoundingClientRect();best.el.remove();
    flyTo(fr,bowl,`<svg viewBox="0 0 60 36"><use href="#${T.s}"/></svg>`);setTimeout(()=>{inBowl++;bowl.innerHTML=`<span class="bn">${inBowl}</span>`+caught.slice(-4).map(s=>`<svg viewBox="0 0 60 36"><use href="#${s}"/></svg>`).join('')},700);caught.push(T.s);
-   if(addFish(best.type)){won++;st(`撈到${T.n}！放進魚缸了`)}else{full=true;st(`撈到${T.n}！（魚缸滿了）`)}
+   {const r=addFish(best.type);won++;if(r===1)st(`撈到${T.n}！放進魚缸了`);else{full=true;st(`撈到${T.n}！魚缸滿了，先放進小水桶`)}}
    const gv=Math.max(0,Math.min(T.v,TMAX-tickets));for(let i=0;i<gv;i++)flyTo(bowl.getBoundingClientRect(),fTx,icon('ticket',''),750+i*110);
    tickets+=gv;cost+=T.v*2;if(gv)popAt(pool,x,y,'+'+gv,'gold');else st(`撈到${T.n}！彩票已經拿滿 10 張了`);if(T.v>=3){bud.mood('party',1500);bud.say(`哇！是${T.n}耶！`);confetti(40)}else if(Math.random()<.4){bud.say(['撈到了！','好厲害！','再一條！'][Math.floor(Math.random()*3)]);bud.mood('hop',600)}tone(T.v>=3?[784,988,1319,1568]:[784,1047],.08,'triangle',.22);setTimeout(()=>{if(!dead)add(rnd(),true)},1500)}
   dur-=cost;stage.querySelector('#fDur').style.width=Math.max(0,dur)+'%';poi.classList.toggle('tear1',dur<60);poi.classList.toggle('tear2',dur<30);setTimeout(()=>fTx.textContent=tickets,800);
@@ -2762,7 +2998,7 @@ function fishGame(stage,ctx){
 
 /* --- 彈珠台 --- */
 function plinkoGame(stage,ctx){
- const W=300,H=440,R=8,PR=5,VALS=[3,1,2,4,2,1,3],COLS=['#ff5fa2','#7cc4ff','#7fd36a','#ffd23f','#7fd36a','#7cc4ff','#ff5fa2'],SW=W/7,SY=H-62;
+ const W=300,H=440,R=8,PR=5,VALS=[5,2,3,6,3,2,5],PMAX=15,COLS=['#ff5fa2','#7cc4ff','#7fd36a','#ffd23f','#7fd36a','#7cc4ff','#ff5fa2'],SW=W/7,SY=H-62;
  let balls=3,tickets=0,ball=null,t=0,raf=0,last=performance.now(),paused=false,dead=false,lit=-1,litT=0;
  const pegs=[];for(let r=0;r<7;r++){const n=r%2?7:8,x0=r%2?42:24;for(let i=0;i<n;i++)pegs.push([x0+i*36,118+r*36])}
  arcadeBar(stage,'彈珠台','gold',`<div class="stat"><small>彩票</small><b id="pTx">0</b></div>`,
@@ -2786,11 +3022,11 @@ function plinkoGame(stage,ctx){
   for(let pi=0;pi<pegs.length;pi++){const [px,py]=pegs[pi],dx=ball.x-px,dy=ball.y-py,d=Math.hypot(dx,dy);if(d<R+PR&&d>0){const nx=dx/d,ny=dy/d;ball.x=px+nx*(R+PR);ball.y=py+ny*(R+PR);const vn=ball.vx*nx+ball.vy*ny;if(vn<0){pegs[pi].hit=1;ball.vx-=1.45*vn*nx;ball.vy-=1.45*vn*ny;ball.vx+=(Math.random()-.5)*40;tone([1200+Math.random()*600],.03,'square',.04)}}}
   if(ball.y>SY){for(let k=1;k<7;k++){const x=k*SW;if(Math.abs(ball.x-x)<R){ball.x=ball.x<x?x-R:x+R;ball.vx*=-.4}}}
   const sp=Math.hypot(ball.vx,ball.vy);if(sp>520){ball.vx*=520/sp;ball.vy*=520/sp}
-  if(ball.y>H-R-4){const s=Math.max(0,Math.min(6,Math.floor(ball.x/SW))),v=Math.max(0,Math.min(VALS[s],TMAX-tickets));tickets+=v;lit=s;litT=1;
+  if(ball.y>H-R-4){const s=Math.max(0,Math.min(6,Math.floor(ball.x/SW))),v=Math.max(0,Math.min(VALS[s],PMAX-tickets));tickets+=v;lit=s;litT=1;
    const cr=cv.getBoundingClientRect(),sc=cr.width/W,from={left:cr.left+(s*SW+SW/2)*sc-10,top:cr.top+(H-40)*sc-10,width:20,height:20};
    for(let i=0;i<v;i++)flyTo(from,pTx,icon('ticket',''),i*110);setTimeout(()=>pTx.textContent=tickets,v*110+700);
-   if(v>=3){SFX.win();bud.mood('party',1400);bud.say(v>=4?'中大獎了！':'哇！3 張！')}else{tone([784,1047],.08,'triangle',.2);if(Math.random()<.5)bud.say('還不錯喔！')}
-   st(v?`掉進 ${v} 張的格子！`:'彩票已經拿滿 10 張了！');ball=null;
+   if(v>=5){SFX.win();bud.mood('party',1400);bud.say(v>=6?'中大獎了！':'哇！5 張！')}else{tone([784,1047],.08,'triangle',.2);if(Math.random()<.5)bud.say('還不錯喔！')}
+   st(v?`掉進 ${v} 張的格子！`:'彩票已經拿滿 15 張了！');ball=null;
    if(balls<=0){dead=true;setTimeout(()=>{bud.remove();ctx.done({tickets})},v*110+1300)}}
  }
  function draw(){
@@ -2828,7 +3064,7 @@ const L2=[
   pic:`<svg class="pic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#ff7ab0"/><rect x="12" y="14" width="76" height="72" rx="6" fill="#bfe6ff" stroke="#000" stroke-width="3"/><rect x="12" y="66" width="76" height="20" fill="#ffb3c8" stroke="#000" stroke-width="3"/><use href="#clawimg" x="38" y="18" width="24" height="20"/><use href="#bunny" x="20" y="48" width="26" height="26"/><use href="#bear" x="56" y="48" width="26" height="26"/></svg>`},
  {id:'fish',name:'撈金魚',desc:'用紙網撈魚，金魚最多彩票',run:fishGame,
   pic:`<svg class="pic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#2f86d6"/><circle cx="50" cy="52" r="40" fill="#5fc8ff" stroke="#000" stroke-width="3"/><use href="#fishR" x="20" y="34" width="34" height="20"/><use href="#fishG" x="46" y="58" width="34" height="20"/><use href="#fishB" x="52" y="26" width="28" height="17"/></svg>`},
- {id:'plinko',name:'彈珠台',desc:'放下彈珠，看它掉進幾張的格子',run:plinkoGame,
+ {id:'plinko',name:'彈珠台',desc:'彩票多 50%！放下彈珠，看它掉進幾張的格子',tmin:8,tmax:15,run:plinkoGame,
   pic:`<svg class="pic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#2a1f4f"/>${[0,1,2,3].map(r=>[0,1,2,3,4].map(i=>`<circle cx="${14+i*18+(r%2)*9}" cy="${22+r*16}" r="3.5" fill="#ffd23f" stroke="#000"/>`).join('')).join('')}<circle cx="50" cy="12" r="6" fill="#ddd" stroke="#000" stroke-width="2"/>${['#ff5fa2','#7cc4ff','#ffd23f','#7cc4ff','#ff5fa2'].map((c,i)=>`<rect x="${4+i*19}" y="80" width="16" height="16" fill="${c}" stroke="#000" stroke-width="2"/>`).join('')}</svg>`},
  {id:'ring',name:'套圈圈',desc:'套中用品還有彩票，運氣好有稀有裝飾',run:ringGame,pic:RING_PIC}
 ];
@@ -2862,7 +3098,7 @@ function runL1(g){
 function runL2(g){
  openStage(true);
  current=g.run($('#stage'),{done:({tickets,dolls,fish,full,items,noMin})=>{
-  tickets=Math.min(TMAX,tickets||0);const bonus=noMin?0:Math.max(0,TMIN-tickets);tickets+=bonus;const k=kid();k.tickets+=tickets;growOut(k);if(tickets)log(`${g.name}贏了 ${tickets} 張彩票`,k);save();music(null);
+  tickets=Math.min(g.tmax||TMAX,tickets||0);const bonus=noMin?0:Math.max(0,(g.tmin||TMIN)-tickets);tickets+=bonus;const k=kid();k.tickets+=tickets;growOut(k);if(tickets)log(`${g.name}贏了 ${tickets} 張彩票`,k);save();music(null);
   const n=Math.min(tickets,40);
   if(tickets>=9)confetti(60);
   if(items){const deco=items.find(i=>i.rare);if(items.length)confetti(50);
@@ -2874,7 +3110,7 @@ function runL2(g){
     p.querySelector('[data-m=s]').onclick=()=>{closeModal();closeStage();go(deco?(deco.k==='house'?'house':deco.k==='cab'?'cabinet':'tank'):items.length?'house':'shop')};
    });return}
   openModal(`${mduo(k,!tickets)}<h2>贏到彩票了！</h2><div class="tix" id="tix"></div><div class="res-big">${tickets}</div><p>張彩票・我一共有 ${k.tickets} 張</p>${bonus?`<p class="got2">含保底獎勵 ${bonus} 張</p>`:''}
-   ${dolls?`<p class="got2">${icon('paw','ico')} ${dolls} 隻娃娃放進娃娃櫃了！</p>`:''}${fish?`<p class="got2">${fish} 條魚放進魚缸了！</p>`:''}${full?`<p class="got2 warn">${dolls!==undefined?'娃娃櫃':'魚缸'}滿了，可以到小商店升級更大的</p>`:''}
+   ${dolls?`<p class="got2">${icon('paw','ico')} ${dolls} 隻娃娃放進娃娃櫃了！</p>`:''}${fish?`<p class="got2">${fish} 條魚放進魚缸了！</p>`:''}${full?`<p class="got2 warn">${dolls!==undefined?'娃娃櫃滿了，多的放進收納箱':'魚缸滿了，多的放進小水桶'}，可以換彩票或升級喔</p>`:''}
    <div class="two"><button class="btn" data-m="b">回夜市</button><button class="btn b-yellow" data-m="s">${dolls?'看娃娃櫃':fish?'看魚缸':'去小商店'}</button></div>`,p=>{
    const box=p.querySelector('#tix');for(let i=0;i<n;i++)setTimeout(()=>{if(!box.isConnected)return;box.insertAdjacentHTML('beforeend',icon('ticket',''));SFX.ticket()},i*90);
    p.querySelector('[data-m=b]').onclick=()=>{closeModal();closeStage()};
