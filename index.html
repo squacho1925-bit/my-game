@@ -841,7 +841,7 @@ body.hastabs .toast{bottom:calc(90px + env(safe-area-inset-bottom))}
 @keyframes net{0%,15%{transform:none}55%,75%{transform:translate(min(28vw,130px),10px)}100%{transform:none}}
 .tmcard{margin-bottom:12px;background:#fff8e6}
 .tmh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.tmnow{font-weight:800;color:var(--sub)}.tmnow b{color:#e8590c;font-size:20px}
-.tmq{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;align-items:center}.tmq>.btn{flex:1;min-width:84px}
+.tmq{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;align-items:center}.tmq>.btn{flex:1 1 28%;min-width:84px}
 .tmcard .stepper{display:flex;align-items:center;gap:6px;background:#fff;border-radius:14px;padding:4px 8px}.tmcard .stepper b{font-size:20px;min-width:30px;text-align:center}
 .tmpill{position:fixed;bottom:calc(98px + env(safe-area-inset-bottom));left:12px;z-index:58;background:#fff;border:3px solid var(--ink);border-radius:999px;padding:3px 12px;font:800 15px "Fredoka","Noto Sans TC",sans-serif;box-shadow:0 3px 0 rgba(0,0,0,.2);color:var(--ink);cursor:pointer}
 .tmpill.low{background:#ffe3e3;animation:tmp 1s ease-in-out infinite}
@@ -854,7 +854,7 @@ body.hastabs .toast{bottom:calc(90px + env(safe-area-inset-bottom))}
 .zz{position:absolute;right:16%;top:0;font:900 30px Fredoka,sans-serif;color:#7b4fd0;animation:zz 2s ease-in-out infinite}.zz small{font-size:.7em;margin-left:2px}
 @keyframes zz{50%{transform:translate(6px,-8px);opacity:.6}}
 .tmbox .btn.big{width:100%;margin-top:10px}.tmparent{margin-top:14px;opacity:.7}
-.tmkid{display:flex;gap:10px;margin-top:10px}.tmkid .btn{flex:1;flex-direction:column;display:flex;align-items:center;padding:14px 4px}.tmkid b{font:900 34px Fredoka,sans-serif}.tmkid small{font-size:14px}
+.tmkid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}.tmkid .btn{flex:1;flex-direction:column;display:flex;align-items:center;padding:14px 4px}.tmkid b{font:900 34px Fredoka,sans-serif}.tmkid small{font-size:14px}
 .tmbtn{margin-left:8px;font-size:22px}
 .slotm{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;margin:10px 0}
 .slotw{display:flex;gap:8px;padding:10px;border-radius:24px;background:linear-gradient(#ff7ab0,#e0457f);border:4px solid var(--ink);box-shadow:0 6px 0 rgba(0,0,0,.2)}
@@ -864,6 +864,8 @@ body.hastabs .toast{bottom:calc(90px + env(safe-area-inset-bottom))}
 .lever::before{content:"";position:absolute;left:50%;bottom:6px;width:8px;height:70px;margin-left:-4px;background:#888;border-radius:4px;z-index:-1}
 .lever.down{transform:scaleY(.55)}
 .gpack{margin-top:6px}
+.coinin{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px auto 12px;padding:8px 14px;border-radius:999px;background:#fff3c4;width:max-content;max-width:100%}
+.coinin svg,.coinin .ic{width:34px;height:34px;flex:none}.coinin b{font:900 26px Fredoka,sans-serif}.coinin span{font-weight:800;font-size:14px}
 /* ===== tablets (iPad) ===== */
 @media (min-width:700px){
  body{font-size:17px}
@@ -1237,7 +1239,13 @@ function avatarSVG(a,cls='av'){
 
 /* ================= state & storage ================= */
 const REWARD_ICONS=['🍦','🧸','🛝','📚','🎬','🍕','🎨','🚲','🍭','🎁','🏊','🎮','🦖','🌳'];
-const DEF_REWARDS=()=>[{id:rid(),name:'吃冰淇淋',icon:'🍦',need:5},{id:rid(),name:'去公園玩',icon:'🛝',need:10},{id:rid(),name:'挑一個新玩具',icon:'🧸',need:20}];
+const DEF_REWARDS=()=>[{id:rid(),name:'遊戲代幣10枚',icon:'🎁',need:5,coins:10},{id:rid(),name:'遊戲代幣25枚&遊戲時間10分鐘',icon:'🎁',need:10,coins:25},{id:rid(),name:'遊戲代幣50枚&遊戲時間30分鐘',icon:'🎁',need:20,coins:50}];
+/* rewards: 'coins' are paid into the wallet automatically when redeemed; other rewards (time, outings…) are up to the parent */
+function fixRewards(k){
+ const old=['吃冰淇淋','去公園玩','挑一個新玩具'];
+ if(k.rewards.length===3&&k.rewards.every((w,i)=>w.name===old[i])){const keep=k.goal&&k.rewards.findIndex(w=>w.id===k.goal);k.rewards=DEF_REWARDS();if(keep>=0&&k.goal)k.goal=k.rewards[keep].id}
+ k.rewards.forEach(w=>{if(w.coins==null){const m=String(w.name).match(/代幣\s*(\d+)\s*枚/);w.coins=m?Math.min(999,+m[1]):0}});
+}
 const STAMP_REASONS=['自己刷牙','收好玩具','乖乖吃飯','幫忙做家事','準時睡覺','好好說話','勇敢嘗試'];
 const DEF_SETTINGS=()=>({maxPerRound:2,dailyCap:5,cost:1,thresholds:{}});
 const newSave=()=>({v:1,pin:null,settings:DEF_SETTINGS(),kids:[],log:[],savedAt:0});
@@ -1281,7 +1289,7 @@ function normalize(x){
  s.kids=(Array.isArray(s.kids)?s.kids:[]).map(k=>{
   const n=Object.assign({coins:0,tickets:0,stamps:0,best:{},daily:{d:'',n:0},rewards:DEF_REWARDS(),goal:null,name:'小朋友'},k);
   migratePets(n);
-  delete n.animal;delete n.color;delete n.acc;n.inv=invFix(n.inv,n.pet);n.medals=n.medals||0;return n});
+  delete n.animal;delete n.color;delete n.acc;n.inv=invFix(n.inv,n.pet);n.medals=n.medals||0;fixRewards(n);return n});
  s.log=Array.isArray(s.log)?s.log.slice(0,80):[];
  return s;
 }
@@ -1572,7 +1580,7 @@ const VIEWS={
    <p class="state">${k.stamps>=g.need?'集滿了！請爸爸媽媽幫你兌換':`還差 ${g.need-k.stamps} 個章`}</p></div>`:'<div class="card"><h3>還沒有約定</h3><p>請爸爸媽媽到家長區設定</p></div>'}
   <div class="card medals">${icon('medal','big')}<div><b>好習慣獎章 <span class="num" style="font-size:22px">${k.medals}</span> 枚</b><small>每完成一張約定卡，就會得到一枚獎章</small></div></div>
   <h3 class="sec">我們的約定</h3>
-  <div class="card">${k.rewards.length?k.rewards.map(w=>`<div class="rw"><div class="em">${esc(w.icon)}</div><div><b>${esc(w.name)}${g&&g.id===w.id?'<span class="gtag">目前</span>':''}</b><small>需要 ${w.need} 個章</small></div>
+  <div class="card">${k.rewards.length?k.rewards.map(w=>`<div class="rw"><div class="em">${esc(w.icon)}</div><div><b>${esc(w.name)}${g&&g.id===w.id?'<span class="gtag">目前</span>':''}</b><small>需要 ${w.need} 個章${w.coins?`・兌換馬上給 ${w.coins} 枚代幣`:''}</small></div>
    <div class="acts">${g&&g.id===w.id?'':`<button class="btn sm" data-act="setgoal" data-id="${w.id}">換這張</button>`}<button class="btn sm b-pink" data-act="redeem" data-id="${w.id}" ${k.stamps<w.need?'disabled':''}>兌換</button></div></div>`).join(''):'<p>還沒有約定，請爸爸媽媽到家長區設定。</p>'}</div></div>`;
  },
  parent(){
@@ -1591,7 +1599,8 @@ const VIEWS={
    body=`<div class="card">${pk.rewards.map(w=>`<div class="field" style="grid-template-columns:76px minmax(0,1fr)">
      <select class="inp s" data-rf="icon" data-id="${w.id}" aria-label="圖示">${REWARD_ICONS.map(i=>`<option ${i===w.icon?'selected':''}>${i}</option>`).join('')}</select>
      <input class="inp s" data-rf="name" data-id="${w.id}" value="${esc(w.name)}" maxlength="16" aria-label="獎勵名稱">
-     <div class="step" style="grid-column:1/-1;justify-content:space-between"><span style="font-weight:700">需要幾個章</span><span class="step"><button class="btn sm" data-act="rneed" data-id="${w.id}" data-d="-1">−</button><b>${w.need}</b><button class="btn sm" data-act="rneed" data-id="${w.id}" data-d="1">+</button><button class="btn sm" data-act="rdel" data-id="${w.id}">刪除</button></span></div></div>`).join('')}
+     <div class="step" style="grid-column:1/-1;justify-content:space-between"><span style="font-weight:700">需要幾個章</span><span class="step"><button class="btn sm" data-act="rneed" data-id="${w.id}" data-d="-1">−</button><b>${w.need}</b><button class="btn sm" data-act="rneed" data-id="${w.id}" data-d="1">+</button><button class="btn sm" data-act="rdel" data-id="${w.id}">刪除</button></span></div>
+     <div class="step" style="grid-column:1/-1;justify-content:space-between"><span style="font-weight:700">兌換時自動給代幣<small style="display:block;color:var(--sub);font-weight:600">0 = 不給代幣，由家長自己兌現</small></span><span class="step"><button class="btn sm" data-act="rcoin" data-id="${w.id}" data-d="-5">−5</button><b>${w.coins||0}</b><button class="btn sm" data-act="rcoin" data-id="${w.id}" data-d="5">+5</button></span></div></div>`).join('')}
     <button class="btn b-green" data-act="radd" style="margin-top:12px;width:100%">+ 新增獎勵</button></div>
     <p class="note">約定卡只能由家長蓋章，遊戲裡的分數和彩票不會換成章。建議和小朋友一起討論約定的事情與獎勵，兌換時需要輸入家長密碼，兌換後小朋友會得到一枚好習慣獎章。</p>`;
   }else if(ptab==='rule'){
@@ -1685,8 +1694,8 @@ const ACT={
   const k=kid(),w=k.rewards.find(x=>x.id===el.dataset.id);if(!w||k.stamps<w.need)return;
   if(!await askPin(`兌換「${w.name}」需要家長確認`))return;
   if(!await confirmBox('確定兌換？',`${esc(k.name)} 用 ${w.need} 個章兌換「${esc(w.name)}」`,'兌換！'))return;
-  k.stamps-=w.need;k.medals=(k.medals||0)+1;log(`兌換了「${w.name}」（${w.need} 個章），得到好習慣獎章`,k);save();SFX.win();confetti(90);
-  openModal(`<div class="mduo">${kidSVG(k.look)}${petSVG(k.pet)}</div><div style="font-size:64px;line-height:1">${esc(w.icon)}</div><h2>恭喜 ${esc(k.name)}！</h2><p>換到了「${esc(w.name)}」，還得到一枚好習慣獎章！</p><button class="btn big b-green" data-m="ok">好耶！</button>`,p=>{p.querySelector('[data-m]').onclick=closeModal});
+  const wc=w.coins||0;k.stamps-=w.need;k.medals=(k.medals||0)+1;if(wc)k.coins+=wc;log(`兌換了「${w.name}」（${w.need} 個章），得到好習慣獎章${wc?`，代幣 ${wc} 枚已入帳`:''}`,k);save();SFX.win();confetti(90);
+  openModal(`<div class="mduo">${kidSVG(k.look)}${petSVG(k.pet)}</div><div style="font-size:64px;line-height:1">${esc(w.icon)}</div><h2>恭喜 ${esc(k.name)}！</h2><p>換到了「${esc(w.name)}」，還得到一枚好習慣獎章！</p>${wc?`<div class="coinin">${icon('coin','')}<b>+${wc}</b><span>代幣已經放進錢包了</span></div>`:''}<button class="btn big b-green" data-m="ok">好耶！</button>`,p=>{p.querySelector('[data-m]').onclick=closeModal});
   render();
  },
  play1(el){unlock();const g=L1.find(x=>x.id===el.dataset.id);demoThen(g.id,()=>runL1(g))},
@@ -1719,6 +1728,7 @@ const ACT={
   if(d>0){SFX.stamp();confetti(40);openModal(`<div class="mduo">${kidSVG(k.look)}${petSVG(k.pet)}</div><div style="width:110px;height:110px;margin:0 auto">${icon('paw','')}</div><h2>${esc(k.name)} 得到 1 個章！</h2><p>${esc(why)}</p><button class="btn big b-green" data-m="ok">好</button>`,p=>{const s=p.querySelectorAll('svg')[2];if(s)s.style.cssText='width:110px;height:110px;animation:stampin .55s cubic-bezier(.3,1.6,.6,1)';p.querySelector('[data-m]').onclick=closeModal})}else SFX.tap();
   render();
  },
+ rcoin(el){const w=S.kids.find(x=>x.id===pkid).rewards.find(x=>x.id===el.dataset.id);w.coins=Math.max(0,Math.min(200,(w.coins||0)+ +el.dataset.d));save();const y=window.scrollY;render();window.scrollTo(0,y)},
  rneed(el){const w=S.kids.find(x=>x.id===pkid).rewards.find(x=>x.id===el.dataset.id);w.need=Math.max(1,Math.min(100,w.need+ +el.dataset.d));save();render()},
  async rdel(el){const k=S.kids.find(x=>x.id===pkid),w=k.rewards.find(x=>x.id===el.dataset.id);if(!await confirmBox('刪除獎勵',`確定刪除「${esc(w.name)}」？`,'刪除'))return;k.rewards=k.rewards.filter(x=>x!==w);if(k.goal===w.id)k.goal=null;save();render()},
  radd(){const k=S.kids.find(x=>x.id===pkid);k.rewards.push({id:rid(),name:'新的獎勵',icon:'🎁',need:10});save();render()},
@@ -2541,6 +2551,7 @@ function dailyCheck(){
     let ticks=0;const tk=setInterval(()=>{tone([600+(ticks%4)*80],.03,'square',.06);if(++ticks>46)clearInterval(tk)},90);
     reels.forEach((st,i)=>setTimeout(()=>tone([523+i*130],.08,'triangle',.18),2400+i*900));
     setTimeout(()=>{
+     if(!p.querySelector('#gh')||$('#modal').hidden){const y=window.scrollY;render();window.scrollTo(0,y);return}
      const big=win==='tix'||win==='coin';
      if(big){SFX.win();confetti(160);setTimeout(()=>confetti(120),500)}else{SFX.win();confetti(60)}
      p.querySelector('#gh').textContent=win==='tix'?'🎉 大獎！彩票 50 張！':win==='coin'?'🎉 大獎！代幣 5 枚！':win==='deco'?'三個禮物！多送一個裝飾！':'照顧禮包！';
@@ -2642,7 +2653,7 @@ function tmStop(){TM=null;tmSave();tmClose();tmTick()}
 function timerCard(){
  const on=!!TM&&tmLeft()>0;
  return `<div class="card tmcard"><div class="tmh"><b>⏰ 遊戲時間</b><span class="tmnow">${on?`剩下 <b id="tmLeftP">${mmss(tmLeft())}</b>`:'沒有設定'}</span></div>
-  <div class="tmq">${[5,10,15].map(m=>`<button class="btn b-green" data-act="tmset" data-v="${m}">${m} 分鐘</button>`).join('')}</div>
+  <div class="tmq">${[5,10,15,20,25,30].map(m=>`<button class="btn b-green" data-act="tmset" data-v="${m}">${m} 分鐘</button>`).join('')}</div>
   <div class="tmq"><div class="stepper"><button class="btn sm" data-act="tmcus" data-v="-5" aria-label="少 5 分鐘">−</button><b id="tmCus">${tmCustom}</b><small>分</small><button class="btn sm" data-act="tmcus" data-v="5" aria-label="多 5 分鐘">＋</button></div><button class="btn b-blue" data-act="tmset" data-v="cus">自訂開始</button>${on?'<button class="btn" data-act="tmoff">取消計時</button>':''}</div>
   <small>時間快到時寵物會提醒；時間到了，等這一局玩完就會休息，要家長密碼才能繼續</small></div>`;
 }
@@ -2652,7 +2663,7 @@ function tmKid(){
  if(on){openModal(`<h2>⏰ 還可以玩 ${mmss(tmLeft())}</h2><p>時間到了，${esc(pn)}會提醒你休息喔</p><div class="two"><button class="btn" data-m="p">🔒 家長修改</button><button class="btn big b-green" data-m="x">好！</button></div>`,p=>{
   p.querySelector('[data-m=x]').onclick=closeModal;
   p.querySelector('[data-m=p]').onclick=async()=>{closeModal();if(await askPin('修改遊戲時間')){parentOK=true;pkid=curId;ptab='stamp';go('parent')}};});return}
- openModal(`<h2>今天要玩多久？</h2><p>選好之後開始計時，時間到了就要休息喔</p><div class="tmkid">${[5,10,15].map(m=>`<button class="btn big b-green" data-m="${m}"><b>${m}</b><small>分鐘</small></button>`).join('')}</div><button class="btn" data-m="x" style="width:100%;margin-top:10px">先不要</button>`,p=>{
+ openModal(`<h2>今天要玩多久？</h2><p>選好之後開始計時，時間到了就要休息喔</p><div class="tmkid">${[5,10,15,20,25,30].map(m=>`<button class="btn big b-green" data-m="${m}"><b>${m}</b><small>分鐘</small></button>`).join('')}</div><button class="btn" data-m="x" style="width:100%;margin-top:10px">先不要</button>`,p=>{
   p.querySelector('[data-m=x]').onclick=closeModal;
   p.querySelectorAll('[data-m]:not([data-m=x])').forEach(b=>b.onclick=()=>{const m=+b.dataset.m;closeModal();tmStart(m);SFX.ok();toast(`開始計時 ${m} 分鐘`);if(speechOn())speak(`好！我們玩 ${m} 分鐘`)});
  });
@@ -2680,7 +2691,7 @@ function tmLock(){
  o.querySelector('[data-tm=say]').onclick=()=>speak(msg);
  o.querySelector('[data-tm=p]').onclick=async()=>{
   o.style.zIndex=55;if(!await askPin('解除休息時間')){o.style.zIndex='';return}o.style.zIndex='';
-  o.querySelector('.tmbox').innerHTML=`<h2>家長：要再玩一下嗎？</h2><div class="tmq">${[5,10,15].map(m=>`<button class="btn b-green" data-tm="add" data-v="${m}">再 ${m} 分鐘</button>`).join('')}</div>
+  o.querySelector('.tmbox').innerHTML=`<h2>家長：要再玩一下嗎？</h2><div class="tmq">${[5,10,15,20,25,30].map(m=>`<button class="btn b-green" data-tm="add" data-v="${m}">再 ${m} 分鐘</button>`).join('')}</div>
    <button class="btn b-blue" data-tm="free" style="width:100%;margin-top:8px">不限時間</button><button class="btn" data-tm="keep" style="width:100%;margin-top:8px">維持休息</button>`;
   o.querySelectorAll('[data-tm=add]').forEach(b=>b.onclick=()=>{tmStart(+b.dataset.v);toast(`再玩 ${b.dataset.v} 分鐘`)});
   o.querySelector('[data-tm=free]').onclick=()=>{tmStop();toast('已取消計時')};
@@ -2695,7 +2706,7 @@ function tmTick(){
  if(left<=60000&&left>0&&!tmWarned){tmWarned=true;const k=kid(),t=`再 1 分鐘就要休息囉！`;toast('⏰ '+t);if(speechOn())speak((k?(k.pet.name||ALLP[k.pet.animal])+'說：':'')+t)}
  if(left<=0&&!inParent){if(!$('#stage').hidden){tmPill.hidden=false;tmPill.textContent='⏰ 這局玩完就休息';return}tmLock()}
 }
-setInterval(tmTick,1000);setTimeout(tmTick,300);
+setInterval(tmTick,1000);document.addEventListener('click',()=>setTimeout(tmTick,60),true);setTimeout(tmTick,300);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tmTick()});
 /* ================= Level 1: 動物躲貓貓 ================= */
 function hideGame(stage,ctx){
