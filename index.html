@@ -856,6 +856,14 @@ body.hastabs .toast{bottom:calc(90px + env(safe-area-inset-bottom))}
 .tmbox .btn.big{width:100%;margin-top:10px}.tmparent{margin-top:14px;opacity:.7}
 .tmkid{display:flex;gap:10px;margin-top:10px}.tmkid .btn{flex:1;flex-direction:column;display:flex;align-items:center;padding:14px 4px}.tmkid b{font:900 34px Fredoka,sans-serif}.tmkid small{font-size:14px}
 .tmbtn{margin-left:8px;font-size:22px}
+.slotm{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;margin:10px 0}
+.slotw{display:flex;gap:8px;padding:10px;border-radius:24px;background:linear-gradient(#ff7ab0,#e0457f);border:4px solid var(--ink);box-shadow:0 6px 0 rgba(0,0,0,.2)}
+.reel{width:74px;height:84px;overflow:hidden;border-radius:14px;background:#fff;border:3px solid var(--ink);box-shadow:inset 0 10px 10px -6px rgba(0,0,0,.25),inset 0 -10px 10px -6px rgba(0,0,0,.25)}
+.strip span{display:flex;height:84px;align-items:center;justify-content:center;font-size:48px;line-height:1}
+.lever{width:40px;height:96px;border:none;background:linear-gradient(90deg,#bbb,#eee,#bbb);border-radius:10px;position:relative;font-size:28px;display:flex;align-items:flex-start;justify-content:center;padding:0;cursor:pointer;transform-origin:50% 100%;transition:transform .25s}
+.lever::before{content:"";position:absolute;left:50%;bottom:6px;width:8px;height:70px;margin-left:-4px;background:#888;border-radius:4px;z-index:-1}
+.lever.down{transform:scaleY(.55)}
+.gpack{margin-top:6px}
 /* ===== tablets (iPad) ===== */
 @media (min-width:700px){
  body{font-size:17px}
@@ -2475,16 +2483,18 @@ function nextHoliday(){
 }
 
 /* ================= daily gift: something worth up to 30 tickets, once a day ================= */
-function dailyGiftPick(k){
- const I=k.inv,r=Math.random();
- if(r<.25){
+/* a care pack: one food, one bath item and one toy for every pet (up to 5), fish food if there are fish, and sometimes a decoration */
+function dailyGiftPick(k,deco){
+ const I=k.inv,out=[],n=Math.min(5,Math.max(1,k.pets.length)),cheap=kind=>CARE.filter(x=>x[4]===kind&&x[3]<=5);
+ for(let i=0;i<n;i++)['food','bath','play'].forEach(kind=>{const L=cheap(kind),x=L[Math.floor(Math.random()*L.length)];out.push({k:'care',id:x[0],em:x[1],n:x[2],q:1})});
+ if(I.tank.fish.length||Object.keys(I.tank.box||{}).length)out.push({k:'care',id:'fishfood',em:'🦐',n:'魚飼料',q:2});
+ if(deco){
   const list=[];
-  [['house',HOUSE.items],['cab',CAB.items],['tank',TANK.items]].forEach(([t,arr])=>arr.forEach(x=>{if(!x[5]&&x[3]>0&&x[3]<=30&&!I[t].own.includes(x[0]))list.push({k:t,id:x[0],em:x[1],n:x[2]})}));
-  if(list.length)return list[Math.floor(Math.random()*list.length)];
+  [['house',HOUSE.items],['cab',CAB.items],['tank',TANK.items]].forEach(([t,arr])=>arr.forEach(x=>{if(!x[5]&&x[3]>0&&x[3]<=30&&!I[t].own.includes(x[0]))list.push({k:t,id:x[0],em:x[1],n:x[2],deco:1})}));
+  if(list.length)out.push(list[Math.floor(Math.random()*list.length)]);
  }
- if(r<.4)return {k:'care',id:'fishfood',em:'🦐',n:'魚飼料',q:2};
- const x=CARE[Math.floor(Math.random()*CARE.length)],q=x[3]<=4?2:1;
- return {k:'care',id:x[0],em:x[1],n:x[2],q};
+ const m={};out.forEach(it=>{const key=it.k+it.id;if(m[key])m[key].q=(m[key].q||1)+(it.q||1);else m[key]=Object.assign({},it)});
+ return Object.values(m);
 }
 function giveItem(k,it){
  const I=k.inv;
@@ -2511,12 +2521,38 @@ function dailyCheck(){
   return;
  }
  if(k.giftD!==td){
-  k.giftD=td;const it=dailyGiftPick(k);giveItem(k,it);log(`每日小禮物：${it.n}${it.q>1?' ×'+it.q:''}`,k);save();
-  openModal(`<div class="gbox" id="gbox"><div class="glid">🎁</div><div class="gitem" hidden><span class="em">${it.em}</span></div></div><h2 id="gh">今天的小禮物！</h2><p id="gp">點禮物盒打開看看</p><button class="btn big b-green" data-m="ok" style="visibility:hidden">收下了！</button>`,p=>{
-   const box=p.querySelector('#gbox');let opened=false;
-   const open=()=>{if(opened)return;opened=true;unlock();box.classList.add('open');SFX.win();confetti(50);
-    setTimeout(()=>{p.querySelector('.glid').hidden=true;p.querySelector('.gitem').hidden=false;p.querySelector('#gh').textContent=`是${it.n}${it.q>1?' ×'+it.q:''}！`;p.querySelector('#gp').textContent=`已經放進${whereOf(it.k)}了，明天再來拿新的禮物喔`;p.querySelector('[data-m]').style.visibility='visible'},450)};
-   box.onclick=open;p.querySelector('[data-m]').onclick=closeModal;
+  /* daily slot machine: everyone gets the care pack; the reels decide the bonus */
+  k.giftD=td;
+  const r=Math.random(),win=r<.04?'tix':r<.07?'coin':r<.27?'deco':'pack';
+  const its=dailyGiftPick(k,win==='deco');its.forEach(it=>giveItem(k,it));
+  if(win==='tix')k.tickets+=50;if(win==='coin')k.coins+=5;
+  const deco=its.find(i=>i.deco);
+  log(`每日拉霸：${win==='tix'?'彩票 50 張＋':win==='coin'?'代幣 5 枚＋':''}${its.map(i=>i.n+(i.q>1?'×'+i.q:'')).join('、')}`,k);save();
+  const SYM=['🍖','🧼','🧸','🎁','🎟️','🪙'],target=win==='tix'?['🎟️','🎟️','🎟️']:win==='coin'?['🪙','🪙','🪙']:win==='deco'?['🎁','🎁','🎁']:['🍖','🧼','🧸'];
+  const strip=t=>{const a=[];for(let i=0;i<44;i++)a.push(SYM[Math.floor(Math.random()*SYM.length)]);a.push(t);return a.map(x=>`<span>${x}</span>`).join('')};
+  openModal(`<h2 id="gh">今天的幸運拉霸！</h2><div class="slotm"><div class="slotw">${target.map(t=>`<div class="reel"><div class="strip">${strip(t)}</div></div>`).join('')}</div><button class="lever" data-m="pull" aria-label="拉一下">🔴</button></div>
+   <p id="gp">拉一下拉霸，看看今天拿到什麼！<br><small>三個 🎟️ 有 50 張彩票，三個 🪙 有 5 枚代幣喔</small></p><div class="rwon gpack" hidden></div>
+   <button class="btn big b-yellow" data-m="go">拉一下！</button><button class="btn big b-green" data-m="ok" style="display:none">收下了！</button>`,p=>{
+   let pulled=false;
+   const pull=()=>{if(pulled)return;pulled=true;unlock();
+    p.querySelector('[data-m=go]').style.display='none';p.querySelector('.lever').classList.add('down');
+    const reels=[...p.querySelectorAll('.strip')];
+    reels.forEach((st,i)=>{const h=st.firstElementChild.offsetHeight,n=st.children.length-1;st.style.transition=`transform ${2.4+i*.9}s cubic-bezier(.12,.6,.18,1)`;requestAnimationFrame(()=>st.style.transform=`translateY(${-h*n}px)`)});
+    let ticks=0;const tk=setInterval(()=>{tone([600+(ticks%4)*80],.03,'square',.06);if(++ticks>46)clearInterval(tk)},90);
+    reels.forEach((st,i)=>setTimeout(()=>tone([523+i*130],.08,'triangle',.18),2400+i*900));
+    setTimeout(()=>{
+     const big=win==='tix'||win==='coin';
+     if(big){SFX.win();confetti(160);setTimeout(()=>confetti(120),500)}else{SFX.win();confetti(60)}
+     p.querySelector('#gh').textContent=win==='tix'?'🎉 大獎！彩票 50 張！':win==='coin'?'🎉 大獎！代幣 5 枚！':win==='deco'?'三個禮物！多送一個裝飾！':'照顧禮包！';
+     const g=p.querySelector('.gpack');g.hidden=false;
+     g.innerHTML=(win==='tix'?`<div class="rare"><span class="em">🎟️</span><small>彩票 ×50</small></div>`:win==='coin'?`<div class="rare"><span class="em">🪙</span><small>代幣 ×5</small></div>`:'')+its.map(i=>`<div class="${i.deco?'rare':''}"><span class="em">${i.em}</span><small>${i.n}${i.q>1?' ×'+i.q:''}</small></div>`).join('');
+     p.querySelector('#gp').innerHTML=`照顧用品放進寵物小屋了${deco?`，${esc(deco.n)}放進${whereOf(deco.k)}了`:''}。明天再來拉一次喔！`;
+     p.querySelector('[data-m=ok]').style.display='';
+     if(speechOn())speak(p.querySelector('#gh').textContent);
+     const y=window.scrollY;render();window.scrollTo(0,y);
+    },2400+2*900+250);
+   };
+   p.querySelector('[data-m=go]').onclick=pull;p.querySelector('[data-m=pull]').onclick=pull;p.querySelector('[data-m=ok]').onclick=closeModal;
   });
  }
 }
@@ -3264,49 +3300,79 @@ async function fsGet(code){
  if(r.status===404){const m=j&&j.error&&j.error.message||'';if(/database/i.test(m))throw httpErr(404,j);return null}
  if(!r.ok)throw httpErr(r.status,j);
  const f=j.fields||{};
- return {data:f.data&&f.data.stringValue||'',savedAt:+(f.savedAt&&(f.savedAt.integerValue||f.savedAt.doubleValue))||0,by:f.by&&f.by.stringValue||''};
+ return {data:f.data&&f.data.stringValue||'',savedAt:+(f.savedAt&&(f.savedAt.integerValue||f.savedAt.doubleValue))||0,by:f.by&&f.by.stringValue||'',ut:j.updateTime||''};
 }
-async function fsSet(code,o){
+async function fsSet(code,o,pre){
  const tok=await fbToken();
  const body={fields:{data:{stringValue:o.data},savedAt:{integerValue:String(Math.round(o.savedAt))},by:{stringValue:o.by},updated:{timestampValue:new Date().toISOString()}}};
- const r=await fetch(docURL(code),{method:'PATCH',headers:{Authorization:'Bearer '+tok,'Content-Type':'application/json'},body:JSON.stringify(body)});
- if(!r.ok){const j=await r.json().catch(()=>null);throw httpErr(r.status,j)}
+ const q=pre===undefined?'':pre?'?currentDocument.updateTime='+encodeURIComponent(pre):'?currentDocument.exists=false';
+ const r=await fetch(docURL(code)+q,{method:'PATCH',headers:{Authorization:'Bearer '+tok,'Content-Type':'application/json'},body:JSON.stringify(body)});
+ if(!r.ok){const j=await r.json().catch(()=>null);const e=httpErr(r.status,j);if(j&&j.error&&j.error.status==='FAILED_PRECONDITION')e.pre=true;throw e}
 }
 function syncStatus(st){SYNC.state=st;if(st==='ok')SYNC.last=Date.now();cloud=SYNC.code?'family':cloud;const el=document.getElementById('syncst');if(el)el.innerHTML=syncBadge()}
 function syncBadge(){const t=SYNC.last?new Date(SYNC.last):null,hm=t?`${t.getHours()}:${String(t.getMinutes()).padStart(2,'0')}`:'';
  return {ok:`<span class="sb ok">● 已同步 ${hm}</span>`,connecting:'<span class="sb wait">● 連線中…</span>',pushing:'<span class="sb wait">● 上傳中…</span>',offline:'<span class="sb off">● 沒有網路，連上後會自動同步</span>',error:`<span class="sb off">● 同步失敗：${esc(SYNC.err||'請檢查網路或 Firebase 設定')}</span>`,off:''}[SYNC.state]||''}
-function applyRemote(nd){
- if(!$('#stage').hidden||!$('#modal').hidden){SYNC.pending=nd;return}
- S=nd;try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}
+/* ---- merging: each child is merged on its own, so two children playing on two devices never overwrite each other ----
+   BASE is the shared state this device last agreed with the cloud. For every child:
+   unchanged here -> take the cloud copy; unchanged in the cloud -> keep ours; changed on both -> the newer change (k.u) wins. */
+const BASE_KEY='park-sync-base';
+let BASE=(()=>{try{return JSON.parse(localStorage.getItem(BASE_KEY))||null}catch(e){return null}})();
+const setBase=m=>{BASE=JSON.parse(JSON.stringify(m));try{localStorage.setItem(BASE_KEY,JSON.stringify(BASE))}catch(e){}};
+const kidSig=k=>{const o=JSON.parse(JSON.stringify(k));delete o.u;return JSON.stringify(o)};
+let lastSig={};const sigAll=()=>{lastSig={};S.kids.forEach(k=>lastSig[k.id]=kidSig(k))};sigAll();
+function splitState(s){const kids={},order=[];(s.kids||[]).forEach(k=>{kids[k.id]=JSON.stringify(k);order.push(k.id)});const rest=Object.assign({},s);delete rest.kids;delete rest.savedAt;const log=rest.log||[];delete rest.log;return {kids,order,rest:JSON.stringify(rest),log}}
+function mergeStates(Ls,Rs,Bs){
+ const L=splitState(Ls),R=splitState(Rs),B=Bs?splitState(Bs):{kids:{},order:[],rest:null,log:[]},out=[];
+ [...new Set([...L.order,...R.order])].forEach(id=>{
+  const l=L.kids[id],r=R.kids[id],b=B.kids[id];let pick=null;
+  if(l&&r){if(l===r||r===b)pick=l;else if(l===b)pick=r;else{const lu=JSON.parse(l).u||0,ru=JSON.parse(r).u||0;pick=lu>ru?l:ru>lu?r:(b?l:r)}}
+  else if(l)pick=b&&l===b?null:l;      // gone from the cloud and untouched here: it was deleted elsewhere
+  else if(r)pick=b&&r===b?null:r;      // deleted here and untouched in the cloud
+  if(pick)out.push(JSON.parse(pick));
+ });
+ const rest=L.rest===R.rest?L.rest:!B.rest?R.rest:L.rest===B.rest?R.rest:L.rest;
+ const seen=new Set(),log=[...L.log,...R.log].filter(e=>{const key=e.t+'|'+e.kid+'|'+e.txt;if(seen.has(key))return false;seen.add(key);return true}).sort((a,b)=>b.t-a.t).slice(0,80);
+ return normalize(Object.assign(JSON.parse(rest),{kids:out,log,savedAt:Math.max(Ls.savedAt||0,Rs.savedAt||0)}));
+}
+const busyNow=()=>!$('#stage').hidden||!$('#modal').hidden||!!document.getElementById('tmlock');
+function applyMerged(M){
+ S=M;try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}sigAll();
  if(curId&&!kid()){curId=null;view='title'}
  const y=window.scrollY;render();window.scrollTo(0,y);
 }
-stageClosedHook=()=>{if(SYNC.pending){const nd=SYNC.pending;SYNC.pending=null;setTimeout(()=>applyRemote(nd),50)}};
-setInterval(()=>{if(SYNC.pending&&$('#stage').hidden&&$('#modal').hidden){const nd=SYNC.pending;SYNC.pending=null;applyRemote(nd)}},3000);
-let pullBusy=false;
-async function syncPull(){
- if(!SYNC.code||pullBusy)return;pullBusy=true;
- try{const d=await fsGet(SYNC.code);
-  if(!d){await syncPush();return}
-  if(d.savedAt>(S.savedAt||0)&&d.by!==SYNC.dev){try{applyRemote(normalize(JSON.parse(d.data)))}catch(e){}SYNC.err='';syncStatus('ok')}
-  else if(d.savedAt<(S.savedAt||0))await syncPush();
-  else{SYNC.err='';syncStatus('ok')}
+let syncBusy=false,syncAgain=false;
+async function syncAll(){
+ if(!SYNC.code)return false;
+ if(syncBusy){syncAgain=true;return false}
+ syncBusy=true;let ok=false;
+ try{
+  for(let attempt=0;attempt<5;attempt++){
+   const d=await fsGet(SYNC.code);
+   const R=d?normalize(JSON.parse(d.data)):null,before=JSON.stringify(S);
+   const M=R?mergeStates(S,R,BASE):S,mj=JSON.stringify(M);
+   if(!R||mj!==JSON.stringify(R)){
+    syncStatus('pushing');
+    try{await fsSet(SYNC.code,{data:mj,savedAt:Date.now(),by:SYNC.dev},d?d.ut:null)}
+    catch(e){if(e.pre)continue;throw e}   // someone else wrote in between: fetch again and merge again
+   }
+   if(JSON.stringify(S)===before&&!busyNow()){if(mj!==before)applyMerged(M);setBase(M)}
+   else syncAgain=true;                     // a game or window is open, or something changed meanwhile: try again soon
+   ok=true;SYNC.err='';syncStatus('ok');break;
+  }
  }catch(e){SYNC.err=fbErrFull(e);syncStatus(navigator.onLine?'error':'offline')}
- finally{pullBusy=false}
+ finally{syncBusy=false;if(syncAgain){syncAgain=false;clearTimeout(SYNC.t);SYNC.t=setTimeout(syncAll,2500)}}
+ return ok;
 }
+const syncPull=syncAll,syncPush=syncAll;
+stageClosedHook=()=>{if(SYNC.code)setTimeout(syncAll,300)};
 async function syncStart(code){
  SYNC.code=code;try{localStorage.setItem('park-family',code)}catch(e){}
  SYNC.ref=code;syncStatus('connecting');
  await fbToken();
- clearInterval(SYNC.unsub);SYNC.unsub=setInterval(()=>{if(!document.hidden)syncPull()},8000);
- syncPull();
+ clearInterval(SYNC.unsub);SYNC.unsub=setInterval(()=>{if(!document.hidden)syncAll()},8000);
+ syncAll();
 }
-async function syncPush(){
- if(!SYNC.code)return false;
- try{syncStatus('pushing');await fsSet(SYNC.code,{data:JSON.stringify(S),savedAt:S.savedAt||Date.now(),by:SYNC.dev});SYNC.err='';syncStatus('ok');return true}
- catch(e){SYNC.err=fbErrFull(e);syncStatus(navigator.onLine?'error':'offline');return false}
-}
-afterSave=()=>{if(!SYNC.code)return;clearTimeout(SYNC.t);SYNC.t=setTimeout(syncPush,1200)};
+afterSave=()=>{S.kids.forEach(k=>{const g=kidSig(k);if(lastSig[k.id]!==undefined&&lastSig[k.id]!==g)k.u=Date.now();lastSig[k.id]=g});if(!SYNC.code)return;clearTimeout(SYNC.t);SYNC.t=setTimeout(syncAll,1200)};
 window.addEventListener('online',()=>{if(SYNC.code){if(!SYNC.ref)syncStart(SYNC.code).catch(e=>{SYNC.err=fbErrFull(e);syncStatus('error')});else syncPush()}});
 window.addEventListener('offline',()=>{if(SYNC.code)syncStatus('offline')});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&SYNC.code)syncPull()});
@@ -3336,7 +3402,7 @@ Object.assign(ACT,{
  async famnew(){
   if(!await confirmBox('開啟家庭同步？','這台裝置目前的進度會成為全家共用的進度。','開啟'))return;
   const code=newCode();
-  try{await syncStart(code);if(!await syncPush())throw {pre:SYNC.err};SFX.win();toast('已開啟家庭同步！');render()}
+  try{setBase(S);await fbToken();await fsSet(code,{data:JSON.stringify(S),savedAt:Date.now(),by:SYNC.dev});await syncStart(code);SFX.win();toast('已開啟家庭同步！');render()}
   catch(e){SYNC.code='';try{localStorage.removeItem('park-family')}catch(_){}SFX.bad();openModal(`<h2>無法連線</h2><p>${esc(e&&e.pre||fbErrFull(e))}</p><button class="btn big" data-m="ok">好</button>`,p=>p.querySelector('[data-m]').onclick=closeModal)}
  },
  famjoin(){
@@ -3350,7 +3416,7 @@ Object.assign(ACT,{
      const nd=normalize(JSON.parse(d.data));
      closeModal();
      if(!await confirmBox('加入這個家庭？',`共有 ${nd.kids.length} 位小朋友：${nd.kids.map(k=>esc(k.name)).join('、')}。<br>這台裝置原本的進度會被取代。`,'加入'))return;
-     S=nd;S.savedAt=Math.max(S.savedAt||0,d.savedAt||0);try{localStorage.setItem(LS,JSON.stringify(S))}catch(_){}
+     S=nd;S.savedAt=Math.max(S.savedAt||0,d.savedAt||0);try{localStorage.setItem(LS,JSON.stringify(S))}catch(_){}sigAll();setBase(S);
      await syncStart(code);SFX.win();toast('已加入家庭同步！');parentOK=true;render();
     }catch(e){err.style.color='';err.textContent=fbErrFull(e)}
    };
@@ -3360,7 +3426,7 @@ Object.assign(ACT,{
  famnow(){syncPull();toast('同步中…')},
  async famleave(){
   if(!await confirmBox('這台裝置停止同步？','這台的進度會保留在本機，但之後不會再和其他裝置同步。其他裝置不受影響。','停止同步'))return;
-  clearInterval(SYNC.unsub);SYNC.unsub=null;SYNC.ref=null;SYNC.code='';SYNC.state='off';cloud='local';try{localStorage.removeItem('park-family')}catch(e){}render();
+  clearInterval(SYNC.unsub);SYNC.unsub=null;SYNC.ref=null;SYNC.code='';SYNC.state='off';cloud='local';try{localStorage.removeItem('park-family');localStorage.removeItem(BASE_KEY)}catch(e){}BASE=null;render();
  }
 });
 if(SYNC.code&&fbCfg()){cloud='family';setTimeout(()=>syncStart(SYNC.code).catch(e=>{SYNC.err=fbErrFull(e);syncStatus(navigator.onLine?'error':'offline')}),300)}
