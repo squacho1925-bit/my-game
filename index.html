@@ -839,6 +839,23 @@ body.hastabs .toast{bottom:calc(90px + env(safe-area-inset-bottom))}
 .h-drag .dHand{left:20%;top:52%;animation:net 3s ease-in-out infinite}
 @keyframes fsw{0%,100%{transform:none}50%{transform:translateX(-20px)}}
 @keyframes net{0%,15%{transform:none}55%,75%{transform:translate(min(28vw,130px),10px)}100%{transform:none}}
+.tmcard{margin-bottom:12px;background:#fff8e6}
+.tmh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.tmnow{font-weight:800;color:var(--sub)}.tmnow b{color:#e8590c;font-size:20px}
+.tmq{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;align-items:center}.tmq>.btn{flex:1;min-width:84px}
+.tmcard .stepper{display:flex;align-items:center;gap:6px;background:#fff;border-radius:14px;padding:4px 8px}.tmcard .stepper b{font-size:20px;min-width:30px;text-align:center}
+.tmpill{position:fixed;bottom:calc(98px + env(safe-area-inset-bottom));left:12px;z-index:58;background:#fff;border:3px solid var(--ink);border-radius:999px;padding:3px 12px;font:800 15px "Fredoka","Noto Sans TC",sans-serif;box-shadow:0 3px 0 rgba(0,0,0,.2);color:var(--ink);cursor:pointer}
+.tmpill.low{background:#ffe3e3;animation:tmp 1s ease-in-out infinite}
+@keyframes tmp{50%{transform:scale(1.1)}}
+.tmlock{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px;background:linear-gradient(#2a2f6b,#4b3f8f 60%,#6a4fa3)}
+.tmlock::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 12%,#fff6b0 0 28px,transparent 30px),radial-gradient(circle at 20% 20%,#fff 0 2px,transparent 3px),radial-gradient(circle at 60% 30%,#fff 0 2px,transparent 3px),radial-gradient(circle at 35% 8%,#fff 0 1.5px,transparent 2.5px);pointer-events:none}
+.tmbox{position:relative;width:min(420px,100%);background:#fff;border-radius:32px;padding:22px;text-align:center;box-shadow:0 10px 0 rgba(0,0,0,.2)}
+.tmzz{position:relative;display:flex;justify-content:center;align-items:flex-end;height:150px;gap:4px}
+.tmzz .tmk svg{height:140px;width:auto}.tmzz .tmk .eo{display:none}.tmzz .tmk .ec{display:inline}.tmzz .tmp svg{height:110px;width:auto}
+.zz{position:absolute;right:16%;top:0;font:900 30px Fredoka,sans-serif;color:#7b4fd0;animation:zz 2s ease-in-out infinite}.zz small{font-size:.7em;margin-left:2px}
+@keyframes zz{50%{transform:translate(6px,-8px);opacity:.6}}
+.tmbox .btn.big{width:100%;margin-top:10px}.tmparent{margin-top:14px;opacity:.7}
+.tmkid{display:flex;gap:10px;margin-top:10px}.tmkid .btn{flex:1;flex-direction:column;display:flex;align-items:center;padding:14px 4px}.tmkid b{font:900 34px Fredoka,sans-serif}.tmkid small{font-size:14px}
+.tmbtn{margin-left:8px;font-size:22px}
 /* ===== tablets (iPad) ===== */
 @media (min-width:700px){
  body{font-size:17px}
@@ -1608,7 +1625,7 @@ const VIEWS={
    body=`<div class="card"><ul class="logl">${S.log.map(l=>{const d=new Date(l.t);return `<li><time>${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}</time><span>${l.kid?'<b>'+esc(l.kid)+'</b> ':''}${esc(l.txt)}</span></li>`}).join('')||'<li>還沒有紀錄</li>'}</ul></div>`;
   }
   return `<div class="wrap parent-v"><div class="hud"><h1 class="title" style="flex:1;margin:0">家長區</h1><button class="btn sm" data-act="pexit">離開家長區</button></div>
-  <div class="tabs">${Object.entries(tabs).map(([k,v])=>`<button class="btn sm ${ptab===k?'on':''}" data-act="ptab" data-v="${k}">${v}</button>`).join('')}</div>${picker}${body}</div>`;
+  ${timerCard()}<div class="tabs">${Object.entries(tabs).map(([k,v])=>`<button class="btn sm ${ptab===k?'on':''}" data-act="ptab" data-v="${k}">${v}</button>`).join('')}</div>${picker}${body}</div>`;
  }
 };
 const g0pic=()=>`<svg class="pic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#e3f8d6"/><text x="50" y="66" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="48" fill="#8fd16a">?</text></svg>`;
@@ -2577,6 +2594,73 @@ Object.assign(ACT,{async sharecard(){
   };
  });
 }});
+/* ================= play-time timer (set by a parent; kept on this device only) ================= */
+const TM_KEY='park-timer';
+let TM=(()=>{try{return JSON.parse(localStorage.getItem(TM_KEY))||null}catch(e){return null}})(),tmWarned=false,tmLocked=false,tmCustom=20;
+const tmSave=()=>{try{TM?localStorage.setItem(TM_KEY,JSON.stringify(TM)):localStorage.removeItem(TM_KEY)}catch(e){}};
+const tmLeft=()=>TM?Math.max(0,TM.end-Date.now()):0;
+const mmss=ms=>{const s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function tmStart(min){TM={end:Date.now()+min*60000,min,start:Date.now()};tmWarned=min<=1;tmLocked=false;tmSave();tmClose();tmTick();
+ const k=kid();if(k)log(`家長設定遊戲時間 ${min} 分鐘`,k);save()}
+function tmStop(){TM=null;tmSave();tmClose();tmTick()}
+function timerCard(){
+ const on=!!TM&&tmLeft()>0;
+ return `<div class="card tmcard"><div class="tmh"><b>⏰ 遊戲時間</b><span class="tmnow">${on?`剩下 <b id="tmLeftP">${mmss(tmLeft())}</b>`:'沒有設定'}</span></div>
+  <div class="tmq">${[5,10,15].map(m=>`<button class="btn b-green" data-act="tmset" data-v="${m}">${m} 分鐘</button>`).join('')}</div>
+  <div class="tmq"><div class="stepper"><button class="btn sm" data-act="tmcus" data-v="-5" aria-label="少 5 分鐘">−</button><b id="tmCus">${tmCustom}</b><small>分</small><button class="btn sm" data-act="tmcus" data-v="5" aria-label="多 5 分鐘">＋</button></div><button class="btn b-blue" data-act="tmset" data-v="cus">自訂開始</button>${on?'<button class="btn" data-act="tmoff">取消計時</button>':''}</div>
+  <small>時間快到時寵物會提醒；時間到了，等這一局玩完就會休息，要家長密碼才能繼續</small></div>`;
+}
+/* kids can start a timer themselves; changing or stopping a running one needs a parent */
+function tmKid(){
+ const on=!!TM&&tmLeft()>0,k=kid(),pn=k?(k.pet.name||ALLP[k.pet.animal]):'';
+ if(on){openModal(`<h2>⏰ 還可以玩 ${mmss(tmLeft())}</h2><p>時間到了，${esc(pn)}會提醒你休息喔</p><div class="two"><button class="btn" data-m="p">🔒 家長修改</button><button class="btn big b-green" data-m="x">好！</button></div>`,p=>{
+  p.querySelector('[data-m=x]').onclick=closeModal;
+  p.querySelector('[data-m=p]').onclick=async()=>{closeModal();if(await askPin('修改遊戲時間')){parentOK=true;pkid=curId;ptab='stamp';go('parent')}};});return}
+ openModal(`<h2>今天要玩多久？</h2><p>選好之後開始計時，時間到了就要休息喔</p><div class="tmkid">${[5,10,15].map(m=>`<button class="btn big b-green" data-m="${m}"><b>${m}</b><small>分鐘</small></button>`).join('')}</div><button class="btn" data-m="x" style="width:100%;margin-top:10px">先不要</button>`,p=>{
+  p.querySelector('[data-m=x]').onclick=closeModal;
+  p.querySelectorAll('[data-m]:not([data-m=x])').forEach(b=>b.onclick=()=>{const m=+b.dataset.m;closeModal();tmStart(m);SFX.ok();toast(`開始計時 ${m} 分鐘`);if(speechOn())speak(`好！我們玩 ${m} 分鐘`)});
+ });
+ if(speechOn())speak('今天要玩多久？');
+}
+Object.assign(ACT,{
+ tmkid(){unlock();tmKid()},
+ tmset(el){const v=el.dataset.v,min=v==='cus'?tmCustom:+v;tmStart(min);SFX.ok();toast(`開始計時 ${min} 分鐘`);if(view==='parent'){const y=window.scrollY;render();window.scrollTo(0,y)}},
+ tmcus(el){tmCustom=Math.max(5,Math.min(120,tmCustom+ +el.dataset.v));const b=$('#tmCus');if(b)b.textContent=tmCustom},
+ tmoff(){tmStop();toast('已取消計時');if(view==='parent'){const y=window.scrollY;render();window.scrollTo(0,y)}}
+});
+/* the small clock kids see */
+const tmPill=document.createElement('button');tmPill.className='tmpill';tmPill.hidden=true;tmPill.setAttribute('aria-label','遊戲時間');tmPill.onclick=()=>{unlock();tmKid()};document.body.appendChild(tmPill);
+function tmClose(){const o=$('#tmlock');if(o)o.remove();tmLocked=false}
+function tmLock(){
+ if(tmLocked)return;tmLocked=true;
+ const k=kid();try{if(typeof closeModal==='function'&&!$('#modal').hidden)closeModal()}catch(e){}
+ const o=document.createElement('div');o.id='tmlock';o.className='tmlock';
+ o.innerHTML=`<div class="tmbox"><div class="tmzz">${k?`<div class="tmk">${kidSVG(k.look)}</div><div class="tmp">${petSleepSVG(k.pet)}</div>`:'<span class="em">😴</span>'}<span class="zz">Z<small>z</small><small>z</small></span></div>
+  <h2>時間到囉！</h2><p class="tmsay">${k?`${esc(k.pet.name||ALLP[k.pet.animal])}累了，想休息一下。<br>`:''}我們明天再一起玩吧！</p>
+  <button class="btn big b-yellow" data-tm="say">🔊 聽聽看</button>
+  <button class="btn tmparent" data-tm="p">🔒 家長</button></div>`;
+ document.body.appendChild(o);SFX.sad&&SFX.sad();
+ const msg=`時間到囉！${k?(k.pet.name||ALLP[k.pet.animal])+'累了，想休息一下。':''}我們明天再一起玩吧`;if(speechOn())speak(msg);
+ o.querySelector('[data-tm=say]').onclick=()=>speak(msg);
+ o.querySelector('[data-tm=p]').onclick=async()=>{
+  o.style.zIndex=55;if(!await askPin('解除休息時間')){o.style.zIndex='';return}o.style.zIndex='';
+  o.querySelector('.tmbox').innerHTML=`<h2>家長：要再玩一下嗎？</h2><div class="tmq">${[5,10,15].map(m=>`<button class="btn b-green" data-tm="add" data-v="${m}">再 ${m} 分鐘</button>`).join('')}</div>
+   <button class="btn b-blue" data-tm="free" style="width:100%;margin-top:8px">不限時間</button><button class="btn" data-tm="keep" style="width:100%;margin-top:8px">維持休息</button>`;
+  o.querySelectorAll('[data-tm=add]').forEach(b=>b.onclick=()=>{tmStart(+b.dataset.v);toast(`再玩 ${b.dataset.v} 分鐘`)});
+  o.querySelector('[data-tm=free]').onclick=()=>{tmStop();toast('已取消計時')};
+  o.querySelector('[data-tm=keep]').onclick=()=>{tmLocked=false;o.remove();tmLock()};
+ };
+}
+function tmTick(){
+ if(!TM){tmPill.hidden=!(view==='home'&&$('#stage').hidden);tmPill.textContent='⏰ 計時';tmPill.classList.remove('low');return}
+ const left=tmLeft(),inParent=view==='parent';
+ tmPill.hidden=inParent||left<=0;tmPill.textContent='⏰ '+mmss(left);tmPill.classList.toggle('low',left<=60000);
+ const lp=$('#tmLeftP');if(lp)lp.textContent=mmss(left);
+ if(left<=60000&&left>0&&!tmWarned){tmWarned=true;const k=kid(),t=`再 1 分鐘就要休息囉！`;toast('⏰ '+t);if(speechOn())speak((k?(k.pet.name||ALLP[k.pet.animal])+'說：':'')+t)}
+ if(left<=0&&!inParent){if(!$('#stage').hidden){tmPill.hidden=false;tmPill.textContent='⏰ 這局玩完就休息';return}tmLock()}
+}
+setInterval(tmTick,1000);setTimeout(tmTick,300);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)tmTick()});
 /* ================= Level 1: 動物躲貓貓 ================= */
 function hideGame(stage,ctx){
  const GAME=60;
