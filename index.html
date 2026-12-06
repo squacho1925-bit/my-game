@@ -866,6 +866,50 @@ body.hastabs .toast{bottom:calc(90px + env(safe-area-inset-bottom))}
 .gpack{margin-top:6px}
 .coinin{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px auto 12px;padding:8px 14px;border-radius:999px;background:#fff3c4;width:max-content;max-width:100%}
 .coinin svg,.coinin .ic{width:34px;height:34px;flex:none}.coinin b{font:900 26px Fredoka,sans-serif}.coinin span{font-weight:800;font-size:14px}
+.l1f{position:relative;border-radius:28px;overflow:hidden;border:4px solid var(--ink);box-shadow:0 6px 0 rgba(0,0,0,.18);touch-action:none;user-select:none;-webkit-user-select:none;height:60vh;background:#e8f7ff}
+.bubf{background:linear-gradient(#bfe9ff,#e3f6ff 60%,#c7f0d8)}
+.bb{position:absolute;transform:translate(-50%,-50%);border-radius:50%;border:none;padding:0;background:radial-gradient(circle at 32% 28%,#fff 0 12%,rgba(255,255,255,.55) 13% 22%,rgba(173,222,255,.35) 50%,rgba(140,200,255,.55) 100%);box-shadow:inset 0 0 0 3px rgba(255,255,255,.8),0 4px 10px rgba(60,120,180,.2);display:grid;place-items:center;cursor:pointer}
+.bb span{font-size:calc(100% + 26px);line-height:1}
+.bb.gold{background:radial-gradient(circle at 32% 28%,#fff 0 12%,#fff6b0 30%,#ffd23f 100%)}.bb.rain{background:conic-gradient(#ff7a7a,#ffd23f,#7fd36a,#7cc4ff,#b99bff,#ff7a7a);opacity:.85}
+.bb.fast{box-shadow:inset 0 0 0 3px rgba(255,255,255,.9),0 0 0 4px rgba(124,196,255,.55),0 10px 14px -4px rgba(60,120,180,.35)}
+.bb.fast::after{content:"";position:absolute;left:50%;top:100%;width:40%;height:40%;transform:translateX(-50%);background:linear-gradient(rgba(200,235,255,.7),transparent);border-radius:50%}
+.bb.bad{background:none;box-shadow:none;border-radius:0;animation:cshake 1.2s ease-in-out infinite}
+.bb.bad span{position:relative;width:100%;height:100%;display:block;font-size:0}
+.bb.bad .cl{position:absolute;inset:-30% -30%;font-size:calc(var(--sz,80px)*1.35);font-style:normal;line-height:1;display:grid;place-items:center;filter:grayscale(1) brightness(.55) drop-shadow(0 4px 0 rgba(0,0,0,.25))}
+.bb.bad .zap{position:absolute;left:50%;bottom:-38%;transform:translateX(-50%);font-size:calc(var(--sz,80px)*.5);font-style:normal;animation:zap .6s steps(2) infinite}
+.bb.bad .face{position:absolute;left:0;right:0;top:44%;text-align:center;font:900 calc(var(--sz,80px)*.26)/1 sans-serif;color:#fff;font-style:normal}
+@keyframes cshake{0%,100%{margin-left:0}25%{margin-left:-3px}75%{margin-left:3px}}
+@keyframes zap{50%{opacity:.2}}
+.flash{position:absolute;inset:0;background:#fff8b0;animation:flash .4s forwards;pointer-events:none;z-index:9}@keyframes flash{from{opacity:.9}to{opacity:0}}
+.l1f.oops{animation:shake .35s}
+.bb.popd{animation:bpop .26s ease-out forwards}@keyframes bpop{to{transform:translate(-50%,-50%) scale(1.5);opacity:0}}
+.memf{background:linear-gradient(#ffe7c2,#ffd6e8)}
+.memg{position:absolute;inset:10px;display:grid;gap:10px;grid-template-rows:none!important;align-content:center}
+.mc2{position:relative;border:none;padding:0;background:none;perspective:600px;cursor:pointer;aspect-ratio:1}
+.mc2 span{position:absolute;inset:0;display:grid;place-items:center;border-radius:18px;border:3px solid var(--ink);backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .35s;font-size:clamp(30px,10vw,56px)}
+.mc2 .mf{background:#fff;transform:rotateY(180deg)}.mc2 .mb{background:linear-gradient(135deg,#ff9be6,#b99bff);font-size:clamp(22px,7vw,36px);box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.mc2.up .mf{transform:none}.mc2.up .mb{transform:rotateY(-180deg)}
+.mc2.ok .mf{background:#e3ffd6;animation:phop .5s}
+.simf{background:linear-gradient(#d8f3c8,#a6e081)}
+.simg{position:absolute;inset:14px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sp{border-radius:28px;border:4px solid var(--ink);background:color-mix(in srgb,var(--c) 55%,#fff);box-shadow:0 6px 0 rgba(0,0,0,.2);cursor:pointer;transition:transform .1s,filter .1s}
+.sp span{font-size:clamp(44px,14vw,80px)}
+.sp.on{background:var(--c);transform:scale(1.06);filter:brightness(1.1) drop-shadow(0 0 16px var(--c))}
+.sp.no{animation:shake .4s}
+.runf{background:linear-gradient(#bfeaff,#e6f8ff)}
+.rbg{position:absolute;left:0;right:0;top:10%;height:60%;background:repeating-linear-gradient(90deg,transparent 0 120px,rgba(79,174,71,.0) 120px 121px);background-image:radial-gradient(ellipse 60px 80px at 60px 100%,#7fcf6a 98%,transparent),radial-gradient(ellipse 40px 50px at 220px 100%,#9be07a 98%,transparent);background-size:320px 100%;background-repeat:repeat-x;opacity:.8}
+.rgnd{position:absolute;left:0;right:0;bottom:0;height:22%;background:#7fd36a;border-top:4px solid #4f9a39}
+.rpet{position:absolute;bottom:21%;width:clamp(70px,20%,120px);z-index:3}
+.rpet .pet{width:100%;height:auto;display:block}.rpet.air .pet{transform:rotate(-8deg)}.rpet.ouch{animation:shake .4s;opacity:.6}
+.ro{position:absolute;transform:translateX(-50%);font-size:clamp(34px,10vw,52px);line-height:1;z-index:2}
+.ro.car{filter:drop-shadow(0 0 6px #ffd23f)}
+.cntf{background:linear-gradient(#fff1d6,#ffe3c2)}
+.cntz{position:absolute;inset:0 0 34% 0}
+.ci{position:absolute;transform:translate(-50%,-50%);font-size:clamp(34px,10vw,54px);line-height:1;animation:hnew .4s backwards}
+.ci.num::after{content:attr(data-n);position:absolute;right:-10px;top:-10px;background:#ff5a5f;color:#fff;border:2px solid #fff;border-radius:50%;width:26px;height:26px;font:900 15px/22px Fredoka,sans-serif;text-align:center}
+.cq{position:absolute;left:0;right:0;bottom:21%;text-align:center;font:900 26px Fredoka,"Noto Sans TC",sans-serif;margin:0}.cq span{font-size:32px}
+.copts{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:10px}.copts .btn{flex:1;font:900 34px Fredoka,sans-serif;padding:10px 0}
+.copts .btn.ok{--c:#58cc02;--d:#46a302;--t:#fff}.copts .btn.no{--c:#ff5a5f;--d:#d63c41;--t:#fff;animation:shake .4s}
 /* ===== tablets (iPad) ===== */
 @media (min-width:700px){
  body{font-size:17px}
@@ -2576,6 +2620,11 @@ const DEMO={
  claw:{t:'夾娃娃機',say:'用左右按鈕把爪子移到娃娃上面，再按夾！',scene:'<span class="em dClaw">🪝</span><span class="em dToy">🧸</span>',hand:'tapB'},
  fish:{t:'撈金魚',say:'手指拖著紙網去撈魚，紙網泡水太久會破掉喔',scene:'<span class="em dFish">🐟</span><span class="em dNet">🥅</span>',hand:'drag'},
  plinko:{t:'彈珠台',say:'左右拖曳選位置，放開手彈珠就會掉下去',scene:'<span class="em dBall">🔴</span>',hand:'swipe'},
+ bubble:{t:'泡泡戳戳樂',say:'泡泡飛上來的時候，點一下把它戳破！跑很快的泡泡有 2 分，星星泡泡有 3 分。打雷的烏雲不要點，點到會扣分喔',scene:'<span class="em dA">🫧</span><span class="em dB">⛈️</span>',hand:'tapA'},
+ memory:{t:'翻翻記憶卡',say:'點卡片翻開來，找到兩張一樣的小動物就得分',scene:'<span class="em dToy">🐼</span><span class="em dClaw">🐾</span>',hand:'tapB'},
+ simon:{t:'森林合唱團',say:'先聽小動物一個一個唱歌，唱完以後，照一樣的順序點牠們',scene:'<span class="em dA">🐸</span><span class="em dB">🐥</span>',hand:'tapA'},
+ runner:{t:'寵物跳跳跑',say:'點一下畫面，寵物就會跳起來！跳過木頭和石頭，吃到紅蘿蔔有分數',scene:'<span class="em dFall">🥕</span><span class="em dBsk">🪵</span>',hand:'tapB'},
+ count:{t:'數數小動物',say:'數一數畫面上有幾隻小動物，再點對的數字',scene:'<span class="em dToy">🐰</span><span class="em dGift" style="left:20%">🐰</span>',hand:'tapB'},
  ring:{t:'套圈圈',say:'第一下：箭頭跑到獎品下面時按停。第二下：圈圈跑到獎品那裡再按丟！',scene:'<span class="em dGift">🦴</span><span class="em dRing">⭕</span>',hand:'tapB'}
 };
 function demoThen(id,go){
@@ -2983,6 +3032,172 @@ function ringGame(stage,ctx){
  music('night');raf=requestAnimationFrame(loop);
  return {stop(){dead=true;cancelAnimationFrame(raf);bud.remove()}};
 }
+/* ================= five more forest games (score based, 60 seconds) ================= */
+/* shared frame: score / time / best bar, status line, a play field, timer, record + coin messages, quit */
+function l1Frame(stage,ctx,o){
+ const best0=ctx.best;let score=0,left=o.time||60,running=true,raf=0,lastT=performance.now(),elapsed=0,recShown=false,coinShown=false,tickSec=99,said10=false;
+ stage.innerHTML=`<div class="wrap">
+  <div class="sbar"><button class="btn round" data-x="quit" aria-label="離開">✕</button>
+   <div class="stat"><small>分數</small><b class="fS">0</b></div><div class="stat fTb"><small>秒數</small><b class="fTm">${left}</b></div><div class="stat fB"><small>最高分</small><b class="fBest">${best0}</b></div></div>
+  <p class="status fSt">${o.intro}</p><div class="l1f ${o.cls||''}"></div></div>`;
+ const field=stage.querySelector('.l1f'),$s=q=>stage.querySelector(q);
+ const st=t=>{$s('.fSt').textContent=t};
+ function fit(){const top=field.getBoundingClientRect().top+stage.scrollTop,sab=16;let hh=Math.min(window.innerHeight-top-sab,o.maxH||820);if(o.aspect)hh=Math.min(hh,field.clientWidth*o.aspect);field.style.height=Math.max(300,hh)+'px';o.resize&&o.resize(field.clientWidth,field.clientHeight)}
+ const ro=new ResizeObserver(fit);ro.observe(stage);requestAnimationFrame(fit);
+ function add(n,x,y,cls){
+  score=Math.max(0,score+n);$s('.fS').textContent=score;
+  if(x!=null)popAt(field,x,y,(n>0?'+':'')+n,cls||(n<0?'bad':''));
+  if(score>best0&&score>+$s('.fBest').textContent){$s('.fBest').textContent=score;$s('.fB').classList.add('rec');if(!recShown&&best0>0){recShown=true;st('新紀錄！');tone([784,988,1175,1568,1175,1568],.09,'square',.12)}}
+  if(!coinShown&&score>=ctx.target){coinShown=true;st(`達到 ${ctx.target} 分，可以拿代幣了！`);SFX.coin()}
+ }
+ function loop(t){
+  if(!running)return;const dt=Math.min(.05,(t-lastT)/1000||0);lastT=t;
+  if(!api.hold){left-=dt;elapsed+=dt}
+  o.tick&&o.tick(dt,elapsed);
+  const sec=Math.max(0,Math.ceil(left));$s('.fTm').textContent=sec;$s('.fTb').classList.toggle('low',sec<=10);
+  if(sec<=10&&!said10){said10=true;st('最後 10 秒！加油！')}
+  if(sec<=5&&sec<tickSec&&sec>0){tickSec=sec;tone([sec===1?1320:990],.08,'square',.1)}
+  if(left<=0){stop();ctx.done({score});return}
+  raf=requestAnimationFrame(loop);
+ }
+ function stop(){running=false;cancelAnimationFrame(raf);ro.disconnect();o.stop&&o.stop()}
+ $s('[data-x=quit]').onclick=async()=>{running=false;if(await confirmBox('要離開嗎？','現在離開不會拿到代幣喔','離開','繼續玩')){stop();ctx.quit()}else{running=true;lastT=performance.now();raf=requestAnimationFrame(loop)}};
+ const api={field,add,st,stop,hold:false,get score(){return score},get running(){return running},get elapsed(){return elapsed},addTime(s){left+=s}};
+ music('forest',o.rate||1);tone([523,659,784,1047],.12,'square',.12);
+ raf=requestAnimationFrame(loop);
+ return api;
+}
+const rnd=(a,b)=>a+Math.random()*(b-a),pickOne=a=>a[Math.floor(Math.random()*a.length)];
+const emPic=(bg,items)=>`<svg class="pic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="${bg}"/>${items.map(([e,x,y,s])=>`<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle" dominant-baseline="central">${e}</text>`).join('')}</svg>`;
+
+/* --- 1. 泡泡戳戳樂: pop the bubbles floating up --- */
+const BUB_PIC=emPic('#bfe9ff',[['🫧',30,70,34],['🐰',62,40,24],['🫧',62,40,40],['🫧',80,78,22],['🌟',24,28,18]]);
+function bubbleGame(stage,ctx){
+ const AN=['🐰','🐻','🐱','🐶','🐼','🐸','🐥','🦊','🐷','🐨'];let next=.4,bubs=[],W=300,H=400,warned=false;
+ const F=l1Frame(stage,ctx,{intro:'點泡泡救出小動物！快快泡泡 +2，不要點打雷的烏雲喔',cls:'bubf',resize:(w,h)=>{W=w;H=h},tick(dt,el){
+  next-=dt;if(next<=0){spawn(el);next=Math.max(.45,.95-el*.008)+rnd(0,.3)}
+  for(const b of [...bubbles()]){b.y-=b.v*dt;b.t+=dt;const x=b.x+Math.sin(b.t*2+b.ph)*.03;b.el.style.left=x*100+'%';b.el.style.top=b.y*100+'%';if(b.y<-.15){b.el.remove();bubs.splice(bubs.indexOf(b),1)}}
+ },stop(){bubs.forEach(b=>b.el.remove());bubs=[]}});
+ const bubbles=()=>bubs;
+ function spawn(el){
+  const r=Math.random(),kind=r<.06?'gold':r<.1&&el>8?'rain':r<.1+Math.min(.16,.06+el*.002)&&el>4?'bad':'n',sz=rnd(64,92),fast=kind!=='rain'&&Math.random()<Math.min(.4,.15+el*.005);
+  const e=document.createElement('button');e.className='bb '+kind;if(kind==='bad'&&!warned){warned=true;F.st('⚡ 打雷的烏雲不要點喔！')}e.style.width=e.style.height=sz+'px';e.style.setProperty('--sz',sz+'px');e.innerHTML=`<span>${kind==='gold'?'⭐':kind==='rain'?'🌈':kind==='bad'?'<i class="cl">☁️</i><i class="zap">⚡</i><i class="face">ಠ ಠ</i>':pickOne(AN)}</span>`;if(fast)e.classList.add('fast');
+  const b={el:e,kind,x:rnd(.1,.9),y:1.08,v:(rnd(.16,.24)+el*.003)*(fast?1.8:1),t:0,ph:rnd(0,6)};e.onpointerdown=ev=>{ev.preventDefault();unlock();pop(b)};F.field.appendChild(e);bubs.push(b);
+ }
+ function pop(b,chain){
+  if(!bubs.includes(b))return;bubs.splice(bubs.indexOf(b),1);b.el.classList.add('popd');setTimeout(()=>b.el.remove(),260);
+  const x=b.x*100,y=b.y*100;
+  if(b.kind==='gold'){F.add(3,x,y,'gold');tone([1047,1319,1568],.07,'triangle',.18)}
+  else if(b.kind==='rain'){F.add(1,x,y,'rb');F.st('彩虹泡泡！全部的泡泡都破掉了！');for(let i=0;i<6;i++)setTimeout(()=>tone([600+i*120],.05,'sine',.12),i*40);[...bubs].filter(o=>o.kind!=='bad').forEach((o,i)=>setTimeout(()=>pop(o,true),80+i*60))}
+  else if(b.kind==='bad'){if(chain)return;F.add(-2,x,y);SFX.bad();F.st('轟隆！被烏雲打到了 −2');const fl=document.createElement('div');fl.className='flash';F.field.appendChild(fl);setTimeout(()=>fl.remove(),400);F.field.classList.remove('oops');void F.field.offsetWidth;F.field.classList.add('oops')}
+  else{F.add(b.el.classList.contains('fast')?2:1,x,y,b.el.classList.contains('fast')?'gold':'');tone([700+rnd(0,300)],.06,'sine',.2)}
+ }
+ return {stop:F.stop};
+}
+
+/* --- 2. 翻翻記憶卡: find the matching pairs --- */
+const MEM_PIC=`<svg class="pic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#ffe7c2"/><rect x="12" y="14" width="36" height="36" rx="8" fill="#fff" stroke="#2b2420" stroke-width="2.5"/><rect x="52" y="14" width="36" height="36" rx="8" fill="#ff9be6" stroke="#2b2420" stroke-width="2.5"/><rect x="12" y="52" width="36" height="36" rx="8" fill="#ff9be6" stroke="#2b2420" stroke-width="2.5"/><rect x="52" y="52" width="36" height="36" rx="8" fill="#fff" stroke="#2b2420" stroke-width="2.5"/><text x="30" y="33" font-size="22" text-anchor="middle" dominant-baseline="central">🐼</text><text x="70" y="71" font-size="22" text-anchor="middle" dominant-baseline="central">🐼</text><text x="70" y="33" font-size="16" text-anchor="middle" dominant-baseline="central">🐾</text><text x="30" y="71" font-size="16" text-anchor="middle" dominant-baseline="central">🐾</text></svg>`;
+function memoryGame(stage,ctx){
+ const AN=['🐰','🐻','🐱','🐶','🐼','🐸','🐥','🦊','🐷','🐨','🦁','🐯','🐮','🐵'],SIZES=[[3,2],[4,2],[4,3],[4,3],[4,4]];let lvl=0,open=[],lock=false,left=0;
+ const F=l1Frame(stage,ctx,{intro:'翻開兩張一樣的小動物！',cls:'memf',aspect:1.15});
+ function deal(){
+  const [c,r]=SIZES[Math.min(lvl,SIZES.length-1)],n=c*r/2,pool=[...AN].sort(()=>Math.random()-.5).slice(0,n),cards=[...pool,...pool].sort(()=>Math.random()-.5);left=n;
+  F.field.innerHTML=`<div class="memg" style="grid-template-columns:repeat(${c},1fr);grid-template-rows:repeat(${r},1fr)">${cards.map((e,i)=>`<button class="mc2" data-e="${e}" aria-label="卡片"><span class="mf">${e}</span><span class="mb">🐾</span></button>`).join('')}</div>`;
+  F.field.querySelectorAll('.mc2').forEach(b=>b.onclick=()=>flip(b));
+  F.st(lvl?`第 ${lvl+1} 關！有 ${n} 對`:'翻開兩張一樣的小動物！');
+ }
+ function flip(b){
+  if(lock||b.classList.contains('up')||!F.running)return;unlock();b.classList.add('up');tone([660],.05,'triangle',.15);open.push(b);
+  if(open.length<2)return;
+  const [a,c]=open;open=[];
+  if(a.dataset.e===c.dataset.e){
+   lock=true;setTimeout(()=>{a.classList.add('ok');c.classList.add('ok');const r=c.getBoundingClientRect(),fr=F.field.getBoundingClientRect();F.add(3,(r.left+r.width/2-fr.left)/fr.width*100,(r.top-fr.top)/fr.height*100,'gold');tone([784,1047],.08,'triangle',.18);lock=false;
+    if(--left===0){F.add(5);F.st('全部找到了！+5 獎勵');SFX.win();confetti(40);lvl++;lock=true;setTimeout(()=>{lock=false;if(F.running)deal()},900)}},250);
+  }else{lock=true;setTimeout(()=>{a.classList.remove('up');c.classList.remove('up');lock=false},750);SFX.sad&&tone([300],.08,'triangle',.12)}
+ }
+ deal();
+ return {stop:F.stop};
+}
+
+/* --- 3. 森林合唱團: repeat the animals' song --- */
+const SIM_PIC=emPic('#d8f3c8',[['🐸',30,30,30],['🐥',70,30,30],['🐱',30,72,30],['🐶',70,72,30],['🎵',50,52,16]]);
+function simonGame(stage,ctx){
+ const PADS=[['🐸','#7fd36a',392],['🐥','#ffd23f',494],['🐱','#ff9be6',587],['🐶','#7cc4ff',698]];let seq=[],pos=0,len=2,turn=false,streak=0;
+ const F=l1Frame(stage,ctx,{intro:'聽小動物唱歌，再照順序點一次！',cls:'simf',rate:.95,aspect:1.1});
+ F.field.innerHTML=`<div class="simg">${PADS.map((p,i)=>`<button class="sp" data-i="${i}" style="--c:${p[1]}" aria-label="${p[0]}"><span>${p[0]}</span></button>`).join('')}</div>`;
+ const pads=[...F.field.querySelectorAll('.sp')];
+ const lit=(i,ms=420)=>{pads[i].classList.add('on');tone([PADS[i][2]],.28,'triangle',.22);setTimeout(()=>pads[i].classList.remove('on'),ms)};
+ function play(){
+  turn=false;F.hold=true;pos=0;F.st('仔細聽…');
+  seq=seq.length===len?seq:Array.from({length:len},()=>Math.floor(Math.random()*4));
+  seq.forEach((v,k)=>setTimeout(()=>{if(F.running)lit(v)},700+k*650));
+  setTimeout(()=>{if(!F.running)return;turn=true;F.hold=false;F.st(`換你了！照順序點 ${len} 下`)},700+seq.length*650);
+ }
+ pads.forEach(b=>b.onpointerdown=e=>{e.preventDefault();if(!turn||!F.running)return;unlock();const i=+b.dataset.i;lit(i,250);
+  if(i===seq[pos]){pos++;F.add(1);if(pos===seq.length){turn=false;streak++;F.add(2,50,40,'gold');F.st(`答對了！+2`);SFX.win();if(streak%2===0&&len<8)len++;seq=[];setTimeout(play,900)}}
+  else{turn=false;streak=0;F.st('不對喔，再聽一次！');tone([220,180],.15,'sawtooth',.1);b.classList.add('no');setTimeout(()=>b.classList.remove('no'),400);setTimeout(play,1000)}
+ });
+ play();
+ return {stop:F.stop};
+}
+
+/* --- 4. 寵物跳跳跑: tap to jump over logs and grab carrots --- */
+const RUN_PIC=emPic('#bfeaff',[['🌳',18,40,26],['🥕',56,30,20],['🪵',72,72,24],['🐰',34,66,28]]).replace('<text','<rect y="78" width="100" height="22" fill="#7fd36a"/><text');
+function runnerGame(stage,ctx){
+ let W=300,H=400,objs=[],next=1.2,jt=-1,spd=.42,inv=0;const T=.72,X=.2;
+ const F=l1Frame(stage,ctx,{intro:'點畫面就會跳！跳過木頭，吃紅蘿蔔',cls:'runf',maxH:520,aspect:.95,resize:(w,h)=>{W=w;H=h},tick(dt,el){
+  spd=.42+el*.004;
+  next-=dt;if(next<=0){spawn(el);next=rnd(.9,1.5)*(1-el*.004)}
+  let h=0;if(jt>=0){jt+=dt;if(jt>=T)jt=-1;else{const k=jt/T;h=4*k*(1-k)}}
+  pet.style.transform=`translate(-50%,${-h*H*.42}px)`;pet.classList.toggle('air',jt>=0);
+  if(inv>0)inv-=dt;
+  bg.style.backgroundPositionX=(-(el*spd*W*.6)%2000)+'px';
+  const pw=pet.offsetWidth/W*.6;
+  for(const o of [...objs]){o.x-=spd*dt;o.el.style.left=o.x*100+'%';
+   if(!o.hit&&Math.abs(o.x-X)<pw*.5+o.w*.5){
+    const ph=h*.42;
+    if(o.k==='car'&&Math.abs(ph-o.h)<.12){o.hit=1;o.el.remove();F.add(1,o.x*100,(.78-o.h)*100,'gold');tone([988,1319],.06,'triangle',.18)}
+    else if(o.k==='log'&&ph<o.h&&inv<=0){o.hit=1;inv=1;pet.classList.add('ouch');setTimeout(()=>pet.classList.remove('ouch'),500);tone([200],.12,'triangle',.12);F.st('哎呀，撞到了！下次早一點點跳')}
+   }
+   if(o.k==='log'&&!o.pass&&o.x<X-.06){o.pass=1;if(!o.hit){F.add(1);F.st('跳過去了！')}}
+   if(o.x<-.15){o.el.remove();objs.splice(objs.indexOf(o),1)}
+  }
+ },stop(){objs.forEach(o=>o.el.remove());objs=[]}});
+ F.field.innerHTML=`<div class="rbg"></div><div class="rgnd"></div><div class="rpet">${petSVG(kid().pet)}</div>`;
+ const bg=F.field.querySelector('.rbg'),pet=F.field.querySelector('.rpet');pet.style.left=X*100+'%';
+ function spawn(el){
+  const mk=(k,em,h,w)=>{const e=document.createElement('div');e.className='ro '+k;e.textContent=em;e.style.bottom=`calc(22% + ${h*100}%)`;F.field.appendChild(e);objs.push({el:e,k,x:1.1,h,w})};
+  if(Math.random()<.6)mk('log',pickOne(['🪵','🪨','🍄']),.13,.08);
+  if(Math.random()<.75)setTimeout(()=>{if(F.running)mk('car','🥕',pickOne([0,.25,.3]),.06)},rnd(250,600));
+ }
+ F.field.addEventListener('pointerdown',e=>{e.preventDefault();unlock();if(jt<0){jt=0;tone([523,784],.05,'square',.08)}});
+ return {stop:F.stop};
+}
+
+/* --- 5. 數數小動物: count the animals --- */
+const CNT_PIC=emPic('#fff1d6',[['🐰',24,30,20],['🐰',48,24,20],['🐰',72,34,20],['3',50,72,34]]);
+function countGame(stage,ctx){
+ const AN=[['🐰','兔子'],['🐻','小熊'],['🐱','貓咪'],['🐶','小狗'],['🐥','小雞'],['🐸','青蛙'],['🐼','熊貓'],['🦊','狐狸'],['🐷','小豬'],['🍎','蘋果'],['⭐','星星'],['🍄','蘑菇']];let round=0,busy=false;
+ const F=l1Frame(stage,ctx,{intro:'數一數，有幾個？',cls:'cntf',aspect:1.3});
+ function ask(){
+  round++;busy=false;const mx=round<=3?5:round<=7?7:9,n=Math.floor(rnd(1,mx+1)),[em,name]=pickOne(AN),decoy=round>6&&Math.random()<.6?pickOne(AN.filter(a=>a[0]!==em)):null;
+  const spots=[];const place=()=>{for(let t=0;t<60;t++){const p=[rnd(10,90),rnd(12,58)];if(spots.every(q=>Math.hypot(q[0]-p[0],(q[1]-p[1])*1.4)>15)){spots.push(p);return p}}const p=[rnd(10,90),rnd(12,58)];spots.push(p);return p};
+  const items=[...Array(n)].map(()=>({e:em,p:place()})).concat(decoy?[...Array(Math.floor(rnd(1,4)))].map(()=>({e:decoy[0],p:place(),d:1})):[]);
+  const opts=new Set([n]);while(opts.size<3){const v=n+pickOne([-2,-1,1,2]);if(v>=1&&v<=10)opts.add(v)}
+  F.field.innerHTML=`<div class="cntz">${items.map((it,i)=>`<span class="ci ${it.d?'dec':'tgt'}" style="left:${it.p[0]}%;top:${it.p[1]}%;animation-delay:${i*60}ms">${it.e}</span>`).join('')}</div>
+   <p class="cq">有幾${em==='🍎'||em==='⭐'||em==='🍄'?'個':'隻'}<span>${em}</span>？</p><div class="copts">${[...opts].sort((a,b)=>a-b).map(v=>`<button class="btn big b-yellow" data-v="${v}">${v}</button>`).join('')}</div>`;
+  F.st(decoy?`只數${name}喔！`:`數一數，有幾${em==='🍎'||em==='⭐'||em==='🍄'?'個':'隻'}${name}？`);
+  if(speechOn())speak(`有幾${em==='🍎'||em==='⭐'||em==='🍄'?'個':'隻'}${name}？`);
+  F.field.querySelectorAll('.copts .btn').forEach(b=>b.onclick=()=>{if(busy||!F.running)return;busy=true;unlock();const v=+b.dataset.v;
+   if(v===n){b.classList.add('ok');F.add(3,50,70,'gold');SFX.win();F.st('答對了！');setTimeout(()=>F.running&&ask(),800)}
+   else{b.classList.add('no');tone([260],.12,'triangle',.12);F.st(`我們一起數：`);
+    const t=[...F.field.querySelectorAll('.ci.tgt')];t.forEach((e,i)=>setTimeout(()=>{e.dataset.n=i+1;e.classList.add('num');tone([523+i*40],.05,'sine',.12)},i*300));
+    setTimeout(()=>{F.st(`是 ${n} 喔！`);setTimeout(()=>F.running&&ask(),900)},t.length*300+200)}
+  });
+ }
+ ask();
+ return {stop:F.stop};
+}
 /* ticket economy: every coin spent in the night market pays out between 5 and 10 tickets */
 const TMIN=5,TMAX=10;
 /* ================= Level 2: 夜市遊戲 ================= */
@@ -3188,7 +3403,9 @@ function plinkoGame(stage,ctx){
 const L1=[
  {id:'hide',name:'動物躲貓貓',desc:'點探出頭的小動物，別吵醒貓頭鷹',def:50,run:hideGame,
   pic:`<svg class="pic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#8fd16a"/><path d="M-5 90C20 80 30 60 50 55S80 30 105 20" stroke="#f0d79a" stroke-width="10" fill="none"/><ellipse cx="72" cy="76" rx="26" ry="16" fill="#58bfe8" stroke="#2b2420" stroke-width="2"/><use href="#tree" transform="translate(22 26) scale(.5)"/><use href="#bunny" x="34" y="28" width="38" height="38"/><use href="#frog" x="60" y="58" width="26" height="26"/></svg>`},
- {id:'fruit',name:'接果果',desc:'左右移動籃子接水果，小心蜜蜂',def:40,run:fruitGame,pic:FRUIT_PIC}
+ {id:'fruit',name:'接果果',desc:'左右移動籃子接水果，小心蜜蜂',def:40,run:fruitGame,pic:FRUIT_PIC},
+ {id:'bubble',name:'泡泡戳戳樂',desc:'點破泡泡救小動物，不要點打雷烏雲',def:40,run:bubbleGame,pic:BUB_PIC},
+ {id:'memory',name:'翻翻記憶卡',desc:'翻開兩張一樣的小動物',def:30,run:memoryGame,pic:MEM_PIC}
 ];
 const L2=[
  {id:'claw',name:'夾娃娃機',desc:'對準娃娃按「抓！」，抓到換彩票',run:clawGame,
