@@ -1069,6 +1069,8 @@ body:is([data-ph=night],[data-ph=dusk]):has(#bg.p-night,#bg.p-dusk) :is(.sub,.hi
 .title{text-shadow:0 3px 0 rgba(255,255,255,.9),0 6px 14px rgba(40,60,120,.18)}
 .tmpill{border:0;background:linear-gradient(#ffffff,#eef4ff);box-shadow:0 3px 0 rgba(40,80,160,.22),0 8px 16px rgba(40,80,160,.18),inset 0 1px 0 #fff;color:#3a4a7a}
 .mailbtn span svg{width:34px;height:34px;display:block}.mailbtn{border:0;background:linear-gradient(#ffffff,#fff0f4);box-shadow:0 4px 0 rgba(200,60,100,.25),0 10px 18px rgba(160,40,80,.18),inset 0 1px 0 #fff;color:#a8304e}
+.vfield{display:flex;flex-direction:column;gap:8px;margin-top:14px;padding-top:12px;border-top:2px dashed #eee3f2}.vfield b{font-size:16px}.vfield small{color:var(--sub);font-weight:700;margin-top:-6px}.vfield .tip{font-size:13px}
+.vchips{display:flex;flex-wrap:wrap;gap:8px}.vsel{width:100%;min-height:44px;border-radius:14px;border:2px solid #e6dcf2;padding:0 10px;font:700 15px "Noto Sans TC",sans-serif;background:#fff}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -1332,7 +1334,7 @@ const COLORS=['#ffffff','#ffb3c8','#ff9a4a','#ffd94a','#7fd36a','#7cc4ff','#b99b
 const ANIMALS={bunny:'兔兔',bear:'小熊',cat:'貓咪',fox:'狐狸',frog:'青蛙',chick:'小雞'};
 const ALLP=Object.assign({},ANIMALS,{panda:'熊貓',pig:'小豬',dog:'小狗',penguin:'企鵝',koala:'無尾熊',lion:'小獅子',dino:'恐龍',unicorn:'獨角獸',hamster:'倉鼠',duck:'小鴨',sheep:'綿羊',monkey:'猴子',deer:'小鹿',hedgehog:'刺蝟',elephant:'小象',tiger:'小老虎',dragon:'小飛龍',phoenix:'小鳳凰',owl:'魔法貓頭鷹',rdeer:'彩虹小鹿'});
 const PET_DEF_COLOR={owl:'#b99bff',rdeer:'#ffffff',dragon:'#b99bff',phoenix:'#ff9a4a',hamster:'#ff9a4a',duck:'#ffffff',sheep:'#ffffff',monkey:'#b27a4a',deer:'#ff9a4a',hedgehog:'#b27a4a',elephant:'#7cc4ff',tiger:'#ff9a4a',panda:'#ffffff',pig:'#ffb3c8',dog:'#ffd94a',penguin:'#7cc4ff',koala:'#ffffff',lion:'#ffd94a',dino:'#7fd36a',unicorn:'#ffffff'};
-const ACCS={none:'不戴',crown:'皇冠',bow:'蝴蝶結',glasses:'眼鏡',cap:'帽子',flower:'小花',scarf:'圍巾',bell:'鈴鐺',shades:'太陽眼鏡',party:'派對帽',fcrown:'花圈',wizard:'魔法帽',bowtie:'領結',phones:'耳機'};
+const ACCS={halo:'天使光環',tiara:'閃亮皇冠',berry:'草莓帽',hglasses:'愛心眼鏡',starclip:'星星髮夾',bunnyband:'兔耳髮箍',none:'不戴',crown:'皇冠',bow:'蝴蝶結',glasses:'眼鏡',cap:'帽子',flower:'小花',scarf:'圍巾',bell:'鈴鐺',shades:'太陽眼鏡',party:'派對帽',fcrown:'花圈',wizard:'魔法帽',bowtie:'領結',phones:'耳機'};
 const NAME_IDEAS=['小寶','跳跳','咕嚕','米米','皮皮','QQ','布丁','糖糖'];
 function avatarSVG(a,cls='av'){
  const c=COLORS.includes(a.color)?a.color:COLORS[0],o='stroke="#2b2420" stroke-width="3" stroke-linejoin="round"';
@@ -1409,6 +1411,12 @@ function avatarSVG(a,cls='av'){
   case 'crown':acc=`<path d="M32 34L35 14L43 26L50 10L57 26L65 14L68 34z" fill="#ffd23f" ${o}/><circle cx="50" cy="27" r="3" fill="#e8453c"/>`;break;
   case 'bow':acc=`<path d="M70 30L58 22V40zM70 30L82 22V40z" fill="#ff5fa2" ${o}/><circle cx="70" cy="31" r="4.5" fill="#ff5fa2" ${o}/>`;break;
   case 'glasses':acc=`<g fill="#ffffff55" stroke="#2b2420" stroke-width="3"><circle cx="${ex[0]}" cy="${ey}" r="9"/><circle cx="${ex[1]}" cy="${ey}" r="9"/></g><path d="M${ex[0]+9} ${ey}H${ex[1]-9}" stroke="#2b2420" stroke-width="3"/>`;break;
+  case 'halo':acc=`<ellipse cx="50" cy="14" rx="23" ry="7" fill="none" stroke="#fff6b0" stroke-width="9" opacity=".45" filter="url(#pvSoft)"/><ellipse cx="50" cy="14" rx="20" ry="6" fill="none" stroke="#c99a10" stroke-width="7"/><ellipse cx="50" cy="14" rx="20" ry="6" fill="none" stroke="#ffd84a" stroke-width="4.4"/><path d="M36 11q8-4 18-4" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;break;
+  case 'tiara':acc=`<path d="M30 36L33 18L42 28L50 10L58 28L67 18L70 36Q50 30 30 36z" fill="#eef2ff" ${o}/><path d="M33 33Q50 28 67 33" fill="none" stroke="#c8b0ff" stroke-width="2"/><circle cx="50" cy="12" r="4.2" fill="#ff5fa2" ${o}/><circle cx="33" cy="19" r="3" fill="#7cdcff" ${o}/><circle cx="67" cy="19" r="3" fill="#7cdcff" ${o}/><circle cx="50" cy="27" r="3.4" fill="#b99bff" ${o}/><path d="M74 14l1.4 3 3 1.4-3 1.4-1.4 3-1.4-3-3-1.4 3-1.4z" fill="#fff6b0"/>`;break;
+  case 'berry':acc=`<path d="M26 38Q26 10 50 8Q74 10 74 38Q50 32 26 38z" fill="#ff4a5a" ${o}/><g fill="#ffe14a">${[[36,26],[46,20],[56,24],[64,30],[42,32],[52,14],[60,16]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="1.6" ry="2.2"/>`).join('')}</g><path d="M38 9L50 2L62 9L56 12L50 8L44 12z" fill="#5fd04a" ${o}/><path d="M50 4V-2" stroke="#3a8a2a" stroke-width="2.6" stroke-linecap="round"/>`;break;
+  case 'hglasses':acc=`${[ex[0],ex[1]].map(x=>`<path d="M${x} ${ey+8}C${x-14} ${ey}${' '}${x-11} ${ey-10} ${x} ${ey-4}C${x+11} ${ey-10} ${x+14} ${ey} ${x} ${ey+8}z" fill="#ff5fa2" fill-opacity=".7" ${o}/>`).join('')}<path d="M${ex[0]+7} ${ey-4}Q50 ${ey-8} ${ex[1]-7} ${ey-4}" fill="none" stroke="#2b2420" stroke-width="2.4"/><path d="M${ex[0]-6} ${ey-3}l3-2" stroke="#fff" stroke-width="2" stroke-linecap="round"/>`;break;
+  case 'starclip':acc=`<g transform="translate(70 34) rotate(14)"><path d="M0-11l3.2 6.6 7.3 1-5.3 5.1 1.3 7.2L0 5.5l-6.5 3.4 1.3-7.2-5.3-5.1 7.3-1z" fill="#ffd84a" ${o}/><ellipse cx="-2" cy="-3" rx="2.6" ry="1.4" fill="#fff" opacity=".8"/></g><g transform="translate(60 24) rotate(-10)"><path d="M0-6l1.8 3.6 4 .6-2.9 2.8.7 4L0 3l-3.6 2 .7-4-2.9-2.8 4-.6z" fill="#ff9bd2" ${o}/></g>`;break;
+  case 'bunnyband':acc=`<ellipse cx="37" cy="12" rx="7" ry="18" fill="#ffffff" ${o} transform="rotate(-14 37 12)"/><ellipse cx="63" cy="12" rx="7" ry="18" fill="#ffffff" ${o} transform="rotate(14 63 12)"/><ellipse cx="37" cy="14" rx="3.4" ry="12" fill="#ffb3cc" transform="rotate(-14 37 14)"/><ellipse cx="63" cy="14" rx="3.4" ry="12" fill="#ffb3cc" transform="rotate(14 63 14)"/><path d="M22 40Q24 22 50 22Q76 22 78 40" fill="none" stroke="#2b2420" stroke-width="7" stroke-linecap="round"/><path d="M22 40Q24 22 50 22Q76 22 78 40" fill="none" stroke="#ff7ab0" stroke-width="4" stroke-linecap="round"/>`;break;
   case 'cap':acc=`<path d="M20 44Q22 16 50 16Q78 16 80 44z" fill="#3d7bff" ${o}/><path d="M50 44H92Q90 50 78 50H50z" fill="#2f5fd0" ${o}/><circle cx="50" cy="17" r="3" fill="#fff" ${o}/>`;break;
   case 'scarf':acc=`<path d="M22 86Q50 100 78 86L80 94Q50 108 20 94z" fill="#ff5a5f" ${o}/><path d="M64 94L70 112L60 112L56 98z" fill="#ff5a5f" ${o}/><path d="M30 92l6 4M44 96l6 2M58 96l6-2" stroke="#fff" stroke-width="2.5"/>`;break;
   case 'bell':acc=`<path d="M26 88Q50 98 74 88" fill="none" stroke="#ff5a5f" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="98" r="7" fill="#ffd23f" ${o}/><path d="M45 99h10" stroke="#2b2420" stroke-width="2"/>`;break;
@@ -1820,7 +1828,7 @@ const VIEWS={
     ${st('dailyCap','每天代幣上限','控制遊戲時間，0 = 不限制',S.settings.dailyCap)}
     ${st('cost','夜市遊戲價格','玩一次要幾枚代幣',S.settings.cost)}</div>
    ${extraSettings()}
-   <div class="card" style="margin-top:14px"><div class="field"><label>點文字唸出來<small>小朋友點畫面上的字，就會唸給他聽</small></label><button class="btn sm ${S.settings.speech!==false?'b-green':''}" data-act="speechtog">${S.settings.speech!==false?'開啟中':'已關閉'}</button></div></div>
+   <div class="card" style="margin-top:14px"><div class="field"><label>點文字唸出來<small>小朋友點畫面上的字，就會唸給他聽</small></label><button class="btn sm ${S.settings.speech!==false?'b-green':''}" data-act="speechtog">${S.settings.speech!==false?'開啟中':'已關閉'}</button></div>${S.settings.speech!==false&&typeof voiceCard==='function'?voiceCard():''}</div>
    <div class="card" style="margin-top:14px"><div class="field"><label>背景音樂<small>音效仍會保留</small></label><button class="btn sm ${musicOn?'b-green':''}" data-act="music">${musicOn?'開啟中':'已關閉'}</button></div>
     <div class="field"><label>家長密碼<small>進家長區、兌換獎勵時使用</small></label><button class="btn sm" data-act="chpin">變更</button></div>
     <div class="field"><label>資料存放<small>${esc(syncText())}</small></label></div>
@@ -2284,13 +2292,14 @@ function invFix(inv,pet){
 }
 const petCap=k=>HOUSE.lv[k.inv.house.lv].pets,houseFull=k=>k.pets.length>=petCap(k);
 const PET_SHOP=[['bunny',15],['bear',15],['cat',15],['fox',15],['frog',15],['chick',15],['panda',25],['pig',25],['dog',35],['penguin',35],['koala',50],['lion',50],['dino',65],['unicorn',80],['hamster',15],['duck',15],['sheep',25],['monkey',25],['deer',35],['hedgehog',35],['elephant',50],['tiger',65],['owl',100],['rdeer',100]/*,['dragon',100],['phoenix',100]  傳說寵物：先保留，之後再開放*/].sort((a,b)=>a[1]-b[1]);
-const ACC_SHOP=[['cap',8],['bowtie',8],['scarf',10],['bell',10],['crown',12],['party',12],['shades',15],['fcrown',15],['phones',18],['wizard',20]];
+const ACC_SHOP=[['cap',8],['bowtie',8],['scarf',10],['bell',10],['starclip',12],['crown',12],['party',12],['bunnyband',14],['shades',15],['fcrown',15],['berry',16],['phones',18],['hglasses',18],['wizard',20],['halo',22],['tiara',25]];
 const HOUSE={lv:[{n:'小木屋',wall:3,floor:4,pets:3,p:0},{n:'大房子',wall:5,floor:7,pets:7,p:40},{n:'夢幻城堡',wall:7,floor:10,pets:14,p:90},{n:'雲端樂園',wall:9,floor:13,pets:22,p:150}],
  items:[['bed','🛏️','小床',12,'f'],['teddy','🧸','熊熊玩偶',8,'f'],['ball','⚽','皮球',5,'f'],['plant','🪴','盆栽',8,'f'],['sofa','🛋️','沙發',15,'f'],['piano','🎹','鋼琴',20,'f'],['tent','⛺','帳篷',20,'f'],['rocket','🚀','火箭玩具',18,'f'],['cake','🎂','蛋糕',5,'f'],['basket','🧺','野餐籃',8,'f'],['dinot','🦖','恐龍玩具',15,'f'],['slide','🛝','溜滑梯',25,'f'],['carousel','🎠','旋轉木馬',30,'f'],['gift','🎁','禮物盒',5,'f'],['drum','🥁','小鼓',10,'f'],['car','🚗','玩具車',10,'f'],
   ['pic','🖼️','掛畫',8,'w'],['clock','⏰','時鐘',8,'w'],['window','🪟','窗戶',10,'w'],['balloon','🎈','氣球',5,'w'],['rainbow','🌈','彩虹',12,'w'],['star','⭐','星星',5,'w'],['lantern','🏮','燈籠',10,'w'],['mirror','🪞','鏡子',10,'w'],['koi','🎏','鯉魚旗',12,'w'],['moon','🌙','月亮燈',15,'w'],['sun','☀️','太陽',8,'w'],['party','🎊','彩球',8,'w']]};
 const CAB={lv:[{n:'小櫃子',r:2,c:3,d:3,p:0},{n:'大櫃子',r:3,c:4,d:5,p:40},{n:'超大展示櫃',r:4,c:5,d:7,p:90},{n:'皇家展覽館',r:5,c:6,d:9,p:150}],
- items:[['ribbon','🎀','蝴蝶結',5],['heart','💖','愛心',5],['spark','✨','亮晶晶',6],['sakura','🌸','櫻花',6],['lolly','🍭','棒棒糖',6],['bigstar','🌟','大星星',8],['confetti','🎉','彩帶',8],['bulb','💡','燈泡',10],['trophy','🏆','獎盃',12],['crown','👑','皇冠',15]],
- themes:[['wood','木頭',0,'#c98a52','#e8b98a'],['pink','粉紅',8,'#ff7aa8','#ffd0e0'],['sky','天空藍',8,'#3d9be0','#cdeaff'],['mint','薄荷綠',8,'#3fb47a','#cff5e0'],['night','星空紫',12,'#5a3fb0','#2a1d5c'],['candy','糖果條紋',12,'#ff6fa8','repeating-linear-gradient(135deg,#fff 0 14px,#ffe0ee 14px 28px)']]};
+ items:[['ribbon','🎀','蝴蝶結',5],['heart','💖','愛心',5],['spark','✨','亮晶晶',6],['sakura','🌸','櫻花',6],['lolly','🍭','棒棒糖',6],['bigstar','🌟','大星星',8],['confetti','🎉','彩帶',8],['bulb','💡','燈泡',10],['trophy','🏆','獎盃',12],['crown','👑','皇冠',15],['wand','🪄','魔法棒',8],['teaset','☕','小茶杯組',8],['balloondog','🎈','氣球狗',9],['snowglobe','❄️','雪花水晶球',10],['cloudlamp','☁️','雲朵小夜燈',10],['musicbox','🎵','旋轉音樂盒',12]],
+ themes:[['wood','木頭',0,'#c98a52','#e8b98a'],['pink','粉紅',8,'#ff7aa8','#ffd0e0'],['sky','天空藍',8,'#3d9be0','#cdeaff'],['mint','薄荷綠',8,'#3fb47a','#cff5e0'],['night','星空紫',12,'#5a3fb0','#2a1d5c'],['candy','糖果條紋',12,'#ff6fa8','repeating-linear-gradient(135deg,#fff 0 14px,#ffe0ee 14px 28px)'],
+ ['lav','薰衣草',8,'#9b7ad8','#ece2ff'],['honey','蜂蜜黃',8,'#e0a020','#fff2c0'],['choco','巧克力',10,'#8a5230','#f4dcc4'],['cloud','白雲朵朵',12,'#5aa8e8','radial-gradient(circle,#fff 0 9px,transparent 10px) 0 0/34px 34px,radial-gradient(circle,#fff 0 7px,transparent 8px) 17px 17px/34px 34px,#cdeaff'],['rainbow','彩虹',15,'#ff7ab0','linear-gradient(#ffd6d6,#ffe9c8,#fff7c0,#d8f6c8,#d0ecff,#e6dcff)'],['royal','皇家金',18,'#c9961a','radial-gradient(circle,#ffe9a0 0 3px,transparent 3.5px) 0 0/22px 22px,linear-gradient(#7a2a4a,#4e1a32)']]};
 const TANK={lv:[{n:'小魚缸',cap:4,d:3,p:0},{n:'中魚缸',cap:10,d:6,p:40},{n:'大水族箱',cap:20,d:10,p:90},{n:'海洋館',cap:32,d:14,p:150}],
  items:[['weed','🌿','水草',4],['rock','🪨','石頭',3],['shell','🐚','貝殼',4],['bubble','🫧','泡泡石',6],['coral','🪸','珊瑚',8],['anchor','⚓','船錨',8],['crab','🦀','螃蟹',10],['gem','💎','寶石',12],['lobster','🦞','龍蝦',12],['octo','🐙','章魚',14],['castle','🏰','城堡',15],['turtle','🐢','烏龜',18],['ship','🚢','沉船',20],['mermaid','🧜','美人魚',25]]};
 const FISH={R:{s:'fishR',n:'紅金魚',v:1,sp:11,w:26,r:1},Gp:{s:'fishGp',n:'孔雀魚',v:1,sp:14,w:22,r:1},Nt:{s:'fishNt',n:'霓虹燈魚',v:1,sp:16,w:22,r:1},B:{s:'fishB',n:'黑金魚',v:1,sp:12,w:16,r:1},
@@ -3215,6 +3224,39 @@ HOUSE.items.forEach(x=>{if(FURN_ART[x[0]])x[1]=furnSVG(x[0])});
   <path d="M50 52l6 9-6 9-6-9z" fill="#ff4b74" ${t}/><circle cx="28" cy="81" r="3" fill="#7cc4ff"/><circle cx="72" cy="81" r="3" fill="#7cc4ff"/><circle cx="50" cy="81" r="3" fill="#7fd36a"/>${hi(30,58,4,7,15)}`
  });
  [TANK.items,CAB.items].forEach(L=>L.forEach(x=>{if(FURN_ART[x[0]])x[1]=furnSVG(x[0])}));
+})();
+/* ---------- six more doll-cabinet decorations ---------- */
+(()=>{
+ const o='stroke="#2b2420" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"',t='stroke="#2b2420" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"',
+  sh=(rx=34,cy=94)=>`<ellipse cx="50" cy="${cy}" rx="${rx}" ry="4.5" fill="#2b2420" opacity=".13"/>`,
+  sp=(x,y,r,f='#fff6b0')=>`<path d="M${x} ${y-r}Q${x+r*.2} ${y-r*.2} ${x+r} ${y}Q${x+r*.2} ${y+r*.2} ${x} ${y+r}Q${x-r*.2} ${y+r*.2} ${x-r} ${y}Q${x-r*.2} ${y-r*.2} ${x} ${y-r}z" fill="${f}"/>`;
+ Object.assign(FURN_ART,{
+  snowglobe:`${sh(30)}<path d="M22 76h56l-6 18H28z" fill="#c98a50" ${o}/><path d="M26 82h48" stroke="#ffd23f" stroke-width="3"/>
+   <circle cx="50" cy="44" r="32" fill="#cdeeff" ${o}/><path d="M24 66Q50 56 76 66Q72 74 50 76Q28 74 24 66z" fill="#fff"/>
+   <path d="M50 32L40 52H60z" fill="#5fbf4f" ${t}/><path d="M50 22L42 38H58z" fill="#5fbf4f" ${t}/><rect x="47" y="52" width="6" height="8" fill="#a8693a"/>${sp(50,20,4,'#ffd23f')}
+   <g fill="#fff">${[[32,30],[64,26],[36,50],[68,46],[44,22],[58,58],[30,40]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2"/>`).join('')}</g><path d="M28 30Q34 18 48 14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>`,
+  musicbox:`${sh(36)}<rect x="14" y="54" width="72" height="38" rx="6" fill="#ff9bc0" ${o}/><path d="M14 62h72M14 84h72" stroke="#ffd23f" stroke-width="3"/><rect x="40" y="66" width="20" height="12" rx="3" fill="#fff" ${t}/><path d="M50 77q-6-5-6-8q0-3 3-3q2 0 3 2q1-2 3-2q3 0 3 3q0 3-6 8z" fill="#ff6b8b"/>
+   <ellipse cx="50" cy="54" rx="28" ry="7" fill="#ffd0e0" ${o}/><path d="M50 54V24" stroke="#ffd23f" stroke-width="3"/>
+   <path d="M38 36Q50 22 62 36Q60 46 50 46Q40 46 38 36z" fill="#fff" ${o}/><path d="M42 30q8-10 16 0" fill="#ffc1d3"/><circle cx="50" cy="22" r="4" fill="#ffd23f" ${t}/>
+   <g fill="#7a5ab8"><path d="M78 30v-12l8-2v12" fill="none" stroke="#7a5ab8" stroke-width="2.4"/><ellipse cx="76" cy="30" rx="3" ry="2.4"/><ellipse cx="84" cy="28" rx="3" ry="2.4"/><path d="M18 22v-10" stroke="#7a5ab8" stroke-width="2.4"/><ellipse cx="16" cy="22" rx="3" ry="2.4"/></g>`,
+  wand:`${sh(20)}<path d="M28 88L58 40" stroke="#2b2420" stroke-width="9" stroke-linecap="round"/><path d="M28 88L58 40" stroke="#b99bff" stroke-width="5.4" stroke-linecap="round"/><path d="M34 80l4 3M40 70l4 3M46 60l4 3" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+   <path d="M64 10l6.6 13.4 14.8 2.2-10.7 10.4 2.5 14.7L64 43.8l-13.2 6.9 2.5-14.7-10.7-10.4 14.8-2.2z" fill="#ffd84a" ${o}/><ellipse cx="60" cy="24" rx="4" ry="2.4" fill="#fff" opacity=".8"/>
+   <path d="M58 40q-12 6-8 18M58 40q10 10 4 20" fill="none" stroke="#ff7ab0" stroke-width="3" stroke-linecap="round"/>${sp(86,52,5)}${sp(36,22,4)}${sp(84,10,3)}`,
+  cloudlamp:`${sh(34)}<path d="M50 8v18" stroke="#8a7aa8" stroke-width="2.4"/><circle cx="50" cy="56" r="40" fill="#fff6c0" opacity=".35"/>
+   <path d="M20 66Q10 66 10 56Q10 44 24 44Q26 28 44 28Q56 22 66 32Q84 30 86 46Q94 50 90 60Q88 70 76 70H24z" fill="#fffbe6" ${o}/>
+   <circle cx="40" cy="52" r="3" fill="#2b2420"/><circle cx="60" cy="52" r="3" fill="#2b2420"/><path d="M46 60q4 4 8 0" fill="none" stroke="#2b2420" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="32" cy="58" rx="5" ry="3" fill="#ff9bb5" opacity=".7"/><ellipse cx="68" cy="58" rx="5" ry="3" fill="#ff9bb5" opacity=".7"/>
+   <path d="M24 46q4-10 16-12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M30 74l-2 10M50 74v12M70 74l2 10" stroke="#7cc4ff" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 4"/>`,
+  balloondog:`${sh(36)}<g fill="#ff7ab0" ${o}><ellipse cx="72" cy="30" rx="16" ry="11" transform="rotate(-20 72 30)"/><ellipse cx="60" cy="14" rx="6" ry="12" transform="rotate(-20 60 14)"/><ellipse cx="74" cy="12" rx="6" ry="12" transform="rotate(10 74 12)"/>
+   <ellipse cx="52" cy="50" rx="10" ry="16" transform="rotate(30 52 50)"/><ellipse cx="34" cy="56" rx="20" ry="11"/><ellipse cx="22" cy="40" rx="5" ry="11" transform="rotate(-30 22 40)"/>
+   <ellipse cx="22" cy="76" rx="6" ry="14"/><ellipse cx="40" cy="78" rx="6" ry="14"/><ellipse cx="56" cy="74" rx="6" ry="14" transform="rotate(-10 56 74)"/></g>
+   <g fill="#fff" opacity=".75"><ellipse cx="68" cy="24" rx="6" ry="3" transform="rotate(-20 68 24)"/><ellipse cx="28" cy="51" rx="8" ry="3"/><ellipse cx="20" cy="70" rx="2" ry="5"/><ellipse cx="38" cy="72" rx="2" ry="5"/></g><circle cx="80" cy="30" r="2.4" fill="#2b2420"/>`,
+  teaset:`${sh(40)}<ellipse cx="50" cy="88" rx="40" ry="7" fill="#fff" ${o}/><path d="M18 56Q18 40 34 38H50Q66 40 66 56Q66 82 42 82Q18 82 18 56z" fill="#7cc4ff" ${o}/><path d="M66 50Q80 46 84 36" fill="none" stroke="#2b2420" stroke-width="7" stroke-linecap="round"/><path d="M66 50Q80 46 84 36" fill="none" stroke="#7cc4ff" stroke-width="3.6" stroke-linecap="round"/>
+   <path d="M18 54Q8 54 10 64Q12 72 20 70" fill="none" stroke="#2b2420" stroke-width="3.2"/><ellipse cx="42" cy="38" rx="16" ry="4" fill="#cdeaff" ${t}/><circle cx="42" cy="32" r="4" fill="#ffd23f" ${t}/>
+   <path d="M32 60q-4-6 2-8q2 6-2 8zM44 64q-4-6 2-8q2 6-2 8zM52 58q-4-6 2-8q2 6-2 8z" fill="#fff"/>
+   <path d="M64 74h22v6q0 8-11 8t-11-8z" fill="#ff9bc0" ${o}/><path d="M86 76q6 0 6 4t-6 4" fill="none" stroke="#2b2420" stroke-width="2.4"/>
+   <path d="M70 66q-4-6 0-10M78 66q-4-6 0-10" fill="none" stroke="#c8d8e8" stroke-width="2.4" stroke-linecap="round"/><path d="M24 48q4-6 12-8" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" opacity=".8"/>`
+ });
+ CAB.items.forEach(x=>{if(['snowglobe','musicbox','wand','cloudlamp','balloondog','teaset'].includes(x[0]))x[1]=furnSVG(x[0])});
 })();
 /* ================= share card v2: a picture of the kid's house, doll cabinet and aquarium =================
    Everything is drawn as one SVG (no foreignObject, so it also works on iPhone/iPad), then turned into a PNG. */
@@ -4320,6 +4362,48 @@ CARE.forEach(x=>{if(CARE_ART[x[0]])x[1]=CARE_ART[x[0]]});
 [HOUSE.items,TANK.items,CAB.items].forEach(L=>L.forEach(x=>{if(typeof x[1]==='string'&&x[1].startsWith('<svg'))x[1]=glossify(x[1])}));
 furnSVG=(f=>(...a)=>glossify(f(...a)))(furnSVG);
 fishSVG=(f=>(...a)=>glossify(f(...a)))(fishSVG);
+/* ================= warmer narration: sentence-by-sentence, natural pauses, parent-chosen voice ================= */
+const VOICES=[['rounded','圓潤溫暖'],['airy','輕柔'],['buttery','自然'],['glassy','清亮']];
+const vSet=()=>S.settings.voice||{};
+function speakLines(t){
+ const cut=(str,re)=>{const r=[];let cur='';for(const ch of str){cur+=ch;if(re.test(ch)){r.push(cur);cur=''}}if(cur)r.push(cur);return r};
+ const out=[];cut(String(t),/[。！？!?]/).forEach(seg=>{seg=seg.trim();if(!seg)return;
+  if(seg.length>22){const parts=cut(seg,/，/);let cur='';parts.forEach(p=>{if((cur+p).length>18&&cur){out.push(cur);cur=p}else cur+=p});if(cur)out.push(cur)}else out.push(seg)});
+ return out;
+}
+webSpeak=function(t){try{const s=window.speechSynthesis;if(!s)return;if(!zhVoice)pickVoice();s.cancel();const V=vSet();
+ const pick=V.web&&s.getVoices().find(v=>v.voiceURI===V.web)||zhVoice;const base=V.rate||.95;
+ speakLines(t).forEach((line,i,arr)=>{const u=new SpeechSynthesisUtterance(line);if(pick){u.voice=pick;u.lang=pick.lang}else u.lang='zh-TW';
+  const q=/[？?]$/.test(line),ex=/[！!]$/.test(line);u.pitch=1.12+(q?.12:ex?.06:0)+(i%2?.03:0)-(i===arr.length-1&&!q&&!ex?.04:0);u.rate=base*(ex?1.03:1);u.volume=1;s.speak(u)});
+}catch(e){}};
+speak=function(t){t=speechText(t);if(!t)return;if(!tts){webSpeak(t);return}const V=vSet();
+ try{tts.speak(speakLines(t).map(text=>({text,voice:V.claude||'rounded',language:'zh-TW'})),{rate:V.rate||.95}).catch(()=>webSpeak(t))}catch(e){webSpeak(t)}};
+const SAMPLE_LINE='嗨！我是小動物樂園的大姐姐。今天想跟我一起玩什麼呢？';
+function voiceCard(){
+ const V=vSet(),rate=V.rate||.95;let pick='';
+ if(tts)pick=`<div class="vchips">${VOICES.map(([id,n])=>`<button class="btn sm ${(V.claude||'rounded')===id?'b-green':''}" data-act="vpick" data-k="claude" data-id="${id}">${n}</button>`).join('')}</div>`;
+ else{const vs=(window.speechSynthesis&&speechSynthesis.getVoices()||[]).filter(v=>/^zh/i.test(v.lang||''));
+  pick=vs.length?`<select class="vsel" data-act="vweb" aria-label="選擇聲音"><option value="">自動挑最自然的聲音</option>${vs.map(v=>`<option value="${esc(v.voiceURI)}" ${V.web===v.voiceURI?'selected':''}>${esc(v.name)}（${esc(v.lang)}）</option>`).join('')}</select>`:''}
+ return `<div class="vfield"><b>說話的聲音</b><small>選一個小朋友喜歡的聲音和速度，按「試聽」聽聽看</small>${pick}
+  <div class="vchips">${[['慢一點',.85],['剛剛好',.95],['快一點',1.08]].map(([n,r])=>`<button class="btn sm ${Math.abs(rate-r)<.01?'b-green':''}" data-act="vrate" data-r="${r}">${n}</button>`).join('')}<button class="btn sm b-yellow" data-act="vtry">試聽</button></div>
+  ${tts?'':'<p class="tip" style="margin:0">想要更自然的聲音？iPhone／iPad 可以到「設定 › 輔助使用 › 朗讀內容 › 聲音 › 中文（台灣）」下載「美佳（加強版）」，下載後回來這裡選它。</p>'}</div>`;
+}
+Object.assign(ACT,{
+ vpick(el){S.settings.voice=Object.assign({},vSet(),{[el.dataset.k]:el.dataset.id});save();const y=window.scrollY;render();window.scrollTo(0,y);speak(SAMPLE_LINE)},
+ vrate(el){S.settings.voice=Object.assign({},vSet(),{rate:+el.dataset.r});save();const y=window.scrollY;render();window.scrollTo(0,y);speak(SAMPLE_LINE)},
+ vtry(){unlock();speak(SAMPLE_LINE)}
+});
+document.addEventListener('change',e=>{const el=e.target.closest('[data-act=vweb]');if(!el)return;S.settings.voice=Object.assign({},vSet(),{web:el.value||undefined});save();speak(SAMPLE_LINE)});
+/* warmer, more conversational instructions */
+Object.assign(DEMO.hide||{},{say:'小動物會偷偷探出頭來喔。看到牠，就趕快點一下！不過，睡覺的貓頭鷹不要吵醒牠喔。'});
+Object.assign(DEMO.fruit||{},{say:'水果要掉下來囉！手指在畫面上左右滑一滑，用籃子把它接住。啊，小心蜜蜂喔！'});
+Object.assign(DEMO.claw||{},{say:'先按左邊、右邊，把爪子移到娃娃的上面。對準了嗎？那就按「夾」！'});
+Object.assign(DEMO.fish||{},{say:'用手指拖著紙網，去撈小魚吧。紙網泡在水裡太久，會破掉喔，動作要快一點！'});
+Object.assign(DEMO.plinko||{},{say:'手指左右移動，選一個你喜歡的位置。放開手，彈珠就會咚咚咚掉下去囉！'});
+Object.assign(DEMO.bubble||{},{say:'泡泡飛上來了！點一下，把它戳破。跑得很快的泡泡有兩分，星星泡泡有三分喔。可是打雷的烏雲不要點，會扣分的！'});
+Object.assign(DEMO.memory||{},{say:'點一張卡片，把它翻開來。找到兩張一樣的小動物，就得分囉！你記得住嗎？'});
+Object.assign(DEMO.pachi||{},{say:'先選要押幾顆彈珠，再按開始。燈會轉轉轉，停下來的數字越大，亮燈的洞就越少喔。接著，按住紅色按鈕拉彈簧，放開就發射！用力一點，彈珠會跑左邊；輕輕的，就跑右邊。打進亮燈的洞，就贏囉！'});
+Object.assign(DEMO.ring||{},{say:'先看箭頭，跑到你想要的獎品下面，就按停。再看圈圈，飛到獎品那裡的時候，按丟！'});
 /* ticket economy: every coin spent in the night market pays out between 5 and 10 tickets */
 const TMIN=5,TMAX=10;
 /* ================= Level 2: 夜市遊戲 ================= */
