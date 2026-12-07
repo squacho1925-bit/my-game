@@ -688,6 +688,27 @@ body.hastabs .toast{bottom:calc(90px + env(safe-area-inset-bottom))}
 .btn.poor{--c:#efe6d8;--d:#d6c9b5;--t:#8a7a66}
 .prize.sparkle::after{content:"✨";position:absolute;right:-6%;top:-6%;font-size:clamp(12px,3.5vw,20px);animation:twinkle 1s infinite alternate}
 .prize .v{letter-spacing:-1px;color:#e0a100}
+.cabx{position:relative;margin-top:46px;padding:14px 12px 12px;background:var(--f);box-shadow:inset 0 4px 0 rgba(255,255,255,.45),inset 0 -6px 0 rgba(0,0,0,.14),inset 4px 0 0 rgba(255,255,255,.18),inset -4px 0 0 rgba(0,0,0,.08),0 8px 0 var(--fd),0 16px 28px rgba(43,36,32,.22)}
+.cabx.dn{padding-top:24px}
+.cabx .ccrest{position:absolute;left:14px;right:14px;top:-26px;height:28px;pointer-events:none;z-index:1}
+.cabx.dn .ccrest{top:0;left:6px;right:6px;height:26px;border-radius:22px 22px 0 0}
+.cabx .corn{position:absolute;left:50%;top:-50px;width:74px;transform:translateX(-50%);z-index:2;pointer-events:none;filter:drop-shadow(0 3px 0 rgba(0,0,0,.12))}
+.cabx.dn .corn{top:-42px}
+.cabx .corn svg{width:100%;height:auto;display:block}
+.cabx .ctop{position:relative;z-index:2;background:var(--top);box-shadow:inset 0 2px 6px rgba(0,0,0,.1),0 2px 0 rgba(255,255,255,.35)}
+.cabx .ctop .ph{color:var(--ink);text-shadow:0 2px 0 rgba(0,0,0,.15)}
+.cabx .shelves{box-shadow:inset 0 0 0 4px var(--fd),inset 0 8px 14px rgba(0,0,0,.18)}
+.cabx .cell{border-bottom:0;padding-bottom:12px}
+.cabx .cell::before{content:"";position:absolute;left:0;right:0;bottom:0;height:11px;background:var(--sh);box-shadow:0 -1px 0 rgba(0,0,0,.08),0 3px 4px rgba(0,0,0,.18);z-index:0}
+.cabx .cell svg.doll{position:relative;z-index:1}
+.cabsw{display:block;width:62px;height:66px;margin:0 auto;border-radius:12px;background:var(--f);box-shadow:inset 0 3px 0 rgba(255,255,255,.45),0 3px 0 var(--fd);padding:9px 6px 6px;position:relative;box-sizing:border-box}
+.cabsw .cswc{position:absolute;left:6px;right:6px;top:-6px;height:12px;background-size:auto 12px!important;background-position:0 100%!important}
+.cabsw .cswin{display:grid;grid-template-rows:1fr 1fr;height:100%;border-radius:6px;overflow:hidden;background:var(--bg);background-size:auto;box-shadow:inset 0 0 0 2px var(--fd)}
+.cabsw .cswin i{position:relative}
+.cabsw .cswin i::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--sh)}
+.cabsw.sm{width:34px;height:36px;padding:5px 3px 3px;border-radius:8px}
+.cabsw.sm .cswc{display:none}
+.cabsw.sm .cswin i::after{height:3px}
 .cell.rare{background:radial-gradient(circle at 50% 70%,#fff6c0aa,transparent 70%)}
 .dx svg.plush{width:62%}
 .dexg .dx svg{max-height:62px}
@@ -1071,6 +1092,10 @@ body:is([data-ph=night],[data-ph=dusk]):has(#bg.p-night,#bg.p-dusk) :is(.sub,.hi
 .mailbtn span svg{width:34px;height:34px;display:block}.mailbtn{border:0;background:linear-gradient(#ffffff,#fff0f4);box-shadow:0 4px 0 rgba(200,60,100,.25),0 10px 18px rgba(160,40,80,.18),inset 0 1px 0 #fff;color:#a8304e}
 .vfield{display:flex;flex-direction:column;gap:8px;margin-top:14px;padding-top:12px;border-top:2px dashed #eee3f2}.vfield b{font-size:16px}.vfield small{color:var(--sub);font-weight:700;margin-top:-6px}.vfield .tip{font-size:13px}
 .vchips{display:flex;flex-wrap:wrap;gap:8px}.vsel{width:100%;min-height:44px;border-radius:14px;border:2px solid #e6dcf2;padding:0 10px;font:700 15px "Noto Sans TC",sans-serif;background:#fff}
+.shlist{display:flex;flex-direction:column;gap:8px;margin:10px 0}.shrow{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:18px;background:#fff6fb;box-shadow:inset 0 0 0 2px #ffe0ee}
+.shrow .shf svg{width:44px;height:44px;display:block}.shrow b{flex:1;text-align:left;font-size:17px}.shstep{display:flex;align-items:center;gap:8px}.shstep .num{min-width:28px;text-align:center;font-size:22px}.shstep .btn.round{width:42px;height:42px;min-height:0;padding:0;font-size:22px}
+.shme{display:flex;align-items:center;justify-content:center;gap:6px;margin:4px 0 12px;font-weight:800;color:var(--sub)}.shme svg{width:26px;height:26px}.shme b{font-size:24px;color:#b07400}
+.sharedmsg{font-weight:800;color:#d0407a}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -1863,6 +1888,19 @@ const VIEWS={
  }
 };
 const g0pic=()=>`<svg class="pic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#e3f8d6"/><text x="50" y="66" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="48" fill="#8fd16a">?</text></svg>`;
+/* when a reward pays coins, the person redeeming can share some with the other kids on this account */
+function askShare(k,wc,others){
+ return new Promise(res=>{const sh={};others.forEach(f=>sh[f.id]=0);
+  const left=()=>wc-Object.values(sh).reduce((a,b)=>a+b,0);
+  openModal(`<h2>要分享代幣嗎？</h2><p>這次可以拿到 <b>${wc}</b> 枚代幣，要不要分一些給其他小朋友？</p>
+   <div class="shlist">${others.map(f=>`<div class="shrow"><span class="shf">${kidFace(f.look)}</span><b>${esc(f.name)}</b><div class="shstep"><button class="btn round" data-f="${f.id}" data-d="-1" aria-label="少一枚">−</button><span class="num" id="sh_${f.id}">0</span><button class="btn round" data-f="${f.id}" data-d="1" aria-label="多一枚">＋</button></div></div>`).join('')}</div>
+   <div class="shme">${icon('coin','')}<span>${esc(k.name)} 自己留</span><b class="num" id="shme">${wc}</b><span>枚</span></div>
+   <div class="two"><button class="btn" data-m="x">取消</button><button class="btn big b-green" data-m="y">確定</button></div>`,p=>{
+   const upd=()=>{others.forEach(f=>p.querySelector('#sh_'+f.id).textContent=sh[f.id]);p.querySelector('#shme').textContent=left();p.querySelector('[data-m=y]').textContent=Object.values(sh).some(v=>v)?'確定分享':'全部自己留'};
+   p.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{const id=b.dataset.f,d=+b.dataset.d;if(d>0&&left()<=0){SFX.sad();return}sh[id]=Math.max(0,sh[id]+d);tone([d>0?660:520],.05,'triangle',.12);upd()});
+   p.querySelector('[data-m=x]').onclick=()=>{closeModal();res(null)};p.querySelector('[data-m=y]').onclick=()=>{closeModal();res(sh)};upd()});
+ });
+}
 const PET_NAMES=['棉花糖','豆豆','布朗','小橘','嘟嘟','啾啾'];
 let pkid=null,preason=STAMP_REASONS[0],etab='me',lastW=null;
 function render(){
@@ -1910,8 +1948,14 @@ const ACT={
   const k=kid(),w=k.rewards.find(x=>x.id===el.dataset.id);if(!w||k.stamps<w.need)return;
   if(!await askPin(`兌換「${w.name}」需要家長確認`))return;
   if(!await confirmBox('確定兌換？',`${esc(k.name)} 用 ${w.need} 個章兌換「${esc(w.name)}」`,'兌換！'))return;
-  const wc=w.coins||0;k.stamps-=w.need;k.medals=(k.medals||0)+1;if(wc)sendMail(k,{from:'生活約定卡',icon:'📜',title:`「${w.name}」的獎勵`,msg:'恭喜你完成約定！代幣在信封裡，打開就能收下',coins:wc});log(`兌換了「${w.name}」（${w.need} 個章），得到好習慣獎章${wc?`，代幣 ${wc} 枚已入帳`:''}`,k);save();SFX.win();confetti(90);
-  openModal(`<div class="mduo">${kidSVG(k.look)}${petSVG(k.pet)}</div><div style="font-size:64px;line-height:1">${esc(w.icon)}</div><h2>恭喜 ${esc(k.name)}！</h2><p>換到了「${esc(w.name)}」，還得到一枚好習慣獎章！</p>${wc?`<div class="coinin">${icon('coin','')}<b>+${wc}</b><span>代幣已經寄到信箱 📮</span></div>`:''}<button class="btn big b-green" data-m="ok">好耶！</button>`,p=>{p.querySelector('[data-m]').onclick=closeModal});
+  const wc=w.coins||0,others=S.kids.filter(x=>x.id!==k.id);
+  const shares=wc&&others.length?await askShare(k,wc,others):{};if(shares===null)return;
+  const given=Object.values(shares).reduce((a,b)=>a+b,0),mine=wc-given;
+  k.stamps-=w.need;k.medals=(k.medals||0)+1;
+  if(mine)sendMail(k,{from:'生活約定卡',icon:'📜',title:`「${w.name}」的獎勵`,msg:'恭喜你完成約定！代幣在信封裡，打開就能收下',coins:mine});
+  const gl=[];others.forEach(f=>{const n=shares[f.id]||0;if(!n)return;gl.push(`${f.name} ${n} 枚`);sendMail(f,{from:`${k.name}`,icon:'💝',title:`${k.name}分享代幣給你`,msg:`${k.name}完成了「${w.name}」約定，把代幣分享給你！記得跟${k.name}說謝謝喔`,coins:n});log(`收到${k.name}分享的代幣 ${n} 枚`,f)});
+  log(`兌換了「${w.name}」（${w.need} 個章），得到好習慣獎章${wc?`，自己留 ${mine} 枚代幣`:''}${gl.length?`，分享給 ${gl.join('、')}`:''}`,k);save();SFX.win();confetti(90);
+  openModal(`<div class="mduo">${kidSVG(k.look)}${petSVG(k.pet)}</div><div style="font-size:64px;line-height:1">${esc(w.icon)}</div><h2>恭喜 ${esc(k.name)}！</h2><p>換到了「${esc(w.name)}」，還得到一枚好習慣獎章！</p>${mine?`<div class="coinin">${icon('coin','')}<b>+${mine}</b><span>代幣已經寄到信箱 📮</span></div>`:''}${gl.length?`<p class="sharedmsg">💝 也分享給 ${esc(gl.join('、'))}，好棒的好朋友！</p>`:''}<button class="btn big b-green" data-m="ok">好耶！</button>`,p=>{p.querySelector('[data-m]').onclick=closeModal});
   render();
  },
  play1(el){unlock();const g=L1.find(x=>x.id===el.dataset.id);demoThen(g.id,()=>runL1(g))},
@@ -2299,7 +2343,7 @@ const HOUSE={lv:[{n:'小木屋',wall:3,floor:4,pets:3,p:0},{n:'大房子',wall:5
 const CAB={lv:[{n:'小櫃子',r:2,c:3,d:3,p:0},{n:'大櫃子',r:3,c:4,d:5,p:40},{n:'超大展示櫃',r:4,c:5,d:7,p:90},{n:'皇家展覽館',r:5,c:6,d:9,p:150}],
  items:[['ribbon','🎀','蝴蝶結',5],['heart','💖','愛心',5],['spark','✨','亮晶晶',6],['sakura','🌸','櫻花',6],['lolly','🍭','棒棒糖',6],['bigstar','🌟','大星星',8],['confetti','🎉','彩帶',8],['bulb','💡','燈泡',10],['trophy','🏆','獎盃',12],['crown','👑','皇冠',15],['wand','🪄','魔法棒',8],['teaset','☕','小茶杯組',8],['balloondog','🎈','氣球狗',9],['snowglobe','❄️','雪花水晶球',10],['cloudlamp','☁️','雲朵小夜燈',10],['musicbox','🎵','旋轉音樂盒',12]],
  themes:[['wood','木頭',0,'#c98a52','#e8b98a'],['pink','粉紅',8,'#ff7aa8','#ffd0e0'],['sky','天空藍',8,'#3d9be0','#cdeaff'],['mint','薄荷綠',8,'#3fb47a','#cff5e0'],['night','星空紫',12,'#5a3fb0','#2a1d5c'],['candy','糖果條紋',12,'#ff6fa8','repeating-linear-gradient(135deg,#fff 0 14px,#ffe0ee 14px 28px)'],
- ['lav','薰衣草',8,'#9b7ad8','#ece2ff'],['honey','蜂蜜黃',8,'#e0a020','#fff2c0'],['choco','巧克力',10,'#8a5230','#f4dcc4'],['cloud','白雲朵朵',12,'#5aa8e8','radial-gradient(circle,#fff 0 9px,transparent 10px) 0 0/34px 34px,radial-gradient(circle,#fff 0 7px,transparent 8px) 17px 17px/34px 34px,#cdeaff'],['rainbow','彩虹',15,'#ff7ab0','linear-gradient(#ffd6d6,#ffe9c8,#fff7c0,#d8f6c8,#d0ecff,#e6dcff)'],['royal','皇家金',18,'#c9961a','radial-gradient(circle,#ffe9a0 0 3px,transparent 3.5px) 0 0/22px 22px,linear-gradient(#7a2a4a,#4e1a32)']]};
+ ['lav','薰衣草花園',10,'#a987ea','linear-gradient(#f6f0ff,#ebe0ff)'],['honey','蜂蜜蜂巢',10,'#f2a918','linear-gradient(#fff3c4,#ffe6a0)'],['choco','草莓巧克力',12,'#7c4527','linear-gradient(#ffe6ee,#ffd3e0)'],['cloud','雲朵天空',12,'#5aaef0','linear-gradient(#bfe6ff,#effaff)'],['rainbow','彩虹糖果',15,'#ff8fb0','linear-gradient(#ffe0ea,#fff6d0,#dff6ff)'],['royal','皇家城堡',20,'#e2ab2c','linear-gradient(#b02e5c,#6e1433)']]};
 const TANK={lv:[{n:'小魚缸',cap:4,d:3,p:0},{n:'中魚缸',cap:10,d:6,p:40},{n:'大水族箱',cap:20,d:10,p:90},{n:'海洋館',cap:32,d:14,p:150}],
  items:[['weed','🌿','水草',4],['rock','🪨','石頭',3],['shell','🐚','貝殼',4],['bubble','🫧','泡泡石',6],['coral','🪸','珊瑚',8],['anchor','⚓','船錨',8],['crab','🦀','螃蟹',10],['gem','💎','寶石',12],['lobster','🦞','龍蝦',12],['octo','🐙','章魚',14],['castle','🏰','城堡',15],['turtle','🐢','烏龜',18],['ship','🚢','沉船',20],['mermaid','🧜','美人魚',25]]};
 const FISH={R:{s:'fishR',n:'紅金魚',v:1,sp:11,w:26,r:1},Gp:{s:'fishGp',n:'孔雀魚',v:1,sp:14,w:22,r:1},Nt:{s:'fishNt',n:'霓虹燈魚',v:1,sp:16,w:22,r:1},B:{s:'fishB',n:'黑金魚',v:1,sp:12,w:16,r:1},
@@ -2351,8 +2395,8 @@ Object.assign(VIEWS,{
   else if(stab==='care')body=`<p class="tip">寵物肚子餓、髒髒的時候，用這些照顧牠。用完就要再買喔</p>${Object.entries(CARE_KIND).map(([kd,[n,e]])=>`<h3 class="hsec2">${e} ${n}</h3><div class="shopg">${CARE.filter(x=>x[4]===kd).map(([id,em,nm,p,,fx])=>`<div class="item"><div class="ip">${emo(em)}</div><b>${nm}<small>${fxText(fx)}${I.items[id]?`・有 ${I.items[id]} 個`:''}</small></b><button class="btn sm b-yellow ${k.tickets<p?'poor':''}" data-act="buy" data-t="care" data-id="${id}">${icon('ticket','')}${p}</button></div>`).join('')}</div>`).join('')}`;
   else if(stab==='acc')body=`<div class="shopg">${ACC_SHOP.map(([id,p])=>card(petSVG({animal:k.pet.animal,color:k.pet.color,acc:id}),ACCS[id],p,I.acc.includes(id),'acc',id,k.pet.acc===id?'<span class="own">戴著中</span>':`<button class="btn sm b-green" data-act="wear" data-id="${id}">戴上</button>`)).join('')}</div>`;
   else if(stab==='house')body=up(HOUSE,I.house.lv,'house')+`<div class="shopg">${HOUSE.items.filter(x=>!x[5]).map(([id,e,n,p,w])=>{const c=I.house.own.filter(o=>baseId(o)===id).length;return card(emo(e),n+`<small>${w==='w'?'掛牆上':'放地上'}${c?`・已有 ${c} 個`:''}</small>`,p,false,'house',id,'')}).join('')}</div>${wpShop(I)}`;
-  else if(stab==='cab')body=up(CAB,I.cab.lv,'cab')+`<h3 class="hsec2">櫃子顏色</h3><div class="shopg">${CAB.themes.map(([id,n,p,f,b])=>card(`<span class="thm" style="--f:${f};--b:${b.startsWith('#')?b:'#fff'};${b.startsWith('#')?'':`background:${b}`}"></span>`,n,p,I.cab.themes.includes(id),'theme',id,I.cab.theme===id?'<span class="own">使用中</span>':`<button class="btn sm b-green" data-act="usetheme" data-id="${id}">使用</button>`)).join('')}</div>
-   <h3 class="hsec2">櫃子裝飾</h3><div class="shopg">${CAB.items.map(([id,e,n,p])=>card(emo(e),n,p,I.cab.own.includes(id),'cab',id,'<span class="own">已擁有</span>')).join('')}</div>`;
+  else if(stab==='cab')body=up(CAB,I.cab.lv,'cab')+`<h3 class="hsec2">櫃子顏色</h3><div class="shopg">${CAB.themes.map(t=>{const [id,n,p]=t;return card(cabSwatch(t),n,p,I.cab.themes.includes(id),'theme',id,I.cab.theme===id?'<span class="own">使用中</span>':`<button class="btn sm b-green" data-act="usetheme" data-id="${id}">使用</button>`)}).join('')}</div>
+   <h3 class="hsec2">櫃子裝飾</h3><p class="tip">裝飾可以重複買，同一種可以擺好幾個</p><div class="shopg">${CAB.items.map(([id,e,n,p])=>{const c=I.cab.own.filter(o=>baseId(o)===id).length;return card(emo(e),n+(c?`<small>已有 ${c} 個</small>`:''),p,false,'cab',id,'')}).join('')}</div>`;
   else body=up(TANK,I.tank.lv,'tank')+`<h3 class="hsec2">🦐 魚飼料</h3><div class="shopg"><div class="item"><div class="ip">${emo('🦐')}</div><b>魚飼料<small>撒 5 次・飽足+35${I.items.fishfood?`・有 ${I.items.fishfood} 包`:''}</small></b><button class="btn sm b-yellow" data-act="buy" data-t="fishfood" data-id="fishfood">${icon('ticket','')}2</button></div></div><h3 class="hsec2">造景</h3><div class="shopg">${TANK.items.map(([id,e,n,p])=>card(emo(e),n,p,I.tank.own.includes(id),'tank',id,'<span class="own">已擁有</span>')).join('')}</div>`;
   return `<div class="wrap">${hud('home')}<h1 class="title">小商店</h1><p class="sub">用彩票買東西！彩票要去夜市玩遊戲贏喔</p>
   <div class="tabs stick">${Object.entries(tabs).map(([t,n])=>`<button class="btn sm ${stab===t?'on':''}" data-act="stab" data-v="${t}">${n}</button>`).join('')}</div>${body}</div>`;
@@ -2384,15 +2428,15 @@ Object.assign(VIEWS,{
  },
  cabinet(){
   const k=kid(),C=k.inv.cab,L=CAB.lv[C.lv],th=ITEM(CAB.themes,C.theme)||CAB.themes[0],cap=L.r*L.c;
-  const bg=th[4].startsWith('#')?th[4]:th[4];
+  const sty=cabSty(th[0]);
   return `<div class="wrap">${hud('home')}${colNav('cabinet')}<h1 class="title">我的${L.n}</h1>
-  <div class="cab" style="--f:${th[3]};--bg:${bg}"><div class="ctop">${C.on.map(id=>{const x=ITEM(CAB.items,id);return x?`<span>${x[1]}</span>`:''}).join('')||'<span class="ph">娃娃櫃</span>'}</div>
+  <div class="cab ${sty?'cabx'+(sty.dn?' dn':''):''}" style="${cabVars(th)}">${sty?`<div class="ccrest" style="background:${sty.crest}"></div><div class="corn">${sty.orn}</div>`:''}<div class="ctop">${C.on.map(id=>{const x=ITEM(CAB.items,id);return x?`<span>${x[1]}</span>`:''}).join('')||'<span class="ph">娃娃櫃</span>'}</div>
    <div class="shelves" style="grid-template-columns:repeat(${L.c},minmax(0,1fr))">${Array.from({length:cap},(_,i)=>{const d=C.dolls[i],D=d&&DOLLS[d.t];return `<div class="cell ${D&&D.r>=3?'rare':''}">${d?dollSVG(d):''}</div>`}).join('')}</div></div>
   <div class="card"><div class="cnt"><span>娃娃 <b>${C.dolls.length}/${cap}</b></span><span>裝飾 <b>${C.on.length}/${L.d}</b></span><button class="btn sm b-yellow" data-act="toshop" data-v="cab">去商店</button></div>
    <p class="tip">${C.dolls.length>=cap?'櫃子滿了！再夾到的娃娃會放進收納箱，也可以到商店升級更大的櫃子':'娃娃只能從夜市的夾娃娃機夾到喔'}</p>
    ${boxPanel('cab')}
    <details class="dex" ${dexOpen2?'open':''} data-dex="2"><summary>📖 娃娃圖鑑 <b>${C.dex.length}/${Object.keys(DOLLS).length}</b></summary><div class="dexg">${Object.entries(DOLLS).sort((a,b)=>a[1].r-b[1].r).map(([t,D])=>{const got=C.dex.includes(t);return `<div class="dx ${got?'':'no'} r${D.r}">${dollSVG({t},'')}<b>${got?D.n:'？？？'}</b><small>${stars(D.r)} ${RARE[D.r]}</small></div>`}).join('')}</div></details>
-   ${C.themes.length>1?`<div class="deco">${C.themes.map(id=>{const t=ITEM(CAB.themes,id);return `<button class="dc ${C.theme===id?'on':''}" data-act="usetheme" data-id="${id}"><span class="thm sm" style="--f:${t[3]};--b:${t[4].startsWith('#')?t[4]:'#fff'};${t[4].startsWith('#')?'':`background:${t[4]}`}"></span><small>${t[1]}</small></button>`}).join('')}</div>`:''}
+   ${C.themes.length>1?`<div class="deco">${C.themes.map(id=>{const t=ITEM(CAB.themes,id);return `<button class="dc ${C.theme===id?'on':''}" data-act="usetheme" data-id="${id}">${cabSwatch(t,1)}<small>${t[1]}</small></button>`}).join('')}</div>`:''}
    ${C.own.length?`<div class="deco">${C.own.map(id=>{const x=ITEM(CAB.items,id);return x?`<button class="dc ${C.on.includes(id)?'on':''}" data-act="place" data-t="cab" data-id="${id}">${x[1]}<small>${x[2]}</small></button>`:''}).join('')}</div>`:''}</div></div>`;
  },
  tank(){
@@ -2443,7 +2487,7 @@ Object.assign(ACT,{
   if(false);
   else if(t==='acc'){I.acc.push(id);k.pet.acc=id}
   else if(t==='theme'){I.cab.themes.push(id);I.cab.theme=id}
-  else{const box=t==='house'?I.house:t==='cab'?I.cab:I.tank;let key=id;if(t==='house'&&box.own.includes(id)){let n=2;while(box.own.includes(id+'~'+n))n++;key=id+'~'+n}box.own.push(key);tryPlace(t,key,true)}
+  else{const box=t==='house'?I.house:t==='cab'?I.cab:I.tank;let key=id;if((t==='house'||t==='cab')&&box.own.includes(id)){let n=2;while(box.own.includes(id+'~'+n))n++;key=id+'~'+n}box.own.push(key);tryPlace(t,key,true)}
   log(`用 ${price} 張彩票買了${name}`,k);save();SFX.win();confetti(40);
   toast(`買到「${name}」了！`);
   const y=window.scrollY;render();window.scrollTo(0,y);
@@ -2867,6 +2911,48 @@ Object.assign(ACT,{
  wpset(el){const k=kid(),H=k.inv.house,key=el.dataset.k,id=el.dataset.id;if(id&&!wpOwned(H,key).includes(id))return;if((H[key]||'')===id)return;
   if(id)H[key]=id;else delete H[key];save();tone([660,880],.07,'triangle',.15);const y=window.scrollY;render();window.scrollTo(0,y)}
 });
+/* ---- 娃娃櫃主題：整組設計（框、頂飾、背板、層板、裝飾台一起換） ---- */
+const _hex=(cx,cy,r)=>'M'+[0,1,2,3,4,5].map(i=>{const a=Math.PI/180*(60*i-30);return (cx+r*Math.cos(a)).toFixed(1)+' '+(cy+r*Math.sin(a)).toFixed(1)}).join('L')+'Z';
+const _cr=(svg,w,h)=>svgBg(svg,w,h,'0 0').replace(/ 0 0\//,' 0 100%/')+' repeat-x';
+const CAB_STY={
+ lav:{f:'linear-gradient(#cbb4f8,#9874de)',fd:'#7652bd',
+  bg:svgBg('<g fill="#dccbff"><circle cx="10" cy="7" r="3"/><circle cx="14" cy="10" r="3"/><circle cx="10" cy="13" r="3"/><circle cx="6" cy="10" r="3"/></g><circle cx="10" cy="10" r="2" fill="#fff6c8"/><g fill="#e4d6ff"><circle cx="32" cy="29" r="2.4"/><circle cx="35" cy="32" r="2.4"/><circle cx="32" cy="35" r="2.4"/><circle cx="29" cy="32" r="2.4"/></g><circle cx="32" cy="32" r="1.5" fill="#fff"/><path d="M24 14q4-2 6 2" stroke="#c9e6c0" stroke-width="2" fill="none" stroke-linecap="round"/>',42,42)+',linear-gradient(#f6f0ff,#ebe0ff)',
+  sh:'linear-gradient(#fff 0 3px,#a987ea 3px,#8a66cf)',top:'rgba(255,255,255,.5)',
+  crest:_cr('<path d="M0 22a10 10 0 0 1 20 0z" fill="#fff"/><circle cx="10" cy="17" r="2.6" fill="#c9b0f6"/><circle cx="10" cy="22" r="1.2" fill="#fff"/>',20,22),
+  orn:'<svg viewBox="0 0 80 60"><g stroke="#6fae5a" stroke-width="3" stroke-linecap="round"><path d="M40 52L28 12M40 52L40 8M40 52L52 12"/></g><g fill="#9a6fe0"><ellipse cx="28" cy="14" rx="5" ry="9"/><ellipse cx="40" cy="10" rx="5" ry="10"/><ellipse cx="52" cy="14" rx="5" ry="9"/></g><g fill="#c4a6ff"><circle cx="27" cy="11" r="2.2"/><circle cx="39" cy="7" r="2.4"/><circle cx="51" cy="11" r="2.2"/></g><path d="M40 42q-14-8-14 2q0 8 14-2q14 10 14 2q0-10-14-2z" fill="#ff8fb8"/><circle cx="40" cy="42" r="4" fill="#ff6fa0"/></svg>'},
+ honey:{f:'linear-gradient(#ffd85e,#f2a918)',fd:'#c5810c',
+  bg:svgBg(`<g fill="#ffeaa6" stroke="#f3c24a" stroke-width="2"><path d="${_hex(12,13.9,12.6)}"/><path d="${_hex(0,34.6,12.6)}"/><path d="${_hex(24,34.6,12.6)}"/><path d="${_hex(0,-6.9,12.6)}"/><path d="${_hex(24,-6.9,12.6)}"/></g><ellipse cx="9" cy="10" rx="3" ry="2" fill="#fff" opacity=".6"/>`,24,41.6)+',#ffeaa6',
+  sh:'linear-gradient(#ffe48a 0 3px,#e09a16 3px,#c27c0a)',top:'rgba(255,255,255,.45)',
+  crest:_cr('<path d="M0 0h36v8q-3 0-3 5a3 3 0 0 1-6 0q0-5-4-5h-3q-3 0-3 9a3.5 3.5 0 0 1-7 0q0-9-4-9h-2q-4 0-4 3z" fill="#f7a90f" transform="translate(0 6)"/><path d="M0 6h36v3H0z" fill="#ffd45a"/><ellipse cx="27" cy="19" rx="1.2" ry="2" fill="#fff" opacity=".7"/>',36,26),dn:1,
+  orn:'<svg viewBox="0 0 80 60"><ellipse cx="30" cy="20" rx="11" ry="9" fill="#fff" opacity=".85" transform="rotate(-20 30 20)"/><ellipse cx="50" cy="20" rx="11" ry="9" fill="#fff" opacity=".85" transform="rotate(20 50 20)"/><ellipse cx="40" cy="36" rx="18" ry="15" fill="#ffd23a"/><path d="M30 26q-3 10 0 20M40 22v28M50 26q3 10 0 20" stroke="#3a2a20" stroke-width="5" fill="none"/><circle cx="34" cy="34" r="2.4" fill="#3a2a20"/><circle cx="46" cy="34" r="2.4" fill="#3a2a20"/><circle cx="34.8" cy="33.2" r=".8" fill="#fff"/><circle cx="46.8" cy="33.2" r=".8" fill="#fff"/><ellipse cx="31" cy="40" rx="3" ry="2" fill="#ff9a7a" opacity=".7"/><ellipse cx="49" cy="40" rx="3" ry="2" fill="#ff9a7a" opacity=".7"/><path d="M37 41q3 3 6 0" stroke="#3a2a20" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M34 22q-4-10-8-10M46 22q4-10 8-10" stroke="#3a2a20" stroke-width="2" fill="none"/><circle cx="26" cy="12" r="2.6" fill="#3a2a20"/><circle cx="54" cy="12" r="2.6" fill="#3a2a20"/></svg>'},
+ choco:{f:'linear-gradient(#a8704a,#6c3b20)',fd:'#4a2512',
+  bg:svgBg('<rect x="6" y="8" width="8" height="3" rx="1.5" fill="#ff8fb8" transform="rotate(30 10 9)"/><rect x="26" y="20" width="8" height="3" rx="1.5" fill="#8ad6ff" transform="rotate(-25 30 21)"/><rect x="12" y="30" width="8" height="3" rx="1.5" fill="#ffd45a" transform="rotate(70 16 31)"/><rect x="32" y="4" width="8" height="3" rx="1.5" fill="#9be08a" transform="rotate(-60 36 5)"/><circle cx="24" cy="36" r="2" fill="#fff"/><circle cx="4" cy="22" r="1.6" fill="#fff"/>',42,42)+',linear-gradient(#ffe6ee,#ffd3e0)',
+  sh:'linear-gradient(#c08a5e 0 3px,#7c4527 3px,#5a2f17)',top:'linear-gradient(#fff0f5,#ffd6e3)',
+  crest:_cr('<path d="M0 0h40v6q-4 0-4 6a3.5 3.5 0 0 1-7 0v-3q0-3-4-3h-6q-4 0-4 11a4 4 0 0 1-8 0q0-11-4-11H0z" fill="#fff8f0" transform="translate(0 6)"/><rect x="7" y="9" width="5" height="2" rx="1" fill="#ff8fb8"/><rect x="28" y="8" width="5" height="2" rx="1" fill="#8ad6ff" transform="rotate(20 30 9)"/><rect x="18" y="10" width="5" height="2" rx="1" fill="#ffd45a" transform="rotate(-20 20 11)"/>',40,26),dn:1,
+  orn:'<svg viewBox="0 0 80 60"><path d="M40 22q-2-14 10-18" stroke="#5a9a3a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M40 22q-14-12-14-2" stroke="#5a9a3a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M47 9q10-6 14 2q-8 4-14-2z" fill="#7cc65a"/><circle cx="26" cy="38" r="13" fill="#e8304a"/><circle cx="52" cy="40" r="13" fill="#e8304a"/><path d="M26 25q1-4 0-6M52 27q0-14-11-20" stroke="#5a9a3a" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="21" cy="33" rx="4" ry="3" fill="#fff" opacity=".7"/><ellipse cx="47" cy="35" rx="4" ry="3" fill="#fff" opacity=".7"/></svg>'},
+ cloud:{f:'linear-gradient(#a6dcff,#5aaef0)',fd:'#3a88cc',
+  bg:svgBg('<g fill="#fff" opacity=".95"><circle cx="14" cy="22" r="7"/><circle cx="22" cy="18" r="9"/><circle cx="31" cy="22" r="7"/><rect x="14" y="22" width="17" height="7" rx="3.5"/></g><g fill="#fff" opacity=".8"><circle cx="58" cy="54" r="5"/><circle cx="64" cy="51" r="6.5"/><circle cx="70" cy="55" r="5"/><rect x="58" y="55" width="12" height="5" rx="2.5"/></g><path d="M52 16l1.5 3 3 .5-2.2 2 .6 3-2.9-1.5-2.9 1.5.6-3-2.2-2 3-.5z" fill="#fff6a8"/>',80,72)+',linear-gradient(#bfe6ff,#effaff)',
+  sh:'linear-gradient(#fff 0 6px,#d6ecff 6px)',top:'rgba(255,255,255,.45)',
+  crest:_cr('<g fill="#fff"><circle cx="9" cy="18" r="9"/><circle cx="24" cy="13" r="12"/><circle cx="40" cy="18" r="9"/><rect x="0" y="18" width="48" height="10"/></g><ellipse cx="20" cy="8" rx="4" ry="2.4" fill="#fff" opacity=".9"/>',48,28),
+  orn:'<svg viewBox="0 0 80 60"><g stroke="#ffb627" stroke-width="4" stroke-linecap="round"><path d="M40 4v6M40 50v6M14 30h6M60 30h6M22 12l4 4M54 44l4 4M58 12l-4 4M26 44l-4 4"/></g><circle cx="40" cy="30" r="15" fill="#ffd23a"/><circle cx="35" cy="28" r="2.2" fill="#3a2a20"/><circle cx="45" cy="28" r="2.2" fill="#3a2a20"/><path d="M36 34q4 4 8 0" stroke="#3a2a20" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="31" cy="33" rx="3" ry="2" fill="#ff9a7a" opacity=".7"/><ellipse cx="49" cy="33" rx="3" ry="2" fill="#ff9a7a" opacity=".7"/></svg>'},
+ rainbow:{f:'linear-gradient(135deg,#ff8fb0,#ffb46b 22%,#ffe066 40%,#86dc8e 58%,#6fc6ff 78%,#b28cff)',fd:'#9a6fd8',
+  bg:svgBg('<circle cx="8" cy="8" r="3" fill="#ffb3c8"/><circle cx="30" cy="14" r="2.4" fill="#9fdcff"/><circle cx="18" cy="30" r="3" fill="#ffe27a"/><circle cx="38" cy="36" r="2.4" fill="#b3e8a6"/><path d="M34 4l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4z" fill="#d6c2ff"/>',44,44)+',#fffaf3',
+  sh:'linear-gradient(#ff9ab8 0 3px,#ffe27a 3px 6px,#8ad6ff 6px)',top:'rgba(255,255,255,.55)',
+  crest:_cr('<path d="M0 22a9 9 0 0 1 18 0z" fill="#ff8fb0"/><path d="M18 22a9 9 0 0 1 18 0z" fill="#ffd04a"/><path d="M36 22a9 9 0 0 1 18 0z" fill="#7ed98a"/><path d="M54 22a9 9 0 0 1 18 0z" fill="#6fc6ff"/><path d="M72 22a9 9 0 0 1 18 0z" fill="#b28cff"/><g fill="#fff" opacity=".7"><circle cx="6" cy="17" r="1.6"/><circle cx="24" cy="17" r="1.6"/><circle cx="42" cy="17" r="1.6"/><circle cx="60" cy="17" r="1.6"/><circle cx="78" cy="17" r="1.6"/></g>',90,22),
+  orn:'<svg viewBox="0 0 80 60"><g fill="none" stroke-width="5"><path d="M12 48a28 28 0 0 1 56 0" stroke="#ff8fb0"/><path d="M17 48a23 23 0 0 1 46 0" stroke="#ffd04a"/><path d="M22 48a18 18 0 0 1 36 0" stroke="#7ed98a"/><path d="M27 48a13 13 0 0 1 26 0" stroke="#6fc6ff"/></g><g fill="#fff"><circle cx="10" cy="48" r="7"/><circle cx="18" cy="50" r="6"/><circle cx="70" cy="48" r="7"/><circle cx="62" cy="50" r="6"/></g></svg>'},
+ royal:{f:'linear-gradient(#ffe68e,#e2ab2c 50%,#b07610)',fd:'#7e5206',
+  bg:svgBg('<path d="M20 4q6 8 0 16q-6-8 0-16z" fill="#d9a32a" opacity=".55"/><circle cx="20" cy="12" r="2" fill="#ffe08a" opacity=".8"/><path d="M0 24q6 8 0 16M40 24q-6 8 0 16" fill="none" stroke="#d9a32a" stroke-width="1.6" opacity=".55"/><circle cx="0" cy="32" r="1.8" fill="#ffe08a" opacity=".7"/><circle cx="40" cy="32" r="1.8" fill="#ffe08a" opacity=".7"/>',40,40)+',radial-gradient(circle at 50% 30%,#b02e5c,#6e1433)',
+  sh:'linear-gradient(#fff3b8 0 2px,#e8b43a 2px,#b07a10)',top:'radial-gradient(ellipse at 50% 0,#b8336a,#6e1433)',ink:'#ffe08a',
+  crest:_cr('<path d="M0 22a10 10 0 0 1 20 0z" fill="#e8b130"/><path d="M3 22a7 7 0 0 1 14 0z" fill="#ffd968"/><circle cx="10" cy="16" r="2.6" fill="#e8304a"/><circle cx="9.2" cy="15.2" r=".9" fill="#fff"/>',20,22),
+  orn:'<svg viewBox="0 0 80 60"><path d="M14 50L10 18l16 14 14-24 14 24 16-14-4 32z" fill="#ffd23a" stroke="#c98a10" stroke-width="2" stroke-linejoin="round"/><rect x="14" y="44" width="52" height="8" rx="3" fill="#e8a820"/><circle cx="40" cy="8" r="4" fill="#ffe68e"/><circle cx="10" cy="18" r="3.4" fill="#ffe68e"/><circle cx="70" cy="18" r="3.4" fill="#ffe68e"/><circle cx="40" cy="34" r="5" fill="#e8304a"/><circle cx="25" cy="38" r="3.4" fill="#3d9be0"/><circle cx="55" cy="38" r="3.4" fill="#3fb47a"/><circle cx="38.6" cy="32.6" r="1.6" fill="#fff"/><path d="M18 26l4 14" stroke="#fff" stroke-width="2" opacity=".6" stroke-linecap="round"/></svg>'}
+};
+const cabSty=id=>CAB_STY[baseId(id)]||null;
+/* 櫃子外觀的 style 變數 */
+function cabVars(t){const s=CAB_STY[t[0]];if(!s)return `--f:${t[3]};--bg:${t[4]}`;return `--f:${s.f};--fd:${s.fd};--bg:${s.bg};--sh:${s.sh};--top:${s.top};--ink:${s.ink||'#fff'}`}
+/* 商店與切換用的小櫃子預覽 */
+function cabSwatch(t,sm){const s=CAB_STY[t[0]];
+ if(!s)return `<span class="thm ${sm?'sm':''}" style="--f:${t[3]};--b:${t[4].startsWith('#')?t[4]:'#fff'};${t[4].startsWith('#')?'':`background:${t[4]}`}"></span>`;
+ return `<span class="cabsw ${sm?'sm':''}" style="${cabVars(t)}"><span class="cswc" style="background:${s.crest}"></span><span class="cswin"><i></i><i></i></span></span>`}
 /* ================= holidays: things you can only get by opening the app on that day ================= */
 const LUNAR={2026:{cny:'2-17',db:'6-19',ma:'9-25'},2027:{cny:'2-6',db:'6-9',ma:'9-15'},2028:{cny:'1-26',db:'5-28',ma:'10-3'},2029:{cny:'2-13',db:'6-16',ma:'9-22'},2030:{cny:'2-3',db:'6-5',ma:'9-12'},2031:{cny:'1-23',db:'6-24',ma:'10-1'}};
 const HOLI={
