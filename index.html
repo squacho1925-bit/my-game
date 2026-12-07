@@ -973,6 +973,11 @@ body.hastabs .toast{bottom:calc(90px + env(safe-area-inset-bottom))}
 .seg3.seg2{grid-template-columns:1fr 1fr}.seg3.seg2 button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vtank .dg.vst{pointer-events:none}
 .leg{display:block;width:max-content;margin:0 auto 2px;font-style:normal;font-size:11px;font-weight:900;color:#fff;background:linear-gradient(90deg,#b99bff,#ff6fa8,#ffb347);border-radius:999px;padding:1px 8px}
 .item:has(.leg) .ip{background:radial-gradient(circle,#fff6c4 0%,#ffe1f0 60%,transparent 72%)}
+.swz{position:relative;overflow:hidden;width:100%;aspect-ratio:4/3;border-radius:12px;border:3px solid #2b2420;box-shadow:inset 0 -4px 0 #0000000d}.swz.fl{aspect-ratio:4/3}
+.swz>.wallz,.swz>.floorz{position:absolute;inset:0;height:100%}
+.item .ip .swz{width:78%;margin:6px auto}
+.wprow{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px}.wpb{flex:none;width:84px;display:flex;flex-direction:column;align-items:center;gap:3px;background:#fff;border:3px solid #eee3d0;border-radius:16px;padding:6px;font:800 11px "Noto Sans TC",sans-serif;color:var(--ink);cursor:pointer}
+.wpb.on{border-color:#ffc800;background:#fffbe6}.wpb small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 /* ===== tablets (iPad) ===== */
 @media (min-width:700px){
  body{font-size:17px}
@@ -2231,7 +2236,8 @@ const FISH={R:{s:'fishR',n:'紅金魚',v:1,sp:11,w:26,r:1},Gp:{s:'fishGp',n:'孔
 const RARE=['','常見','少見','稀有','超稀有'],CATCH=[1,1,.85,.65,.45];
 const stars=r=>'★'.repeat(r)+'☆'.repeat(4-r);
 const fishPick=()=>{const t=Object.values(FISH).reduce((a,f)=>a+f.w,0);let r=Math.random()*t;for(const [k,f] of Object.entries(FISH)){r-=f.w;if(r<=0)return k}return 'R'};
-const ITEM=(list,id)=>list.find(x=>x[0]===id);
+const baseId=id=>String(id).split('~')[0];
+const ITEM=(list,id)=>{const b=baseId(id);return list.find(x=>x[0]===b)};
 /* real-world size of each decoration, as % of the room/tank width (the pet is about 20%) */
 const HSIZE={bed:30,teddy:11,ball:8,plant:13,sofa:30,piano:26,tent:32,rocket:16,cake:9,basket:11,dinot:13,slide:30,carousel:34,gift:10,drum:12,car:13,pic:14,clock:10,window:19,balloon:10,rainbow:22,star:8,lantern:10,mirror:13,koi:17,moon:12,sun:13,party:12};
 const TSIZE={weed:13,rock:9,shell:7,bubble:8,coral:14,anchor:12,crab:9,gem:7,lobster:11,octo:14,castle:24,turtle:13,ship:28,mermaid:18};
@@ -2269,7 +2275,7 @@ Object.assign(VIEWS,{
   if(stab==='pet'){const full=houseFull(k),nx=HOUSE.lv[I.house.lv+1];body=`<div class="card upc pcap ${full?'full':''}"><div><b>🏠 ${HOUSE.lv[I.house.lv].n}住了 ${k.pets.length}/${petCap(k)} 隻</b><small>${full?(nx?`住滿了！再領養的寵物會先寄到信箱，升級成「${nx.n}」就能住 ${nx.pets} 隻`:'小屋住滿了，再領養的寵物會先寄到信箱'):'領養的寵物都會住進寵物小屋，可以幫牠取名字'}</small></div>${full&&nx?`<button class="btn b-purple" data-act="toshop" data-v="house">去升級</button>`:''}</div><div class="shopg">${PET_SHOP.map(([id,p])=>true?card(petSVG({animal:id,color:PET_DEF_COLOR[id]||'#ffffff',acc:'none'}),(p>=100?'<i class="leg">✨傳說</i>':'')+ALLP[id],p,ownsSpecies(k,id),'pet',id,'<span class="own">住在小屋</span>'):`<div class="item lockd"><div class="ip">${petSVG({animal:id,color:PET_DEF_COLOR[id]||'#ffffff',acc:'none'})}</div><b>${ALLP[id]}</b><span class="own">🔒 小屋滿了</span></div>`).join('')}</div>`}
   else if(stab==='care')body=`<p class="tip">寵物肚子餓、髒髒的時候，用這些照顧牠。用完就要再買喔</p>${Object.entries(CARE_KIND).map(([kd,[n,e]])=>`<h3 class="hsec2">${e} ${n}</h3><div class="shopg">${CARE.filter(x=>x[4]===kd).map(([id,em,nm,p,,fx])=>`<div class="item"><div class="ip">${emo(em)}</div><b>${nm}<small>${fxText(fx)}${I.items[id]?`・有 ${I.items[id]} 個`:''}</small></b><button class="btn sm b-yellow ${k.tickets<p?'poor':''}" data-act="buy" data-t="care" data-id="${id}">${icon('ticket','')}${p}</button></div>`).join('')}</div>`).join('')}`;
   else if(stab==='acc')body=`<div class="shopg">${ACC_SHOP.map(([id,p])=>card(petSVG({animal:k.pet.animal,color:k.pet.color,acc:id}),ACCS[id],p,I.acc.includes(id),'acc',id,k.pet.acc===id?'<span class="own">戴著中</span>':`<button class="btn sm b-green" data-act="wear" data-id="${id}">戴上</button>`)).join('')}</div>`;
-  else if(stab==='house')body=up(HOUSE,I.house.lv,'house')+`<div class="shopg">${HOUSE.items.filter(x=>!x[5]).map(([id,e,n,p,w])=>card(emo(e),n+`<small>${w==='w'?'掛牆上':'放地上'}</small>`,p,I.house.own.includes(id),'house',id,'<span class="own">已擁有</span>')).join('')}</div>`;
+  else if(stab==='house')body=up(HOUSE,I.house.lv,'house')+`<div class="shopg">${HOUSE.items.filter(x=>!x[5]).map(([id,e,n,p,w])=>{const c=I.house.own.filter(o=>baseId(o)===id).length;return card(emo(e),n+`<small>${w==='w'?'掛牆上':'放地上'}${c?`・已有 ${c} 個`:''}</small>`,p,false,'house',id,'')}).join('')}</div>${wpShop(I)}`;
   else if(stab==='cab')body=up(CAB,I.cab.lv,'cab')+`<h3 class="hsec2">櫃子顏色</h3><div class="shopg">${CAB.themes.map(([id,n,p,f,b])=>card(`<span class="thm" style="--f:${f};--b:${b.startsWith('#')?b:'#fff'};${b.startsWith('#')?'':`background:${b}`}"></span>`,n,p,I.cab.themes.includes(id),'theme',id,I.cab.theme===id?'<span class="own">使用中</span>':`<button class="btn sm b-green" data-act="usetheme" data-id="${id}">使用</button>`)).join('')}</div>
    <h3 class="hsec2">櫃子裝飾</h3><div class="shopg">${CAB.items.map(([id,e,n,p])=>card(emo(e),n,p,I.cab.own.includes(id),'cab',id,'<span class="own">已擁有</span>')).join('')}</div>`;
   else body=up(TANK,I.tank.lv,'tank')+`<h3 class="hsec2">🦐 魚飼料</h3><div class="shopg"><div class="item"><div class="ip">${emo('🦐')}</div><b>魚飼料<small>撒 5 次・飽足+35${I.items.fishfood?`・有 ${I.items.fishfood} 包`:''}</small></b><button class="btn sm b-yellow" data-act="buy" data-t="fishfood" data-id="fishfood">${icon('ticket','')}2</button></div></div><h3 class="hsec2">造景</h3><div class="shopg">${TANK.items.map(([id,e,n,p])=>card(emo(e),n,p,I.tank.own.includes(id),'tank',id,'<span class="own">已擁有</span>')).join('')}</div>`;
@@ -2287,7 +2293,7 @@ Object.assign(VIEWS,{
   const pets=k.pets.map((p,i)=>{const eg=stageOf(p)===0,need=eg?'':p.food<35?'🍖':p.clean<35?'💧':p.joy<35?'💭':'',st=stillOf(p)?'still':petState(p);return `<div class="rpet st-${st} ${p.id===selPet?'sel':''} ${p.clean<35?'dirty':''}" data-pid="${p.id}" style="${petStyle(PL[i])};--d:${-i*3.1}s;animation-duration:${12+(i%3)*3}s"><div class="pin">${(st==='sleep'?petSleepSVG(p):petSVG(p))}</div>${st==='sleep'?'<span class="zz">💤</span>':st==='play'?'<span class="pball">⚽</span>':''}${need&&st!=='sleep'?`<span class="need">${need}</span>`:''}${p.id===k.petId?'<span class="outi" aria-label="出門夥伴">🎒</span>':''}</div>`}).join('');
   const bar=(lbl,e,v,cl)=>`<div class="stt"><span>${e}</span><div><small>${lbl}</small><div class="bar ${cl}"><i style="width:${v}%"></i></div></div></div>`;
   return `<div class="wrap">${hud('home')}${colNav('house')}<div class="trow"><h1 class="title">寵物${L.n}</h1>${typeof visitBtn==='function'?visitBtn(k):''}</div>
-  <div class="room r${H.lv}" id="scene" data-k="house">${H.lv>=2?'<div class="flags"></div>':''}<div class="wallz"></div><div class="floorz"></div>
+  <div class="room r${H.lv}" id="scene" data-k="house">${H.lv>=2?'<div class="flags"></div>':''}<div class="wallz" style="${wallStyle(H)}"></div><div class="floorz" style="${floorStyle(H)}"></div>
    ${items}${pets}<div class="bin" aria-hidden="true">${emo('🧺','')}收起來</div><div class="speech s2" id="rsp" hidden></div>${on.length?'':'<div class="empty">從下面挑家具放進來吧！</div>'}</div>
   <div class="petrow">${k.pets.map(p=>`<button class="pchip ${p.id===selPet?'on':''}" data-act="selpet" data-id="${p.id}">${petSVG(p)}<b>${esc(p.name||ALLP[p.animal])}</b>${p.id===k.petId?'<i class="bag">🎒</i>':''}</button>`).join('')}<button class="pchip add" data-act="toshop" data-v="${houseFull(k)&&HOUSE.lv[k.inv.house.lv+1]?'house':'pet'}"><span>+</span><b>領養</b><small>${k.pets.length}/${petCap(k)}</small></button></div>
   <div class="card care">
@@ -2299,7 +2305,7 @@ Object.assign(VIEWS,{
    ${careTab?`<div class="tray">${CARE.filter(x=>x[4]===careTab).filter(x=>k.inv.items[x[0]]).map(x=>`<button class="dc" data-act="usecare" data-id="${x[0]}">${x[1]}<small>${x[2]} ×${k.inv.items[x[0]]}</small></button>`).join('')||`<p class="tip">沒有${CARE_KIND[careTab][0]}的東西了</p>`}<button class="dc buy" data-act="toshop" data-v="care">${emo('🛒','')}<small>去買</small></button></div>`:'<p class="tip">點上面的按鈕照顧牠，也可以直接摸摸房間裡的寵物</p>'}`}
   </div>
   <div class="card" style="margin-top:14px"><div class="cnt"><span>牆上 <b>${wall.length}/${L.wall}</b></span><span>地上 <b>${floor.length}/${L.floor}</b></span><button class="btn sm b-yellow" data-act="toshop" data-v="house">買家具</button></div>
-   ${H.own.length?`<p class="tip">點家具放進房間・按住可以拖到喜歡的位置・點一下可以調大小・拖到「收起來」就收回</p><div class="deco">${H.own.map(id=>{const x=ITEM(HOUSE.items,id);return x?`<button class="dc ${H.on.includes(id)?'on':''}" data-act="place" data-t="house" data-id="${id}">${x[1]}<small>${x[2]}</small></button>`:''}).join('')}</div>`:'<p class="tip">還沒有家具，用彩票到小商店買吧！</p>'}</div></div>`;
+   ${H.own.length?`<p class="tip">點家具放進房間・按住可以拖到喜歡的位置・點一下可以調大小・拖到「收起來」就收回</p><div class="deco">${H.own.map(id=>{const x=ITEM(HOUSE.items,id);return x?`<button class="dc ${H.on.includes(id)?'on':''}" data-act="place" data-t="house" data-id="${id}">${x[1]}<small>${x[2]}</small></button>`:''}).join('')}</div>`:'<p class="tip">還沒有家具，用彩票到小商店買吧！</p>'}</div></div>${wpCard(k)}`;
  },
  cabinet(){
   const k=kid(),C=k.inv.cab,L=CAB.lv[C.lv],th=ITEM(CAB.themes,C.theme)||CAB.themes[0],cap=L.r*L.c;
@@ -2362,7 +2368,7 @@ Object.assign(ACT,{
   if(false);
   else if(t==='acc'){I.acc.push(id);k.pet.acc=id}
   else if(t==='theme'){I.cab.themes.push(id);I.cab.theme=id}
-  else{const box=t==='house'?I.house:t==='cab'?I.cab:I.tank;box.own.push(id);tryPlace(t,id,true)}
+  else{const box=t==='house'?I.house:t==='cab'?I.cab:I.tank;let key=id;if(t==='house'&&box.own.includes(id)){let n=2;while(box.own.includes(id+'~'+n))n++;key=id+'~'+n}box.own.push(key);tryPlace(t,key,true)}
   log(`用 ${price} 張彩票買了${name}`,k);save();SFX.win();confetti(40);
   toast(`買到「${name}」了！`);
   const y=window.scrollY;render();window.scrollTo(0,y);
@@ -2399,7 +2405,7 @@ function randPos(t,id){const r=regOf(t,id);return {x:Math.round(r.x0+Math.random
 /* where each pet stands in the room: depth rows, size by head-count, keep clear of floor furniture */
 const DZ=[.5,.65,.8,1,1.25,1.5,1.8,2.2];
 const scOf=(t,id,k=kid())=>{const b=k.inv[t];return (b.sc&&b.sc[id])||1};
-const sizeOf=(t,id,k=kid())=>((t==='tank'?TSIZE:HSIZE)[id]||12)*scOf(t,id,k);
+const sizeOf=(t,id,k=kid())=>((t==='tank'?TSIZE:HSIZE)[baseId(id)]||12)*scOf(t,id,k);
 const dzOf=(t,id,y,k=kid())=>{const x=t==='house'&&ITEM(HOUSE.items,id);return Math.round(x&&x[4]==='f'?y+sizeOf(t,id,k)*.375:y)};
 function petLayout(k){
  const H=k.inv.house,n=k.pets.length,w=n<=3?20:n<=6?17:n<=10?14.5:n<=15?12.5:11,
@@ -2730,6 +2736,62 @@ Object.assign(ACT,{
 });
 document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.box)boxOpen[d.dataset.box]=d.open},true);
 function announceNew(name,r){setTimeout(()=>{toast(`📖 新發現！${name} 加入圖鑑`);tone([784,988,1175,1568],.08,'triangle',.16);if(r>=3)confetti(60)},900)}
+/* ================= wallpaper + floor tiles for the pet house ================= */
+const svgBg=(svg,w,h,pos='0 0')=>`url('data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${svg}</svg>`)}') ${pos}/${w}px ${h}px`;
+const WTIER=['普通','可愛','華麗'];
+const heart=(x,y,s,f)=>`<path d="M${x} ${y+6*s}C${x-9*s} ${y}${' '}${x-7*s} ${y-7*s} ${x} ${y-3*s}C${x+7*s} ${y-7*s} ${x+9*s} ${y} ${x} ${y+6*s}z" fill="${f}"/>`;
+const starP=(x,y,r,f)=>{let d='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;d+=(i?'L':'M')+(x+rr*Math.cos(a)).toFixed(1)+' '+(y+rr*Math.sin(a)).toFixed(1)}return `<path d="${d}Z" fill="${f}"/>`};
+const WALLS=[
+ ['w_cream','奶油白牆',10,0,'linear-gradient(#fffaf0,#f3e6cf)'],
+ ['w_mint','薄荷直條',12,0,'repeating-linear-gradient(90deg,#e3f6ea 0 20px,#cfeedb 20px 40px)'],
+ ['w_dot','天藍點點',15,0,'radial-gradient(circle,#fff 0 3px,transparent 3.5px) 0 0/26px 26px,radial-gradient(circle,#fff 0 3px,transparent 3.5px) 13px 13px/26px 26px,#cfe9ff'],
+ ['w_ging','粉紅格紋',15,0,'repeating-linear-gradient(90deg,#ff9cbf40 0 14px,transparent 14px 28px),repeating-linear-gradient(0deg,#ff9cbf40 0 14px,transparent 14px 28px),#fff4f8'],
+ ['w_heart','愛心壁紙',25,1,svgBg(heart(14,16,1.1,'#ff8fb4')+heart(42,42,.8,'#ffb3cc'),56,56)+',#ffe6ef'],
+ ['w_cloud','白雲藍天',28,1,svgBg('<g fill="#fff"><ellipse cx="24" cy="24" rx="16" ry="8"/><ellipse cx="34" cy="20" rx="10" ry="8"/><ellipse cx="78" cy="58" rx="13" ry="6"/><ellipse cx="86" cy="54" rx="8" ry="6"/></g>',110,80)+',linear-gradient(#8fd0ff,#d4eeff)'],
+ ['w_candy','糖果斜紋',30,1,'repeating-linear-gradient(135deg,#ffd1e6 0 14px,#fff 14px 28px,#c8ecff 28px 42px,#fff 42px 56px)'],
+ ['w_forest','小樹森林',35,1,svgBg('<rect x="17" y="38" width="6" height="12" fill="#b27a4a"/><path d="M20 8L6 40H34z" fill="#7fd36a"/><path d="M20 4L10 26H30z" fill="#95de7f"/><circle cx="50" cy="20" r="3" fill="#ff9bb5"/><circle cx="54" cy="46" r="2.4" fill="#ffd23f"/>',64,60)+',#e8f8dc'],
+ ['w_star','星空夜晚',50,2,svgBg(starP(14,16,6,'#ffe27a')+starP(58,44,4,'#fff6c4')+'<circle cx="40" cy="12" r="1.6" fill="#fff"/><circle cx="20" cy="54" r="1.2" fill="#fff"/><circle cx="68" cy="14" r="1.4" fill="#fff"/>',80,70)+',linear-gradient(#2c2f6e,#5b4a9e)'],
+ ['w_rainbow','彩虹天空',60,2,svgBg('<g fill="#fff" opacity=".9"><ellipse cx="30" cy="22" rx="14" ry="6"/><ellipse cx="38" cy="18" rx="8" ry="6"/></g>',140,90)+',radial-gradient(circle at 50% 115%,transparent 0 30%,#ff8a8a 30% 34%,#ffc36b 34% 38%,#ffe97a 38% 42%,#9be37a 42% 46%,#8ccfff 46% 50%,#c4a8ff 50% 54%,transparent 54%),linear-gradient(#bfe6ff,#fff0f8)'],
+ ['w_royal','皇家金紋',70,2,svgBg('<path d="M24 4Q32 16 24 28Q16 16 24 4z" fill="#f2c94c"/><circle cx="24" cy="16" r="3" fill="#ffe9a0"/><path d="M0 32Q8 44 0 56M48 32Q40 44 48 56" fill="none" stroke="#f2c94c" stroke-width="2"/><circle cx="0" cy="44" r="2.4" fill="#f2c94c"/><circle cx="48" cy="44" r="2.4" fill="#f2c94c"/>',48,56)+',linear-gradient(#8a2c55,#5e1a3a)'],
+ ['w_sea','海底世界',80,2,svgBg('<g fill="none" stroke="#fff" stroke-width="1.6" opacity=".75"><circle cx="20" cy="20" r="5"/><circle cx="28" cy="8" r="3"/><circle cx="84" cy="44" r="4"/></g><path d="M50 90Q44 74 52 62Q60 50 52 36" fill="none" stroke="#4fc38a" stroke-width="5" stroke-linecap="round"/><path d="M12 54l10-5-10-5 3 5z" fill="#ffb347"/><circle cx="14" cy="49" r="1" fill="#2b2420"/>',100,90)+',linear-gradient(#7fdcf4,#2a86c8)']
+];
+const FLOORS=[
+ ['f_wood','木頭地板',10,0,'repeating-linear-gradient(0deg,#d9a46c 0 18px,#c48d58 18px 20px)'],
+ ['f_tile','白色磁磚',12,0,'linear-gradient(#0000001a 2px,transparent 2px) 0 0/34px 34px,linear-gradient(90deg,#0000001a 2px,transparent 2px) 0 0/34px 34px,#f6f2ea'],
+ ['f_check','黑白棋盤',15,0,'conic-gradient(#fff 25%,#d6d6d6 0 50%,#fff 0 75%,#d6d6d6 0) 0 0/36px 36px'],
+ ['f_grass','青青草地',15,0,'radial-gradient(circle,#6fbf4f 0 2px,transparent 2.5px) 0 0/18px 14px,linear-gradient(#a6e27f,#8fd06a)'],
+ ['f_pink','粉紅磁磚',25,1,'conic-gradient(#ffd3e2 25%,#fff 0 50%,#ffd3e2 0 75%,#fff 0) 0 0/32px 32px'],
+ ['f_mosaic','藍白馬賽克',28,1,'conic-gradient(from 45deg,#bfe3ff 25%,#fff 0 50%,#8cc8f5 0 75%,#fff 0) 0 0/28px 28px'],
+ ['f_rug','圓點地毯',30,1,'radial-gradient(circle,#ffd23f 0 5px,transparent 5.5px) 0 0/30px 30px,radial-gradient(circle,#ff8ab0 0 5px,transparent 5.5px) 15px 15px/30px 30px,#9fd7ff'],
+ ['f_honey','蜂巢地板',35,1,svgBg('<g fill="#ffd864" stroke="#e8a92a" stroke-width="2"><path d="M14 2L26 9V23L14 30L2 23V9z"/><path d="M38 16L50 23V37L38 44L26 37V23z"/><path d="M38 -12L50 -5V9L38 16L26 9V-5z"/><path d="M14 30L26 37V51L14 58L2 51V37z"/></g>',48,56)+',#ffe48f'],
+ ['f_marble','白色大理石',50,2,svgBg('<path d="M0 20Q20 10 34 26T70 22T100 36" fill="none" stroke="#c9c2d8" stroke-width="1.6"/><path d="M10 60Q30 46 46 58T86 52" fill="none" stroke="#d8d2e4" stroke-width="1.2"/><path d="M0 0H100M0 0V70" stroke="#e6e0ee" stroke-width="2"/>',100,70)+',linear-gradient(135deg,#ffffff,#eeeaf4)'],
+ ['f_gold','金色磁磚',60,2,'conic-gradient(from 45deg,#ffe8a3 25%,#f5c542 0 50%,#ffe8a3 0 75%,#e0a92a 0) 0 0/34px 34px'],
+ ['f_rainbow','彩虹磁磚',70,2,'linear-gradient(#ffffff80 2px,transparent 2px) 0 0/36px 36px,linear-gradient(90deg,#ffffff80 2px,transparent 2px) 0 0/36px 36px,linear-gradient(90deg,#ffb3b3,#ffd9a0,#fff2a0,#c8f0a8,#b8e0ff,#dcc8ff)'],
+ ['f_starry','星光地板',80,2,svgBg(starP(12,12,5,'#ffe27a')+starP(40,34,3.5,'#fff6c4')+'<circle cx="34" cy="8" r="1.3" fill="#fff"/><path d="M0 0H48M0 0V44" stroke="#ffffff30" stroke-width="2"/>',48,44)+',linear-gradient(#4b3f9e,#2a2466)']
+];
+const WP={wp:WALLS,fl:FLOORS};
+const wpStyle=(H,k)=>{const x=H[k]&&ITEM(WP[k],H[k]);return x?`background:${x[4]}`:''};
+const wallStyle=H=>wpStyle(H,'wp'),floorStyle=H=>wpStyle(H,'fl');
+const wpOwned=(H,k)=>(H[k+'s']=H[k+'s']||[]);
+function wpShop(I){
+ const H=I.house,sec=(k,title)=>`<h3 class="hsec2">${title}</h3><div class="shopg">${WP[k].map(([id,n,p,tr,css])=>{const own=wpOwned(H,k).includes(id);
+  return `<div class="item ${own?'owned':''}"><div class="ip"><div class="swz ${k}" style="background:${css}"></div></div>${tr===2?'<i class="leg">✨華麗</i>':''}<b>${n}<small>${WTIER[tr]}</small></b>${own?'<span class="own">已擁有</span>':`<button class="btn sm b-yellow ${kid().tickets<p?'poor':''}" data-act="buywp" data-k="${k}" data-id="${id}">${icon('ticket','')}${p}</button>`}</div>`}).join('')}</div>`;
+ return sec('wp','🖼️ 壁紙')+sec('fl','🟫 地板磁磚');
+}
+function wpCard(k){
+ const H=k.inv.house,row=(key,title)=>{const own=wpOwned(H,key);if(!own.length)return '';
+  return `<h3 class="hsec2" style="margin-top:12px">${title}</h3><div class="wprow"><button class="wpb ${!H[key]?'on':''}" data-act="wpset" data-k="${key}" data-id=""><div class="swz ${key} r${H.lv}"><div class="${key==='wp'?'wallz':'floorz'}"></div></div><small>原本的</small></button>${own.map(id=>{const x=ITEM(WP[key],id);return x?`<button class="wpb ${H[key]===id?'on':''}" data-act="wpset" data-k="${key}" data-id="${id}"><div class="swz ${key}" style="background:${x[4]}"></div><small>${x[1]}</small></button>`:''}).join('')}</div>`};
+ const body=row('wp','🖼️ 壁紙')+row('fl','🟫 地板');
+ return `<div class="card" style="margin-top:14px"><h3 style="margin:0">🎨 換壁紙和地板</h3>${body||'<p class="tip">到商店「小屋家具」可以買壁紙和地板磁磚喔！</p>'}${body?'':'<button class="btn sm b-yellow" data-act="toshop" data-v="house">去商店</button>'}</div>`;
+}
+Object.assign(ACT,{
+ async buywp(el){const k=kid(),key=el.dataset.k,x=ITEM(WP[key],el.dataset.id);if(!x)return;const H=k.inv.house;
+  if(k.tickets<x[2]){SFX.sad();toast(`彩票不夠喔，還差 ${x[2]-k.tickets} 張`);return}
+  if(!await confirmBox(`買「${x[1]}」？`,`要用 ${x[2]} 張彩票嗎？買了會馬上換上喔`,'買！','先不要'))return;
+  k.tickets-=x[2];wpOwned(H,key).push(x[0]);H[key]=x[0];log(`用 ${x[2]} 張彩票買了${key==='wp'?'壁紙':'地板'}「${x[1]}」`,k);save();SFX.win();confetti(40);toast(`換上「${x[1]}」了！到寵物小屋看看吧`);const y=window.scrollY;render();window.scrollTo(0,y)},
+ wpset(el){const k=kid(),H=k.inv.house,key=el.dataset.k,id=el.dataset.id;if(id&&!wpOwned(H,key).includes(id))return;if((H[key]||'')===id)return;
+  if(id)H[key]=id;else delete H[key];save();tone([660,880],.07,'triangle',.15);const y=window.scrollY;render();window.scrollTo(0,y)}
+});
 /* ================= holidays: things you can only get by opening the app on that day ================= */
 const LUNAR={2026:{cny:'2-17',db:'6-19',ma:'9-25'},2027:{cny:'2-6',db:'6-9',ma:'9-15'},2028:{cny:'1-26',db:'5-28',ma:'10-3'},2029:{cny:'2-13',db:'6-16',ma:'9-22'},2030:{cny:'2-3',db:'6-5',ma:'9-12'},2031:{cny:'1-23',db:'6-24',ma:'10-1'}};
 const HOLI={
@@ -3244,7 +3306,7 @@ Object.assign(VIEWS,{
   const all=me?[...f.pets,Object.assign({},me,{id:'guest_'+me.id,_guest:1})]:f.pets,PL=petLayout({pets:all,inv:f.inv});
   const pets=all.map((p,i)=>{const st=p._guest?'sit':stillOf(p)?'still':petState(p);return `<div class="rpet st-${st} ${p._guest?'guest':''}" data-pid="${p.id}" style="${petStyle(PL[i])};--d:${-i*3.1}s;animation-duration:${12+(i%3)*3}s"><div class="pin">${st==='sleep'?petSleepSVG(p):petSVG(p)}</div>${st==='sleep'?'<span class="zz">💤</span>':''}${p._guest?'<span class="outi" aria-label="我的寵物">🎒</span>':''}</div>`}).join('');
   return `<div class="wrap">${hud('house')}${nav}<h1 class="title">${esc(f.name)}的${L.n}</h1>
-   <div class="room r${H.lv} vroom" id="scene" data-k="visit">${H.lv>=2?'<div class="flags"></div>':''}<div class="wallz"></div><div class="floorz"></div>${items}${pets}<div class="speech s2" id="rsp" hidden></div></div>
+   <div class="room r${H.lv} vroom" id="scene" data-k="visit">${H.lv>=2?'<div class="flags"></div>':''}<div class="wallz" style="${wallStyle(H)}"></div><div class="floorz" style="${floorStyle(H)}"></div>${items}${pets}<div class="speech s2" id="rsp" hidden></div></div>
    <div class="card vhost">${kidFace(f.look)}<div><b>${esc(f.name)} 的家</b><small>住了 ${f.pets.length} 隻寵物・點點牠們打招呼吧！${me?`<br>🎒 是跟你一起來的${esc(me.name||ALLP[me.animal])}`:''}</small></div></div>
    <div class="card vfeed"><h3>🍪 帶點心給寵物吃</h3><p class="tip">${vGot(k,f)}</p>
    <div class="petrow">${f.pets.map(p=>{const egg=stageOf(p)===0;return `<button class="pchip" data-act="vfeed" data-id="${p.id}" ${egg?'disabled':''}>${petSVG(p)}<b>${esc(p.name||ALLP[p.animal])}</b><small>${egg?'還是蛋蛋':'🍪 餵點心'}</small></button>`}).join('')}</div></div>
