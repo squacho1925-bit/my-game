@@ -978,6 +978,23 @@ body.hastabs .toast{bottom:calc(90px + env(safe-area-inset-bottom))}
 .item .ip .swz{width:78%;margin:6px auto}
 .wprow{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px}.wpb{flex:none;width:84px;display:flex;flex-direction:column;align-items:center;gap:3px;background:#fff;border:3px solid #eee3d0;border-radius:16px;padding:6px;font:800 11px "Noto Sans TC",sans-serif;color:var(--ink);cursor:pointer}
 .wpb.on{border-color:#ffc800;background:#fffbe6}.wpb small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+/* time of day */
+#bg .tint{position:absolute;inset:0;pointer-events:none;transition:background 1s}#bg svg.cele{z-index:1}
+#bg.sky.p-dawn{background:linear-gradient(#ffb8c8 0%,#ffd9b8 45%,#fff0dc 100%)}#bg.forest.p-dawn{background:linear-gradient(#ffc4c8 0%,#ffe2c0 55%,#d6f0b0 100%)}
+#bg.p-dawn .tint{background:linear-gradient(transparent 60%,rgba(255,170,140,.18))}
+#bg.sky.p-dusk{background:linear-gradient(#7a5cc8 0%,#ff8f7a 45%,#ffc98a 100%)}#bg.forest.p-dusk{background:linear-gradient(#7a5cc8 0%,#ff9a7a 50%,#ffd08a 100%)}
+#bg.p-dusk .tint{background:linear-gradient(transparent 55%,rgba(190,80,60,.28))}
+#bg.sky.p-night,#bg.forest.p-night{background:linear-gradient(#0b1238 0%,#1d2766 55%,#34407e 100%)}
+#bg.p-night .tint{background:linear-gradient(transparent 50%,rgba(10,14,50,.55))}#bg.p-night svg:not(.cele) g[opacity]{opacity:.22}
+#bg .tw{animation:twk 2.6s ease-in-out infinite alternate}@keyframes twk{to{opacity:.15}}
+body[data-ph=night] .room .wallz::after,body[data-ph=night] .room .floorz::after{content:"";position:absolute;inset:0;background:rgba(18,22,80,.34);pointer-events:none}
+body[data-ph=dusk] .room .wallz::after,body[data-ph=dusk] .room .floorz::after{content:"";position:absolute;inset:0;background:rgba(255,130,60,.16);pointer-events:none}
+body[data-ph=dawn] .room .wallz::after,body[data-ph=dawn] .room .floorz::after{content:"";position:absolute;inset:0;background:rgba(255,190,170,.12);pointer-events:none}
+body[data-ph=night] .fart [fill="#9fd8ff"]{fill:#27336e}body[data-ph=night] .fart [fill="#bfe6ff"]{fill:#2d3a78}
+body[data-ph=dusk] .fart [fill="#9fd8ff"]{fill:#ffb08a}body[data-ph=dawn] .fart [fill="#9fd8ff"]{fill:#ffd2c0}
+body[data-ph=night] .tank::after{content:"";position:absolute;inset:0;background:rgba(10,20,70,.32);pointer-events:none;z-index:50;border-radius:inherit}
+@media (prefers-reduced-motion:reduce){#bg .tw{animation:none}}
+body:is([data-ph=night],[data-ph=dusk]):has(#bg.p-night,#bg.p-dusk) :is(.sub,.hint,.foot,.tfoot),body:is([data-ph=night],[data-ph=dusk]):has(#bg.p-night,#bg.p-dusk) .wrap>:is(.tip,.note){color:#f2f0ff;text-shadow:0 1px 3px rgba(0,0,0,.45)}
 /* ===== tablets (iPad) ===== */
 @media (min-width:700px){
  body{font-size:17px}
@@ -1817,8 +1834,7 @@ let pkid=null,preason=STAMP_REASONS[0],etab='me',lastW=null;
 function render(){
  if(view!=='title'&&view!=='profiles'&&view!=='edit'&&view!=='parent'&&!kid())view='title';
  const theme=view==='tank'?'forest':view==='night'?'night':view==='forest'?'forest':view==='parent'?'parent':'sky';
- const bg=$('#bg');if(bg.className!==theme){bg.className=theme;bg.innerHTML=BG[theme]}
- document.documentElement.style.background=theme==='night'?'#140e33':theme==='parent'?'#f5f0e8':theme==='forest'?'#b8eb93':'#8fdcff';
+ applyDaylight(theme);
  $('#app').innerHTML=VIEWS[view]();
  const k=kid();
  if(k&&lastW&&lastW.id===k.id){[['pC','coins'],['pT','tickets'],['pS','stamps']].forEach(([id,f])=>{const el=document.getElementById(id);if(el&&k[f]!==lastW[f])el.classList.add('bump')})}
@@ -1984,6 +2000,30 @@ function showGifts(){
   <div class="earn">${coins?`${icon('coin','')}<span>${coins} 枚代幣</span>`:''}${tix?`${icon('ticket','')}<span>${tix} 張彩票</span>`:''}</div><p>${esc(why)}</p><button class="btn big b-green" data-m="ok">謝謝爸爸媽媽！</button>`,p=>{p.querySelector('[data-m]').onclick=closeModal});
 }
 AFTER.home=()=>setTimeout(showGifts,450);
+/* ================= sky follows the real time of day (dawn / day / dusk / night) ================= */
+function sunTimes(d=new Date()){const doy=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5),c=Math.cos(2*Math.PI*(doy-172)/365);return {rise:5.9-.65*c,set:18.15+.65*c}}
+function dayPhase(d=new Date()){if(window.__ph)return window.__ph;const h=d.getHours()+d.getMinutes()/60,{rise,set}=sunTimes(d);
+ if(h>=rise-.5&&h<rise+1)return 'dawn';if(h>=rise+1&&h<set-1)return 'day';if(h>=set-1&&h<set+.5)return 'dusk';return 'night'}
+const PHASE_NAME={dawn:'清晨',day:'白天',dusk:'黃昏',night:'晚上'};
+function skyLayer(ph){
+ const glow=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r*2.2}" fill="${c}" opacity=".18"/><circle cx="${x}" cy="${y}" r="${r*1.5}" fill="${c}" opacity=".25"/>`;
+ let s='';
+ if(ph==='day')s=`${glow(330,95,30,'#fff6b0')}<circle cx="330" cy="95" r="30" fill="#ffe14a" stroke="#ffc400" stroke-width="3"/>`;
+ else if(ph==='dawn')s=`${glow(70,175,34,'#ffd0a0')}<circle cx="70" cy="175" r="34" fill="#ffc07a" stroke="#ffad5a" stroke-width="3"/>`;
+ else if(ph==='dusk')s=`${glow(335,175,36,'#ff9a5a')}<circle cx="335" cy="175" r="36" fill="#ff8a4a" stroke="#f06a30" stroke-width="3"/>`;
+ else s=`<g fill="#fff">${Array.from({length:46},(_,i)=>`<circle class="tw" style="animation-delay:${(i%7)*.45}s" cx="${(i*89+13)%400}" cy="${(i*57+7)%470}" r="${i%6?1:1.9}" opacity="${.35+(i%4)*.15}"/>`).join('')}</g>
+  ${glow(320,110,28,'#fff7c8')}<path d="M330 82a28 28 0 1 0 18 50a24 24 0 1 1-18-50z" fill="#fff3b0"/><circle cx="314" cy="112" r="3" fill="#f2df8a"/><circle cx="322" cy="124" r="2" fill="#f2df8a"/>`;
+ return `<div class="tint"></div><svg class="cele" viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice">${s}</svg>`;
+}
+const PH_HTML={sky:{dawn:'#ffd6c4',day:'#8fdcff',dusk:'#ffb38a',night:'#141a46'},forest:{dawn:'#ffd6c4',day:'#b8eb93',dusk:'#ffb38a',night:'#141a46'}};
+function applyDaylight(theme){
+ const ph=dayPhase(),bg=$('#bg'),lit=theme==='sky'||theme==='forest',cls=lit?`${theme} p-${ph}`:theme;
+ if(bg.className!==cls){bg.className=cls;bg.innerHTML=BG[theme]+(lit?skyLayer(ph):'')}
+ document.body.dataset.ph=ph;
+ const col=lit?PH_HTML[theme][ph]:theme==='night'?'#140e33':theme==='parent'?'#f5f0e8':'#8fdcff';
+ document.documentElement.style.background=col;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=col;
+}
+setInterval(()=>{const bg=$('#bg');if(!bg)return;const th=bg.className.split(' ')[0];if(th)applyDaylight(th)},60000);
 /* ================= detailed fish art (head faces left, viewBox 0 0 120 72) ================= */
 const FISH_GRAD=`
 <radialGradient id="gfR" cx=".35" cy=".35" r=".75"><stop offset="0" stop-color="#ffd27a"/><stop offset=".45" stop-color="#ff8a2b"/><stop offset="1" stop-color="#d8401a"/></radialGradient>
@@ -2938,7 +2978,7 @@ function shareSVG(svg,w,h){
  s=s.replace(/(<svg[^>]*>)/,`$1<style>.ec,.m1,.m3{display:none}</style><defs>${defs}</defs>`);
  return new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)});
 }
-async function makeShareCard(k){
+async function makeShareCardV1(k){
  const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
  const font=(w,sz)=>`${w} ${sz}px "Fredoka","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif`;
  const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#bfeaff');gr.addColorStop(.55,'#fff3d6');gr.addColorStop(1,'#ffd9e8');g.fillStyle=gr;g.fillRect(0,0,W,H);
@@ -3150,6 +3190,139 @@ HOUSE.items.forEach(x=>{if(FURN_ART[x[0]])x[1]=furnSVG(x[0])});
  });
  [TANK.items,CAB.items].forEach(L=>L.forEach(x=>{if(FURN_ART[x[0]])x[1]=furnSVG(x[0])}));
 })();
+/* ================= share card v2: a picture of the kid's house, doll cabinet and aquarium =================
+   Everything is drawn as one SVG (no foreignObject, so it also works on iPhone/iPad), then turned into a PNG. */
+let _sid=0;const sid=p=>`${p}${++_sid}`;
+/* --- tiny CSS-background → SVG converter for the gradients this game uses --- */
+function splitTop(s){const out=[];let d=0,cur='',q=null;for(const ch of s){if(q){cur+=ch;if(ch===q)q=null;continue}if(ch==='\''||ch==='"'){q=ch;cur+=ch;continue}if(ch==='(')d++;if(ch===')')d--;if(ch===','&&!d){out.push(cur.trim());cur='';continue}cur+=ch}if(cur.trim())out.push(cur.trim());return out}
+function colorOf(c){c=c.trim();if(c==='transparent')return {c:null,o:0};if(/^#[0-9a-f]{8}$/i.test(c))return {c:c.slice(0,7),o:parseInt(c.slice(7),16)/255};if(/^#[0-9a-f]{4}$/i.test(c))return {c:'#'+c[1]+c[1]+c[2]+c[2]+c[3]+c[3],o:parseInt(c[4]+c[4],16)/255};return {c,o:1}}
+/* stops → [{off(0..1),c,o}]; len = px length for px positions */
+function stopsOf(items,len){
+ const raw=items.map(it=>{const m=it.trim().split(/\s+/);const col=colorOf(m[0]);const pos=m.slice(1).map(v=>v.endsWith('%')?parseFloat(v)/100:v.endsWith('px')?parseFloat(v)/len:v.endsWith('deg')?parseFloat(v)/360:parseFloat(v)/len||0);return {col,pos}});
+ const out=[];raw.forEach((r,i)=>{if(!r.pos.length)r.pos=[raw.length>1?i/(raw.length-1):0];r.pos.forEach(p=>out.push({off:p,c:r.col.c,o:r.col.o}))});
+ for(let i=1;i<out.length;i++)if(out[i].off<out[i-1].off)out[i].off=out[i-1].off;
+ out.forEach((s,i)=>{if(s.c===null){const n=out.slice(i+1).find(x=>x.c)||[...out.slice(0,i)].reverse().find(x=>x.c);s.c=n?n.c:'#000'}});
+ return out;
+}
+const stopTags=st=>st.map(s=>`<stop offset="${Math.max(0,Math.min(1,s.off)).toFixed(4)}" stop-color="${s.c}" stop-opacity="${s.o.toFixed(3)}"/>`).join('');
+const pt=(cx,cy,a,R)=>[(cx+R*Math.sin(a)).toFixed(2),(cy-R*Math.cos(a)).toFixed(2)];
+/* one layer → svg content drawn in a box (0,0,w,h) */
+function layerSVG(fn,args,w,h,defs){
+ const A=splitTop(args);
+ if(fn==='url'){const m=args.match(/data:image\/svg\+xml,([^'")]*)/);return m?decodeURIComponent(m[1]).replace(/<svg /,'<svg x="0" y="0" '):''}
+ if(fn==='linear-gradient'||fn==='repeating-linear-gradient'){
+  let ang=180;if(/deg$/.test(A[0])){ang=parseFloat(A.shift())}
+  const a=ang*Math.PI/180,dx=Math.sin(a),dy=-Math.cos(a),L=Math.abs(w*dx)+Math.abs(h*dy);
+  if(fn==='repeating-linear-gradient'){const st=stopsOf(A,1),P=st[st.length-1].off;const id=sid('rp');let segs='';
+   for(let i=0;i<st.length-1;i++){const s=st[i],e=st[i+1];if(e.off>s.off&&s.c===e.c)segs+=`<rect x="${s.off}" y="0" width="${e.off-s.off}" height="${P}" fill="${s.c}" fill-opacity="${s.o}"/>`}
+   defs.push(`<pattern id="${id}" patternUnits="userSpaceOnUse" width="${P}" height="${P}" patternTransform="rotate(${ang-90})">${segs}</pattern>`);return `<rect width="${w}" height="${h}" fill="url(#${id})"/>`}
+  const id=sid('lg'),cx=w/2,cy=h/2;defs.push(`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${cx-dx*L/2}" y1="${cy-dy*L/2}" x2="${cx+dx*L/2}" y2="${cy+dy*L/2}">${stopTags(stopsOf(A,L))}</linearGradient>`);
+  return `<rect width="${w}" height="${h}" fill="url(#${id})"/>`;
+ }
+ if(fn==='radial-gradient'){
+  let shape=A[0],cx=w/2,cy=h/2,rx=null,ry=null,circle=true;
+  if(/^(circle|ellipse)/.test(shape)){A.shift();circle=shape.startsWith('circle');const at=shape.split(' at ');const sz=at[0].split(/\s+/).slice(1).map(parseFloat);if(sz.length===2){rx=sz[0];ry=sz[1]}
+   if(at[1]){const p=at[1].trim().split(/\s+/);cx=p[0].endsWith('%')?parseFloat(p[0])/100*w:parseFloat(p[0]);cy=p[1].endsWith('%')?parseFloat(p[1])/100*h:parseFloat(p[1])}}
+  if(rx===null){const cs=[[0,0],[w,0],[0,h],[w,h]];if(circle){rx=ry=Math.max(...cs.map(([x,y])=>Math.hypot(x-cx,y-cy)))}else{const kx=Math.max(cx,w-cx),ky=Math.max(cy,h-cy);rx=kx*Math.SQRT2;ry=ky*Math.SQRT2}}
+  const id=sid('rg');defs.push(`<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(${cx} ${cy}) scale(${rx} ${ry})">${stopTags(stopsOf(A,rx))}</radialGradient>`);
+  return `<rect width="${w}" height="${h}" fill="url(#${id})"/>`;
+ }
+ if(fn==='conic-gradient'){
+  let from=0;if(/^from /.test(A[0]))from=parseFloat(A.shift().slice(5))*Math.PI/180;
+  const st=stopsOf(A,1),R=Math.hypot(w,h),cx=w/2,cy=h/2;let out='';
+  for(let i=0;i<st.length;i++){const s=st[i],e=st[i+1]||{off:1};if(e.off<=s.off)continue;const a1=from+s.off*2*Math.PI,a2=from+e.off*2*Math.PI;const pts=[[cx,cy]];for(let t=0;t<=8;t++)pts.push(pt(cx,cy,a1+(a2-a1)*t/8,R));out+=`<polygon points="${pts.map(p=>p.join(',')).join(' ')}" fill="${s.c}" fill-opacity="${s.o}"/>`}
+  return out;
+ }
+ return '';
+}
+/* whole CSS background into a box (x,y,w,h) */
+function bgSVG(css,x,y,w,h){
+ const defs=[];let body='';
+ splitTop(css).reverse().forEach(L=>{
+  const m=L.match(/^([a-z-]+)\(/);
+  if(!m){const c=colorOf(L);if(c.c)body+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c.c}" fill-opacity="${c.o}"/>`;return}
+  let d=0,i=m[1].length;for(;i<L.length;i++){if(L[i]==='(')d++;else if(L[i]===')'){d--;if(!d)break}}
+  const args=L.slice(m[1].length+1,i),rest=L.slice(i+1).trim();
+  const sz=rest.match(/([\d.]+)px\s+([\d.]+)px\s*$/),pos=rest.split('/')[0].trim().split(/\s+/).map(v=>parseFloat(v)||0);
+  if(sz&&rest.includes('/')){const tw=+sz[1],th=+sz[2],id=sid('tp'),inner=[],c=layerSVG(m[1],args,tw,th,inner);
+   defs.push(...inner,`<pattern id="${id}" patternUnits="userSpaceOnUse" x="${x+(pos[0]||0)}" y="${y+(pos[1]||0)}" width="${tw}" height="${th}">${c}</pattern>`);
+   body+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${id})"/>`}
+  else body+=`<g transform="translate(${x} ${y})"><svg width="${w}" height="${h}" overflow="hidden">${layerSVG(m[1],args,w,h,defs)}</svg></g>`;
+ });
+ return `<defs>${defs.join('')}</defs>${body}`;
+}
+const ROOM_DEF={wp:['repeating-linear-gradient(90deg,#e8b98a 0 38px,#dca877 38px 40px)','repeating-linear-gradient(90deg,#d7f0ff 0 26px,#c3e6ff 26px 52px)','radial-gradient(circle at 20% 30%,#fff7 0 2px,transparent 3px) 0 0/30px 30px,linear-gradient(#ffc9e3,#f4a8d0)','radial-gradient(ellipse 30px 14px at 20% 30%,#fff 60%,transparent 62%),radial-gradient(ellipse 40px 18px at 70% 20%,#fff 60%,transparent 62%),radial-gradient(ellipse 26px 12px at 85% 55%,#fffd 60%,transparent 62%),linear-gradient(#8fd3ff,#c9ecff)'],
+ fl:['repeating-linear-gradient(0deg,#b7834f 0 20px,#a87545 20px 22px)','radial-gradient(ellipse at 50% 60%,#ff9bb5 0 40%,transparent 41%),repeating-linear-gradient(90deg,#e8c49a 0 40px,#dcb88a 40px 42px)','radial-gradient(ellipse at 50% 55%,#e8453c 0 46%,#ffd23f 46% 49%,transparent 50%),repeating-linear-gradient(45deg,#fff3d6 0 18px,#f4e2b8 18px 36px)','radial-gradient(ellipse at 50% 60%,transparent 30%,#ff6b6b 30% 34%,#ffb84a 34% 38%,#ffe14a 38% 42%,#7fd36a 42% 46%,#6aaeff 46% 50%,#b48aff 50% 54%,transparent 55%),linear-gradient(#fff,#e6f2ff)'],
+ flags:[null,null,'linear-gradient(135deg,transparent 50%,#a560ff 50%) 0 0/30px 30px,linear-gradient(225deg,transparent 50%,#ffc800 50%) 15px 0/30px 30px','linear-gradient(135deg,transparent 50%,#6aaeff 50%) 0 0/30px 30px,linear-gradient(225deg,transparent 50%,#ff9bd2 50%) 15px 0/30px 30px']};
+/* place an existing <svg …viewBox…> string at x,y,w,h (keeps aspect, centred) */
+function nest(svg,x,y,w,h,flip){const vb=(svg.match(/viewBox="([^"]*)"/)||[,'0 0 100 100'])[1];
+ const inner=svg.replace(/^<svg[^>]*>/,'').replace(/<\/svg>\s*$/,'');
+ const s=`<svg x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" viewBox="${vb}" overflow="visible">${inner}</svg>`;
+ return flip?`<g transform="translate(${(2*x+w).toFixed(1)} 0) scale(-1 1)">${s}</g>`:s}
+const vbRatio=svg=>{const v=((svg.match(/viewBox="([^"]*)"/)||[,'0 0 100 100'])[1]).split(/[\s,]+/).map(Number);return v[3]/v[2]};
+/* ---------- the three scenes (coordinates: 400 × 300) ---------- */
+function roomScene(k){
+ const H=k.inv.house,lv=Math.min(H.lv,3),wp=(H.wp&&ITEM(WALLS,H.wp)||[])[4]||ROOM_DEF.wp[lv],fl=(H.fl&&ITEM(FLOORS,H.fl)||[])[4]||ROOM_DEF.fl[lv];
+ let s=bgSVG(wp,0,0,400,174)+bgSVG(fl,0,174,400,126)+`<rect y="172" width="400" height="4" fill="#2b2420" opacity=".12"/>`;
+ if(ROOM_DEF.flags[lv]&&!H.wp)s+=bgSVG(ROOM_DEF.flags[lv],0,0,400,30);
+ const items=[];
+ H.on.forEach(id=>{const x=ITEM(HOUSE.items,id);if(!x||!FURN_ART[baseId(id)])return;const p=posOf('house',id),z=sizeOf('house',id)*4;items.push({z:dzOf('house',id,p.y),svg:nest(furnSVG(baseId(id)),p.x*4-z/2,p.y*3-z/2,z,z)})});
+ const PL=petLayout(k);k.pets.forEach((p,i)=>{const L=PL[i];if(!L)return;const sv=petSVG(p),w=L.w*4,h=w*vbRatio(sv);items.push({z:L.z,svg:nest(sv,L.x*4,L.y*3-h,w,h,i%2)})});
+ items.sort((a,b)=>a.z-b.z).forEach(o=>s+=o.svg);
+ return s;
+}
+function tankScene(k,TH=300){
+ const T=k.inv.tank,sz=[1.15,1,.82,.7][T.lv]||.7,ky=TH/100;
+ let s=bgSVG('linear-gradient(#b5f1ff,#5ec4ec 55%,#2a86c8)',0,0,400,TH)
+  +`<g fill="#fff" opacity=".18"><path d="M60 0L100 0L40 ${TH}L10 ${TH}z"/><path d="M220 0L250 0L200 ${TH}L170 ${TH}z"/></g>`
+  +`<path d="M0 ${TH-38}Q100 ${TH-54} 200 ${TH-42}T400 ${TH-46}V${TH}H0z" fill="#f4d9a0" stroke="#d9b06a" stroke-width="2"/><g fill="#e3c07c">${[30,90,150,240,310,370].map((x,i)=>`<ellipse cx="${x}" cy="${TH-26+(i%2)*10}" rx="6" ry="3"/>`).join('')}</g>`;
+ T.on.forEach(id=>{const x=ITEM(TANK.items,id);if(!x||!FURN_ART[id])return;const p=posOf('tank',id),z=sizeOf('tank',id)*4;s+=nest(furnSVG(id),p.x*4-z/2,p.y*ky-z/2,z,z)});
+ T.fish.forEach((t,i)=>{const w=(FISH_SIZE[t]||18)*sz*5.2,h=w*.6,cx=(14+((i*61.8+7)%72))*4,cy=(12+((i*37+11)%58))*ky;s+=nest(fishSVG(t),cx-w/2,cy-h/2,w,h,i%3===1)});
+ s+=`<g fill="none" stroke="#fff" stroke-width="2" opacity=".7"><circle cx="350" cy="80" r="6"/><circle cx="358" cy="56" r="4"/><circle cx="352" cy="36" r="3"/></g>`;
+ if(!T.fish.length)s+=`<text x="200" y="${TH/2}" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">還沒有魚喔</text>`;
+ return s;
+}
+function cabScene(k,W,Hh){
+ const C=k.inv.cab,L=CAB.lv[C.lv],th=ITEM(CAB.themes,C.theme)||CAB.themes[0],pad=14,top=58;
+ let s=`<rect width="${W}" height="${Hh}" rx="24" fill="${th[3]}"/><rect x="${pad}" y="${top}" width="${W-pad*2}" height="${Hh-top-pad}" rx="12" fill="#fff"/>`+bgSVG(th[4],pad,top,W-pad*2,Hh-top-pad);
+ const deco=C.on.map(id=>ITEM(CAB.items,id)?id:null).filter(Boolean);
+ deco.slice(0,8).forEach((id,i,a)=>{const z=40,gx=(W-a.length*(z+6))/2+i*(z+6);s+=nest(furnSVG(id),gx,9,z,z)});
+ if(!deco.length)s+=`<text x="${W/2}" y="42" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">娃娃櫃</text>`;
+ const cw=(W-pad*2)/L.c,ch=(Hh-top-pad)/L.r;
+ for(let r=0;r<L.r;r++)s+=`<rect x="${pad}" y="${top+(r+1)*ch-6}" width="${W-pad*2}" height="6" fill="${th[3]}" opacity=".85"/>`;
+ C.dolls.slice(0,L.r*L.c).forEach((d,i)=>{const r=Math.floor(i/L.c),c=i%L.c,sv=dollSVG(d),w=Math.min(cw,ch/vbRatio(sv))*.86,h=w*vbRatio(sv);s+=nest(sv,pad+c*cw+(cw-w)/2,top+(r+1)*ch-6-h,w,h)});
+ if(!C.dolls.length)s+=`<text x="${W/2}" y="${top+(Hh-top)/2}" text-anchor="middle" font-size="24" font-weight="800" fill="#8a7a6a">還沒有娃娃喔</text>`;
+ return s;
+}
+/* ---------- the card ---------- */
+async function makeShareCard(k){
+ const W=1080,H=1760,F='font-family="PingFang TC,Noto Sans TC,Microsoft JhengHei,sans-serif"';
+ const docDefs=(document.querySelector('svg defs')||{}).innerHTML||'';
+ const C=k.inv.cab,T=k.inv.tank,HL=HOUSE.lv[k.inv.house.lv],CL=CAB.lv[C.lv],TL=TANK.lv[T.lv];
+ const dollN=`${C.dex.length}/${Object.keys(DOLLS).length}`,fishN=`${T.dex.filter(f=>FISH[f]&&!FISH[f].ev).length}/${Object.values(FISH).filter(f=>!f.ev).length}`;
+ const panel=(x,y,w,h,title,sub)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="40" fill="#fff" stroke="#2b2420" stroke-width="5"/><text x="${x+34}" y="${y+64}" font-size="40" font-weight="900" fill="#2b2420" ${F}>${esc(title)}</text>${sub?`<text x="${x+w-34}" y="${y+62}" text-anchor="end" font-size="28" font-weight="800" fill="#8a7a6a" ${F}>${esc(sub)}</text>`:''}`;
+ const cabW=420,cabH=Math.min(470,Math.round(cabW*(CL.r*1.05+.55)/CL.c*1.05));
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><style>.ec,.m1,.m3{display:none}</style><defs>${docDefs}${typeof FISH_GRAD==='string'?FISH_GRAD:''}
+  <linearGradient id="cardbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfeaff"/><stop offset=".5" stop-color="#fff3d6"/><stop offset="1" stop-color="#ffd9e8"/></linearGradient>
+  <clipPath id="rmclip"><rect x="64" y="288" width="952" height="714" rx="26"/></clipPath><clipPath id="tkclip"><rect x="582" y="1140" width="436" height="452" rx="22"/></clipPath></defs>
+  <rect width="${W}" height="${H}" fill="url(#cardbg)"/>
+  <g opacity=".5">${Array.from({length:22},(_,i)=>`<circle cx="${(i*197)%W}" cy="${(i*131)%220+10}" r="${6+(i%3)*4}" fill="${['#ffd23f','#ff7ab0','#7cc4ff','#9be37a'][i%4]}"/>`).join('')}</g>
+  ${nest(kidSVG(k.look),40,24,124,160)}${k.pet?nest(petSVG(k.pet),916,48,124,124*vbRatio(petSVG(k.pet))):''}
+  <text x="${W/2}" y="104" text-anchor="middle" font-size="62" font-weight="900" fill="#2b2420" ${F}>${esc(k.name)} 的小動物樂園</text>
+  <text x="${W/2}" y="160" text-anchor="middle" font-size="27" font-weight="800" fill="#5a4a3a" ${F}>寵物 ${k.pets.length} 隻・娃娃圖鑑 ${dollN}・魚圖鑑 ${fishN}・好習慣獎章 ${k.medals||0} 枚</text>
+  ${panel(40,200,1000,826,'寵物小屋',HL.n)}
+  <g clip-path="url(#rmclip)"><svg x="64" y="288" width="952" height="714" viewBox="0 0 400 300">${roomScene(k)}</svg></g><rect x="64" y="288" width="952" height="714" rx="26" fill="none" stroke="#2b2420" stroke-width="4"/>
+  ${panel(40,1056,500,560,'娃娃櫃',`${CL.n}・${C.dolls.length} 隻`)}
+  <svg x="${40+(500-cabW)/2}" y="${1100+(500-cabH)/2}" width="${cabW}" height="${cabH}" viewBox="0 0 ${cabW} ${cabH}">${cabScene(k,cabW,cabH)}</svg>
+  ${panel(560,1056,480,560,'魚缸',`${TL.n}・${T.fish.length} 條`)}
+  <g clip-path="url(#tkclip)"><svg x="582" y="1140" width="436" height="452" viewBox="0 0 400 415">${tankScene(k,415)}</svg></g><rect x="582" y="1140" width="436" height="452" rx="22" fill="none" stroke="#2b2420" stroke-width="4"/>
+  <rect x="${W/2-230}" y="1650" width="460" height="76" rx="38" fill="#ff7ab0"/><text x="${W/2}" y="1701" text-anchor="middle" font-size="38" font-weight="900" fill="#fff" ${F}>小動物樂園</text>
+ </svg>`;
+ const im=await new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});
+ if(!im)return null;
+ const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.drawImage(im,0,0,W,H);
+ return new Promise(r=>{try{c.toBlob(b=>r(b),'image/png')}catch(e){r(null)}});
+}
 /* ================= play-time timer (set by a parent; kept on this device only) ================= */
 const TM_KEY='park-timer';
 let TM=(()=>{try{return JSON.parse(localStorage.getItem(TM_KEY))||null}catch(e){return null}})(),tmWarned=false,tmLocked=false,tmCustom=20;
