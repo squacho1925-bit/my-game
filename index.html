@@ -1674,12 +1674,12 @@ const VIEWS={
  title(){
   const T='小動物樂園',cols=['#ff5a5f','#ffb000','#58cc02','#1cb0f6','#a560ff'];
   const A=[['bunny','#ffffff',8,96,0],['bear','#b27a4a',26,110,.2],['fox','#ff9a4a',58,104,.35],['chick','#ffd94a',76,90,.5],['frog','#7fd36a',42,84,.1]];
-  return `<div class="tbar"><button class="btn sm" data-act="music">${musicOn?'♪ 音樂開':'♪ 音樂關'}</button><button class="lockbtn" data-hold="parent" aria-label="家長區（按住 2 秒）"><span class="ring"></span>${icon('lock','')}</button></div><div class="tscreen">
+  return `<div class="tbar"><button class="btn sm" data-act="music">${musicOn?'♪ 音樂開':'♪ 音樂關'}</button><button class="lockbtn" data-hold="parent" aria-label="家長區"><span class="ring"></span>${icon('lock','')}</button></div><div class="tscreen">
    <h1 class="logo" aria-label="${T}">${[...T].map((c,i)=>`<span style="--i:${i};--c:${cols[i]}">${c}</span>`).join('')}</h1>
    <p class="tsub">和寵物一起去冒險！</p>
    <div class="tscene"><div class="hill"></div>${A.map(([a,c,x,h,d])=>`<div class="a" style="left:${x}%;height:${h}px;animation-delay:${d}s">${petSVG({animal:a,color:c,acc:'none'})}</div>`).join('')}</div>
    <div class="tbtns"><button class="btn big b-green" data-act="start">開始遊戲</button><button class="btn big b-yellow" data-act="newkid">建立角色</button></div>
-   <p class="tfoot">${S.kids.length?`已經有 ${S.kids.length} 個角色`:'第一次來？先建立角色吧！'}</p><p class="hint" id="hint">右上角的鎖是爸爸媽媽用的，要按住 2 秒</p></div>`;
+   <p class="tfoot">${S.kids.length?`已經有 ${S.kids.length} 個角色`:'第一次來？先建立角色吧！'}</p></div>`;
  },
  profiles(){
   return `<div class="wrap"><div class="hud"><button class="btn round" data-act="go" data-v="title" aria-label="回主畫面">←</button><span class="sp"></span></div>
@@ -1717,7 +1717,7 @@ const VIEWS={
   const k=kid(),g=goalOf(k);
   const gd=guide(k),lines=gd?[gd.say]:needsCare(k)?[`${petName(k)}：小屋裡有寵物需要照顧喔！`]:[`${petName(k)}：今天想玩什麼？`,`嗨 ${k.name}！一起去玩吧！`,`${petName(k)}想去夜市玩～`];
   return `<div class="wrap"><div class="hud"><button class="btn round" data-act="go" data-v="profiles" aria-label="換人">⇄</button><span class="sp"></span>${walletPills(k)}
-   <button class="lockbtn" data-hold="parent" aria-label="家長區（按住 2 秒）"><span class="ring"></span>${icon('lock','')}</button></div>
+   <button class="lockbtn" data-hold="parent" aria-label="家長區"><span class="ring"></span>${icon('lock','')}</button></div>
   <div class="hgrid"><div class="hleft"><div class="homestage"><div class="speech">${esc(lines[Math.floor(Math.random()*lines.length)])}</div><div class="hill"></div>
    <div class="kidw" data-act="tapkid">${kidSVG(k.look)}${k.medals?`<span class="medal" title="好習慣獎章">${icon('medal','')}<b>${k.medals}</b></span>`:''}</div><div class="petw" data-act="tappet">${petSVG(k.pet)}</div></div></div>
   <div class="hright"><div class="menu">
@@ -1732,7 +1732,7 @@ const VIEWS={
   </div>
   ${g?`<div class="card goal" data-act="go" data-v="stamps"><span class="em">${esc(g.icon)}</span><div style="flex:1"><b>生活約定卡：${esc(g.name)}</b><div class="bar"><i style="width:${Math.min(100,k.stamps/g.need*100)}%"></i></div></div><span class="num" style="font-size:20px">${Math.min(k.stamps,g.need)}/${g.need}</span></div>`:''}
   <button class="btn sharebtn" data-act="sharecard">📸 做一張我的成果卡</button></div></div>
-  <p class="hint" id="hint">右上角的鎖是爸爸媽媽用的，要按住 2 秒</p></div>`;
+  </div>`;
  },
  forest(){
   const k=kid(),left=dailyLeft(k);
@@ -1962,7 +1962,7 @@ function holdTick(){if(!holdEl)return;const p=Math.min(1,(performance.now()-hold
  if(p>=1){holdEnd();openParent();return}holdT=requestAnimationFrame(holdTick)}
 function holdEnd(){if(holdEl)holdEl.style.setProperty('--p','0%');holdEl=null;cancelAnimationFrame(holdT)}
 document.addEventListener('pointerdown',e=>{const el=e.target.closest('[data-hold]');if(!el)return;e.preventDefault();unlock();holdEl=el;holdStart=performance.now();holdTick()});
-['pointerup','pointercancel','pointerleave'].forEach(t=>document.addEventListener(t,e=>{if(t==='pointerleave'&&e.target!==holdEl)return;if(holdEl&&performance.now()-holdStart<1900){const h=$('#hint');if(h){h.textContent='這是爸爸媽媽的按鈕，要按住 2 秒喔';h.style.color='#d23c42'}}holdEnd()},true));
+['pointerup','pointercancel','pointerleave'].forEach(t=>document.addEventListener(t,e=>{if(t==='pointerleave'&&e.target!==holdEl)return;holdEnd()},true));
 document.addEventListener('contextmenu',e=>{if(e.target.closest('[data-hold]'))e.preventDefault()});
 async function openParent(){SFX.tap();if(await askPin('進入家長區')){parentOK=true;pkid=curId;ptab=S.kids.length?'stamp':'rule';go('parent')}}
 
