@@ -1326,6 +1326,10 @@ body:is([data-ph=night],[data-ph=dusk]):has(#bg.p-night,#bg.p-dusk) :is(.sub,.hi
 .chip:disabled{opacity:.35;cursor:not-allowed}
 .dlim.tst{color:#7a3ac0}
 [data-thold]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.bx{position:relative}
+.bxlock{position:absolute;top:4px;right:4px;width:30px;height:30px;border-radius:50%;border:none;background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.12);font-size:15px;line-height:30px;padding:0;cursor:pointer;z-index:2}
+.bx.lk .bxlock{background:#ffe9a8}
+.bxlk{font-size:12px;font-weight:800;color:#b07a10;align-self:center}
 </style>
 </head>
 <body>
@@ -2707,7 +2711,7 @@ Object.assign(VIEWS,{
   <div class="card"><div class="cnt"><span>娃娃 <b>${C.dolls.length}/${cap}</b></span><span>裝飾 <b>${C.on.length}/${L.d}</b></span><button class="btn sm b-yellow" data-act="toshop" data-v="cab">去商店</button></div>
    <p class="tip">${C.dolls.length>=cap?'櫃子滿了！再夾到的娃娃會放進收納箱，也可以到商店升級更大的櫃子':'娃娃只能從夜市的夾娃娃機夾到喔'}</p>
    ${boxPanel('cab')}
-   <details class="dex" ${dexOpen2?'open':''} data-dex="2"><summary>📖 娃娃圖鑑 <b>${C.dex.length}/${Object.keys(DOLLS).length}</b></summary><div class="dexg">${Object.entries(DOLLS).sort((a,b)=>a[1].r-b[1].r).map(([t,D])=>{const got=C.dex.includes(t);return `<div class="dx ${got?'':'no'} r${D.r}">${dollSVG({t},'')}<b>${got?D.n:'？？？'}</b><small>${stars(D.r)} ${RARE[D.r]}</small></div>`}).join('')}</div></details>
+   <details class="dex" ${dexOpen2?'open':''} data-dex="2"><summary>📖 娃娃圖鑑 <b>${C.dex.length}/${dexD(C).length}</b></summary><div class="dexg">${dexD(C).sort((a,b)=>a[1].r-b[1].r).map(([t,D])=>{const got=C.dex.includes(t);return `<div class="dx ${got?'':'no'} r${D.r}">${dollSVG({t},'')}<b>${got?D.n:'？？？'}</b><small>${stars(D.r)} ${RARE[D.r]}</small></div>`}).join('')}</div></details>
    ${C.themes.length>1?`<div class="deco">${C.themes.map(id=>{const t=ITEM(CAB.themes,id);return `<button class="dc ${C.theme===id?'on':''}" data-act="usetheme" data-id="${id}">${cabSwatch(t,1)}<small>${t[1]}</small></button>`}).join('')}</div>`:''}
    ${C.own.length?`<div class="deco">${C.own.map(id=>{const x=ITEM(CAB.items,id);return x?`<button class="dc ${C.on.includes(id)?'on':''}" data-act="place" data-t="cab" data-id="${id}">${x[1]}<small>${x[2]}</small></button>`:''}).join('')}</div>`:''}</div></div>`;
  },
@@ -2727,7 +2731,7 @@ Object.assign(VIEWS,{
    <p class="tip">${T.fish.length>=L.cap?'魚缸滿了！再撈到的魚會先住進小水桶，也可以到商店升級更大的魚缸':'魚只能從夜市的撈金魚撈到喔'}・點水面會冒泡泡，點魚會轉圈圈</p>
    ${boxPanel('tank')}
    ${T.fish.length?`<div class="fl">${Object.entries(FISH).sort((a,b)=>a[1].r-b[1].r).map(([t,F])=>counts[t]?`<span class="fc"><svg viewBox="0 0 60 36"><use href="#${F.s}"/></svg>${F.n} ×${counts[t]}</span>`:'').join('')}</div>`:''}
-   <details class="dex" ${dexOpen?'open':''}><summary>📖 魚圖鑑 <b>${T.dex.length}/${Object.keys(FISH).length}</b></summary><div class="dexg">${Object.entries(FISH).sort((a,b)=>a[1].r-b[1].r).map(([t,F])=>{const got=T.dex.includes(t);return `<div class="dx ${got?'':'no'} r${F.r}"><svg viewBox="0 0 60 36"><use href="#${F.s}"/></svg><b>${got?F.n:'？？？'}</b><small>${F.ev?`🎉 ${HOLI[F.ev].n}限定`:`${stars(F.r)} ${RARE[F.r]}`}</small></div>`}).join('')}</div>${(()=>{const nh=nextHoliday();return nh?`<p class="tip">🎉 下一個節日是「${HOLI[nh.h].n}」（${nh.t.getMonth()+1}/${nh.t.getDate()}），那天打開樂園就能拿到限定的${EVF[HOLI[nh.h].fish]}和裝飾！</p>`:''})()}</details>
+   <details class="dex" ${dexOpen?'open':''}><summary>📖 魚圖鑑 <b>${T.dex.length}/${dexF(T).length}</b></summary><div class="dexg">${dexF(T).sort((a,b)=>a[1].r-b[1].r).map(([t,F])=>{const got=T.dex.includes(t);return `<div class="dx ${got?'':'no'} r${F.r}"><svg viewBox="0 0 60 36"><use href="#${F.s}"/></svg><b>${got?F.n:'？？？'}</b><small>${F.ev?`🎉 ${HOLI[F.ev].n}限定`:`${stars(F.r)} ${RARE[F.r]}`}</small></div>`}).join('')}</div>${(()=>{const nh=nextHoliday();return nh?`<p class="tip">🎉 下一個節日是「${HOLI[nh.h].n}」（${nh.t.getMonth()+1}/${nh.t.getDate()}），那天打開樂園就能拿到限定的${EVF[HOLI[nh.h].fish]}和裝飾！</p>`:''})()}</details>
    ${T.own.length?`<p class="tip">點裝飾放進魚缸・按住可以拖曳移動・拖到「收起來」就收回</p><div class="deco">${T.own.map(id=>{const x=ITEM(TANK.items,id);return x?`<button class="dc ${T.on.includes(id)?'on':''}" data-act="place" data-t="tank" data-id="${id}">${x[1]}<small>${x[2]}</small></button>`:''}).join('')}</div>`:''}</div>${tbCard(k)}</div>`;
  }
 });
@@ -3121,18 +3125,25 @@ function eatFlake(fl,f){tankFeed.flakes=tankFeed.flakes.filter(x=>x!==fl);fl.el.
  tankFeed.flakes.forEach(x=>{if(x.taken===f)x.taken=null});}
 
 /* ---- storage box: extra dolls / fish wait here; they can be swapped onto display or traded for tickets ---- */
+/* 圖鑑：已下架的舊扭蛋限定（old）只有拿過的才會出現 */
+const dexD=C=>Object.entries(DOLLS).filter(([x,d])=>!d.old||C.dex.includes(x));
+const dexF=T=>Object.entries(FISH).filter(([x,f])=>!f.old||T.dex.includes(x));
 const BOX_RATE={1:1,2:2,3:4,4:6};
+/* 換彩票的價值：扭蛋限定的用 bv（gacha2.js 依抽中機率算），其他照稀有度 */
+const boxVal=(t,x)=>{const D=(t==='cab'?DOLLS:FISH)[x];return D?(D.bv||BOX_RATE[D.r]||0):0};
+/* 安全鎖：上鎖的不能換彩票，「全部換」也會跳過。扭蛋限定的預設上鎖 */
+const boxLocked=(k,t,x)=>{const L=k.inv[t].lock||{},D=(t==='cab'?DOLLS:FISH)[x];return x in L?!!L[x]:!!(D&&D.r===5)};
 const boxDef=t=>t==='cab'?{name:'收納箱',icon:'📦',unit:'隻',where:'櫃子',L:DOLLS,svg:x=>dollSVG({t:x},''),list:k=>k.inv.cab.dolls.map(d=>d.t),cap:k=>{const L=CAB.lv[k.inv.cab.lv];return L.r*L.c}}:{name:'小水桶',icon:'🪣',unit:'條',where:'魚缸',L:FISH,svg:x=>`<svg viewBox="0 0 60 36"><use href="#${FISH[x].s}"/></svg>`,list:k=>k.inv.tank.fish.slice(),cap:k=>TANK.lv[k.inv.tank.lv].cap};
 function boxPanel(t){
  const k=kid(),B=boxDef(t),box=k.inv[t].box,on=B.list(k),cnt={};on.forEach(x=>cnt[x]=(cnt[x]||0)+1);
  const types=Object.keys(B.L).filter(x=>cnt[x]||box[x]).sort((a,b)=>B.L[a].r-B.L[b].r),inBox=Object.values(box).reduce((a,b)=>a+b,0);
  if(!types.length)return '';
- const all=Object.entries(box).reduce((a,[x,n])=>a+n*BOX_RATE[B.L[x].r],0);
+ const all=Object.entries(box).filter(([x])=>!boxLocked(k,t,x)).reduce((a,[x,n])=>a+n*boxVal(t,x),0),nLock=Object.keys(box).filter(x=>boxLocked(k,t,x)).length;
  return `<details class="dex boxp" ${boxOpen[t]?'open':''} data-box="${t}"><summary>${B.icon} ${B.name} <b>${inBox}</b></summary>
   <p class="tip">${B.where}滿了的時候，多的會放在這裡，不會不見。可以換位置，也可以把重複的換成彩票（${B.name}裡的才能換，${B.where}裡的會留著）</p>
-  <div class="boxg">${types.map(x=>{const D=B.L[x],a=cnt[x]||0,b=box[x]||0;return `<div class="bx r${D.r}">${B.svg(x)}<b>${D.n}</b><small>${B.where} ${a}・箱子 ${b}</small>
-   <div class="bxb">${b?`<button class="btn sm" data-act="boxout" data-t="${t}" data-id="${x}">⬆ 拿出來</button>`:''}${a?`<button class="btn sm" data-act="boxin" data-t="${t}" data-id="${x}">⬇ 收起來</button>`:''}${b?`<button class="btn sm b-yellow" data-act="boxsell" data-t="${t}" data-id="${x}">換 ${BOX_RATE[D.r]} 張</button>`:''}</div></div>`}).join('')}</div>
-  ${inBox?`<button class="btn b-yellow" style="width:100%;margin-top:10px" data-act="boxsellall" data-t="${t}">${B.name}裡的全部換成彩票（${all} 張）</button>`:''}</details>`;
+  <div class="boxg">${types.map(x=>{const D=B.L[x],a=cnt[x]||0,b=box[x]||0;const lk=boxLocked(k,t,x);return `<div class="bx r${D.r} ${lk?'lk':''}"><button class="bxlock" data-act="boxlock" data-t="${t}" data-id="${x}" aria-label="${lk?'解鎖':'上鎖'}">${lk?'🔒':'🔓'}</button>${B.svg(x)}<b>${D.n}</b><small>${B.where} ${a}・箱子 ${b}</small>
+   <div class="bxb">${b?`<button class="btn sm" data-act="boxout" data-t="${t}" data-id="${x}">⬆ 拿出來</button>`:''}${a?`<button class="btn sm" data-act="boxin" data-t="${t}" data-id="${x}">⬇ 收起來</button>`:''}${b?(lk?`<span class="bxlk">🔒 鎖住了</span>`:`<button class="btn sm b-yellow" data-act="boxsell" data-t="${t}" data-id="${x}">換 ${boxVal(t,x)} 張</button>`):''}</div></div>`}).join('')}</div>
+  ${inBox&&all?`<button class="btn b-yellow" style="width:100%;margin-top:10px" data-act="boxsellall" data-t="${t}">${B.name}裡沒上鎖的全部換成彩票（${all} 張）</button>`:''}${nLock?`<p class="tip">🔒 上鎖的不會被換掉。點右上角的鎖可以上鎖或解鎖</p>`:''}</details>`;
 }
 const boxOpen={};
 function boxRefresh(){const y=window.scrollY;render();window.scrollTo(0,y)}
@@ -3142,13 +3153,14 @@ Object.assign(ACT,{
   I.box[x]--;if(!I.box[x])delete I.box[x];if(t==='cab')I.dolls.push({t:x});else I.fish.push(x);save();SFX.ok();boxRefresh()},
  boxin(el){const k=kid(),t=el.dataset.t,x=el.dataset.id,I=k.inv[t];boxOpen[t]=1;
   const arr=t==='cab'?I.dolls:I.fish,i=arr.map(d=>t==='cab'?d.t:d).lastIndexOf(x);if(i<0)return;arr.splice(i,1);I.box[x]=(I.box[x]||0)+1;save();SFX.ok();boxRefresh()},
- async boxsell(el){const k=kid(),t=el.dataset.t,x=el.dataset.id,B=boxDef(t),I=k.inv[t],D=B.L[x],v=BOX_RATE[D.r];boxOpen[t]=1;if(!I.box[x])return;
+ boxlock(el){const k=kid(),t=el.dataset.t,x=el.dataset.id,I=k.inv[t];boxOpen[t]=1;const now=boxLocked(k,t,x);I.lock=I.lock||{};I.lock[x]=!now;save();SFX.tap();toast(now?`${boxDef(t).L[x].n}解鎖了，可以換彩票`:`${boxDef(t).L[x].n}上鎖了，不會被換掉`);boxRefresh()},
+ async boxsell(el){const k=kid(),t=el.dataset.t,x=el.dataset.id,B=boxDef(t),I=k.inv[t],D=B.L[x],v=boxVal(t,x);boxOpen[t]=1;if(!I.box[x]||boxLocked(k,t,x))return;
   if(!await confirmBox(`用 1 ${B.unit}${D.n}換彩票？`,`可以換 ${v} 張彩票`,'換！','先不要'))return;
   I.box[x]--;if(!I.box[x])delete I.box[x];k.tickets+=v;log(`用${D.n}換了 ${v} 張彩票`,k);save();SFX.ticket();toast(`換到 ${v} 張彩票！`);boxRefresh()},
  async boxsellall(el){const k=kid(),t=el.dataset.t,B=boxDef(t),I=k.inv[t];boxOpen[t]=1;
-  const n=Object.values(I.box).reduce((a,b)=>a+b,0),v=Object.entries(I.box).reduce((a,[x,c])=>a+c*BOX_RATE[B.L[x].r],0);if(!n)return;
-  if(!await confirmBox(`把${B.name}裡的 ${n} ${B.unit}都換成彩票？`,`可以換 ${v} 張彩票，${B.where}裡的不會換掉`,'全部換！','先不要'))return;
-  I.box={};k.tickets+=v;log(`用${B.name}裡的 ${n} ${B.unit}換了 ${v} 張彩票`,k);save();SFX.win();confetti(40);toast(`換到 ${v} 張彩票！`);boxRefresh()}
+  const sell=Object.entries(I.box).filter(([x])=>!boxLocked(k,t,x)),n=sell.reduce((a,[,c])=>a+c,0),v=sell.reduce((a,[x,c])=>a+c*boxVal(t,x),0);if(!n)return;
+  if(!await confirmBox(`把${B.name}裡的 ${n} ${B.unit}都換成彩票？`,`可以換 ${v} 張彩票，${B.where}裡的和上鎖的不會換掉`,'全部換！','先不要'))return;
+  sell.forEach(([x])=>delete I.box[x]);k.tickets+=v;log(`用${B.name}裡的 ${n} ${B.unit}換了 ${v} 張彩票`,k);save();SFX.win();confetti(40);toast(`換到 ${v} 張彩票！`);boxRefresh()}
 });
 document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.box)boxOpen[d.dataset.box]=d.open},true);
 function announceNew(name,r){setTimeout(()=>{toast(`📖 新發現！${name} 加入圖鑑`);tone([784,988,1175,1568],.08,'triangle',.16);if(r>=3)confetti(60)},900)}
@@ -3460,7 +3472,7 @@ async function makeShareCardV1(k){
  const kidI=await shareSVG(kidSVG(k.look),300,390),petI=await shareSVG(petSVG(k.pet),260,333);
  if(kidI)g.drawImage(kidI,250,350,300,390);if(petI)g.drawImage(petI,560,420,260,333);
  g.font=font(700,40);g.fillStyle='#5a4a3a';g.fillText(`和 ${k.pet.name||ALLP[k.pet.animal]} 一起玩`,W/2,210);
- const C=k.inv.cab,T=k.inv.tank,stats=[['🐾','寵物',k.pets.length+' 隻'],['🧸','娃娃圖鑑',`${C.dex.length}/${Object.keys(DOLLS).length}`],['🐠','魚圖鑑',`${T.dex.filter(f=>FISH[f]&&!FISH[f].ev).length}/${Object.values(FISH).filter(f=>!f.ev).length}`],['🏅','好習慣獎章',(k.medals||0)+' 個']];
+ const C=k.inv.cab,T=k.inv.tank,stats=[['🐾','寵物',k.pets.length+' 隻'],['🧸','娃娃圖鑑',`${C.dex.length}/${dexD(C).length}`],['🐠','魚圖鑑',`${T.dex.filter(f=>FISH[f]&&!FISH[f].ev).length}/${dexF(T).filter(([,f])=>!f.ev).length}`],['🏅','好習慣獎章',(k.medals||0)+' 個']];
  stats.forEach((s,i)=>{const x=60+i*250,y=880;g.fillStyle='#fff';g.beginPath();g.roundRect(x,y,220,210,36);g.fill();g.strokeStyle='#2b2420';g.lineWidth=5;g.stroke();
   g.font=font(400,64);g.fillText(s[0],x+110,y+82);g.font=font(800,44);g.fillStyle='#2b2420';g.fillText(s[2],x+110,y+144);g.font=font(700,28);g.fillStyle='#8a7a6a';g.fillText(s[1],x+110,y+186);g.fillStyle='#2b2420'});
  const ev=T.dex.filter(f=>FISH[f]&&FISH[f].ev);
@@ -3804,7 +3816,7 @@ async function makeShareCard(k){
  const W=1080,H=1760,F='font-family="PingFang TC,Noto Sans TC,Microsoft JhengHei,sans-serif"';
  const docDefs=[...document.querySelectorAll('svg defs')].map(d=>d.innerHTML).join('');
  const C=k.inv.cab,T=k.inv.tank,HL=HOUSE.lv[k.inv.house.lv],CL=CAB.lv[C.lv],TL=TANK.lv[T.lv];
- const dollN=`${C.dex.length}/${Object.keys(DOLLS).length}`,fishN=`${T.dex.filter(f=>FISH[f]&&!FISH[f].ev).length}/${Object.values(FISH).filter(f=>!f.ev).length}`;
+ const dollN=`${C.dex.length}/${dexD(C).length}`,fishN=`${T.dex.filter(f=>FISH[f]&&!FISH[f].ev).length}/${dexF(T).filter(([,f])=>!f.ev).length}`;
  const panel=(x,y,w,h,title,sub)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="40" fill="#fff" stroke="#2b2420" stroke-width="5"/><text x="${x+34}" y="${y+64}" font-size="40" font-weight="900" fill="#2b2420" ${F}>${esc(title)}</text>${sub?`<text x="${x+w-34}" y="${y+62}" text-anchor="end" font-size="28" font-weight="800" fill="#8a7a6a" ${F}>${esc(sub)}</text>`:''}`;
  const cabW=420,cabH=Math.min(470,Math.round(cabW*(CL.r*1.05+.55)/CL.c*1.05));
  const svg=`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><style>.ec,.m1,.m3{display:none}</style><defs>${docDefs}${typeof FISH_GRAD==='string'?FISH_GRAD:''}
@@ -5837,6 +5849,12 @@ const GC_GRAND_E=[{k:'pet',id:'robodog'},{k:'pet',id:'alien'},{k:'doll',id:'rock
  drop(FLOORS,['f_candy','f_carpet','f_piano','f_cloudrug','f_moon','f_ship']);
  drop(TBGS,['tb_gemcave','tb_sakura','tb_fossil','tb_crystalpalace','tb_space','tb_deepsea'])})();
 Object.entries(DOLLS).forEach(([k,d])=>{if(d.r===5)d.v=5});
+/* 舊版（A 版）扭蛋限定已下架：圖鑑只在拿過時顯示 */
+['crystalbear','goldcat','sakurabun'].forEach(id=>{if(DOLLS[id])DOLLS[id].old=1});
+['Gc','Nw'].forEach(id=>{if(FISH[id])FISH[id].old=1});
+/* 新加的限定魚補上 <symbol>，圖鑑、魚缸、小水桶才畫得出來 */
+(()=>{const defs=document.querySelector('svg defs');if(!defs)return;const miss=Object.entries(FISH).filter(([t,f])=>f.s&&FISH_ART[t]&&!document.getElementById(f.s));if(!miss.length)return;
+ const tmp=document.createElementNS('http://www.w3.org/2000/svg','svg');tmp.innerHTML=miss.map(([t,f])=>`<symbol id="${f.s}" viewBox="0 0 120 72">${FISH_ART[t]}</symbol>`).join('');[...tmp.childNodes].forEach(n=>defs.appendChild(n))})();
 
 /* 美人魚貓咪：頭像、睡覺時也是貓咪臉＋貝殼皇冠 */
 const MERCROWN=`<g transform="translate(50 30)"><path d="M-14 8Q-14 -10 0 -12Q14 -10 14 8Z" fill="#ffd8ec" stroke="#2b2420" stroke-width="2.2"/><path d="M0 -12V8M-7 -9L-5 8M7 -9L5 8" stroke="#ff9ac8" stroke-width="1.6"/><circle cy="-13" r="3" fill="#fff" stroke="#c8a0d0" stroke-width="1.2"/></g>`;
@@ -5853,6 +5871,11 @@ const GC_GRAND=[
  {k:'tb',id:'tb_festival',r:6,w:90},{k:'tb',id:'tb_park',r:6,w:90}];
 const GC_P=.08,GC_PITY=30,GC_MINV=15;
 const GC_RANK=['','SSR','SR','SR','R','R','R'],GC_KIND={pet:'限定寵物',doll:'限定娃娃',fish:'限定魚',wall:'小窩壁紙',floor:'小窩地板',tb:'魚缸背景'};
+/* 扭蛋限定的娃娃、魚換彩票的價值：抽中這一項平均要花的代幣（1 ÷ 單品機率）× 1 枚代幣 10 張彩票 × 60% */
+const GC_TIX=10,GC_SELL=.6;
+GC_GRAND.forEach(p=>{const L=p.k==='doll'?DOLLS:p.k==='fish'?FISH:null;if(L&&L[p.id])L[p.id].bv=Math.round(1/(GC_P*p.w/800)*GC_TIX*GC_SELL)});
+['crystalbear','goldcat','sakurabun'].forEach(id=>{if(DOLLS[id])DOLLS[id].bv=DOLLS.mintbear.bv});
+['Gc','Nw'].forEach(id=>{if(FISH[id])FISH[id].bv=FISH.Jf.bv});
 const gcState=k=>{const S=(k.gacha=k.gacha||{});if(S.pity==null)S.pity=S.n||0;S.total=S.total||0;return S};
 const gcPetColor=id=>LIMP[id]?LK_MARK:(PET_DEF_COLOR[id]||'#ffffff');
 function gcOwned(k,p){const I=k.inv;
