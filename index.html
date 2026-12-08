@@ -971,7 +971,7 @@ body.hastabs .toast{bottom:calc(90px + env(safe-area-inset-bottom))}
 .led.dbl{flex:none;font-size:clamp(20px,6vw,32px);padding:0 10px;border:2px solid #000}.led.dbl i{right:10px}
 .mgrid{display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(7,1fr);gap:3px;aspect-ratio:1/1;background:linear-gradient(135deg,#fff2a0,#f2b818 40%,#c88a08);border:3px solid #2a1a08;border-radius:10px;padding:5px;width:100%;box-sizing:border-box;box-shadow:0 0 0 4px #e8ecf0,0 0 0 6px #8a949e,0 6px 14px rgba(0,0,0,.35)}
 .mgrid .mc{border-radius:5px;margin:0;width:auto;height:auto;min-width:0;min-height:0}
-.mc{background:linear-gradient(#ffffff,#f4eedc);border:1px solid #c8962a;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;line-height:1;box-shadow:inset 0 -3px 0 rgba(160,110,20,.18),inset 0 2px 0 #fff}
+.mgrid .mc{background:linear-gradient(#ffffff,#f4eedc);border:1px solid #c8962a;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;line-height:1;box-shadow:inset 0 -3px 0 rgba(160,110,20,.18),inset 0 2px 0 #fff}
 .mi{width:76%;height:76%;filter:drop-shadow(0 1.5px 0 rgba(0,0,0,.25))}
 .msm{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;gap:0}
 .msm .mi{width:56%;height:56%}
@@ -979,13 +979,13 @@ body.hastabs .toast{bottom:calc(90px + env(safe-area-inset-bottom))}
 .mx{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%}.mx b{color:#1a5ad8;-webkit-text-stroke:.6px #0a2a6a}.mx .mi{width:62%;height:50%}
 .mo{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:linear-gradient(#ff5a7a,#d8102e);color:#fff;border-radius:6px;padding:3px 4px;box-shadow:0 2px 0 #7a0010,inset 0 1px 0 rgba(255,255,255,.5)}
 .mo b{font:900 clamp(10px,3vw,16px)/1.05 'Noto Sans TC',sans-serif;letter-spacing:1px}
-.mc{overflow:visible!important}.mc .lamp{position:absolute;width:24%;aspect-ratio:1;z-index:4;pointer-events:none;border-radius:2px;background:#5a0808;box-shadow:inset 0 0 0 1px #200000,inset 0 1px 0 rgba(255,255,255,.18),0 1px 1px rgba(0,0,0,.4)}
-.mc .lamp.lb{left:50%;bottom:0;transform:translate(-50%,62%)}.mc .lamp.lt{left:50%;top:0;transform:translate(-50%,-62%)}.mc .lamp.ll{left:0;top:50%;transform:translate(-62%,-50%)}.mc .lamp.lr{right:0;top:50%;transform:translate(62%,-50%)}
-.mc .lamp.lbr{left:auto;right:0;transform:translate(62%,62%)}.mc .lamp.lbl{left:0;transform:translate(-62%,62%)}.mc .lamp.ltl{left:0;transform:translate(-62%,-62%)}.mc .lamp.ltr{left:auto;right:0;transform:translate(62%,-62%)}
-.mc .lamp.on{background:#ff3030;box-shadow:inset 0 0 0 1px #ffc0c0,inset 0 0 3px 1px #fff,0 0 6px 2px rgba(255,40,40,.95),0 0 18px 6px rgba(255,30,30,.5)}
-.mc.on{background:#fff4f0;box-shadow:inset 0 0 0 2px #ff3a3a,inset 0 0 14px rgba(255,40,40,.35)}
-.mc.flash{animation:mflash .16s steps(2) 3}@keyframes mflash{0%{background:#fff}100%{background:#ffd23a}}
-.mc.once{background:linear-gradient(#fff4f6,#ffe0e6)}
+.mgrid .mc{overflow:visible!important}.mgrid .mc .lamp{position:absolute;width:24%;aspect-ratio:1;z-index:4;pointer-events:none;border-radius:2px;background:#5a0808;box-shadow:inset 0 0 0 1px #200000,inset 0 1px 0 rgba(255,255,255,.18),0 1px 1px rgba(0,0,0,.4)}
+.mgrid .mc .lamp.lb{left:50%;bottom:0;transform:translate(-50%,62%)}.mgrid .mc .lamp.lt{left:50%;top:0;transform:translate(-50%,-62%)}.mgrid .mc .lamp.ll{left:0;top:50%;transform:translate(-62%,-50%)}.mgrid .mc .lamp.lr{right:0;top:50%;transform:translate(62%,-50%)}
+.mgrid .mc .lamp.lbr{left:auto;right:0;transform:translate(62%,62%)}.mgrid .mc .lamp.lbl{left:0;transform:translate(-62%,62%)}.mgrid .mc .lamp.ltl{left:0;transform:translate(-62%,-62%)}.mgrid .mc .lamp.ltr{left:auto;right:0;transform:translate(62%,-62%)}
+.mgrid .mc .lamp.on{background:#ff3030;box-shadow:inset 0 0 0 1px #ffc0c0,inset 0 0 3px 1px #fff,0 0 6px 2px rgba(255,40,40,.95),0 0 18px 6px rgba(255,30,30,.5)}
+.mgrid .mc.on{background:#fff4f0;box-shadow:inset 0 0 0 2px #ff3a3a,inset 0 0 14px rgba(255,40,40,.35)}
+.mgrid .mc.flash{animation:mflash .16s steps(2) 3}@keyframes mflash{0%{background:#fff}100%{background:#ffd23a}}
+.mgrid .mc.once{background:linear-gradient(#fff4f6,#ffe0e6)}
 .mmid{z-index:1;grid-row:2/7;grid-column:2/7;gap:2%;padding:3% 0;background:radial-gradient(ellipse at 50% 25%,#7ac8ff,#2a64d0 60%,#183c90);border:3px solid #2a1a08;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;margin:3px;position:relative;overflow:hidden;box-shadow:inset 0 0 20px rgba(0,0,40,.5)}
 .mmid::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 15% 20%,#fff 1px,transparent 2px),radial-gradient(circle at 80% 15%,#fff 1.4px,transparent 2.4px),radial-gradient(circle at 70% 70%,#fff 1px,transparent 2px),radial-gradient(circle at 25% 75%,#fff 1.2px,transparent 2.2px),radial-gradient(circle at 55% 40%,#fff .8px,transparent 1.8px);opacity:.8}
 .msp{position:absolute;color:#fff;font-style:normal;animation:twk 1.8s ease-in-out infinite;text-shadow:0 0 8px #fff}
@@ -1076,6 +1076,47 @@ body.hastabs .toast{bottom:calc(90px + env(safe-area-inset-bottom))}
 .tpad .tb.dn,.tpad .tb:active{background:rgba(0,0,0,.35)!important;transform:none}
 .tpad .pu{grid-area:1/2}.tpad .pl{grid-area:2/1}.tpad .pr{grid-area:2/3}.tpad .pd{grid-area:3/2}
 .qpv{width:84px;margin:0 auto 4px}.qpv .ip,.qpv>*{width:100%}.qpv svg{width:100%;height:auto}.qtot{font-weight:800}.qbtns[hidden]{display:none!important}.qbtns{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px}.qbtns .btn{padding-left:4px;padding-right:4px}.qfl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.qf{border:3px solid #ffd0e2;background:#fff;border-radius:18px;padding:8px 12px;display:flex;flex-direction:column;align-items:center;gap:4px;font-family:inherit;cursor:pointer}.qf svg{width:58px;height:58px}.qf b{font-size:16px}.qtot b{color:#e8303a;font-size:1.15em}.pcx [data-m]:disabled{opacity:.35}
+.lkaura{animation:lkp 2.6s ease-in-out infinite}@keyframes lkp{50%{opacity:.55}}
+.lktw{transform-box:fill-box;transform-origin:center;animation:lktw 1.8s ease-in-out infinite}@keyframes lktw{0%,100%{opacity:.2;transform:scale(.5)}50%{opacity:1;transform:scale(1.15)}}
+.tbback .tbshoot{animation:tbshoot 5s linear infinite}@keyframes tbshoot{0%,70%{opacity:0;transform:translate(0,0)}75%{opacity:1}100%{opacity:0;transform:translate(-160px,80px)}}
+.dx.r5{background:linear-gradient(135deg,#fff6c8,#ffe0f4,#e0f0ff);box-shadow:0 0 0 2px #ffd23a inset}
+.gcbox{display:flex;flex-direction:column;gap:12px}
+.gchead{display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,#ffe6f2,#efe6ff 55%,#e2f4ff);border-radius:24px;padding:14px;box-shadow:0 4px 0 rgba(0,0,0,.08)}
+.gcmw{flex:0 0 44%}.gcm{width:100%;height:auto;display:block;filter:drop-shadow(0 6px 8px rgba(120,40,90,.25))}
+.gclamp{animation:gcl 1s steps(2) infinite}@keyframes gcl{50%{fill:#ff6fa8}}
+.gcinfo{flex:1;display:flex;flex-direction:column;gap:8px}.gcinfo h3{margin:0;font-size:20px}.gcinfo p{margin:0;font-weight:800;color:#a04a8a;font-size:14px}
+.gccoin{display:flex;align-items:center;gap:4px;background:#fff;border-radius:14px;padding:4px 10px;align-self:flex-start;font-weight:900}.gccoin b{font:700 22px Fredoka,sans-serif}.gccoin svg{width:22px;height:22px}
+.gcpity{position:relative;background:#fff;border-radius:10px;height:24px;overflow:hidden;box-shadow:inset 0 0 0 2px #ffd0e6}.gcpity i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#ffd23a,#ff8ab8)}.gcpity small{position:relative;z-index:1;display:block;text-align:center;font-weight:900;line-height:24px;font-size:12px}.gcpity b{color:#e8305a}
+.gcgo{display:flex;justify-content:center;gap:8px;align-items:center}.gcgo small{display:inline-flex;align-items:center;gap:2px;background:rgba(255,255,255,.3);border-radius:10px;padding:0 6px}.gcgo small svg{width:16px;height:16px}
+.gcgrand{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(min-width:700px){.gcgrand{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.gcg{position:relative;background:linear-gradient(160deg,#fffbe6,#fff0fa);border-radius:18px;padding:8px 6px 10px;text-align:center;overflow:hidden;box-shadow:0 0 0 3px #ffd23a inset,0 4px 0 rgba(0,0,0,.08)}
+.gcg::before{content:"";position:absolute;inset:-50%;background:conic-gradient(from 0deg,transparent 0 70%,rgba(255,255,255,.8) 75%,transparent 80%);animation:gcshine 4s linear infinite}
+@keyframes gcshine{to{transform:rotate(1turn)}}
+.gcg>*{position:relative}.gcg b{display:block;font-size:14px;margin-top:4px}.gcg small{font-size:11px;color:#a06a2a;font-weight:800}.gcg .own{position:absolute;top:6px;right:6px;background:#58cc02;color:#fff;border-radius:8px;padding:1px 6px;font-size:11px;font-weight:900}
+.gca{height:86px;display:flex;align-items:center;justify-content:center}.gca .em{font-size:56px;line-height:1;display:flex;width:76px;height:76px;align-items:center;justify-content:center}.gca .em svg,.gca .em img{width:100%!important;height:100%!important}.gca svg{max-height:100%;max-width:100%;width:auto}.gca .fishart{width:92%;height:auto}.gca .tbsw0,.gca .gcroom{height:100%;width:auto;max-width:100%;aspect-ratio:4/3}
+.gcroom{width:100%;aspect-ratio:4/3;border-radius:10px;overflow:hidden;display:grid;grid-template-rows:62% 38%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}.gcroom i{display:block}
+.gcg.k-pet .gca{height:100px}
+.gcshow{min-height:300px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.gcdrop{position:relative;width:200px;height:300px}.gcm2{width:200px}.gcm2 .gcm{width:200px}
+.gcm2.turn .gccrank{transform-box:fill-box;transform-origin:center;animation:gcturn .8s ease-in-out}@keyframes gcturn{to{transform:rotate(360deg)}}
+.gcm2.turn .gccaps{animation:gcshake .25s 3}@keyframes gcshake{50%{transform:translate(3px,-3px)}}
+.gccap{position:absolute;left:50%;top:232px;width:44px;height:44px;margin-left:-22px;opacity:0}
+.gccap i{position:absolute;left:0;width:44px;height:22px;border:3px solid #3b2418;box-sizing:border-box}
+.gccap i:first-child{top:0;border-radius:22px 22px 0 0;background:var(--cc);border-bottom-width:1.5px}.gccap i:last-child{top:22px;border-radius:0 0 22px 22px;background:#fff;border-top-width:1.5px}
+.gccap.fall{opacity:1;animation:gcfall .7s cubic-bezier(.3,1.5,.5,1) forwards}@keyframes gcfall{from{transform:translateY(-30px) scale(.6)}to{transform:translateY(-120px) scale(2.2)}}
+.gccap.open i:first-child{transition:transform .4s;transform:translateY(-30px) rotate(-30deg)}.gccap.open i:last-child{transition:transform .4s;transform:translateY(30px) rotate(20deg)}
+.gcres{display:grid;gap:10px;width:100%}.gcres.n1{grid-template-columns:1fr}.gcres.n5{grid-template-columns:repeat(2,minmax(0,1fr))}.gcres.n5 .gcr:first-child{grid-column:1/3}
+.gcr{position:relative;overflow:hidden;border-radius:18px;padding:10px;text-align:center;background:#eef6ff;animation:gcpop .45s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes gcpop{from{transform:scale(.3);opacity:0}}
+.gcr.t2{background:#f3eaff;box-shadow:0 0 0 3px #c08aff inset}.gcr.t3{background:linear-gradient(160deg,#fff6c8,#ffe0f4);box-shadow:0 0 0 4px #ffd23a inset,0 0 24px rgba(255,200,40,.6)}
+.gcr .gcrays{position:absolute;inset:-60%;background:repeating-conic-gradient(rgba(255,255,255,.7) 0 10deg,transparent 10deg 30deg);animation:gcshine 6s linear infinite;opacity:0}
+.gcr.t3 .gcrays{opacity:.8}.gcr>*:not(.gcrays){position:relative}
+.gcr em{display:inline-block;font-style:normal;font-weight:900;font-size:12px;color:#fff;background:#7ad0ff;border-radius:8px;padding:0 8px}.gcr.t2 em{background:#a060ff}.gcr.t3 em{background:linear-gradient(90deg,#ff8ab8,#ffb020);font-size:14px}
+.gcr b{display:block;font-size:15px;margin-top:2px}.gcr small{display:block;font-size:11px;color:#a04a4a;font-weight:800}
+.gcres.n1 .gca{height:150px}.gcres.n1 .gcr.t3 b{font-size:20px}
+.tbback .tbspin{transform-box:fill-box;transform-origin:center;animation:tbspin 14s linear infinite}@keyframes tbspin{to{transform:rotate(1turn)}}
+.tbback .tbboom{animation:tbboom 3.6s ease-out infinite}@keyframes tbboom{0%{transform:scale(.2);opacity:0}10%{opacity:1}60%{transform:scale(1);opacity:1}100%{transform:scale(1.15);opacity:0}}
 .booth.pachi{background:linear-gradient(#3a6fb8,#2f5d9e);padding:8px 6px 10px;margin:0 -6px}.booth.pachi .marquee{display:none}
 .pcoin{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:4px 8px;font-weight:800;font-size:12px;min-width:62px}.pcoin svg{width:24px;height:24px}
 .pcoin.dim{opacity:.45}.pcash{background:#fff3c4}.pcash.pc2{background:#ffe2b8}
@@ -1238,6 +1279,37 @@ body:is([data-ph=night],[data-ph=dusk]):has(#bg.p-night,#bg.p-dusk) :is(.sub,.hi
 .shme{display:flex;align-items:center;justify-content:center;gap:6px;margin:4px 0 12px;font-weight:800;color:var(--sub)}.shme svg{width:26px;height:26px}.shme b{font-size:24px;color:#b07400}
 .sharedmsg{font-weight:800;color:#d0407a}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* 首頁：夜市、小商店、扭蛋機三個一排；底部選單六格 */
+.menu.m3{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.menu.m3 .mc:not(.wide) .lbl{left:9px;right:6px;bottom:8px}
+.menu.m3 .mc:not(.wide) h3{font-size:clamp(15px,4.3vw,21px);white-space:nowrap}
+.menu.m3 .mc:not(.wide) p{font-size:clamp(10px,2.8vw,13px);white-space:nowrap}
+.mc.g{--d:#7a3ac0;background:#c08aff;animation-delay:.13s}
+.mc.g .gcstar{animation:lkp 1.6s ease-in-out infinite}
+#tabbar{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media (max-width:420px){#tabbar button{font-size:11px}#tabbar button span{width:32px;height:32px}}
+/* 扭蛋機獨立頁 */
+.gcrk{position:absolute;top:6px;left:6px;z-index:2;font:900 11px/1 Fredoka,sans-serif;color:#fff;border-radius:7px;padding:3px 6px;background:#5aa8ff;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.gcrk.rk1,.gcg.rk1 .gcrk{background:linear-gradient(90deg,#ff5a8a,#ffb02a,#7ad04a,#3aa8ff,#a060ff)}
+.gcrk.rk2,.gcrk.rk3,.gcg.rk2 .gcrk,.gcg.rk3 .gcrk{background:#a060ff}
+.gcodds table .gcrk{position:static;display:inline-block}
+.gcg.rk1{background:linear-gradient(160deg,#fff4c0,#ffd8f0 50%,#d8ecff);box-shadow:0 0 0 3px #ff8ab8 inset,0 0 0 5px #ffd23a inset,0 4px 0 rgba(0,0,0,.08)}
+.gcg.rk2,.gcg.rk3{box-shadow:0 0 0 3px #c08aff inset,0 4px 0 rgba(0,0,0,.08)}
+.gcg.rk4,.gcg.rk5,.gcg.rk6{box-shadow:0 0 0 3px #7ad0ff inset,0 4px 0 rgba(0,0,0,.08)}
+.gcg.own{opacity:.72}
+.gcpity.hot{box-shadow:inset 0 0 0 2px #ffb000,0 0 12px rgba(255,190,0,.8);animation:gchotp .9s ease-in-out infinite}
+.gcpity.hot small{color:#b8400a}
+.gchot{animation:gchotb .9s ease-in-out infinite;background:linear-gradient(90deg,#ff5a8a,#ffb02a,#ff5a8a)!important;background-size:200% 100%!important}
+@keyframes gchotb{50%{transform:scale(1.05);background-position:100% 0;box-shadow:0 0 18px rgba(255,170,0,.9)}}
+@keyframes gchotp{50%{transform:scale(1.03)}}
+.gchead.gclast{background:linear-gradient(135deg,#fff3b0,#ffd6ec 55%,#e6dcff)}
+.gcodds{background:#fff;border-radius:18px;padding:10px 14px;box-shadow:0 3px 0 rgba(0,0,0,.06);font-size:13px;color:var(--sub)}
+.gcodds summary{font-weight:900;color:var(--ink);cursor:pointer}
+.gcodds p{margin:8px 0;line-height:1.55}
+.gcodds table{width:100%;border-collapse:collapse;font-weight:800;font-size:13px}
+.gcodds th,.gcodds td{padding:5px 4px;border-bottom:1px solid #f0e6da;text-align:center}
+.gcodds th{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -1498,7 +1570,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const shadeHex=(hex,f)=>{const n=parseInt(hex.slice(1),16),c=[n>>16,n>>8&255,n&255].map(v=>Math.round(Math.max(0,Math.min(255,v*f))));return '#'+c.map(v=>v.toString(16).padStart(2,'0')).join('')};
 const COLORS=['#ffffff','#ffb3c8','#ff9a4a','#ffd94a','#7fd36a','#7cc4ff','#b99bff','#b27a4a'];
 const ANIMALS={bunny:'兔兔',bear:'小熊',cat:'貓咪',fox:'狐狸',frog:'青蛙',chick:'小雞'};
-const ALLP=Object.assign({},ANIMALS,{panda:'熊貓',pig:'小豬',dog:'小狗',penguin:'企鵝',koala:'無尾熊',lion:'小獅子',dino:'恐龍',unicorn:'獨角獸',hamster:'倉鼠',duck:'小鴨',sheep:'綿羊',monkey:'猴子',deer:'小鹿',hedgehog:'刺蝟',elephant:'小象',tiger:'小老虎',dragon:'小飛龍',phoenix:'小鳳凰',owl:'魔法貓頭鷹',rdeer:'彩虹小鹿'});
+const ALLP=Object.assign({},ANIMALS,{panda:'熊貓',pig:'小豬',dog:'小狗',penguin:'企鵝',koala:'無尾熊',lion:'小獅子',dino:'恐龍',unicorn:'獨角獸',hamster:'倉鼠',duck:'小鴨',sheep:'綿羊',monkey:'猴子',deer:'小鹿',hedgehog:'刺蝟',elephant:'小象',tiger:'小老虎',dragon:'小飛龍',phoenix:'小鳳凰',owl:'魔法貓頭鷹',rdeer:'彩虹小鹿',redpanda:'小熊貓',alpaca:'羊駝',seal:'小海豹',otter:'小水獺',giraffe:'長頸鹿',pegasus:'彩虹天馬',mercat:'美人魚貓咪',robodog:'機器人汪汪',alien:'外星寶寶'});
 const PET_DEF_COLOR={owl:'#b99bff',rdeer:'#ffffff',dragon:'#b99bff',phoenix:'#ff9a4a',hamster:'#ff9a4a',duck:'#ffffff',sheep:'#ffffff',monkey:'#b27a4a',deer:'#ff9a4a',hedgehog:'#b27a4a',elephant:'#7cc4ff',tiger:'#ff9a4a',panda:'#ffffff',pig:'#ffb3c8',dog:'#ffd94a',penguin:'#7cc4ff',koala:'#ffffff',lion:'#ffd94a',dino:'#7fd36a',unicorn:'#ffffff'};
 const ACCS={halo:'天使光環',tiara:'閃亮皇冠',berry:'草莓帽',hglasses:'愛心眼鏡',starclip:'星星髮夾',bunnyband:'兔耳髮箍',none:'不戴',crown:'皇冠',bow:'蝴蝶結',glasses:'眼鏡',cap:'帽子',flower:'小花',scarf:'圍巾',bell:'鈴鐺',shades:'太陽眼鏡',party:'派對帽',fcrown:'花圈',wizard:'魔法帽',bowtie:'領結',phones:'耳機'};
 const NAME_IDEAS=['小寶','跳跳','咕嚕','米米','皮皮','QQ','布丁','糖糖'];
@@ -1569,6 +1641,22 @@ function avatarSVG(a,cls='av'){
    <ellipse cx="18" cy="48" rx="12" ry="6" fill="${c}" transform="rotate(-25 18 48)" ${o}/><ellipse cx="82" cy="48" rx="12" ry="6" fill="${c}" transform="rotate(25 82 48)" ${o}/><ellipse cx="19" cy="48" rx="6" ry="2.6" fill="#ffc1d3" transform="rotate(-25 19 48)"/><ellipse cx="81" cy="48" rx="6" ry="2.6" fill="#ffc1d3" transform="rotate(25 81 48)"/>`;
    face=`<path d="M50 37l2.2 4.6 5 .6-3.7 3.4 1 5-4.5-2.5-4.5 2.5 1-5-3.7-3.4 5-.6z" fill="#ffe14a" stroke="#2b2420" stroke-width="1.6" stroke-linejoin="round"/><g fill="#ff9bd2"><circle cx="30" cy="50" r="2.2"/><circle cx="72" cy="48" r="2.4"/></g><g fill="#7cc4ff"><circle cx="24" cy="60" r="1.8"/><circle cx="77" cy="58" r="1.9"/></g>
     <ellipse cx="50" cy="74" rx="14" ry="11" fill="#fff" opacity=".85"/>${eyes(58)}${cheeks}<ellipse cx="50" cy="69" rx="4.5" ry="3.2" fill="#2b1d12"/><path d="M45 76q5 4 10 0" fill="none" stroke="#2b1d12" stroke-width="2.2" stroke-linecap="round"/>`;break;
+  case 'redpanda':back=`<path d="M14 50Q10 20 34 26Q30 40 26 52z" fill="${c}" ${o}/><path d="M86 50Q90 20 66 26Q70 40 74 52z" fill="${c}" ${o}/><path d="M19 46Q17 30 30 31Q28 40 25 47z" fill="#fff"/><path d="M81 46Q83 30 70 31Q72 40 75 47z" fill="#fff"/>`;
+   face=`<ellipse cx="36" cy="47" rx="7" ry="4" fill="#fff" transform="rotate(-14 36 47)"/><ellipse cx="64" cy="47" rx="7" ry="4" fill="#fff" transform="rotate(14 64 47)"/><path d="M18 60Q30 66 38 80Q46 90 50 90Q54 90 62 80Q70 66 82 60Q84 78 72 88Q50 100 28 88Q16 78 18 60Z" fill="#fff"/><path d="M33 62Q30 72 34 80M67 62Q70 72 66 80" stroke="#a8401a" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/>${eyes(57)}${cheeks}<ellipse cx="50" cy="71" rx="5" ry="3.6" fill="#2b1d12"/><path d="M45 77q5 4 10 0" fill="none" stroke="#2b1d12" stroke-width="2.2" stroke-linecap="round"/>`;break;
+  case 'alpaca':head=`<ellipse cx="50" cy="64" rx="30" ry="32" fill="${c}" ${o}/>`;back=`<ellipse cx="24" cy="44" rx="6" ry="11" transform="rotate(-40 24 44)" fill="${c}" ${o}/><ellipse cx="76" cy="44" rx="6" ry="11" transform="rotate(40 76 44)" fill="${c}" ${o}/><ellipse cx="24" cy="45" rx="2.6" ry="6" transform="rotate(-40 24 45)" fill="#ffc1d3"/><ellipse cx="76" cy="45" rx="2.6" ry="6" transform="rotate(40 76 45)" fill="#ffc1d3"/>`;
+   face=`<g fill="${c}" ${o}>${[[38,32,10],[50,27,11],[62,32,10],[44,38,9],[56,38,9]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g><g fill="${c}">${[[44,38,8],[56,38,8],[50,33,9]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g><ellipse cx="50" cy="79" rx="15" ry="12" fill="#fff" opacity=".75"/>${eyes(60,38,62)}${cheeks}<ellipse cx="50" cy="73" rx="4.4" ry="3" fill="#2b1d12"/><path d="M50 76v3M44 79q3 3 6 0q3 3 6 0" fill="none" stroke="#2b1d12" stroke-width="2" stroke-linecap="round"/>`;break;
+  case 'seal':back='';
+   face=`<ellipse cx="50" cy="76" rx="17" ry="11" fill="#fff" opacity=".85"/><g fill="#2b2420" opacity=".55"><circle cx="40" cy="76" r="1.3"/><circle cx="44" cy="80" r="1.3"/><circle cx="56" cy="80" r="1.3"/><circle cx="60" cy="76" r="1.3"/></g>${eyes(60,36,64)}<path d="M32 50q4-3 8-1M60 49q4-2 8 1" stroke="#2b2420" stroke-width="2" fill="none" stroke-linecap="round" opacity=".55"/>${cheeks}<ellipse cx="50" cy="72" rx="4.6" ry="3.4" fill="#2b1d12"/><path d="M46 77q4 3 8 0" fill="none" stroke="#2b1d12" stroke-width="2" stroke-linecap="round"/><path d="M28 76h-10M28 80l-9 3M72 76h10M72 80l9 3" stroke="#2b2420" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>`;break;
+  case 'otter':back=`<circle cx="22" cy="48" r="8" fill="${c}" ${o}/><circle cx="78" cy="48" r="8" fill="${c}" ${o}/><circle cx="22" cy="48" r="3.6" fill="#7a4a2a"/><circle cx="78" cy="48" r="3.6" fill="#7a4a2a"/>`;
+   face=`<path d="M24 72Q24 56 40 58Q50 62 60 58Q76 56 76 72Q76 90 50 90Q24 90 24 72Z" fill="#fff3dc"/><ellipse cx="50" cy="46" rx="16" ry="8" fill="#fff3dc" opacity=".6"/>${eyes(56,38,62)}${cheeks}<path d="M43 66q7-4 14 0q-2 6-7 6q-5 0-7-6z" fill="#2b1d12"/><path d="M50 72v4M44 78q6 4 12 0" fill="none" stroke="#2b1d12" stroke-width="2" stroke-linecap="round"/><path d="M30 74h-10M30 78l-9 2M70 74h10M70 78l9 2" stroke="#2b2420" stroke-width="1.5" stroke-linecap="round" opacity=".55"/>`;break;
+  case 'giraffe':back=`<path d="M38 34L36 12" stroke="#c88a3a" stroke-width="6" stroke-linecap="round"/><path d="M62 34L64 12" stroke="#c88a3a" stroke-width="6" stroke-linecap="round"/><circle cx="36" cy="11" r="6" fill="#a8602a" stroke="#2b2420" stroke-width="2.4"/><circle cx="64" cy="11" r="6" fill="#a8602a" stroke="#2b2420" stroke-width="2.4"/><ellipse cx="15" cy="48" rx="13" ry="6" transform="rotate(-22 15 48)" fill="${c}" ${o}/><ellipse cx="85" cy="48" rx="13" ry="6" transform="rotate(22 85 48)" fill="${c}" ${o}/><ellipse cx="16" cy="48" rx="7" ry="2.6" transform="rotate(-22 16 48)" fill="#ffc1d3"/><ellipse cx="84" cy="48" rx="7" ry="2.6" transform="rotate(22 84 48)" fill="#ffc1d3"/>`;
+   face=`<g fill="#d8903a" opacity=".85"><path d="M30 40q8-4 12 2q-2 8-10 6q-5-3-2-8z"/><path d="M62 38q8-2 10 4q-2 6-8 5q-5-3-2-9z"/><path d="M48 32q6 0 6 5q-3 4-7 2q-2-4 1-7z"/><path d="M20 62q5-2 7 3q-2 5-6 4z"/><path d="M80 62q-5-2-7 3q2 5 6 4z"/></g><ellipse cx="50" cy="78" rx="18" ry="12" fill="#ffe8b0"/>${eyes(58)}${cheeks}<ellipse cx="44" cy="75" rx="2" ry="1.6" fill="#7a4a1a"/><ellipse cx="56" cy="75" rx="2" ry="1.6" fill="#7a4a1a"/><path d="M45 82q5 4 10 0" fill="none" stroke="#2b1d12" stroke-width="2.2" stroke-linecap="round"/>`;break;
+  case 'pegasus':head=`<ellipse cx="50" cy="61" rx="31" ry="33" fill="${c}" ${o}/>`;back=`<path d="M27 44L22 14L42 32z" fill="${c}" ${o}/><path d="M73 44L78 14L58 32z" fill="${c}" ${o}/><path d="M29 38L26 22L37 32z" fill="#ffc1d3"/><path d="M71 38L74 22L63 32z" fill="#ffc1d3"/>`;
+   face=`<g stroke="#2b2420" stroke-width="2.4">${[[30,40,9,'#c08aff'],[38,30,10,'#7ad0ff'],[50,26,11,'#ffe14d'],[62,30,10,'#ff9ac0'],[22,52,8,'#ff9ac0'],[20,64,7,'#ffe14d']].map(([x,y,r,f])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`).join('')}</g><g fill="#fff" opacity=".7"><circle cx="47" cy="22" r="3"/><circle cx="35" cy="27" r="2.4"/></g><ellipse cx="50" cy="81" rx="18" ry="12" fill="#fff7fb" opacity=".95"/><path d="M42 78q2-2 4 0M54 78q2-2 4 0" fill="none" stroke="#b07a9a" stroke-width="1.8" stroke-linecap="round"/>${eyes(57,38,62)}${cheeks}<path d="M45 85q5 4 10 0" fill="none" stroke="#2b1d12" stroke-width="2.2" stroke-linecap="round"/><path d="M76 68l1.4 2.8 3 .4-2.2 2.1.5 3-2.7-1.4-2.7 1.4.5-3-2.2-2.1 3-.4z" fill="#ffd23a" stroke="#c88a10" stroke-width=".8"/>`;break;
+  case 'robodog':head=`<rect x="17" y="32" width="66" height="58" rx="24" fill="${c}" ${o}/>`;back=`<path d="M22 46L12 26Q22 22 32 36z" fill="#7cc4ff" ${o}/><path d="M78 46L88 26Q78 22 68 36z" fill="#7cc4ff" ${o}/><path d="M50 32V16" stroke="#2b2420" stroke-width="3"/><circle cx="50" cy="13" r="5" fill="#ff5a8a" stroke="#2b2420" stroke-width="2.4"/><circle cx="48.6" cy="11.6" r="1.6" fill="#fff"/>`;
+   face=`<rect x="26" y="44" width="48" height="28" rx="12" fill="#1f2a4a" stroke="#2b2420" stroke-width="2.4"/><g fill="#5af0ff"><ellipse cx="39" cy="57" rx="5" ry="6.4"/><ellipse cx="61" cy="57" rx="5" ry="6.4"/></g><g fill="#fff"><circle cx="37.6" cy="54.6" r="1.8"/><circle cx="59.6" cy="54.6" r="1.8"/></g><path d="M45 66q5 3 10 0" fill="none" stroke="#5af0ff" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="29" cy="78" rx="6" ry="3.4" fill="#ff5f8f" opacity=".55"/><ellipse cx="71" cy="78" rx="6" ry="3.4" fill="#ff5f8f" opacity=".55"/><rect x="40" y="78" width="20" height="6" rx="3" fill="#7cc4ff" stroke="#2b2420" stroke-width="1.6"/><circle cx="20" cy="60" r="4" fill="#ffd23a" stroke="#2b2420" stroke-width="2"/><circle cx="80" cy="60" r="4" fill="#ffd23a" stroke="#2b2420" stroke-width="2"/>`;break;
+  case 'alien':head=`<ellipse cx="50" cy="62" rx="34" ry="30" fill="${c}" ${o}/>`;back=`<path d="M36 36Q30 20 24 14" stroke="#2b2420" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M64 36Q70 20 76 14" stroke="#2b2420" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="23" cy="13" r="6" fill="#ffd23a" stroke="#2b2420" stroke-width="2.4"/><circle cx="77" cy="13" r="6" fill="#ff9ac0" stroke="#2b2420" stroke-width="2.4"/><circle cx="21.6" cy="11.6" r="2" fill="#fff"/><circle cx="75.6" cy="11.6" r="2" fill="#fff"/>`;
+   face=`<g fill="url(#pvEye)"><ellipse cx="36" cy="60" rx="9" ry="11" transform="rotate(-12 36 60)"/><ellipse cx="64" cy="60" rx="9" ry="11" transform="rotate(12 64 60)"/></g><g fill="#fff"><ellipse cx="33" cy="55" rx="3.2" ry="3.8"/><ellipse cx="61" cy="55" rx="3.2" ry="3.8"/><circle cx="38" cy="65" r="1.5"/><circle cx="66" cy="65" r="1.5"/></g>${cheeks}<path d="M45 76q5 4 10 0" fill="none" stroke="#2b1d12" stroke-width="2.4" stroke-linecap="round"/><g fill="#fff" opacity=".5"><circle cx="60" cy="40" r="2.4"/><circle cx="68" cy="44" r="1.6"/></g>`;break;
   default:back=`<ellipse cx="37" cy="22" rx="8" ry="20" fill="${c}" ${o}/><ellipse cx="63" cy="22" rx="8" ry="20" fill="${c}" ${o}/><ellipse cx="37" cy="24" rx="3.5" ry="12" fill="#ffc1d3"/><ellipse cx="63" cy="24" rx="3.5" ry="12" fill="#ffc1d3"/>`;
    face=`${eyes(58)}${cheeks}<ellipse cx="50" cy="68" rx="3.5" ry="2.6" fill="#ff7aa0"/>${smile}`;
  }
@@ -1920,10 +2008,11 @@ const VIEWS={
    <button class="lockbtn" data-hold="parent" aria-label="家長區"><span class="ring"></span>${icon('lock','')}</button></div>
   <div class="hgrid"><div class="hleft"><div class="homestage"><div class="speech">${esc(lines[Math.floor(Math.random()*lines.length)])}</div><div class="hill"></div>
    <div class="kidw" data-act="tapkid">${kidSVG(k.look)}${k.medals?`<span class="medal" title="好習慣獎章">${icon('medal','')}<b>${k.medals}</b></span>`:''}</div><div class="petw" data-act="tappet">${petSVG(k.pet)}</div></div></div>
-  <div class="hright"><div class="menu">
+  <div class="hright"><div class="menu m3">
    <button class="mc f wide ${gd&&gd.v==='forest'?'pulse':''}" data-act="go" data-v="forest">${ART.forest}<div class="lbl"><h3>森林遊戲區</h3><p>拿高分賺代幣</p></div></button>
    <button class="mc n ${gd&&gd.v==='night'?'pulse':''}" data-act="go" data-v="night">${ART.night}<div class="lbl"><h3>夜市遊樂場</h3><p>投代幣贏彩票</p></div></button>
    <button class="mc h ${gd&&gd.v==='shop'?'pulse':''}" data-act="go" data-v="shop">${ART.shop}<div class="lbl"><h3>小商店</h3><p>用彩票買東西</p></div></button>
+   <button class="mc g" data-act="go" data-v="gacha">${ART.gacha||''}<div class="lbl"><h3>扭蛋機</h3><p>用代幣轉大獎</p></div></button>
   </div>
   <div class="trio">
    <button class="mini m1" data-act="go" data-v="house">${window.MINIBG?MINIBG.house:''}${needsCare(k)?'<i class="dot"></i>':''}${petSVG(k.pet)}<b>寵物小屋</b></button>
@@ -2494,7 +2583,7 @@ const FISH={R:{s:'fishR',n:'紅金魚',v:1,sp:11,w:26,r:1},Gp:{s:'fishGp',n:'孔
  Zb:{s:'fishZb',n:'斑馬魚',v:1,sp:17,w:18,r:1},Cy:{s:'fishCy',n:'鼠魚',v:1,sp:10,w:16,r:1},Bf:{s:'fishBf',n:'蝴蝶魚',v:2,sp:13,w:9,r:2},Yt:{s:'fishYt',n:'黃金吊',v:2,sp:15,w:8,r:2},
  Ag:{s:'fishAg',n:'燈籠魚',v:3,sp:9,w:3.5,r:3},Pf:{s:'fishPf',n:'鸚鵡魚',v:3,sp:13,w:3.5,r:3},Sh:{s:'fishSh',n:'鯊魚寶寶',v:4,sp:17,w:1.2,r:4},Ry:{s:'fishRy',n:'魟魚',v:4,sp:10,w:1,r:4}};
 const RARE=['','常見','少見','稀有','超稀有'],CATCH=[1,1,.85,.65,.45];
-const stars=r=>'★'.repeat(r)+'☆'.repeat(4-r);
+const stars=r=>r>4?'🌟':'★'.repeat(r)+'☆'.repeat(4-r);
 const fishPick=()=>{const t=Object.values(FISH).reduce((a,f)=>a+f.w,0);let r=Math.random()*t;for(const [k,f] of Object.entries(FISH)){r-=f.w;if(r<=0)return k}return 'R'};
 const baseId=id=>String(id).split('~')[0];
 const ITEM=(list,id)=>{const b=baseId(id);return list.find(x=>x[0]===b)};
@@ -2522,7 +2611,7 @@ const DOLLS={bunny:{a:'bunny',c:'#ffffff',r:1,w:20},bear:{a:'bear',c:'#b27a4a',r
  deer:{a:'deer',c:'#ff9a4a',r:3,w:4.5},hedgehog:{a:'hedgehog',c:'#b27a4a',r:3,w:4},elephant:{a:'elephant',c:'#7cc4ff',r:4,w:1.5},tiger:{a:'tiger',c:'#ff9a4a',r:4,w:1.2}};
 Object.entries(DOLLS).forEach(([k,d])=>{d.n=d.n||(ALLP[d.a]+'娃娃');d.v=[0,2,2,3,4][d.r]});
 const dollPick=()=>{const t=Object.values(DOLLS).reduce((a,d)=>a+d.w,0);let r=Math.random()*t;for(const [k,d] of Object.entries(DOLLS)){r-=d.w;if(r<=0)return k}return 'bear'};
-const dollSVG=(d,cls='doll')=>{const D=DOLLS[d.t]||DOLLS.bear;return plushSVG({animal:D.a,color:D.c,acc:D.acc||'none'},cls)};
+const dollSVG=(d,cls='doll')=>{const D=DOLLS[d.t]||DOLLS.bear;if(D.art)return D.art(cls);return plushSVG({animal:D.a,color:D.c,acc:D.acc||'none',skin:D.skin},cls)};
 
 /* ---- views ---- */
 let stab='pet';
@@ -3059,7 +3148,7 @@ const wpStyle=(H,k)=>{const x=H[k]&&ITEM(WP[k],H[k]);return x?`background:${x[4]
 const wallStyle=H=>wpStyle(H,'wp'),floorStyle=H=>wpStyle(H,'fl');
 const wpOwned=(H,k)=>(H[k+'s']=H[k+'s']||[]);
 function wpShop(I){
- const H=I.house,sec=(k,title)=>`<h3 class="hsec2">${title}</h3><div class="shopg">${WP[k].map(([id,n,p,tr,css])=>{const own=wpOwned(H,k).includes(id);
+ const H=I.house,sec=(k,title)=>`<h3 class="hsec2">${title}</h3><div class="shopg">${WP[k].filter(x=>!x[5]).map(([id,n,p,tr,css])=>{const own=wpOwned(H,k).includes(id);
   return `<div class="item ${own?'owned':''}"><div class="ip"><div class="swz ${k}" style="background:${css}"></div></div>${tr===2?'<i class="leg">✨華麗</i>':''}<b>${n}<small>${WTIER[tr]}</small></b>${own?'<span class="own">已擁有</span>':`<button class="btn sm b-yellow ${kid().tickets<p?'poor':''}" data-act="buywp" data-k="${k}" data-id="${id}">${icon('ticket','')}${p}</button>`}</div>`}).join('')}</div>`;
  return sec('wp','🖼️ 壁紙')+sec('fl','🟫 地板磁磚');
 }
@@ -3119,10 +3208,10 @@ function tankView(T){const b=T&&T.bg&&TBG(T.bg);if(!b)return tankBG();
  return `<div class="water" style="background:${b.water}"></div>${b.dark?'':'<div class="rays"><i></i><i></i><i></i></div>'}${b.back}<div class="caustic"${b.dark?' style="opacity:.06"':''}></div><div class="sand"${b.sand?` style="background:${b.sand}"`:''}><i class="pebs"></i></div>`}
 const tbSwatch=b=>`<div class="tbsw0" style="background:${b?b.water:'linear-gradient(#7fd6f5,#2f9bd6 38%,#126aa8)'}">${b?b.back:''}<i style="${b&&b.sand?`background:${b.sand}`:''}"></i></div>`;
 function tbShop(I){const T=I.tank;
- return `<h3 class="hsec2">🎨 魚缸背景</h3><p class="tip">買了會馬上換上，之後可以在魚缸下面隨時切換</p><div class="shopg">${TBGS.map(b=>{const own=tbOwned(T).includes(b.id);
+ return `<h3 class="hsec2">🎨 魚缸背景</h3><p class="tip">買了會馬上換上，之後可以在魚缸下面隨時切換</p><div class="shopg">${TBGS.filter(b=>!b.g).map(b=>{const own=tbOwned(T).includes(b.id);
   return `<div class="item ${own?'owned':''}"><div class="ip">${tbSwatch(b)}</div>${b.tr===2?'<i class="leg">✨華麗</i>':''}<b>${b.n}<small>${WTIER[b.tr]}</small></b>${own?'<span class="own">已擁有</span>':`<button class="btn sm b-yellow ${kid().tickets<b.p?'poor':''}" data-act="buytb" data-id="${b.id}">${icon('ticket','')}${b.p}</button>`}</div>`}).join('')}</div>`}
 function tbCard(k){const T=k.inv.tank,own=tbOwned(T);
- return `<div class="card" style="margin-top:14px"><h3 style="margin:0">🎨 換魚缸背景</h3>${own.length?`<div class="wprow"><button class="wpb ${!T.bg?'on':''}" data-act="tbset" data-id="">${tbSwatch(null)}<small>原本的</small></button>${own.map(id=>{const b=TBG(id);return b?`<button class="wpb ${T.bg===id?'on':''}" data-act="tbset" data-id="${id}">${tbSwatch(b)}<small>${b.n}</small></button>`:''}).join('')}</div>`:`<p class="tip">到商店「魚缸」可以買 12 種魚缸背景喔！</p><button class="btn sm b-yellow" data-act="toshop" data-v="tank">去商店</button>`}</div>`}
+ return `<div class="card" style="margin-top:14px"><h3 style="margin:0">🎨 換魚缸背景</h3>${own.length?`<div class="wprow"><button class="wpb ${!T.bg?'on':''}" data-act="tbset" data-id="">${tbSwatch(null)}<small>原本的</small></button>${own.map(id=>{const b=TBG(id);return b?`<button class="wpb ${T.bg===id?'on':''}" data-act="tbset" data-id="${id}">${tbSwatch(b)}<small>${b.n}</small></button>`:''}).join('')}</div>`:`<p class="tip">到商店「魚缸」可以買魚缸背景，扭蛋還有限定款喔！</p><button class="btn sm b-yellow" data-act="toshop" data-v="tank">去商店</button>`}</div>`}
 Object.assign(ACT,{
  async buytb(el){const k=kid(),b=TBG(el.dataset.id);if(!b)return;const T=k.inv.tank;
   if(k.tickets<b.p){SFX.sad();toast(`彩票不夠喔，還差 ${b.p-k.tickets} 張`);return}
@@ -4514,6 +4603,51 @@ function pachiGame(stage,ctx){
  music('night');raf=requestAnimationFrame(loop);
  return {stop(){over=true;dead=true;cancelAnimationFrame(raf);ro.disconnect();bud.remove()}};
 }
+/* ================= 扭蛋限定：特殊材質（星空、棉花糖彩虹、水晶、黃金、櫻花） =================
+   限定寵物／娃娃用一般動物的造型畫，再把身體顏色換成特殊材質，加上光暈、閃光和專屬小飾品。 */
+const LK_MARK='#b99bff';
+document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="position:absolute" aria-hidden="true" id="skindefs"><defs>
+<linearGradient id="lkGal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a2a8a"/><stop offset=".45" stop-color="#6a3ac8"/><stop offset=".75" stop-color="#2f4fb8"/><stop offset="1" stop-color="#1a2a6a"/></linearGradient>
+<pattern id="sk_galaxy" patternUnits="userSpaceOnUse" width="40" height="40"><rect width="40" height="40" fill="url(#lkGal)"/><circle cx="6" cy="8" r="1.3" fill="#fff"/><circle cx="22" cy="5" r=".8" fill="#fff" opacity=".8"/><circle cx="33" cy="16" r="1.5" fill="#fff6b0"/><circle cx="14" cy="24" r=".9" fill="#fff"/><circle cx="28" cy="31" r="1.1" fill="#bfe8ff"/><circle cx="4" cy="34" r=".8" fill="#fff"/><path d="M18 14l.9 2 2 .9-2 .9-.9 2-.9-2-2-.9 2-.9z" fill="#fff"/><ellipse cx="30" cy="8" rx="6" ry="3" fill="#ff8ad8" opacity=".25"/><ellipse cx="10" cy="30" rx="7" ry="3" fill="#7ad8ff" opacity=".22"/></pattern>
+<linearGradient id="sk_candy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd0e8"/><stop offset=".3" stop-color="#fff0b8"/><stop offset=".55" stop-color="#d0f4ff"/><stop offset=".8" stop-color="#e6d4ff"/><stop offset="1" stop-color="#ffc8e0"/></linearGradient>
+<linearGradient id="lkCry" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8fbff"/><stop offset=".35" stop-color="#c8dcff"/><stop offset=".65" stop-color="#f2d6ff"/><stop offset="1" stop-color="#d0fff0"/></linearGradient>
+<pattern id="sk_crystal" patternUnits="userSpaceOnUse" width="24" height="24"><rect width="24" height="24" fill="url(#lkCry)"/><path d="M0 24L12 0L24 24" fill="none" stroke="#fff" stroke-width="1.4" opacity=".7"/><path d="M0 12h24" stroke="#ffffff" stroke-width=".8" opacity=".5"/></pattern>
+<linearGradient id="sk_gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6c0"/><stop offset=".3" stop-color="#ffd23a"/><stop offset=".55" stop-color="#fff0a0"/><stop offset=".8" stop-color="#e8a810"/><stop offset="1" stop-color="#ffd860"/></linearGradient>
+<linearGradient id="lkSak" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0f6"/><stop offset="1" stop-color="#ffc4dc"/></linearGradient>
+<pattern id="sk_sakura" patternUnits="userSpaceOnUse" width="30" height="30"><rect width="30" height="30" fill="url(#lkSak)"/>${[[8,8,1],[22,20,.8]].map(([x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s})" fill="#ff8ab8" opacity=".75">${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-3" rx="2" ry="3" transform="rotate(${a})"/>`).join('')}<circle r="1.2" fill="#fff3a0"/></g>`).join('')}</pattern>
+<radialGradient id="lkAuraP" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe9ff" stop-opacity=".9"/><stop offset=".55" stop-color="#c89aff" stop-opacity=".45"/><stop offset="1" stop-color="#c89aff" stop-opacity="0"/></radialGradient>
+<radialGradient id="lkAuraG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff8c0" stop-opacity=".9"/><stop offset=".55" stop-color="#ffd23a" stop-opacity=".4"/><stop offset="1" stop-color="#ffd23a" stop-opacity="0"/></radialGradient>
+<radialGradient id="lkAuraR" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffffff" stop-opacity=".9"/><stop offset=".5" stop-color="#ffb8e0" stop-opacity=".45"/><stop offset="1" stop-color="#8ad8ff" stop-opacity="0"/></radialGradient>
+</defs></svg>`);
+const LK_SKIN={galaxy:{aura:'lkAuraP',tw:'#fff6b0'},candy:{aura:'lkAuraR',tw:'#ffffff'},crystal:{aura:'lkAuraR',tw:'#ffffff'},gold:{aura:'lkAuraG',tw:'#fff6b0'},sakura:{aura:'lkAuraR',tw:'#ff8ab8'}};
+// 限定寵物：用哪個動物當底、什麼材質、頭上的專屬飾品
+const LIMP={starcat:{base:'cat',skin:'galaxy',deco:'moon'},cloudbun:{base:'bunny',skin:'candy',deco:'cloud'}};
+Object.assign(ALLP,{starcat:'星空貓',cloudbun:'彩虹棉花糖兔'});
+Object.assign(PET_DEF_COLOR,{starcat:LK_MARK,cloudbun:LK_MARK});
+const _star4=(x,y,r,c,cls='lktw',d=0)=>`<path class="${cls}" style="animation-delay:-${d}s" d="M${x} ${y-r}Q${x+r*.18} ${y-r*.18} ${x+r} ${y}Q${x+r*.18} ${y+r*.18} ${x} ${y+r}Q${x-r*.18} ${y+r*.18} ${x-r} ${y}Q${x-r*.18} ${y-r*.18} ${x} ${y-r}Z" fill="${c}"/>`;
+const LK_DECO={
+ moon:`<g transform="translate(70 14) rotate(18)"><path d="M0 -11A11 11 0 1 0 8 8A8.5 8.5 0 1 1 0 -11Z" fill="#ffe27a" stroke="#2b2420" stroke-width="2"/><circle cx="-3" cy="-1" r="1.6" fill="#fff6c0"/></g>${_star4(30,14,6,'#fff6b0','')}`,
+ cloud:`<g transform="translate(66 12)"><path d="M-14 4a6 6 0 0 1 4-10a8 8 0 0 1 15-1a6 6 0 0 1 9 7a5 5 0 0 1-3 9h-21a5 5 0 0 1-4-5z" fill="#fff" stroke="#2b2420" stroke-width="2"/><g fill="none" stroke-width="2.6" stroke-linecap="round"><path d="M-11 9q8-10 18 0" stroke="#ff8ab0"/><path d="M-8 9q5-6 12 0" stroke="#ffd23a"/><path d="M-5 9q2-3 6 0" stroke="#7ad0ff"/></g></g>`
+};
+const lkSkin=a=>a&&(a.skin||(LIMP[a.animal]&&LIMP[a.animal].skin));
+function lkApply(s,skin){return s.split(`fill="${LK_MARK}"`).join(`fill="url(#sk_${skin})"`).split(`fill="url(#pv${LK_MARK.slice(1)})"`).join(`fill="url(#sk_${skin})"`)}
+function lkFx(s,skin,deco,vbH){const S=LK_SKIN[skin]||LK_SKIN.galaxy,cy=vbH>110?70:55;
+ s=s.replace(/(<svg[^>]*>)/,`$1<ellipse class="lkaura" cx="50" cy="${cy}" rx="54" ry="${vbH>110?62:52}" fill="url(#${S.aura})"/>`);
+ return s.replace(/<\/svg>$/,`${deco?LK_DECO[deco]||'':''}${_star4(10,cy-20,4.5,S.tw,'lktw',0)}${_star4(92,cy+6,3.6,S.tw,'lktw',.8)}${_star4(86,cy-34,3,S.tw,'lktw',1.5)}${_star4(14,cy+28,3,S.tw,'lktw',2.1)}</svg>`)}
+avatarSVG=(f=>(a,cls)=>{const skin=lkSkin(a);if(!skin)return f(a,cls);const L=LIMP[a.animal];
+ return lkApply(f(Object.assign({},a,{animal:L?L.base:a.animal,color:LK_MARK}),cls),skin)})(avatarSVG);
+const LK_FX={};   // 扭蛋限定的新角色：不換材質，只加光暈和閃光
+petSVG0=(f=>(p,cls)=>{const skin=lkSkin(p);if(!skin){const fx=p&&LK_FX[p.animal];return fx?lkFx(f(p,cls),fx,null,128):f(p,cls)}const L=LIMP[p.animal];
+ return lkFx(lkApply(f(Object.assign({},p,{animal:L?L.base:p.animal,color:LK_MARK,skin:null}),cls),skin),skin,L&&L.deco,128)})(petSVG0);
+petSleepSVG0=(f=>(p,cls)=>{const skin=lkSkin(p);if(!skin)return f(p,cls);const L=LIMP[p.animal];
+ return lkApply(f(Object.assign({},p,{animal:L?L.base:p.animal,color:LK_MARK,skin:null}),cls),skin)})(petSleepSVG0);
+// 限定娃娃（只能從扭蛋拿到；娃娃機抽不到）
+Object.assign(DOLLS,{
+ crystalbear:{n:'水晶熊熊',a:'bear',c:LK_MARK,skin:'crystal',r:5,w:0},
+ goldcat:{n:'黃金招財貓',a:'cat',c:LK_MARK,skin:'gold',acc:'crown',r:5,w:0},
+ sakurabun:{n:'櫻花兔兔',a:'bunny',c:LK_MARK,skin:'sakura',acc:'fcrown',r:5,w:0}
+});
+RARE[5]='扭蛋限定';
 /* ================= glossy art pass: soft lit volume + coloured outlines on every drawing ================= */
 const GL={reg:new Set(),cache:new Map()};
 const glHex=h=>{h=h.toLowerCase();return h.length===4?'#'+h[1]+h[1]+h[2]+h[2]+h[3]+h[3]:h};
@@ -5355,6 +5489,455 @@ function tetrisGame(stage,ctx){
 const TET_PIC=`<svg class="pic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#cfeaff"/>${[[10,70,'#ff7a8a'],[26,70,'#ff7a8a'],[26,54,'#ff7a8a'],[42,54,'#ff7a8a'],[42,70,'#ffe14d'],[58,70,'#ffe14d'],[42,86,'#ffe14d'],[58,86,'#ffe14d'],[74,86,'#5ad8ff'],[74,70,'#5ad8ff'],[74,54,'#5ad8ff'],[74,38,'#5ad8ff'],[10,86,'#7fe07a'],[26,86,'#7fe07a'],[34,14,'#c08aff'],[50,14,'#c08aff'],[66,14,'#c08aff'],[50,30,'#c08aff']].map(([x,y,c])=>`<rect x="${x}" y="${y-8}" width="15" height="15" rx="3.5" fill="${c}" stroke="#3b2418" stroke-width="1.4"/><rect x="${x+3}" y="${y-6}" width="9" height="2.6" rx="1.3" fill="#fff" opacity=".6"/><circle cx="${x+5.4}" cy="${y}" r="1" fill="#3b2418"/><circle cx="${x+9.6}" cy="${y}" r="1" fill="#3b2418"/>`).join('')}<path d="M50 40v6" stroke="#3b2418" stroke-width="2" stroke-dasharray="2 2"/></svg>`;
 L1.push({id:'tetris',name:'方塊小精靈',desc:'把掉下來的方塊排整齊，排滿一行就消掉',def:40,run:tetrisGame,pic:TET_PIC});
 Object.assign(DEMO,{tetris:{t:'方塊小精靈',say:'方塊小精靈會從上面掉下來喔！左手的十字鍵，左右可以移動，往下可以加速，往上會直接掉到底。右手有兩顆圓圓的按鈕，A 往右轉、B 往左轉。方塊碰到底以後，還有一下下時間可以再移動喔！把一整排排滿，就會消掉得分！一次消越多排，分數越多喔！',scene:'<span class="em dBall">🧩</span>',hand:'tap'}});
+/* ================= 扭蛋機（只能用代幣轉） =================
+   大獎（4%，30 次保底）：只能從扭蛋拿到的限定寵物、娃娃、魚、小窩壁紙組、魚缸背景。
+   中獎（26%）：小屋家具或櫃子裝飾。小獎（70%）：照顧用品或魚飼料。 */
+
+/* ---------- 限定魚 ---------- */
+const _tw=(x,y,r,c='#fff6b0')=>`<path d="M${x} ${y-r}Q${x+r*.2} ${y-r*.2} ${x+r} ${y}Q${x+r*.2} ${y+r*.2} ${x} ${y+r}Q${x-r*.2} ${y+r*.2} ${x-r} ${y}Q${x-r*.2} ${y-r*.2} ${x} ${y-r}Z" fill="${c}"/>`;
+const LF_GRAD=`<linearGradient id="gfGc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff8c8"/><stop offset=".45" stop-color="#ffd23a"/><stop offset="1" stop-color="#e89a10"/></linearGradient>
+<linearGradient id="gfGcT" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffd23a"/><stop offset=".6" stop-color="#ffb0d0" stop-opacity=".9"/><stop offset="1" stop-color="#ffe0f0" stop-opacity=".75"/></linearGradient>
+<linearGradient id="gfNw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe8ff"/><stop offset=".6" stop-color="#7ab8f8"/><stop offset="1" stop-color="#5a8ae8"/></linearGradient>
+<linearGradient id="gfNwH" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8ab0"/><stop offset=".25" stop-color="#ffd23a"/><stop offset=".5" stop-color="#7fe07a"/><stop offset=".75" stop-color="#6fc6ff"/><stop offset="1" stop-color="#c08aff"/></linearGradient>
+<radialGradient id="gfJf" cx=".5" cy=".35" r=".7"><stop offset="0" stop-color="#fff0fb"/><stop offset=".55" stop-color="#ffa8e0" stop-opacity=".95"/><stop offset="1" stop-color="#b48aff" stop-opacity=".85"/></radialGradient>
+<radialGradient id="gfJfG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd0f4" stop-opacity=".8"/><stop offset="1" stop-color="#ffd0f4" stop-opacity="0"/></radialGradient>`;
+const LFISH_ART={
+ Gc:`<ellipse cx="60" cy="38" rx="58" ry="32" fill="#fff6b0" opacity=".22"/><g class="tl"><path d="M78 36C88 10 112 0 118 8C112 20 104 30 108 37C104 44 112 54 118 66C112 74 88 64 78 40Z" fill="url(#gfGcT)" stroke="#c88a10" stroke-width="1.4"/><path d="M84 34L112 10M86 37L114 37M84 40L112 64M92 30L116 22M92 44L116 52" stroke="#fff" stroke-width="1.1" opacity=".7"/></g>
+  <path d="M34 16C40 0 62 -2 72 12C60 12 48 14 38 20Z" fill="url(#gfGcT)" stroke="#c88a10" stroke-width="1.4"/>
+  <path d="M10 38C10 20 30 10 50 11C72 12 84 24 84 38C84 54 70 64 48 64C28 64 10 54 10 38Z" fill="url(#gfGc)" stroke="#b07a10" stroke-width="1.8"/>
+  ${(()=>{let o='';for(let r=0;r<4;r++)for(let c=0;c<5;c++){const x=38+c*8+(r%2)*4,y=24+r*7;o+=`<path d="M${x} ${y}a4 4 0 0 0 8 0" fill="none" stroke="#fff8d0" stroke-width="1.1"/>`}return o})()}
+  <ellipse cx="40" cy="22" rx="16" ry="4" fill="#fff" opacity=".6" transform="rotate(-10 40 22)"/><ellipse cx="46" cy="56" rx="22" ry="5" fill="#fff" opacity=".3"/>
+  <path d="M50 46C46 56 52 62 58 58C56 52 54 48 50 46Z" fill="#ffd8a0" stroke="#c88a10" stroke-width="1.1"/>
+  <circle cx="26" cy="33" r="6.5" fill="#fff" stroke="#2b2420" stroke-width="1.4"/><circle cx="25.4" cy="33.6" r="4.2" fill="#1a1414"/><circle cx="24" cy="31.6" r="1.6" fill="#fff"/><ellipse cx="25" cy="44" rx="4" ry="2.4" fill="#ff7a8a" opacity=".55"/><path d="M12 42q3 3 6 0" fill="none" stroke="#7a3a00" stroke-width="1.6" stroke-linecap="round"/>
+  <g transform="translate(30 4) rotate(-12)"><path d="M-10 9L-12 -4l6 4 6-8 6 8 6-4-2 13z" fill="#ffd23a" stroke="#8a5a00" stroke-width="1.4" stroke-linejoin="round"/><circle cy="3" r="2.2" fill="#ff3a6a"/><circle cx="-12" cy="-4" r="1.6" fill="#7ad0ff"/><circle cx="12" cy="-4" r="1.6" fill="#7ad0ff"/><circle cy="-8" r="1.8" fill="#fff6b0"/></g>
+  ${_tw(102,10,4)}${_tw(6,16,3)}${_tw(96,64,3)}`,
+ Nw:`<g class="tl"><path d="M88 40C98 30 108 26 116 24C112 34 112 42 116 52C106 50 98 46 88 44Z" fill="url(#gfNw)" stroke="#2f5ab0" stroke-width="1.6" stroke-linejoin="round"/></g>
+  <path d="M30 26L2 6" stroke="#2b2420" stroke-width="7" stroke-linecap="round"/><path d="M30 26L2 6" stroke="url(#gfNwH)" stroke-width="5" stroke-linecap="round"/><path d="M8 10l3-4M14 14l3-4M20 18l3-4" stroke="#fff" stroke-width="1.4" opacity=".8"/>
+  <path d="M14 40C14 22 32 14 54 14C76 14 92 26 92 40C92 56 76 64 52 64C30 64 14 56 14 40Z" fill="url(#gfNw)" stroke="#2f5ab0" stroke-width="1.8"/>
+  <path d="M18 46C24 58 44 62 62 60C76 58 86 52 90 44C80 50 60 54 42 52C30 51 22 49 18 46Z" fill="#f2fbff"/>
+  <ellipse cx="44" cy="22" rx="16" ry="4" fill="#fff" opacity=".7" transform="rotate(-8 44 22)"/>
+  <path d="M54 50C50 60 58 66 64 62C62 56 60 52 54 50Z" fill="#9ad0ff" stroke="#2f5ab0" stroke-width="1.2"/>
+  <circle cx="34" cy="36" r="5.6" fill="#1a1414"/><circle cx="32.4" cy="34" r="1.9" fill="#fff"/><circle cx="35.6" cy="38" r=".9" fill="#fff"/><ellipse cx="32" cy="45" rx="4.4" ry="2.6" fill="#ff7aa0" opacity=".55"/><path d="M20 44q3 3 6 0" fill="none" stroke="#1f3a7a" stroke-width="1.6" stroke-linecap="round"/>
+  <g fill="#bfe8ff" stroke="#2f5ab0" stroke-width="1"><circle cx="62" cy="6" r="3"/><circle cx="68" cy="2" r="2"/></g>${_tw(104,8,3.4,'#fff')}${_tw(8,60,3,'#fff6b0')}`,
+ Jf:`<circle cx="60" cy="30" r="34" fill="url(#gfJfG)" class="lkaura"/><g class="tl"><g fill="none" stroke-linecap="round" stroke-width="3">${[36,48,60,72,84].map((x,i)=>`<path d="M${x} 40q${i%2?6:-6} 10 0 18q${i%2?-6:6} 8 0 14" stroke="${['#ff9ae0','#c8a0ff','#8ad8ff','#c8a0ff','#ff9ae0'][i]}"/>`).join('')}</g></g>
+  <path d="M28 40C28 18 42 6 60 6C78 6 92 18 92 40Q86 46 80 40Q74 46 68 40Q62 46 56 40Q50 46 44 40Q38 46 32 40Z" fill="url(#gfJf)" stroke="#a05ad0" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M38 18C44 10 56 8 64 10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".85"/>
+  <g fill="#fff" opacity=".85"><circle cx="72" cy="16" r="2.2"/><circle cx="80" cy="24" r="1.4"/><circle cx="44" cy="30" r="1.4"/></g>
+  <circle cx="52" cy="27" r="3.4" fill="#2b2420"/><circle cx="68" cy="27" r="3.4" fill="#2b2420"/><circle cx="51" cy="26" r="1.2" fill="#fff"/><circle cx="67" cy="26" r="1.2" fill="#fff"/><ellipse cx="46" cy="33" rx="3.6" ry="2.2" fill="#ff5a9a" opacity=".55"/><ellipse cx="74" cy="33" rx="3.6" ry="2.2" fill="#ff5a9a" opacity=".55"/><path d="M57 32q3 3 6 0" fill="none" stroke="#2b2420" stroke-width="1.6" stroke-linecap="round"/>
+  ${_tw(18,14,4,'#fff')}${_tw(104,20,3.4,'#ffe0f8')}${_tw(100,60,3,'#fff')}`
+};
+Object.assign(FISH_ART,LFISH_ART);Object.assign(FISH_SIZE,{Gc:22,Nw:24,Jf:18});
+Object.assign(FISH,{Gc:{s:'fishGc',n:'皇冠琉金',v:5,sp:9,w:0,r:5},Nw:{s:'fishNw',n:'獨角鯨寶寶',v:5,sp:11,w:0,r:5},Jf:{s:'fishJf',n:'夜光水母',v:5,sp:6,w:0,r:5}});
+(function(){const defs=document.querySelector('svg defs');if(!defs)return;const tmp=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ tmp.innerHTML=LF_GRAD+Object.keys(LFISH_ART).map(t=>`<symbol id="fish${t}" viewBox="0 0 120 72">${FISH_ART[t]}</symbol>`).join('');[...tmp.childNodes].forEach(n=>defs.appendChild(n))})();
+
+/* ---------- 限定小窩（壁紙＋地板一組） ---------- */
+WTIER[3]='扭蛋限定';
+const _st5=(x,y,r)=>'M'+[...Array(10)].map((_,i)=>{const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;return (x+rr*Math.cos(a)).toFixed(1)+' '+(y+rr*Math.sin(a)).toFixed(1)}).join('L')+'Z';
+WALLS.push(['w_galaxy','星空夢境',0,3,svgBg(`<circle cx="12" cy="14" r="1.4" fill="#fff"/><circle cx="44" cy="8" r="1" fill="#fff"/><circle cx="66" cy="30" r="1.6" fill="#fff6b0"/><circle cx="28" cy="46" r="1" fill="#bfe8ff"/><circle cx="58" cy="62" r="1.2" fill="#fff"/><path d="${_st5(40,34,5)}" fill="#ffe27a"/><path d="M8 60a8 8 0 1 0 8 10a6 6 0 1 1-8-10z" fill="#fff3b0" opacity=".9"/>`,80,80)+',radial-gradient(ellipse at 30% 20%,#7a4ad8,transparent 60%),radial-gradient(ellipse at 80% 70%,#3a6ad8,transparent 55%),linear-gradient(#1c1a5a,#2a2a7a)','g'],
+ ['w_dessert','甜點雲朵',0,3,svgBg(`<g fill="#fff"><circle cx="20" cy="30" r="10"/><circle cx="32" cy="24" r="13"/><circle cx="46" cy="30" r="10"/><rect x="20" y="30" width="26" height="10" rx="5"/></g><g fill="none" stroke-width="4" opacity=".75"><path d="M60 80a26 26 0 0 1 52 0" stroke="#ff9ac0"/><path d="M66 80a20 20 0 0 1 40 0" stroke="#ffe27a"/><path d="M72 80a14 14 0 0 1 28 0" stroke="#9fe0ff"/></g><circle cx="90" cy="20" r="3" fill="#ffb0d0"/><circle cx="10" cy="70" r="2.4" fill="#c8b0ff"/>`,120,100)+',linear-gradient(#ffe6f4,#e6f0ff)','g']);
+FLOORS.push(['f_galaxy','星光地板',0,3,svgBg(`<rect width="40" height="40" fill="#2a2a7a"/><rect x="1" y="1" width="38" height="38" rx="4" fill="#3a3a9a" stroke="#7a8aff" stroke-width="1.5"/><path d="${_st5(20,20,6)}" fill="#ffe27a" opacity=".9"/><circle cx="8" cy="8" r="1.2" fill="#bfe8ff"/>`,40,40),'g'],
+ ['f_dessert','糖果格子',0,3,svgBg(`<rect width="40" height="40" fill="#ffe0ee"/><rect width="20" height="20" fill="#d6f7e6"/><rect x="20" y="20" width="20" height="20" fill="#d6f7e6"/><circle cx="30" cy="10" r="2.4" fill="#ff8ab8"/><circle cx="10" cy="30" r="2.4" fill="#7ad0ff"/>`,40,40),'g']);
+const WP_SETS=[{id:'ws_galaxy',n:'星空夢境小窩',wp:'w_galaxy',fl:'f_galaxy'},{id:'ws_dessert',n:'甜點雲朵小窩',wp:'w_dessert',fl:'f_dessert'}];
+
+/* ---------- 限定魚缸背景 ---------- */
+TBGS.push(
+ {id:'tb_galaxy',n:'銀河星海',p:0,tr:3,g:1,dark:1,water:'radial-gradient(ellipse at 70% 10%,#7a4ad8,transparent 55%),linear-gradient(#241a6a,#141048 55%,#0a0828)',sand:'radial-gradient(circle,#ffe27a 0 1.6px,transparent 2.2px) 0 0/22px 16px,linear-gradient(#3a2a8a,#221a5a)',
+  back:_tb(`<g class="tbaur"><path d="M-20 120Q100 40 220 100T420 60" fill="none" stroke="#c89aff" stroke-width="40" opacity=".22"/><path d="M-20 140Q120 70 220 120T420 90" fill="none" stroke="#7ad8ff" stroke-width="22" opacity=".2"/></g><circle cx="320" cy="96" r="26" fill="#ffd8a0"/><path d="M290 102q30-14 62-2" fill="none" stroke="#ffb0d0" stroke-width="6" opacity=".8"/><circle cx="80" cy="80" r="12" fill="#8ad8ff"/><circle cx="76" cy="76" r="4" fill="#fff" opacity=".6"/><g class="tbshoot"><path d="M380 40L300 80" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".9"/><circle cx="300" cy="80" r="3" fill="#fff"/></g><g fill="#fff">${[...Array(30)].map((_,i)=>`<circle class="tbtw" style="animation-delay:-${(i*.31).toFixed(2)}s" cx="${(i*71)%400}" cy="${50+(i*47)%200}" r="${.8+(i%3)*.6}"/>`).join('')}</g>${[[60,'#ff8ad8'],[150,'#7af0ff'],[260,'#c8a0ff'],[350,'#7affc8']].map(([x,c],i)=>`<g class="tbsw" style="animation-delay:-${i}s"><path d="M${x} 300V${250-i%2*20}" stroke="${c}" stroke-width="7" stroke-linecap="round"/><circle cx="${x}" cy="${246-i%2*20}" r="7" fill="${c}"/><circle cx="${x}" cy="${246-i%2*20}" r="14" fill="${c}" opacity=".25"/></g>`).join('')}`)},
+ {id:'tb_skyland',n:'天空樂園',p:0,tr:3,g:1,water:'linear-gradient(#ffe6f4,#c8ecff 45%,#8ad0f8)',sand:'linear-gradient(#ffffff,#e6f2ff)',
+  back:_tb(`<g fill="none" stroke-width="10" opacity=".7">${['#ff9ac0','#ffd08a','#fff08a','#a8eea0','#9ad8ff','#c8b0ff'].map((c,i)=>`<path d="M${30+i*10} 300A${170-i*10} ${170-i*10} 0 0 1 ${370-i*10} 300" stroke="${c}"/>`).join('')}</g>${[[110,140,1],[290,110,1.2]].map(([x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s})" class="tbfloat"><path d="M-40 0h80l-14 26q-26 14-52 0z" fill="#b98a5a"/><path d="M-40 0h80q-8-10-40-10t-40 10z" fill="#7fd36a"/><path d="M-6 -8q-2-22 6-30q8 8 6 30" fill="#3fae6a"/><circle cx="0" cy="-36" r="12" fill="#58c070"/><path d="M26 6v40" stroke="#bfe8ff" stroke-width="6" opacity=".85"/><path d="M26 6v40" stroke="#fff" stroke-width="2" stroke-dasharray="4 6"/></g>`).join('')}<g fill="#fff">${[[40,90],[360,180],[200,60]].map(([x,y])=>`<circle cx="${x-14}" cy="${y}" r="12"/><circle cx="${x}" cy="${y-8}" r="16"/><circle cx="${x+16}" cy="${y}" r="12"/>`).join('')}</g><g transform="translate(200 160)" class="tbfloat"><path d="M-16 0a16 18 0 1 1 32 0q-4 10-16 16q-12-6-16-16z" fill="#ff8ab0"/><path d="M-16 0a16 18 0 0 1 32 0" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 6"/><path d="M-6 16l2 10h8l2-10" fill="none" stroke="#8a5a2a" stroke-width="1.4"/><rect x="-5" y="25" width="10" height="7" rx="1.5" fill="#b98a5a"/></g>`)}
+);
+
+/* ================= 扭蛋大獎 B 版（預覽用，尚未加進遊戲） ================= */
+document.getElementById('skindefs').querySelector('defs').insertAdjacentHTML('beforeend',`
+<linearGradient id="lkRubyG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9ab8"/><stop offset=".5" stop-color="#e8205a"/><stop offset="1" stop-color="#9a0a3a"/></linearGradient>
+<pattern id="sk_ruby" patternUnits="userSpaceOnUse" width="20" height="20"><rect width="20" height="20" fill="url(#lkRubyG)"/><path d="M0 10L10 0L20 10L10 20Z" fill="#fff" opacity=".18"/><path d="M10 0L10 20M0 10H20" stroke="#ffd0e0" stroke-width=".7" opacity=".5"/><path d="M3 4l3-2 1 3z" fill="#fff" opacity=".7"/></pattern>
+<linearGradient id="lkFrostG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#bfe8ff"/><stop offset="1" stop-color="#7ab8f0"/></linearGradient>
+<pattern id="sk_frost" patternUnits="userSpaceOnUse" width="28" height="28"><rect width="28" height="28" fill="url(#lkFrostG)"/><g stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".85"><path d="M8 3v10M3 8h10M4.5 4.5l7 7M11.5 4.5l-7 7"/></g><circle cx="21" cy="20" r="1.4" fill="#fff"/></pattern>
+<pattern id="sk_mintchoco" patternUnits="userSpaceOnUse" width="22" height="22"><rect width="22" height="22" fill="#a8f0d8"/><g fill="#6a3a20"><path d="M4 4l3 1-1 3-3-1z"/><path d="M14 8l3-1 1 3-3 1z"/><path d="M8 15l3 1-2 3-2-2z"/><path d="M18 17l2 2-2 2-1-2z"/></g><path d="M0 0h22" stroke="#fff" stroke-width="3" opacity=".35"/></pattern>
+<pattern id="sk_sprinkle" patternUnits="userSpaceOnUse" width="24" height="24"><rect width="24" height="24" fill="#ffc8dc"/>${[[4,5,'#ff5a8a',30],[14,3,'#7ad0ff',-40],[19,12,'#ffd23a',70],[8,14,'#7fe07a',-10],[16,20,'#c08aff',40],[3,20,'#fff',80]].map(([x,y,c,a])=>`<rect x="${x}" y="${y}" width="5" height="1.8" rx=".9" fill="${c}" transform="rotate(${a} ${x+2.5} ${y+.9})"/>`).join('')}</pattern>
+<linearGradient id="sk_opal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".2" stop-color="#ffe0f4"/><stop offset=".4" stop-color="#e0f0ff"/><stop offset=".6" stop-color="#e8ffe8"/><stop offset=".8" stop-color="#fff4d0"/><stop offset="1" stop-color="#f0e0ff"/></linearGradient>
+<radialGradient id="lkAuraRb" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe0ea" stop-opacity=".9"/><stop offset=".55" stop-color="#ff5a8a" stop-opacity=".35"/><stop offset="1" stop-color="#ff5a8a" stop-opacity="0"/></radialGradient>
+<radialGradient id="lkAuraIce" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".55" stop-color="#8ad8ff" stop-opacity=".4"/><stop offset="1" stop-color="#8ad8ff" stop-opacity="0"/></radialGradient>
+<linearGradient id="gfJw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c8a0ff"/><stop offset=".5" stop-color="#5ad8e8"/><stop offset="1" stop-color="#3a6ae0"/></linearGradient>
+<linearGradient id="gfKo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#ffe8d0"/></linearGradient>
+<radialGradient id="gfTt" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#c8f0a0"/><stop offset=".6" stop-color="#6ac06a"/><stop offset="1" stop-color="#3a8a4a"/></radialGradient>`);
+Object.assign(LK_SKIN,{ruby:{aura:'lkAuraRb',tw:'#ffe0ea'},frost:{aura:'lkAuraIce',tw:'#ffffff'},mintchoco:{aura:'lkAuraR',tw:'#ffffff'},sprinkle:{aura:'lkAuraR',tw:'#ff8ab8'},opal:{aura:'lkAuraR',tw:'#fff6b0'}});
+Object.assign(LK_DECO,{
+ gem:`<g transform="translate(50 10)"><path d="M-16 8L-14 -2L-6 4L0 -8L6 4L14 -2L16 8Z" fill="#ffd23a" stroke="#2b2420" stroke-width="2" stroke-linejoin="round"/><path d="M-5 2l5-7 5 7-5 6z" fill="#ff3a6a" stroke="#2b2420" stroke-width="1.6"/><path d="M-2 0l2-3 1 3z" fill="#fff"/></g>`,
+ snow:`<g transform="translate(70 14)" stroke="#fff" stroke-width="3" stroke-linecap="round"><g stroke="#5aa8e8" stroke-width="5"><path d="M0 -10v20M-9 -5l18 10M-9 5l18-10"/></g><path d="M0 -10v20M-9 -5l18 10M-9 5l18-10"/></g>`
+});
+Object.assign(LIMP,{rubyfox:{base:'fox',skin:'ruby',deco:'gem'},icepeng:{base:'penguin',skin:'frost',deco:'snow'}});
+Object.assign(ALLP,{rubyfox:'紅寶石狐狸',icepeng:'冰晶企鵝'});
+Object.assign(DOLLS,{
+ mintbear:{n:'薄荷巧克力熊',a:'bear',c:LK_MARK,skin:'mintchoco',r:5,w:0},
+ donutcat:{n:'糖霜甜甜圈貓',a:'cat',c:LK_MARK,skin:'sprinkle',acc:'bow',r:5,w:0},
+ opaluni:{n:'蛋白石獨角獸',a:'unicorn',c:LK_MARK,skin:'opal',acc:'halo',r:5,w:0}
+});
+const _twB=(x,y,r,c='#fff')=>`<path d="M${x} ${y-r}Q${x+r*.2} ${y-r*.2} ${x+r} ${y}Q${x+r*.2} ${y+r*.2} ${x} ${y+r}Q${x-r*.2} ${y+r*.2} ${x-r} ${y}Q${x-r*.2} ${y-r*.2} ${x} ${y-r}Z" fill="${c}"/>`;
+Object.assign(FISH_ART,{
+ Jw:`<ellipse cx="56" cy="36" rx="54" ry="34" fill="#c8a0ff" opacity=".18"/><g class="tl"><path d="M76 36L106 12L112 36L106 60Z" fill="url(#gfJw)" stroke="#2a3a8a" stroke-width="1.6" stroke-linejoin="round"/><path d="M80 36L106 14M80 36H110M80 36L106 58" stroke="#fff" stroke-width="1" opacity=".6"/></g>
+  <path d="M40 18L52 -2L62 18Z" fill="url(#gfJw)" stroke="#2a3a8a" stroke-width="1.6" stroke-linejoin="round"/><path d="M40 54L52 72L62 54Z" fill="url(#gfJw)" stroke="#2a3a8a" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M8 36L36 12L78 22L84 36L78 50L36 60Z" fill="url(#gfJw)" stroke="#2a3a8a" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M36 12L46 36L36 60M46 36L78 22M46 36L78 50M8 36H84" stroke="#fff" stroke-width="1.2" opacity=".55"/><path d="M36 12L46 36L8 36Z" fill="#fff" opacity=".25"/><path d="M46 36L78 22L84 36Z" fill="#fff" opacity=".18"/>
+  <circle cx="24" cy="32" r="5.6" fill="#fff" stroke="#2b2420" stroke-width="1.3"/><circle cx="23.4" cy="32.6" r="3.6" fill="#1a1414"/><circle cx="22.2" cy="31" r="1.3" fill="#fff"/><ellipse cx="24" cy="42" rx="3.6" ry="2" fill="#ff7aa0" opacity=".55"/>
+  ${_twB(96,8,4)}${_twB(10,14,3,'#e0d0ff')}${_twB(92,64,3)}`,
+ Ko:`<g class="tl"><path d="M80 36C92 18 110 14 116 20C110 28 108 32 112 36C108 40 110 46 116 54C110 60 92 54 80 38Z" fill="#fff" stroke="#c8402a" stroke-width="1.4"/><path d="M84 30q14-8 26-8M84 42q14 8 26 8" stroke="#ff5a3a" stroke-width="3" fill="none" opacity=".75"/></g>
+  <path d="M36 16C42 4 58 2 66 12C56 13 46 15 38 19Z" fill="#fff" stroke="#c8402a" stroke-width="1.4"/>
+  <path d="M10 36C10 22 30 14 50 14C72 14 84 24 84 36C84 50 70 58 50 58C30 58 10 50 10 36Z" fill="url(#gfKo)" stroke="#c8402a" stroke-width="1.8"/>
+  <path d="M30 17C40 22 46 30 40 40C36 46 28 44 26 36C24 28 26 20 30 17Z" fill="#ff4a2a"/><path d="M56 15C66 18 70 28 64 34C58 38 52 32 54 24Z" fill="#ff4a2a"/><path d="M62 42C70 40 76 46 72 52C66 56 58 52 62 42Z" fill="#ff4a2a"/><path d="M46 40C50 44 50 50 44 52C40 50 40 44 46 40Z" fill="#2b2420" opacity=".85"/>
+  <ellipse cx="46" cy="20" rx="14" ry="3.4" fill="#fff" opacity=".8"/>
+  <circle cx="24" cy="32" r="5.4" fill="#fff" stroke="#2b2420" stroke-width="1.3"/><circle cx="23.4" cy="32.6" r="3.5" fill="#1a1414"/><circle cx="22.2" cy="31" r="1.2" fill="#fff"/>
+  <path d="M10 38q-6 2-8 8M12 40q-4 4-4 10" stroke="#c8402a" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+  <g transform="translate(14 60)"><circle r="8" fill="#ffd23a" stroke="#a87a10" stroke-width="1.6"/><rect x="-2.6" y="-2.6" width="5.2" height="5.2" fill="#fff6c0" stroke="#a87a10" stroke-width="1"/></g>${_twB(100,8,3.4,'#fff6b0')}`,
+ Tt:`<g class="tl"><path d="M86 30Q104 20 110 30Q100 34 88 36Z" fill="#8ad06a" stroke="#2f6a2a" stroke-width="1.4"/><path d="M86 44Q104 54 110 44Q100 40 88 38Z" fill="#8ad06a" stroke="#2f6a2a" stroke-width="1.4"/></g>
+  <path d="M40 22Q30 6 18 10Q26 18 34 26Z" fill="#8ad06a" stroke="#2f6a2a" stroke-width="1.4"/><path d="M40 52Q30 68 18 64Q26 56 34 48Z" fill="#8ad06a" stroke="#2f6a2a" stroke-width="1.4"/>
+  <ellipse cx="60" cy="37" rx="30" ry="22" fill="url(#gfTt)" stroke="#2f6a2a" stroke-width="1.8"/>
+  <g fill="none" stroke="#2f6a2a" stroke-width="1.3" opacity=".7"><path d="M50 22l10 8 10-8M50 52l10-8 10 8M60 30v14M44 37h-12M76 37h12"/></g><ellipse cx="54" cy="24" rx="12" ry="3.4" fill="#fff" opacity=".6"/>
+  <circle cx="22" cy="37" r="14" fill="#a8e08a" stroke="#2f6a2a" stroke-width="1.6"/><circle cx="16" cy="34" r="4.4" fill="#1a1414"/><circle cx="15" cy="32.6" r="1.4" fill="#fff"/><ellipse cx="18" cy="42" rx="3.6" ry="2" fill="#ff7aa0" opacity=".6"/><path d="M10 41q3 2 5 0" stroke="#2b2420" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+  <g fill="#e8f8ff" stroke="#8ad0ff" stroke-width="1.2"><circle cx="6" cy="18" r="4"/><circle cx="12" cy="8" r="2.6"/></g>${_twB(100,10,3,'#fff')}`
+});
+Object.assign(FISH_SIZE,{Jw:20,Ko:24,Tt:22});
+Object.assign(FISH,{Jw:{s:'fishJw',n:'寶石神仙魚',v:5,sp:10,w:0,r:5},Ko:{s:'fishKo',n:'招財錦鯉',v:5,sp:11,w:0,r:5},Tt:{s:'fishTt',n:'泡泡海龜寶寶',v:5,sp:6,w:0,r:5}});
+WALLS.push(['w_ginger','糖果屋',0,3,svgBg(`<rect width="60" height="60" fill="#c88a5a"/><path d="M0 0h60v10q-5 6-10 0q-5 6-10 0q-5 6-10 0q-5 6-10 0q-5 6-10 0q-5 6-10 0z" fill="#fff"/><circle cx="15" cy="34" r="6" fill="#ff5a8a"/><circle cx="15" cy="34" r="2.6" fill="#fff"/><circle cx="45" cy="44" r="6" fill="#7ad0ff"/><circle cx="45" cy="44" r="2.6" fill="#fff"/><path d="M30 24l4 4-4 4-4-4z" fill="#7fe07a"/>`,60,60),'g'],
+ ['w_castle','童話城堡',0,3,svgBg(`<rect width="80" height="80" fill="#d8d0e8"/><g fill="none" stroke="#b8acd0" stroke-width="2"><path d="M0 20h80M0 40h80M0 60h80M20 0v20M60 0v20M40 20v20M0 20v20M80 20v20M20 40v20M60 40v20M40 60v20M0 60v20"/></g><path d="M30 6h20v26l-10-6-10 6z" fill="#e85a8a"/><path d="M40 10l1.5 3 3.3.5-2.4 2.3.6 3.3-3-1.6-3 1.6.6-3.3-2.4-2.3 3.3-.5z" fill="#ffd23a"/>`,80,80),'g']);
+FLOORS.push(['f_candy','巧克力磚',0,3,svgBg(`<rect width="40" height="40" fill="#6a3a20"/><rect x="2" y="2" width="16" height="16" rx="3" fill="#8a5030"/><rect x="22" y="2" width="16" height="16" rx="3" fill="#8a5030"/><rect x="2" y="22" width="16" height="16" rx="3" fill="#8a5030"/><rect x="22" y="22" width="16" height="16" rx="3" fill="#8a5030"/><path d="M4 4h12M24 24h12" stroke="#b07a50" stroke-width="2"/>`,40,40),'g'],
+ ['f_carpet','紅地毯',0,3,svgBg(`<rect width="40" height="40" fill="#c8203a"/><rect x="0" y="0" width="40" height="4" fill="#ffd23a"/><path d="M20 12l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6-4.5-4 6-1z" fill="#e8405a"/>`,40,40),'g']);
+WP_SETS.push({id:'ws_ginger',n:'糖果屋小窩',wp:'w_ginger',fl:'f_candy'},{id:'ws_castle',n:'童話城堡小窩',wp:'w_castle',fl:'f_carpet'});
+TBGS.push(
+ {id:'tb_gemcave',n:'寶石水晶洞',p:0,tr:3,g:1,dark:1,water:'radial-gradient(ellipse at 50% 30%,#3a5aa8,transparent 65%),linear-gradient(#1a2a5a,#101838 60%,#080c20)',sand:'radial-gradient(circle,#c8a0ff 0 1.6px,transparent 2.2px) 0 0/20px 16px,linear-gradient(#3a3060,#201a40)',
+  back:_tb(`<path d="M0 40H400V110Q360 80 330 120Q300 70 270 110Q240 60 200 100Q160 70 130 115Q100 75 70 120Q40 80 0 110Z" fill="#141a3a"/>${[[50,268,60,'#c08aff'],[90,270,40,"#7ad8ff"],[310,266,70,"#ff8ad8"],[350,270,46,"#7affc8"],[200,272,34,"#ffd23a"]].map(([x,y,h,c],i)=>`<g class="tbtw2" style="animation-delay:-${i*.6}s"><path d="M${x-14} ${y}L${x-10} ${y-h*.7}L${x} ${y-h}L${x+10} ${y-h*.7}L${x+14} ${y}Z" fill="${c}" opacity=".9"/><path d="M${x} ${y-h}L${x} ${y}M${x-10} ${y-h*.7}L${x} ${y-h*.4}L${x+10} ${y-h*.7}" stroke="#fff" stroke-width="1.6" opacity=".6"/><circle cx="${x}" cy="${y-h*.6}" r="${h*.6}" fill="${c}" opacity=".15"/></g>`).join('')}${[[120,70],[260,60],[180,90]].map(([x,y])=>`<path d="M${x-6} ${y}L${x} ${y+20}L${x+6} ${y}Z" fill="#8ad8ff" opacity=".7"/>`).join('')}<g fill="#fff">${[...Array(18)].map((_,i)=>`<circle class="tbtw" style="animation-delay:-${(i*.4).toFixed(1)}s" cx="${(i*83)%400}" cy="${120+(i*41)%140}" r="${1+(i%2)}"/>`).join('')}</g>`)},
+ {id:'tb_sakura',n:'櫻花水庭',p:0,tr:3,g:1,water:'linear-gradient(#fff0f6,#c8ecf0 45%,#7ac8d0)',sand:'radial-gradient(circle,#ff9ac0 0 2px,transparent 2.6px) 0 0/24px 18px,linear-gradient(#f4ead8,#e0d0b0)',
+  back:_tb(`<g transform="translate(330 80)"><path d="M0 220V40Q-6 0-30-10M0 60Q20 20 50 14" stroke="#7a4a3a" stroke-width="10" fill="none" stroke-linecap="round"/>${[[-30,-14,34],[20,0,40],[50,14,30],[-10,-40,30],[30,-34,28]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#ffc0d8" opacity=".9"/>`).join('')}</g><path d="M40 210Q140 150 240 210" stroke="#c8402a" stroke-width="10" fill="none"/><path d="M40 210Q140 150 240 210" stroke="#ff6a4a" stroke-width="5" fill="none"/>${[70,105,140,175,210].map(x=>`<path d="M${x} ${210-Math.sin((x-40)/200*Math.PI)*60+2}v22" stroke="#c8402a" stroke-width="5"/>`).join('')}<g class="tbrise" style="animation-direction:reverse">${[[60,60],[150,100],[250,40],[300,140],[100,160]].map(([x,y])=>`<g transform="translate(${x} ${y}) rotate(${x%60})" fill="#ff9ac0">${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-4" rx="2.6" ry="4" transform="rotate(${a})"/>`).join('')}</g>`).join('')}</g><g fill="#5ab06a" opacity=".85">${[[30,290],[380,286]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="26" ry="8"/>`).join('')}</g><circle cx="44" cy="282" r="6" fill="#ff8ab0"/>`)}
+);
+const GC_GRAND_B=[{k:'pet',id:'rubyfox'},{k:'pet',id:'icepeng'},{k:'doll',id:'mintbear'},{k:'doll',id:'donutcat'},{k:'doll',id:'opaluni'},{k:'fish',id:'Jw'},{k:'fish',id:'Ko'},{k:'fish',id:'Tt'},{k:'wp',id:'ws_ginger'},{k:'wp',id:'ws_castle'},{k:'tb',id:'tb_gemcave'},{k:'tb',id:'tb_sakura'}];
+/* ================= 扭蛋大獎 C 版（預覽用）：全新角色＋壁紙、地板分開 ================= */
+Object.assign(PET_DEF_COLOR,{redpanda:'#ff9a4a',alpaca:'#ffffff'});
+Object.assign(LK_FX,{redpanda:'gold',alpaca:'candy',seal:'crystal',otter:'gold',giraffe:'candy'});
+Object.assign(DOLLS,{seal:{n:'小海豹',a:'seal',c:'#ffffff',r:5,w:0},otter:{n:'小水獺',a:'otter',c:'#b27a4a',acc:'bow',r:5,w:0},giraffe:{n:'長頸鹿',a:'giraffe',c:'#ffd94a',r:5,w:0}});
+const _twC=(x,y,r,c='#fff')=>`<path d="M${x} ${y-r}Q${x+r*.2} ${y-r*.2} ${x+r} ${y}Q${x+r*.2} ${y+r*.2} ${x} ${y+r}Q${x-r*.2} ${y+r*.2} ${x-r} ${y}Q${x-r*.2} ${y-r*.2} ${x} ${y-r}Z" fill="${c}"/>`;
+document.getElementById('skindefs').querySelector('defs').insertAdjacentHTML('beforeend',`<linearGradient id="gfDp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ad8ff"/><stop offset="1" stop-color="#4a9ae8"/></linearGradient><radialGradient id="gfHc" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#fff0d8"/><stop offset=".6" stop-color="#ffb070"/><stop offset="1" stop-color="#e07a3a"/></radialGradient><linearGradient id="gfAx" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe0ec"/><stop offset="1" stop-color="#ff9ac0"/></linearGradient>`);
+Object.assign(FISH_ART,{
+ Dp:`<g class="tl"><path d="M86 36Q98 26 116 22Q108 34 116 48Q98 44 86 40Z" fill="url(#gfDp)" stroke="#1f5aa8" stroke-width="1.6" stroke-linejoin="round"/></g>
+  <path d="M50 16Q58 2 70 4Q64 12 62 18Z" fill="url(#gfDp)" stroke="#1f5aa8" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M4 40Q4 34 14 32Q22 18 50 16Q80 16 90 36Q86 52 60 56Q30 58 16 48Q4 46 4 40Z" fill="url(#gfDp)" stroke="#1f5aa8" stroke-width="1.8"/>
+  <path d="M8 42Q30 50 56 50Q76 50 88 40Q82 54 58 56Q30 58 14 48Z" fill="#f0faff"/><ellipse cx="44" cy="22" rx="16" ry="3.6" fill="#fff" opacity=".7"/>
+  <path d="M46 46Q42 58 50 62Q54 54 54 48Z" fill="#7ab8f0" stroke="#1f5aa8" stroke-width="1.3"/>
+  <circle cx="26" cy="32" r="4.6" fill="#1a1414"/><circle cx="24.6" cy="30.6" r="1.6" fill="#fff"/><ellipse cx="24" cy="40" rx="3.6" ry="2" fill="#ff7aa0" opacity=".55"/><path d="M6 42q6 4 14 1" fill="none" stroke="#1f5aa8" stroke-width="1.6" stroke-linecap="round"/>
+  <g fill="#e8f8ff" stroke="#7ac8f0" stroke-width="1"><circle cx="46" cy="6" r="3"/><circle cx="38" cy="2" r="1.8"/></g>${_twC(104,10,3.4,'#fff6b0')}`,
+ Hc:`<g class="tl"><path d="M58 36Q60 8 86 8Q112 10 112 36Q112 60 86 62Q62 62 58 36Z" fill="#ffffff" stroke="#c87a9a" stroke-width="1.8"/><path d="M86 12Q104 20 100 36Q96 50 82 50Q70 48 72 36Q74 28 84 28Q92 30 90 38" fill="none" stroke="#ff9ac0" stroke-width="4" stroke-linecap="round"/><ellipse cx="78" cy="18" rx="10" ry="3" fill="#fff" opacity=".9"/></g>
+  <path d="M22 50L12 64M30 52L26 66M40 52L42 66" stroke="#e07a3a" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="38" cy="40" rx="24" ry="16" fill="url(#gfHc)" stroke="#a8501a" stroke-width="1.8"/>
+  <path d="M18 34Q4 30 6 18Q14 16 20 26Q22 20 28 22Q24 30 22 36Z" fill="url(#gfHc)" stroke="#a8501a" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M30 26V14M42 26V12" stroke="#a8501a" stroke-width="2.4" stroke-linecap="round"/><circle cx="30" cy="12" r="5" fill="#fff" stroke="#2b2420" stroke-width="1.3"/><circle cx="42" cy="10" r="5" fill="#fff" stroke="#2b2420" stroke-width="1.3"/><circle cx="30.4" cy="12.6" r="3" fill="#1a1414"/><circle cx="42.4" cy="10.6" r="3" fill="#1a1414"/><circle cx="29.4" cy="11.4" r="1" fill="#fff"/><circle cx="41.4" cy="9.4" r="1" fill="#fff"/>
+  <ellipse cx="28" cy="44" rx="4" ry="2.2" fill="#ff5a8a" opacity=".5"/><path d="M32 46q4 3 8 0" fill="none" stroke="#7a3010" stroke-width="1.6" stroke-linecap="round"/>${_twC(100,64,3,'#fff6b0')}`,
+ Ax:`<g class="tl"><path d="M80 36Q96 24 116 30Q100 38 116 46Q96 50 80 40Z" fill="#ffd0e2" stroke="#d0507a" stroke-width="1.6" stroke-linejoin="round"/></g>
+  <g stroke="#d0507a" stroke-width="1.4" stroke-linejoin="round"><path d="M14 22Q2 10 6 4Q12 12 18 16Z" fill="#ff7aa8"/><path d="M12 28Q-2 22 0 14Q8 18 14 22Z" fill="#ff7aa8"/><path d="M40 22Q48 8 56 8Q52 16 46 22Z" fill="#ff7aa8"/><path d="M44 28Q58 20 62 24Q54 28 46 30Z" fill="#ff7aa8"/></g>
+  <path d="M40 50L36 62M58 50L60 62" stroke="#d0507a" stroke-width="5" stroke-linecap="round"/><path d="M40 50L36 62M58 50L60 62" stroke="#ffb0cc" stroke-width="3" stroke-linecap="round"/>
+  <path d="M36 32Q60 24 84 34Q86 44 70 48Q50 52 38 46Z" fill="url(#gfAx)" stroke="#d0507a" stroke-width="1.8"/>
+  <ellipse cx="30" cy="34" rx="22" ry="18" fill="url(#gfAx)" stroke="#d0507a" stroke-width="1.8"/>
+  <ellipse cx="26" cy="26" rx="12" ry="4" fill="#fff" opacity=".7"/>
+  <circle cx="22" cy="32" r="3.4" fill="#1a1414"/><circle cx="38" cy="32" r="3.4" fill="#1a1414"/><circle cx="21" cy="31" r="1.1" fill="#fff"/><circle cx="37" cy="31" r="1.1" fill="#fff"/><ellipse cx="18" cy="40" rx="3.4" ry="2" fill="#ff5a8a" opacity=".5"/><ellipse cx="42" cy="40" rx="3.4" ry="2" fill="#ff5a8a" opacity=".5"/><path d="M24 42q6 4 12 0" fill="none" stroke="#7a2040" stroke-width="1.8" stroke-linecap="round"/>${_twC(98,12,3.4)}${_twC(72,62,3,'#ffd0e2')}`
+});
+Object.assign(FISH_SIZE,{Dp:24,Hc:18,Ax:20});
+Object.assign(FISH,{Dp:{s:'fishDp',n:'海豚寶寶',v:5,sp:15,w:0,r:5},Hc:{s:'fishHc',n:'寄居蟹',v:5,sp:5,w:0,r:5},Ax:{s:'fishAx',n:'六角恐龍',v:5,sp:7,w:0,r:5}});
+WALLS.push(['w_porthole','海底圓窗',0,3,svgBg(`<rect width="80" height="80" fill="#2a8ac8"/><circle cx="40" cy="40" r="24" fill="#bfeaff" stroke="#c8a040" stroke-width="6"/><circle cx="40" cy="40" r="24" fill="none" stroke="#8a6a20" stroke-width="1.6"/>${[0,90,180,270].map(a=>`<circle cx="${40+Math.cos(a*Math.PI/180)*27}" cy="${40+Math.sin(a*Math.PI/180)*27}" r="2" fill="#8a6a20"/>`).join('')}<path d="M28 44q6-6 12 0q-6 6-12 0zM40 44l6-4v8z" fill="#ff8a3a"/><circle cx="48" cy="32" r="2.4" fill="#fff" opacity=".8"/><circle cx="52" cy="26" r="1.6" fill="#fff" opacity=".8"/><path d="M26 26q4-4 8-2" stroke="#fff" stroke-width="2.4" fill="none" opacity=".7"/>`,80,80)+',#2a8ac8','g'],
+ ['w_balloon','熱氣球天空',0,3,svgBg(`<g fill="#fff" opacity=".9"><circle cx="20" cy="70" r="8"/><circle cx="30" cy="66" r="10"/><circle cx="40" cy="70" r="8"/></g><g transform="translate(70 28)"><path d="M-12 0a12 14 0 1 1 24 0q-3 8-12 12q-9-4-12-12z" fill="#ff8ab0"/><path d="M-4 -13q-4 10 4 25M4 -13q4 10-4 25" stroke="#ffd23a" stroke-width="3" fill="none"/><path d="M-4 12l1 6h6l1-6" stroke="#8a5a2a" fill="none"/><rect x="-4" y="18" width="8" height="5" rx="1" fill="#b98a5a"/></g><g transform="translate(18 20) scale(.6)"><path d="M-12 0a12 14 0 1 1 24 0q-3 8-12 12q-9-4-12-12z" fill="#7ad0ff"/><path d="M0 -14v26" stroke="#fff" stroke-width="3"/><rect x="-4" y="18" width="8" height="5" rx="1" fill="#b98a5a"/></g>`,100,90)+',linear-gradient(#bfe6ff,#fff0f6)','g']);
+FLOORS.push(['f_rbwood','彩虹木地板',0,3,svgBg(['#ff9ab8','#ffc48a','#fff08a','#a8eea0','#9ad8ff','#c8b0ff'].map((c,i)=>`<rect x="0" y="${i*8}" width="60" height="8" fill="${c}"/><path d="M${(i*23)%60} ${i*8}v8" stroke="#00000022" stroke-width="1.4"/>`).join(''),60,48),'g'],
+ ['f_piano','鋼琴琴鍵',0,3,svgBg(`<rect width="70" height="40" fill="#fff"/>${[0,10,20,30,40,50,60].map(x=>`<path d="M${x} 0v40" stroke="#2b2420" stroke-width="1.4"/>`).join('')}${[7,17,37,47,57].map(x=>`<rect x="${x}" y="0" width="6" height="24" rx="1.4" fill="#2b2420"/>`).join('')}`,70,40),'g']);
+TBGS.push(
+ {id:'tb_park',n:'海底遊樂園',p:0,tr:3,g:1,water:'linear-gradient(#bff0ff,#5ac0ee 55%,#2a88c8)',sand:'radial-gradient(circle,#ff8ab0 0 2px,transparent 2.6px) 0 0/24px 18px,linear-gradient(#fff0c8,#f0d090)',
+  back:_tb(`<g transform="translate(110 200)"><g class="tbspin">${[...Array(8)].map((_,i)=>{const a=i*Math.PI/4;return `<path d="M0 0L${(Math.cos(a)*60).toFixed(1)} ${(Math.sin(a)*60).toFixed(1)}" stroke="#fff" stroke-width="3"/><circle cx="${(Math.cos(a)*60).toFixed(1)}" cy="${(Math.sin(a)*60).toFixed(1)}" r="10" fill="${['#ff8ab0','#ffd23a','#7fe07a','#7ad0ff'][i%4]}" stroke="#fff" stroke-width="2"/>`}).join('')}<circle r="62" fill="none" stroke="#fff" stroke-width="3"/><circle r="8" fill="#ffd23a"/></g><path d="M-30 100L0 0L30 100" stroke="#fff" stroke-width="5" fill="none"/></g><g transform="translate(300 230)"><path d="M-50 0Q0-46 50 0Z" fill="#ff8ab0"/>${[-36,-12,12,36].map(x=>`<path d="M${x} 0v50" stroke="#ffd23a" stroke-width="3"/>`).join('')}<rect x="-54" y="0" width="108" height="8" rx="3" fill="#fff"/><path d="M0 -24v-14" stroke="#ffd23a" stroke-width="3"/><circle cy="-40" r="5" fill="#ffd23a"/>${[-30,0,30].map((x,i)=>`<g class="tbfloat" style="animation-delay:-${i}s"><ellipse cx="${x}" cy="30" rx="9" ry="6" fill="${['#fff','#ffd0e0','#d0f0ff'][i]}" stroke="#c88aa0" stroke-width="1.4"/></g>`).join('')}</g>${[[40,80,'#ff8ab0'],[200,60,'#ffd23a'],[370,100,'#7ad0ff']].map(([x,y,c],i)=>`<g class="tbfloat" style="animation-delay:-${i*1.4}s"><path d="M${x} ${y+16}v40" stroke="#fff" stroke-width="1.4"/><ellipse cx="${x}" cy="${y}" rx="12" ry="15" fill="${c}"/><ellipse cx="${x-4}" cy="${y-5}" rx="3" ry="5" fill="#fff" opacity=".6"/></g>`).join('')}`)},
+ {id:'tb_fossil',n:'恐龍化石谷',p:0,tr:3,g:1,water:'linear-gradient(#c8f0e0,#5ab0a0 55%,#2a6a70)',sand:'radial-gradient(circle,#a88a5a 0 2.4px,transparent 3px) 0 0/26px 20px,linear-gradient(#e8d0a0,#c8a870)',
+  back:_tb(`<path d="M-10 300V200Q40 170 90 190Q140 160 200 185Q250 165 300 190Q360 170 410 195V300Z" fill="#8a7a5a" opacity=".55"/><g fill="#fff8e8" stroke="#8a6a40" stroke-width="2.4" stroke-linejoin="round"><path d="M120 262Q100 230 120 214Q146 200 166 214L176 210L180 222Q170 226 166 234Q150 250 130 256Z"/><circle cx="150" cy="222" r="5" fill="#8a6a40"/>${[[190,240],[214,232],[238,230],[262,234],[284,242],[304,254]].map(([x,y],i)=>`<ellipse cx="${x}" cy="${y}" rx="${10-i*.6}" ry="${8-i*.5}"/>`).join('')}${[[200,252],[226,246],[252,248],[278,256]].map(([x,y])=>`<path d="M${x} ${y}q-4 16 2 26M${x+8} ${y}q6 14 0 24"/>`).join('')}</g><g fill="#3a8a5a" opacity=".85">${[[40,300,90],[70,300,60],[350,300,100],[380,300,70]].map(([x,y,h],i)=>`<g class="tbsw" style="animation-delay:-${i}s"><path d="M${x} ${y}Q${x-30} ${y-h*.6} ${x-6} ${y-h}Q${x} ${y-h*.5} ${x+8} ${y}Z"/><path d="M${x} ${y}Q${x+30} ${y-h*.7} ${x+6} ${y-h*.9}Q${x+2} ${y-h*.4} ${x-6} ${y}Z" fill="#58b070"/></g>`).join('')}</g><g transform="translate(330 270)"><ellipse rx="16" ry="12" fill="#fff8e8" stroke="#8a6a40" stroke-width="2"/><path d="M-6 -10l3 6 4-6 3 6" stroke="#8a6a40" stroke-width="1.6" fill="none"/></g>`)}
+);
+const GC_GRAND_C=[{k:'pet',id:'redpanda'},{k:'pet',id:'alpaca'},{k:'doll',id:'seal'},{k:'doll',id:'otter'},{k:'doll',id:'giraffe'},{k:'fish',id:'Dp'},{k:'fish',id:'Hc'},{k:'fish',id:'Ax'},{k:'wall',id:'w_porthole'},{k:'wall',id:'w_balloon'},{k:'floor',id:'f_rbwood'},{k:'floor',id:'f_piano'},{k:'tb',id:'tb_park'},{k:'tb',id:'tb_fossil'}];
+const gcArtC=p=>p.k==='pet'?petSVG({animal:p.id,color:PET_DEF_COLOR[p.id],acc:'none'}):p.k==='wall'?`<div class="gcroom"><i style="background:${ITEM(WALLS,p.id)[4]}"></i><i style="background:linear-gradient(#e8d8c0,#d8c0a0)"></i></div>`:p.k==='floor'?`<div class="gcroom"><i style="background:linear-gradient(#fff8ee,#f2e6d4)"></i><i style="background:${ITEM(FLOORS,p.id)[4]}"></i></div>`:gcArt(p);
+const gcNameC=p=>p.k==='wall'?ITEM(WALLS,p.id)[1]:p.k==='floor'?ITEM(FLOORS,p.id)[1]:gcName(p);
+/* ================= 扭蛋大獎 D 版（預覽用）：更吸睛的夢幻角色 ================= */
+document.getElementById('skindefs').querySelector('defs').insertAdjacentHTML('beforeend',`
+<linearGradient id="dMer" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7af0e0"/><stop offset=".5" stop-color="#4ab8f0"/><stop offset="1" stop-color="#a07af0"/></linearGradient>
+<linearGradient id="dFin" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff9ad8"/><stop offset="1" stop-color="#ffd0f0"/></linearGradient>
+<linearGradient id="dWing" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e0e8ff"/></linearGradient>
+<radialGradient id="dStar" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#fffbe0"/><stop offset=".5" stop-color="#ffe04a"/><stop offset="1" stop-color="#ffb020"/></radialGradient>
+<linearGradient id="dCloud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e4dcff"/></linearGradient>
+<linearGradient id="dCone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c070"/><stop offset="1" stop-color="#d08a3a"/></linearGradient>
+<radialGradient id="dScoop" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#fff0f6"/><stop offset=".6" stop-color="#ffb8d8"/><stop offset="1" stop-color="#ff8ab8"/></radialGradient>
+<linearGradient id="dGup" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#ff8ab0"/><stop offset=".25" stop-color="#ffd23a"/><stop offset=".5" stop-color="#7fe07a"/><stop offset=".75" stop-color="#6fc6ff"/><stop offset="1" stop-color="#c08aff"/></linearGradient>
+<linearGradient id="dWhale" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8c8ff"/><stop offset="1" stop-color="#7a8ae8"/></linearGradient>`);
+const _twD=(x,y,r,c='#fff',cls='lktw',d=0)=>`<path class="${cls}" style="animation-delay:-${d}s" d="M${x} ${y-r}Q${x+r*.2} ${y-r*.2} ${x+r} ${y}Q${x+r*.2} ${y+r*.2} ${x} ${y+r}Q${x-r*.2} ${y+r*.2} ${x-r} ${y}Q${x-r*.2} ${y-r*.2} ${x} ${y-r}Z" fill="${c}"/>`;
+Object.assign(PET_DEF_COLOR,{pegasus:'#ffffff',mercat:'#ffb3c8'});
+Object.assign(LK_FX,{pegasus:'candy',mercat:'crystal'});
+// 天馬：身體後面加一對大翅膀；美人魚貓：腳換成魚尾巴，頭戴貝殼皇冠
+petSVG0=(f=>(p,cls)=>{
+ if(p&&p.animal==='mercat'){let s=f(Object.assign({},p,{animal:'cat'}),cls);
+  s=s.replace(/<ellipse cx="38" cy="117"[^>]*\/>/,'').replace(/<ellipse cx="62" cy="117"[^>]*\/>/,'');
+  const tail=`<path d="M30 104Q24 124 46 126Q70 128 80 114Q86 104 78 94" fill="url(#dMer)" stroke="#2b2420" stroke-width="3" stroke-linejoin="round"/><g fill="none" stroke="#fff" stroke-width="1.6" opacity=".75"><path d="M36 116a5 5 0 0 0 10 0M46 120a5 5 0 0 0 10 0M56 118a5 5 0 0 0 10 0M66 112a5 5 0 0 0 10 0"/></g><path d="M78 108Q98 90 100 106Q92 110 98 124Q84 120 78 114Z" fill="url(#dFin)" stroke="#2b2420" stroke-width="2.6" stroke-linejoin="round"/><path d="M84 110l12-10M84 112l11 6" stroke="#fff" stroke-width="1.4" opacity=".8"/>`;
+  s=s.replace('<ellipse cx="50" cy="100" rx="23" ry="17"',tail+'<ellipse cx="50" cy="100" rx="23" ry="17"');
+  s=s.replace(/<\/svg>$/,`<g transform="translate(50 30)"><path d="M-14 8Q-14 -10 0 -12Q14 -10 14 8Z" fill="#ffd8ec" stroke="#2b2420" stroke-width="2.2"/><path d="M0 -12V8M-7 -9L-5 8M7 -9L5 8" stroke="#ff9ac8" stroke-width="1.6"/><circle cy="-13" r="3" fill="#fff" stroke="#c8a0d0" stroke-width="1.2"/></g><g fill="#fff" stroke="#d0b8e0" stroke-width="1">${[-12,-6,0,6,12].map(x=>`<circle cx="${50+x}" cy="${88+Math.abs(x)*.25}" r="2.6"/>`).join('')}</g></svg>`);
+  return lkFx(s,'crystal',null,128)}
+ if(p&&p.animal==='pegasus'){let s=f(p,cls);
+  const wing=(sx)=>`<g transform="translate(50 92) scale(${sx} 1)"><path d="M18 0Q40 -30 62 -22Q54 -14 60 -8Q50 -4 54 4Q42 6 40 12Q28 12 18 8Z" fill="url(#dWing)" stroke="#2b2420" stroke-width="2.6" stroke-linejoin="round"/><path d="M26 2Q40 -14 56 -16M28 6Q42 -4 52 -2" fill="none" stroke="#c8d0ff" stroke-width="1.6"/></g>`;
+  s=s.replace(/(<svg[^>]*>)/,`$1${wing(1)}${wing(-1)}`);
+  return s.replace(/<\/svg>$/,`<g fill="none" stroke-width="3" stroke-linecap="round"><path d="M72 112q12-2 14 10" stroke="#ff9ac0"/><path d="M71 115q10 0 12 10" stroke="#ffe14d"/><path d="M70 118q8 2 9 10" stroke="#7ad0ff"/></g></svg>`)}
+ return f(p,cls)})(petSVG0);
+// 娃娃：全新造型的布偶（不是動物換色）
+const _plush=(cls,inner)=>`<svg class="${cls}" viewBox="0 0 100 128" aria-hidden="true"><ellipse cx="50" cy="123" rx="26" ry="4.5" fill="#00000022"/>${inner}<rect x="63" y="104" width="11" height="9" rx="2" fill="#fff" stroke="#2b2420" stroke-width="1.6" transform="rotate(12 68 108)"/><path d="M66 107h5" stroke="#ff8ab8" stroke-width="1.4" transform="rotate(12 68 108)"/></svg>`;
+const _face=(y,ex=12)=>`<ellipse cx="${50-ex}" cy="${y}" rx="4.6" ry="5.4" fill="url(#pvEye)"/><ellipse cx="${50+ex}" cy="${y}" rx="4.6" ry="5.4" fill="url(#pvEye)"/><ellipse cx="${48.6-ex}" cy="${y-2}" rx="1.8" ry="2" fill="#fff"/><ellipse cx="${48.6+ex}" cy="${y-2}" rx="1.8" ry="2" fill="#fff"/><ellipse cx="${50-ex-6}" cy="${y+8}" rx="6" ry="3.6" fill="#ff6f9a" opacity=".5"/><ellipse cx="${50+ex+6}" cy="${y+8}" rx="6" ry="3.6" fill="#ff6f9a" opacity=".5"/><path d="M${45} ${y+7}q5 5 10 0" fill="none" stroke="#2b1d12" stroke-width="2.4" stroke-linecap="round"/>`;
+const STARP=(cx,cy,R,r)=>{let d='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r:R;d+=(i?'L':'M')+(cx+rr*Math.cos(a)).toFixed(1)+' '+(cy+rr*Math.sin(a)).toFixed(1)}return d+'Z'};
+Object.assign(DOLLS,{
+ starsprite:{n:'星星精靈',a:'bear',c:'#ffd94a',r:5,w:0,art:cls=>_plush(cls,`<circle cx="50" cy="70" r="50" fill="url(#lkAuraG)" class="lkaura"/><g transform="translate(50 92)"><path d="M-30 0Q-50 -6 -46 -22Q-34 -18 -26 -8Z M30 0Q50 -6 46 -22Q34 -18 26 -8Z" fill="#dff4ff" stroke="#2b2420" stroke-width="2.4" stroke-linejoin="round"/></g><path d="${STARP(50,72,46,24)}" fill="url(#dStar)" stroke="#2b2420" stroke-width="3.4" stroke-linejoin="round"/><path d="M38 44Q44 36 50 34" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/>${_face(72,11)}${_twD(16,30,5)}${_twD(86,40,4,'#fff6b0','lktw',.8)}${_twD(84,96,3.4,'#fff','lktw',1.4)}`)},
+ cloudbaby:{n:'雲朵寶寶',a:'bear',c:'#ffffff',r:5,w:0,art:cls=>_plush(cls,`<circle cx="50" cy="70" r="50" fill="url(#lkAuraR)" class="lkaura"/><path d="M14 92Q2 92 4 78Q6 66 18 66Q16 48 34 46Q40 30 56 32Q72 30 76 48Q94 46 96 64Q100 80 88 90Q88 104 72 104H28Q12 104 14 92Z" fill="url(#dCloud)" stroke="#2b2420" stroke-width="3.2" stroke-linejoin="round"/><g fill="none" stroke-width="4" stroke-linecap="round"><path d="M26 104q24 14 48 0" stroke="#ff9ac0"/><path d="M28 108q22 12 44 0" stroke="#ffe14d"/><path d="M32 112q18 9 36 0" stroke="#7ad0ff"/></g><ellipse cx="40" cy="44" rx="10" ry="4" fill="#fff" opacity=".9"/>${_face(72,13)}<g fill="#8ad0ff" stroke="#2b2420" stroke-width="1.6"><path d="M14 112q-4 6 0 8q4-2 0-8z"/><path d="M86 112q-4 6 0 8q4-2 0-8z"/></g>${_twD(90,28,4,'#ffe0f0')}${_twD(10,40,3.4)}`)},
+ conebear:{n:'甜筒熊熊',a:'bear',c:'#ffb3c8',r:5,w:0,art:cls=>_plush(cls,`<circle cx="50" cy="60" r="48" fill="url(#lkAuraR)" class="lkaura"/><path d="M30 78L50 122L70 78Z" fill="url(#dCone)" stroke="#2b2420" stroke-width="3" stroke-linejoin="round"/><g stroke="#a86a2a" stroke-width="1.6" opacity=".8"><path d="M36 86L58 108M44 80L64 100M34 92L46 104M56 80L40 104M64 84L48 112M48 78L36 94"/></g><circle cx="28" cy="30" r="10" fill="url(#dScoop)" stroke="#2b2420" stroke-width="3"/><circle cx="72" cy="30" r="10" fill="url(#dScoop)" stroke="#2b2420" stroke-width="3"/><circle cx="28" cy="30" r="4.4" fill="#fff" opacity=".7"/><circle cx="72" cy="30" r="4.4" fill="#fff" opacity=".7"/><path d="M20 70Q14 44 30 34Q50 22 70 34Q86 44 80 70Q86 74 80 80Q70 76 62 82Q54 76 46 82Q38 76 30 82Q22 78 20 70Z" fill="url(#dScoop)" stroke="#2b2420" stroke-width="3.2" stroke-linejoin="round"/>${[[34,46,'#7ad0ff',30],[60,40,'#ffe14d',-30],[70,56,'#7fe07a',60],[30,62,'#c08aff',-60],[48,38,'#fff',10]].map(([x,y,c,a])=>`<rect x="${x}" y="${y}" width="7" height="2.4" rx="1.2" fill="${c}" transform="rotate(${a} ${x+3.5} ${y+1.2})"/>`).join('')}<circle cx="50" cy="20" r="7" fill="#e8203a" stroke="#2b2420" stroke-width="2.4"/><path d="M50 13q2-8 8-10" stroke="#3a8a3a" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="47.6" cy="17.6" r="2" fill="#fff" opacity=".8"/>${_face(58,11)}<ellipse cx="50" cy="62" rx="3.6" ry="2.6" fill="#2b1d12"/>`)}
+});
+// 魚
+Object.assign(FISH_ART,{
+ Mn:`<ellipse cx="54" cy="38" rx="50" ry="30" fill="#c89aff" opacity=".1"/><g class="tl"><path d="M86 38Q104 40 118 36" stroke="#2b2420" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M86 38Q104 40 118 36" stroke="#6a4ad0" stroke-width="2" fill="none" stroke-linecap="round"/></g>
+  <path d="M10 38Q20 28 30 30Q46 4 62 4Q58 20 66 28Q80 30 90 38Q80 46 66 48Q58 56 62 72Q46 72 30 46Q20 48 10 38Z" fill="url(#sk_galaxy)" stroke="#2b2420" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M10 38Q20 28 30 30Q46 4 62 4" fill="none" stroke="#fff" stroke-width="2" opacity=".6"/><ellipse cx="38" cy="40" rx="12" ry="5" fill="#fff" opacity=".2"/>
+  <circle cx="22" cy="34" r="3.6" fill="#fff"/><circle cx="22.6" cy="34.4" r="2.2" fill="#1a1414"/><circle cx="21.6" cy="33.4" r=".8" fill="#fff"/><ellipse cx="22" cy="42" rx="3" ry="1.6" fill="#ff8ab8" opacity=".7"/><path d="M12 40q3 2 5 0" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+  ${_twD(100,12,4,'#fff6b0')}${_twD(6,14,3,'#fff','lktw',.7)}${_twD(104,62,3.4,'#bfe8ff','lktw',1.3)}`,
+ Rg:`<g class="tl"><path d="M70 36Q86 2 116 4Q108 20 118 36Q108 52 116 68Q86 70 70 40Z" fill="url(#dGup)" stroke="#2b2420" stroke-width="1.8" stroke-linejoin="round"/><path d="M76 36Q96 14 112 8M78 36H114M76 38Q96 58 112 64" stroke="#fff" stroke-width="1.4" opacity=".7"/><g fill="#fff" opacity=".85"><circle cx="96" cy="20" r="2"/><circle cx="100" cy="50" r="2"/><circle cx="106" cy="36" r="1.6"/></g></g>
+  <path d="M40 22Q50 4 64 14Q54 18 46 26Z" fill="url(#dGup)" stroke="#2b2420" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M12 38C12 26 26 18 44 18C62 18 74 28 74 38C74 48 62 56 44 56C26 56 12 50 12 38Z" fill="#fff6e0" stroke="#2b2420" stroke-width="2"/><path d="M40 20C56 20 70 28 72 38C60 34 50 32 40 34Z" fill="#7ad0ff" opacity=".6"/><ellipse cx="36" cy="26" rx="12" ry="3.4" fill="#fff"/>
+  <circle cx="26" cy="35" r="5.4" fill="#fff" stroke="#2b2420" stroke-width="1.3"/><circle cx="25.6" cy="35.6" r="3.4" fill="#1a1414"/><circle cx="24.4" cy="34" r="1.2" fill="#fff"/><ellipse cx="26" cy="45" rx="3.6" ry="2" fill="#ff7aa0" opacity=".6"/><path d="M13 42q3 2 6 0" stroke="#2b1d12" stroke-width="1.4" fill="none" stroke-linecap="round"/>${_twD(60,62,3,'#ffe0f0')}`,
+ Wb:`<g transform="translate(0 6)"><g class="tl"><path d="M84 36Q96 24 112 22Q104 30 110 36Q104 42 112 50Q96 48 84 40Z" fill="url(#dWhale)" stroke="#2b2420" stroke-width="1.8" stroke-linejoin="round"/></g>
+  <path d="M8 40C8 20 28 12 48 12C72 12 88 24 88 38C88 54 70 62 46 62C24 62 8 56 8 40Z" fill="url(#dWhale)" stroke="#2b2420" stroke-width="2"/>
+  <path d="M10 46C20 58 50 62 70 56C80 52 86 46 88 40C76 50 50 54 30 50C20 48 14 46 10 46Z" fill="#f4f6ff"/><g stroke="#c8d0ff" stroke-width="1.2"><path d="M20 52h40M22 56h36"/></g>
+  <ellipse cx="38" cy="20" rx="16" ry="4" fill="#fff" opacity=".7"/>
+  <circle cx="26" cy="36" r="4.6" fill="#1a1414"/><circle cx="24.6" cy="34.6" r="1.6" fill="#fff"/><ellipse cx="24" cy="44" rx="4" ry="2.2" fill="#ff7aa0" opacity=".55"/><path d="M12 44q4 3 8 0" stroke="#2b2420" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+  <g class="lkaura"><path d="M44 13Q40 6 34 5M44 13Q47 6 54 4M44 13V3" fill="none" stroke-width="3" stroke-linecap="round" stroke="#7ad0ff"/><circle cx="34" cy="5" r="3" fill="#ff9ac0"/><circle cx="54" cy="4" r="3" fill="#ffe14d"/><circle cx="44" cy="2.6" r="2.6" fill="#7fe07a"/></g>${_twD(100,12,3.4)}</g>`
+});
+Object.assign(FISH_SIZE,{Mn:26,Rg:20,Wb:26});
+Object.assign(FISH,{Mn:{s:'fishMn',n:'星空魟魚',v:5,sp:10,w:0,r:5},Rg:{s:'fishRg',n:'彩虹孔雀魚',v:5,sp:14,w:0,r:5},Wb:{s:'fishWb',n:'噴彩虹鯨寶寶',v:5,sp:9,w:0,r:5}});
+// 壁紙／地板（分開）
+WALLS.push(['w_firework','煙火夜空',0,3,svgBg(`${[[30,30,'#ff8ab8'],[90,20,'#ffe14d'],[70,70,'#7ad0ff']].map(([x,y,c])=>`<g stroke="${c}" stroke-width="2.4" stroke-linecap="round">${[...Array(12)].map((_,i)=>{const a=i*Math.PI/6;return `<path d="M${(x+Math.cos(a)*6).toFixed(1)} ${(y+Math.sin(a)*6).toFixed(1)}L${(x+Math.cos(a)*15).toFixed(1)} ${(y+Math.sin(a)*15).toFixed(1)}"/>`}).join('')}</g><circle cx="${x}" cy="${y}" r="3" fill="#fff"/>`).join('')}<g fill="#fff"><circle cx="10" cy="80" r="1"/><circle cx="110" cy="60" r="1.4"/><circle cx="50" cy="50" r="1"/></g>`,120,100)+',linear-gradient(#1a1650,#3a2a8a)','g'],
+ ['w_lolli','棒棒糖條紋',0,3,svgBg(`<rect width="60" height="60" fill="#fff4fa"/><path d="M0 0h12v60H0zM24 0h12v60H24zM48 0h12v60H48z" fill="#ffd6ea"/><g transform="translate(30 30)"><path d="M0 8v18" stroke="#fff" stroke-width="3"/><circle r="10" fill="#fff" stroke="#ff6fa8" stroke-width="2"/><path d="M-6 0a6 6 0 0 1 12 0a4 4 0 0 1-8 0a2 2 0 0 1 4 0" fill="none" stroke="#7ad0ff" stroke-width="2.4"/></g>`,60,60),'g']);
+FLOORS.push(['f_disco','星光舞台',0,3,svgBg(['#ff8ab8','#ffe14d','#7fe07a','#7ad0ff','#c08aff','#ff9a4a','#7ad0ff','#ff8ab8','#ffe14d'].map((c,i)=>`<rect x="${(i%3)*20+1}" y="${Math.floor(i/3)*20+1}" width="18" height="18" rx="3" fill="${c}"/><rect x="${(i%3)*20+4}" y="${Math.floor(i/3)*20+4}" width="8" height="3" rx="1.5" fill="#fff" opacity=".6"/>`).join(''),60,60)+',#2a2a4a','g'],
+ ['f_cloudrug','雲朵地毯',0,3,svgBg(`<rect width="50" height="40" fill="#d8ecff"/><g fill="#fff"><circle cx="12" cy="20" r="8"/><circle cx="22" cy="15" r="10"/><circle cx="32" cy="20" r="8"/><rect x="12" y="20" width="20" height="8" rx="4"/></g><circle cx="44" cy="6" r="2" fill="#ffe14d"/>`,50,40),'g']);
+// 魚缸背景
+TBGS.push(
+ {id:'tb_festival',n:'海底煙火祭',p:0,tr:3,g:1,dark:1,water:'linear-gradient(#1c1a5a,#2a1a6a 50%,#120c3a)',sand:'radial-gradient(circle,#ffd23a 0 2px,transparent 2.6px) 0 0/22px 18px,linear-gradient(#4a2a6a,#2a1a4a)',
+  back:_tb(`${[[90,110,'#ff8ab8',0],[300,90,'#ffe14d',1.2],[200,150,'#7ad0ff',2.4],[340,170,'#7fe07a',3.3]].map(([x,y,c,d])=>`<g class="tbboom" style="animation-delay:-${d}s;transform-origin:${x}px ${y}px"><g stroke="${c}" stroke-width="3" stroke-linecap="round">${[...Array(14)].map((_,i)=>{const a=i*Math.PI/7;return `<path d="M${(x+Math.cos(a)*10).toFixed(1)} ${(y+Math.sin(a)*10).toFixed(1)}L${(x+Math.cos(a)*34).toFixed(1)} ${(y+Math.sin(a)*34).toFixed(1)}"/>`}).join('')}</g><circle cx="${x}" cy="${y}" r="6" fill="#fff"/></g>`).join('')}${[[40,230],[120,250],[260,240],[370,226]].map(([x,y],i)=>`<g class="tbfloat" style="animation-delay:-${i}s"><path d="M${x} ${y-30}v10" stroke="#ffd23a" stroke-width="1.6"/><rect x="${x-12}" y="${y-20}" width="24" height="30" rx="10" fill="#ff5a5a"/><rect x="${x-12}" y="${y-20}" width="24" height="30" rx="10" fill="#ffd23a" opacity=".25"/><path d="M${x-12} ${y-10}h24M${x-12} ${y}h24" stroke="#c82a2a" stroke-width="1.4"/><circle cx="${x}" cy="${y-5}" r="16" fill="#ffb03a" opacity=".2"/></g>`).join('')}`)},
+ {id:'tb_crystalpalace',n:'彩虹水晶宮',p:0,tr:3,g:1,water:'linear-gradient(#f0e8ff,#c8e0ff 45%,#8ab8f0)',sand:'radial-gradient(circle,#fff 0 2px,transparent 2.6px) 0 0/20px 16px,linear-gradient(#f8f0ff,#e0d4f8)',
+  back:_tb(`<g class="tbspin" style="opacity:.35">${['#ff8ab0','#ffd23a','#7fe07a','#7ad0ff','#c08aff','#ff9a4a'].map((c,i)=>`<path d="M200 200L${200+Math.cos(i*Math.PI/3)*300} ${200+Math.sin(i*Math.PI/3)*300}L${200+Math.cos(i*Math.PI/3+.25)*300} ${200+Math.sin(i*Math.PI/3+.25)*300}Z" fill="${c}"/>`).join('')}</g><g stroke="#8a7ad8" stroke-width="2.4" stroke-linejoin="round">${[[150,300,40,120],[200,300,50,180],[250,300,40,120],[110,300,26,80],[290,300,26,80]].map(([x,y,w,h])=>`<path d="M${x-w/2} ${y}V${y-h+w*.6}L${x} ${y-h}L${x+w/2} ${y-h+w*.6}V${y}Z" fill="#f4eaff"/><path d="M${x} ${y-h}V${y}" stroke="#d0c0f0"/><path d="M${x-w/2} ${y-h+w*.6}L${x} ${y-h+w}L${x+w/2} ${y-h+w*.6}" fill="none" stroke="#d0c0f0"/>`).join('')}</g><path d="${_st5(200,112,10)}" fill="#ffd23a" stroke="#c88a10" stroke-width="1.6"/><g fill="#fff">${[[120,180],[280,170],[200,220],[160,250],[240,250]].map(([x,y],i)=>`<path class="tbtw" style="animation-delay:-${i*.5}s" d="${_st5(x,y,4)}"/>`).join('')}</g>`)}
+);
+const GC_GRAND_D=[{k:'pet',id:'pegasus'},{k:'pet',id:'mercat'},{k:'doll',id:'starsprite'},{k:'doll',id:'cloudbaby'},{k:'doll',id:'conebear'},{k:'fish',id:'Mn'},{k:'fish',id:'Rg'},{k:'fish',id:'Wb'},{k:'wall',id:'w_firework'},{k:'wall',id:'w_lolli'},{k:'floor',id:'f_disco'},{k:'floor',id:'f_cloudrug'},{k:'tb',id:'tb_festival'},{k:'tb',id:'tb_crystalpalace'}];
+/* ================= 扭蛋大獎 E 版（預覽用）：太空大冒險 ================= */
+document.getElementById('skindefs').querySelector('defs').insertAdjacentHTML('beforeend',`
+<linearGradient id="eRk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e8ecf4"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#c8d0e0"/></linearGradient>
+<radialGradient id="eFire" cx=".5" cy=".2" r=".9"><stop offset="0" stop-color="#fff6b0"/><stop offset=".5" stop-color="#ffb020"/><stop offset="1" stop-color="#ff5a3a" stop-opacity="0"/></radialGradient>
+<radialGradient id="ePl" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffe0f0"/><stop offset=".6" stop-color="#ffa0c8"/><stop offset="1" stop-color="#d86aa8"/></radialGradient>
+<radialGradient id="eMoon" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#fffbe0"/><stop offset=".6" stop-color="#ffe680"/><stop offset="1" stop-color="#f0c030"/></radialGradient>
+<radialGradient id="eAng" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#8a9ae0"/><stop offset=".6" stop-color="#4a5ab0"/><stop offset="1" stop-color="#2a3080"/></radialGradient>
+<radialGradient id="eGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fffbb0"/><stop offset=".4" stop-color="#ffe040" stop-opacity=".8"/><stop offset="1" stop-color="#ffe040" stop-opacity="0"/></radialGradient>
+<radialGradient id="eSun" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#f4f8ff"/><stop offset=".6" stop-color="#c8d4f0"/><stop offset="1" stop-color="#9aa8d8"/></radialGradient>
+<linearGradient id="eFly" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a8ae8"/><stop offset=".55" stop-color="#9ad0ff"/><stop offset="1" stop-color="#f0f8ff"/></linearGradient>`);
+const _twE=(x,y,r,c='#fff',d=0)=>`<path class="lktw" style="animation-delay:-${d}s" d="M${x} ${y-r}Q${x+r*.2} ${y-r*.2} ${x+r} ${y}Q${x+r*.2} ${y+r*.2} ${x} ${y+r}Q${x-r*.2} ${y+r*.2} ${x-r} ${y}Q${x-r*.2} ${y-r*.2} ${x} ${y-r}Z" fill="${c}"/>`;
+Object.assign(PET_DEF_COLOR,{robodog:'#ffffff',alien:'#7fd36a'});
+Object.assign(LK_FX,{robodog:'crystal',alien:'galaxy'});
+// 機器人汪汪：胸前多一塊發光面板；外星寶寶：戴一個小飛碟帽
+petSVG0=(f=>(p,cls)=>{let s=f(p,cls);
+ if(p&&p.animal==='robodog')s=s.replace(/<\/svg>$/,`<rect x="40" y="94" width="20" height="14" rx="4" fill="#1f2a4a" stroke="#2b2420" stroke-width="2"/><path d="M44 101h3l2-4 3 8 2-4h3" fill="none" stroke="#5af0ff" stroke-width="1.8" stroke-linejoin="round"/></svg>`);
+ if(p&&p.animal==='alien')s=s.replace(/<\/svg>$/,`<g transform="translate(50 30)"><ellipse rx="16" ry="5" fill="#c8d0e0" stroke="#2b2420" stroke-width="2.2"/><path d="M-8 -2a8 7 0 0 1 16 0z" fill="#9ad8ff" stroke="#2b2420" stroke-width="2"/><g fill="#ffd23a"><circle cx="-10" cy="1" r="1.6"/><circle cx="0" cy="2.4" r="1.6"/><circle cx="10" cy="1" r="1.6"/></g></g></svg>`);
+ return s})(petSVG0);
+const _plE=(cls,inner)=>`<svg class="${cls}" viewBox="0 0 100 128" aria-hidden="true"><ellipse cx="50" cy="123" rx="26" ry="4.5" fill="#00000022"/>${inner}<rect x="63" y="104" width="11" height="9" rx="2" fill="#fff" stroke="#2b2420" stroke-width="1.6" transform="rotate(12 68 108)"/></svg>`;
+const _fcE=(y,ex=11,cx=50)=>`<ellipse cx="${cx-ex}" cy="${y}" rx="4.4" ry="5.2" fill="url(#pvEye)"/><ellipse cx="${cx+ex}" cy="${y}" rx="4.4" ry="5.2" fill="url(#pvEye)"/><ellipse cx="${cx-ex-1.4}" cy="${y-2}" rx="1.7" ry="1.9" fill="#fff"/><ellipse cx="${cx+ex-1.4}" cy="${y-2}" rx="1.7" ry="1.9" fill="#fff"/><ellipse cx="${cx-ex-5}" cy="${y+8}" rx="5.4" ry="3.2" fill="#ff6f9a" opacity=".5"/><ellipse cx="${cx+ex+5}" cy="${y+8}" rx="5.4" ry="3.2" fill="#ff6f9a" opacity=".5"/><path d="M${cx-5} ${y+7}q5 5 10 0" fill="none" stroke="#2b1d12" stroke-width="2.3" stroke-linecap="round"/>`;
+Object.assign(DOLLS,{
+ rocket:{n:'火箭寶寶',a:'bear',c:'#ffffff',r:5,w:0,art:cls=>_plE(cls,`<path class="lkaura" d="M38 104Q50 136 62 104Z" fill="url(#eFire)"/><path d="M30 92L18 108L34 104Z M70 92L82 108L66 104Z" fill="#ff5a7a" stroke="#2b2420" stroke-width="2.6" stroke-linejoin="round"/><path d="M50 8Q76 30 74 76Q72 96 66 106H34Q28 96 26 76Q24 30 50 8Z" fill="url(#eRk)" stroke="#2b2420" stroke-width="3.2" stroke-linejoin="round"/><path d="M50 8Q62 18 68 30H32Q38 18 50 8Z" fill="#ff5a7a" stroke="#2b2420" stroke-width="2.6" stroke-linejoin="round"/><circle cx="50" cy="56" r="17" fill="#9ad8ff" stroke="#2b2420" stroke-width="3"/><circle cx="50" cy="56" r="13" fill="#d8f2ff"/>${_fcE(55,7)}<path d="M34 92h32" stroke="#7ad0ff" stroke-width="4"/>${_twE(14,24,5)}${_twE(86,40,4,'#fff6b0',.8)}`)},
+ saturn:{n:'土星寶寶',a:'bear',c:'#ffb3c8',r:5,w:0,art:cls=>_plE(cls,`<circle cx="50" cy="66" r="48" fill="url(#lkAuraP)" class="lkaura"/><path d="M8 74Q50 52 92 66" fill="none" stroke="#2b2420" stroke-width="10" stroke-linecap="round"/><path d="M8 74Q50 52 92 66" fill="none" stroke="#ffd23a" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="68" r="34" fill="url(#ePl)" stroke="#2b2420" stroke-width="3.2"/><path d="M20 60Q50 48 80 56M18 74Q50 64 82 70" stroke="#ffd0e6" stroke-width="3" fill="none" opacity=".8"/><path d="M14 78Q50 100 88 70" fill="none" stroke="#2b2420" stroke-width="10" stroke-linecap="round"/><path d="M14 78Q50 100 88 70" fill="none" stroke="#ffd23a" stroke-width="6" stroke-linecap="round"/><path d="M14 78Q50 100 88 70" fill="none" stroke="#fff6b0" stroke-width="2" stroke-linecap="round"/><ellipse cx="38" cy="46" rx="9" ry="4" fill="#fff" opacity=".75"/>${_fcE(64,11)}${_twE(12,30,4.6)}${_twE(90,32,3.6,'#ffe0f0',1)}`)},
+ moonbaby:{n:'月亮寶寶',a:'bear',c:'#ffd94a',r:5,w:0,art:cls=>_plE(cls,`<circle cx="50" cy="66" r="48" fill="url(#lkAuraG)" class="lkaura"/><path d="M66 27A42 42 0 1 0 66 105A40 40 0 0 1 66 27Z" fill="url(#eMoon)" stroke="#2b2420" stroke-width="3.2" stroke-linejoin="round"/><g fill="#f0c030" opacity=".55"><circle cx="22" cy="88" r="4"/><circle cx="16" cy="66" r="3"/><circle cx="30" cy="40" r="2.6"/></g><path d="M20 58q5 4 10 0M34 56q5 4 10 0" stroke="#2b1d12" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="22" cy="68" rx="5" ry="3" fill="#ff6f9a" opacity=".55"/><ellipse cx="42" cy="66" rx="4" ry="2.6" fill="#ff6f9a" opacity=".55"/><path d="M28 74q4 3 8 0" stroke="#2b1d12" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M40 30Q40 12 60 10Q70 12 68 28Z" fill="#6a8ae8" stroke="#2b2420" stroke-width="2.6" stroke-linejoin="round"/><path d="M38 30q16-6 32-2" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M66 14q16 0 20 16" stroke="#2b2420" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M66 14q16 0 20 16" stroke="#6a8ae8" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="87" cy="32" r="5" fill="#fff" stroke="#2b2420" stroke-width="2"/><g fill="#ffd23a"><circle cx="50" cy="20" r="1.6"/><circle cx="60" cy="17" r="1.6"/></g><text x="72" y="62" font-size="13" font-weight="900" fill="#7a8ae8" font-family="Fredoka,sans-serif">Z</text><text x="82" y="50" font-size="9" font-weight="900" fill="#7a8ae8" font-family="Fredoka,sans-serif">z</text>${_twE(84,96,4)}${_twE(76,80,3,'#fff6b0',.9)}`)}
+});
+Object.assign(FISH_ART,{
+ An:`<circle cx="22" cy="8" r="14" fill="url(#eGlow)" class="lkaura"/><path d="M40 22Q34 2 22 8" stroke="#2b2420" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="22" cy="8" r="5" fill="#fff6a0" stroke="#c8a010" stroke-width="1.4"/>
+  <g class="tl"><path d="M84 38Q100 24 112 26Q106 38 112 50Q100 52 84 42Z" fill="url(#eAng)" stroke="#1a2060" stroke-width="1.6" stroke-linejoin="round"/></g>
+  <path d="M12 42C12 24 30 14 50 14C72 14 88 26 88 40C88 56 72 64 50 64C30 64 12 58 12 42Z" fill="url(#eAng)" stroke="#1a2060" stroke-width="2"/>
+  <path d="M14 46Q24 58 46 58Q34 52 30 46Z" fill="#1a2060"/><g fill="#fff"><path d="M18 46l3 5 3-5z"/><path d="M26 47l3 5 3-5z"/><path d="M34 48l3 4 3-4z"/></g><ellipse cx="50" cy="22" rx="14" ry="3.4" fill="#fff" opacity=".4"/>
+  <circle cx="34" cy="34" r="7" fill="#fff" stroke="#1a2060" stroke-width="1.4"/><circle cx="33.4" cy="34.6" r="4.4" fill="#1a1414"/><circle cx="32" cy="32.6" r="1.6" fill="#fff"/><g fill="#7ad0ff" opacity=".8"><circle cx="60" cy="30" r="2"/><circle cx="70" cy="40" r="2"/><circle cx="62" cy="50" r="2"/></g>${_twE(8,26,3,'#fff6b0',.5)}`,
+ Sf:`<g class="tl"><path d="M76 14Q86 36 76 60Q84 64 88 58Q92 36 88 14Q84 8 76 14Z" fill="#b8c4ec" stroke="#2b2420" stroke-width="1.8"/></g>
+  <path d="M44 14L50 -2Q58 4 58 16Z" fill="#b8c4ec" stroke="#2b2420" stroke-width="1.8" stroke-linejoin="round"/><path d="M44 62L50 76Q58 70 58 60Z" fill="#b8c4ec" stroke="#2b2420" stroke-width="1.8" stroke-linejoin="round"/>
+  <ellipse cx="48" cy="38" rx="34" ry="28" fill="url(#eSun)" stroke="#2b2420" stroke-width="2.2"/>
+  <g fill="#9aa8d8" opacity=".6"><circle cx="54" cy="26" r="3"/><circle cx="62" cy="40" r="3.6"/><circle cx="50" cy="52" r="2.6"/><circle cx="68" cy="28" r="2"/></g><ellipse cx="40" cy="20" rx="14" ry="4" fill="#fff" opacity=".8"/>
+  <circle cx="28" cy="34" r="5.6" fill="#fff" stroke="#2b2420" stroke-width="1.3"/><circle cx="27.4" cy="34.6" r="3.6" fill="#1a1414"/><circle cx="26.2" cy="33" r="1.3" fill="#fff"/><ellipse cx="26" cy="45" rx="4" ry="2.2" fill="#ff7aa0" opacity=".6"/><path d="M16 42q2 3 5 1" stroke="#2b2420" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+  <g fill="#e8f8ff" stroke="#9ad0ff" stroke-width="1"><circle cx="10" cy="20" r="3"/><circle cx="6" cy="12" r="2"/></g>`,
+ Fy:`<g class="tl"><path d="M86 38Q100 22 116 20Q108 34 112 38Q108 42 116 56Q100 54 86 42Z" fill="url(#eFly)" stroke="#1f4a9a" stroke-width="1.6" stroke-linejoin="round"/></g>
+  <path d="M40 30Q52 -4 92 0Q80 10 76 20Q64 26 52 34Z" fill="#c8ecff" stroke="#1f4a9a" stroke-width="1.6" stroke-linejoin="round" opacity=".95"/><path d="M50 30Q64 10 88 4M54 32Q68 18 80 16" stroke="#7ab8f0" stroke-width="1.2" fill="none"/>
+  <path d="M8 40C8 30 26 24 48 24C70 24 88 32 88 40C88 48 70 54 48 54C26 54 8 50 8 40Z" fill="url(#eFly)" stroke="#1f4a9a" stroke-width="1.8"/>
+  <path d="M44 44Q56 68 90 70Q78 60 74 52Q60 50 50 46Z" fill="#c8ecff" stroke="#1f4a9a" stroke-width="1.6" stroke-linejoin="round" opacity=".9"/>
+  <ellipse cx="40" cy="30" rx="16" ry="3" fill="#fff" opacity=".6"/>
+  <circle cx="22" cy="38" r="5.4" fill="#fff" stroke="#1f4a9a" stroke-width="1.3"/><circle cx="21.4" cy="38.6" r="3.4" fill="#1a1414"/><circle cx="20.2" cy="37" r="1.2" fill="#fff"/><ellipse cx="22" cy="47" rx="3.6" ry="2" fill="#ff7aa0" opacity=".6"/>${_twE(100,8,3.4)}${_twE(14,62,3,'#bfe8ff',.7)}`
+});
+Object.assign(FISH_SIZE,{An:22,Sf:22,Fy:24});
+Object.assign(FISH,{An:{s:'fishAn',n:'鮟鱇魚寶寶',v:5,sp:7,w:0,r:5},Sf:{s:'fishSf',n:'翻車魚',v:5,sp:5,w:0,r:5},Fy:{s:'fishFy',n:'飛魚',v:5,sp:18,w:0,r:5}});
+WALLS.push(['w_station','太空站窗景',0,3,svgBg(`<rect width="100" height="90" fill="#c8d0e0"/><rect x="10" y="10" width="80" height="60" rx="16" fill="#0e1240" stroke="#8a94b0" stroke-width="5"/><circle cx="64" cy="48" r="16" fill="#4ab0f0"/><path d="M52 40q8-6 14 2q-4 6-12 4zM62 54q8 2 10-6" fill="#7fd36a"/><circle cx="64" cy="48" r="16" fill="none" stroke="#bfe8ff" stroke-width="2" opacity=".7"/><g fill="#fff"><circle cx="22" cy="20" r="1.2"/><circle cx="36" cy="30" r=".9"/><circle cx="28" cy="56" r="1.2"/><circle cx="80" cy="18" r="1"/></g><path d="M18 18l20 20" stroke="#fff" stroke-width="3" opacity=".12"/><g fill="#8a94b0"><circle cx="16" cy="78" r="2"/><circle cx="84" cy="78" r="2"/></g>`,100,90),'g'],
+ ['w_planets','星球貼紙',0,3,svgBg(`<rect width="90" height="90" fill="#2a2a6a"/><circle cx="22" cy="22" r="10" fill="#ff9ac0"/><path d="M8 26q14-10 28-6" stroke="#ffd23a" stroke-width="3" fill="none"/><circle cx="66" cy="60" r="13" fill="#7ad0ff"/><path d="M58 54q6-4 10 2" fill="#7fe07a"/><path d="M70 18a8 8 0 1 0 8 10a6 6 0 1 1-8-10z" fill="#ffe680"/><g fill="#fff"><circle cx="40" cy="44" r="1.3"/><circle cx="12" cy="70" r="1"/><circle cx="84" cy="84" r="1.4"/><path d="M36 76l1.4 3 3 .4-2.2 2 .5 3-2.7-1.4-2.7 1.4.5-3-2.2-2 3-.4z" fill="#ffd23a"/></g>`,90,90),'g']);
+FLOORS.push(['f_moon','月球表面',0,3,svgBg(`<rect width="50" height="40" fill="#c8c8d4"/><g fill="#a8a8b8"><ellipse cx="12" cy="12" rx="7" ry="4"/><ellipse cx="36" cy="26" rx="9" ry="5"/><ellipse cx="40" cy="6" rx="4" ry="2.4"/></g><g fill="none" stroke="#e8e8f0" stroke-width="1.2"><path d="M6 10a7 4 0 0 1 12 0M28 24a9 5 0 0 1 16 0"/></g>`,50,40),'g'],
+ ['f_ship','太空船地板',0,3,svgBg(`<rect width="40" height="40" fill="#5a6488"/><rect x="2" y="2" width="36" height="36" rx="3" fill="#7a84a8" stroke="#4a5070" stroke-width="1.4"/><path d="M2 20h36" stroke="#5af0ff" stroke-width="2.4"/><g fill="#4a5070"><circle cx="6" cy="6" r="1.4"/><circle cx="34" cy="6" r="1.4"/><circle cx="6" cy="34" r="1.4"/><circle cx="34" cy="34" r="1.4"/></g>`,40,40),'g']);
+TBGS.push(
+ {id:'tb_space',n:'外太空水族館',p:0,tr:3,g:1,dark:1,water:'radial-gradient(ellipse at 20% 20%,#5a3ab0,transparent 55%),linear-gradient(#12104a,#0a0a30 60%,#06061c)',sand:'radial-gradient(circle,#a8a8c0 0 2.4px,transparent 3px) 0 0/24px 18px,linear-gradient(#b8b8c8,#8a8aa0)',
+  back:_tb(`<circle cx="320" cy="100" r="34" fill="#4ab0f0"/><path d="M296 92q16-14 32 2q-8 14-28 8zM322 118q16 4 22-10" fill="#7fd36a"/><circle cx="320" cy="100" r="40" fill="#bfe8ff" opacity=".15"/><g transform="translate(110 90)"><circle r="20" fill="#ff9ac0"/><ellipse rx="34" ry="8" fill="none" stroke="#ffd23a" stroke-width="4" transform="rotate(-14)"/></g><g class="tbfloat"><g transform="translate(220 150)"><ellipse rx="36" ry="10" fill="#c8d0e0" stroke="#5a6488" stroke-width="2"/><path d="M-18 -4a18 16 0 0 1 36 0z" fill="#9ad8ff" stroke="#5a6488" stroke-width="2"/><circle cx="-2" cy="-10" r="6" fill="#7fd36a"/><circle cx="-4" cy="-12" r="1.6" fill="#1a1414"/><circle cx="1" cy="-12" r="1.6" fill="#1a1414"/><g fill="#ffd23a" class="tbtw"><circle cx="-22" cy="2" r="2.4"/><circle cx="0" cy="5" r="2.4"/><circle cx="22" cy="2" r="2.4"/></g><path d="M-14 10L-24 40H24L14 10Z" fill="#fff6a0" opacity=".25"/></g></g><g fill="#fff">${[...Array(28)].map((_,i)=>`<circle class="tbtw" style="animation-delay:-${(i*.33).toFixed(2)}s" cx="${(i*73)%400}" cy="${50+(i*51)%200}" r="${.8+(i%3)*.6}"/>`).join('')}</g>`)},
+ {id:'tb_deepsea',n:'深海探險',p:0,tr:3,g:1,dark:1,water:'linear-gradient(#1a4a7a,#0c2448 55%,#061428)',sand:'radial-gradient(circle,#5af0ff 0 1.6px,transparent 2.2px) 0 0/26px 20px,linear-gradient(#2a3a5a,#18243a)',
+  back:_tb(`<g class="tbfloat"><g transform="translate(250 130)"><path d="M-50 60L-120 160H20L-10 60Z" fill="#fff6b0" opacity=".12"/><ellipse rx="54" ry="26" fill="#ffd23a" stroke="#8a5a00" stroke-width="3"/><rect x="-12" y="-44" width="24" height="22" rx="6" fill="#ffd23a" stroke="#8a5a00" stroke-width="3"/><path d="M0 -44v-12h12" stroke="#8a5a00" stroke-width="3" fill="none"/>${[-26,0,26].map(x=>`<circle cx="${x}" cy="0" r="9" fill="#9ad8ff" stroke="#8a5a00" stroke-width="3"/><circle cx="${x-3}" cy="-3" r="3" fill="#fff" opacity=".8"/>`).join('')}<path d="M54 0l16-12v24z" fill="#ff9a4a" stroke="#8a5a00" stroke-width="2.4"/><circle cx="-54" cy="10" r="6" fill="#fff6b0"/></g></g>${[[60,240,'#ff7ad8'],[120,260,'#7af0ff'],[350,250,'#c8a0ff']].map(([x,y,c],i)=>`<g class="tbtw2" style="animation-delay:-${i}s"><circle cx="${x}" cy="${y}" r="16" fill="${c}" opacity=".2"/><path d="M${x} 300V${y}" stroke="${c}" stroke-width="5" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="6" fill="${c}"/></g>`).join('')}<g fill="#bff8ff">${[...Array(20)].map((_,i)=>`<circle class="tbtw" style="animation-delay:-${(i*.41).toFixed(2)}s" cx="${(i*89)%400}" cy="${60+(i*37)%180}" r="${1+(i%2)*.6}"/>`).join('')}</g>`)}
+);
+const GC_GRAND_E=[{k:'pet',id:'robodog'},{k:'pet',id:'alien'},{k:'doll',id:'rocket'},{k:'doll',id:'saturn'},{k:'doll',id:'moonbaby'},{k:'fish',id:'An'},{k:'fish',id:'Sf'},{k:'fish',id:'Fy'},{k:'wall',id:'w_station'},{k:'wall',id:'w_planets'},{k:'floor',id:'f_moon'},{k:'floor',id:'f_ship'},{k:'tb',id:'tb_space'},{k:'tb',id:'tb_deepsea'}];
+/* ================= 限定扭蛋機（獨立區塊，只能用代幣轉） =================
+   規格：一次 1 枚代幣。大獎 8%、一般獎 92%。30 抽經典歸零保底（連續 29 抽沒中大獎，第 30 抽必中）。
+   大獎依權重（總和 800）抽出；一般獎是商店裡寵物和魚以外的東西，每份至少值 15 張彩票（便宜的用數量補）。 */
+
+/* ---------- 只留下這次選中的大獎（其他預覽版本的東西拿掉） ---------- */
+['donutcat','opaluni','seal','starsprite','cloudbaby','conebear','rocket','saturn','moonbaby'].forEach(id=>delete DOLLS[id]);
+['Jw','Ko','Tt','Dp','Hc','Ax','Mn','An','Sf','Fy'].forEach(id=>delete FISH[id]);
+(()=>{const drop=(arr,ids)=>{for(let i=arr.length-1;i>=0;i--){const x=arr[i],id=Array.isArray(x)?x[0]:x.id;if(ids.includes(id))arr.splice(i,1)}};
+ drop(WALLS,['w_ginger','w_castle','w_balloon','w_firework','w_lolli','w_planets']);
+ drop(FLOORS,['f_candy','f_carpet','f_piano','f_cloudrug','f_moon','f_ship']);
+ drop(TBGS,['tb_gemcave','tb_sakura','tb_fossil','tb_crystalpalace','tb_space','tb_deepsea'])})();
+Object.entries(DOLLS).forEach(([k,d])=>{if(d.r===5)d.v=5});
+
+/* 美人魚貓咪：頭像、睡覺時也是貓咪臉＋貝殼皇冠 */
+const MERCROWN=`<g transform="translate(50 30)"><path d="M-14 8Q-14 -10 0 -12Q14 -10 14 8Z" fill="#ffd8ec" stroke="#2b2420" stroke-width="2.2"/><path d="M0 -12V8M-7 -9L-5 8M7 -9L5 8" stroke="#ff9ac8" stroke-width="1.6"/><circle cy="-13" r="3" fill="#fff" stroke="#c8a0d0" stroke-width="1.2"/></g>`;
+avatarSVG=(f=>(a,cls)=>a&&a.animal==='mercat'?f(Object.assign({},a,{animal:'cat'}),cls).replace(/<\/svg>$/,MERCROWN+'</svg>'):f(a,cls))(avatarSVG);
+petSleepSVG0=(f=>(p,cls)=>p&&p.animal==='mercat'?f(Object.assign({},p,{animal:'cat'}),cls):f(p,cls))(petSleepSVG0);
+
+/* ---------- 大獎池（稀有度 1→6 遞減，權重總和 800） ---------- */
+const GC_GRAND=[
+ {k:'pet',id:'robodog',r:1,w:25},{k:'pet',id:'mercat',r:1,w:25},
+ {k:'doll',id:'mintbear',r:2,w:40},{k:'doll',id:'otter',r:2,w:40},{k:'doll',id:'giraffe',r:2,w:40},
+ {k:'fish',id:'Rg',r:3,w:50},{k:'fish',id:'Wb',r:3,w:50},{k:'fish',id:'Jf',r:3,w:50},
+ {k:'wall',id:'w_station',r:4,w:70},{k:'wall',id:'w_porthole',r:4,w:70},
+ {k:'floor',id:'f_disco',r:5,w:80},{k:'floor',id:'f_rbwood',r:5,w:80},
+ {k:'tb',id:'tb_festival',r:6,w:90},{k:'tb',id:'tb_park',r:6,w:90}];
+const GC_P=.08,GC_PITY=30,GC_MINV=15;
+const GC_RANK=['','SSR','SR','SR','R','R','R'],GC_KIND={pet:'限定寵物',doll:'限定娃娃',fish:'限定魚',wall:'小窩壁紙',floor:'小窩地板',tb:'魚缸背景'};
+const gcState=k=>{const S=(k.gacha=k.gacha||{});if(S.pity==null)S.pity=S.n||0;S.total=S.total||0;return S};
+const gcPetColor=id=>LIMP[id]?LK_MARK:(PET_DEF_COLOR[id]||'#ffffff');
+function gcOwned(k,p){const I=k.inv;
+ return p.k==='pet'?ownsSpecies(k,p.id):p.k==='doll'?I.cab.dex.includes(p.id):p.k==='fish'?I.tank.dex.includes(p.id)
+  :p.k==='wall'?wpOwned(I.house,'wp').includes(p.id):p.k==='floor'?wpOwned(I.house,'fl').includes(p.id):p.k==='tb'?tbOwned(I.tank).includes(p.id):false}
+const gcName=p=>p.k==='pet'?ALLP[p.id]:p.k==='doll'?DOLLS[p.id].n:p.k==='fish'?FISH[p.id].n:p.k==='wall'?ITEM(WALLS,p.id)[1]:p.k==='floor'?ITEM(FLOORS,p.id)[1]:p.k==='tb'?TBG(p.id).n:p.name;
+const _gcRoom=(w,f)=>`<div class="gcroom"><i style="background:${w}"></i><i style="background:${f}"></i></div>`;
+function gcArt(p){
+ if(p.k==='pet')return petSVG({animal:p.id,color:gcPetColor(p.id),acc:'none'});
+ if(p.k==='doll')return dollSVG({t:p.id},'doll');
+ if(p.k==='fish')return fishSVG(p.id);
+ if(p.k==='wall')return _gcRoom(ITEM(WALLS,p.id)[4],'linear-gradient(#e8d8c0,#d8c0a0)');
+ if(p.k==='floor')return _gcRoom('linear-gradient(#fff8ee,#f2e6d4)',ITEM(FLOORS,p.id)[4]);
+ if(p.k==='tb')return tbSwatch(TBG(p.id));
+ if(p.k==='acc'){const k=kid();return petSVG({animal:k.pet.animal,color:k.pet.color,acc:p.id})}
+ if(p.k==='theme')return cabSwatch(ITEM(CAB.themes,p.id));
+ return p.art||'';
+}
+
+/* ---------- 常駐一般池：商店裡寵物、魚以外的東西，每份至少值 15 張彩票 ---------- */
+function gcCommon(k){const I=k.inv,L=[],q=pr=>Math.max(1,Math.ceil(GC_MINV/pr));
+ CARE.forEach(x=>L.push({k:'care',id:x[0],n:q(x[3]),name:x[2],art:emo(x[1])}));
+ L.push({k:'fishfood',id:'fishfood',n:q(2),name:'魚飼料',art:emo('🦐')});
+ HOUSE.items.filter(x=>!x[5]).forEach(x=>L.push({k:'house',id:x[0],n:q(x[3]),name:x[2],art:emo(x[1])}));
+ CAB.items.forEach(x=>L.push({k:'cab',id:x[0],n:q(x[3]),name:x[2],art:emo(x[1])}));
+ /* 只能有一個的東西：值 15 張以上、還沒有的才會出現 */
+ ACC_SHOP.filter(([id,p])=>p>=GC_MINV&&!I.acc.includes(id)).forEach(([id])=>L.push({k:'acc',id,n:1,name:ACCS[id]}));
+ CAB.themes.filter(x=>x[2]>=GC_MINV&&!I.cab.themes.includes(x[0])).forEach(x=>L.push({k:'theme',id:x[0],n:1,name:x[1]+'櫃子'}));
+ TANK.items.filter(x=>x[3]>=GC_MINV&&!I.tank.own.includes(x[0])).forEach(x=>L.push({k:'tank',id:x[0],n:1,name:x[2],art:emo(x[1])}));
+ WALLS.filter(x=>!x[5]&&x[2]>=GC_MINV&&!wpOwned(I.house,'wp').includes(x[0])).forEach(x=>L.push({k:'wall',id:x[0],n:1,name:x[1]}));
+ FLOORS.filter(x=>!x[5]&&x[2]>=GC_MINV&&!wpOwned(I.house,'fl').includes(x[0])).forEach(x=>L.push({k:'floor',id:x[0],n:1,name:x[1]}));
+ TBGS.filter(b=>!b.g&&b.p>=GC_MINV&&!tbOwned(I.tank).includes(b.id)).forEach(b=>L.push({k:'tb',id:b.id,n:1,name:b.n}));
+ return L}
+
+/* ---------- 抽一次（經典歸零保底） ---------- */
+function gcRoll(k){const S=gcState(k);S.total++;
+ if(S.pity>=GC_PITY-1||Math.random()<GC_P){S.pity=0;
+  /* 寵物、壁紙、地板、魚缸背景拿過就不會再抽到（娃娃和魚可以重複）；其餘照權重分配 */
+  let pool=GC_GRAND.filter(p=>p.k==='doll'||p.k==='fish'||!gcOwned(k,p));if(!pool.length)pool=GC_GRAND;
+  const W=pool.reduce((a,p)=>a+p.w,0);let x=Math.random()*W;
+  for(const p of pool){x-=p.w;if(x<0)return Object.assign({tier:3},p)}return Object.assign({tier:3},pool[pool.length-1])}
+ S.pity++;const L=gcCommon(k);return Object.assign({tier:1},L[Math.floor(Math.random()*L.length)])}
+function gcGive(k,p){const I=k.inv;
+ if(p.k==='pet'){const pet=mkPet({animal:p.id,color:gcPetColor(p.id),name:ALLP[p.id]});
+  if(houseFull(k)){sendMail(k,{from:'扭蛋機',icon:'🎰',title:`${ALLP[p.id]}在寵物店等你`,msg:`小屋住滿了，限定寵物「${ALLP[p.id]}」先在寵物店等你。升級小屋後打開這封信，就能接牠回家！`,pet:JSON.parse(JSON.stringify(pet))});p.mail=1}else k.pets.push(pet);return}
+ if(p.k==='doll'){p.box=addDoll({t:p.id})===2;return}
+ if(p.k==='fish'){p.box=addFish(p.id)===2;return}
+ if(p.k==='wall'){wpOwned(I.house,'wp').push(p.id);return}
+ if(p.k==='floor'){wpOwned(I.house,'fl').push(p.id);return}
+ if(p.k==='tb'){tbOwned(I.tank).push(p.id);return}
+ if(p.k==='acc'){I.acc.push(p.id);return}
+ if(p.k==='theme'){I.cab.themes.push(p.id);return}
+ if(p.k==='tank'){I.tank.own.push(p.id);return}
+ grantItem(k,p.k,p.id,p.n);
+}
+const GC_TIER=['','小獎','','大獎'];
+const gcLabel=x=>x.tier===3?`${GC_RANK[x.r]} 大獎`:'小獎';
+
+/* ---------- 扭蛋機的樣子 ---------- */
+function gcMachine(){const caps=[[64,70,'#ff6fa8'],[96,58,'#ffd23a'],[128,72,'#7ad0ff'],[80,96,'#7fe07a'],[112,94,'#c08aff'],[140,100,'#ff9a4a'],[56,104,'#7ad0ff'],[96,122,'#ff6fa8'],[128,124,'#ffd23a'],[70,128,'#c08aff'],[150,76,'#7fe07a'],[48,82,'#ffd23a']];
+ return `<svg class="gcm" viewBox="0 0 200 270" aria-hidden="true"><defs><radialGradient id="gcGlass" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ffffff" stop-opacity=".9"/><stop offset=".35" stop-color="#e8f8ff" stop-opacity=".35"/><stop offset="1" stop-color="#bfe6ff" stop-opacity=".55"/></radialGradient><linearGradient id="gcBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a9a"/><stop offset="1" stop-color="#e0305a"/></linearGradient><clipPath id="gcClip"><circle cx="100" cy="94" r="66"/></clipPath></defs>
+ <ellipse cx="100" cy="262" rx="74" ry="7" fill="#00000022"/>
+ <path d="M44 22a56 20 0 0 1 112 0v8H44z" fill="url(#gcBody)" stroke="#3b2418" stroke-width="3"/><rect x="88" y="4" width="24" height="12" rx="6" fill="#ffd23a" stroke="#3b2418" stroke-width="2.4"/>
+ <circle cx="100" cy="94" r="68" fill="#eaf8ff" stroke="#3b2418" stroke-width="3.4"/>
+ <g clip-path="url(#gcClip)"><g class="gccaps">${caps.map(([x,y,c],i)=>`<g transform="translate(${x} ${y}) rotate(${(i*47)%180})"><circle r="15" fill="#fff" stroke="#3b2418" stroke-width="2"/><path d="M-15 0a15 15 0 0 1 30 0z" fill="${c}" stroke="#3b2418" stroke-width="2"/><ellipse cx="-5" cy="-7" rx="4" ry="2.4" fill="#fff" opacity=".7"/></g>`).join('')}</g></g>
+ <circle cx="100" cy="94" r="68" fill="url(#gcGlass)" stroke="#3b2418" stroke-width="3.4"/><path d="M58 52a56 56 0 0 1 34-22" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".85"/>
+ <path d="M40 158h120l10 96H30z" fill="url(#gcBody)" stroke="#3b2418" stroke-width="3.4" stroke-linejoin="round"/><rect x="40" y="152" width="120" height="14" rx="6" fill="#ffd23a" stroke="#3b2418" stroke-width="3"/>
+ ${[56,76,96,116,136].map((x,i)=>`<circle class="gclamp" style="animation-delay:-${i*.2}s" cx="${x+4}" cy="159" r="3.4" fill="#fff6b0"/>`).join('')}
+ <g class="gccrank"><circle cx="100" cy="196" r="22" fill="#fff" stroke="#3b2418" stroke-width="3"/><rect x="94" y="176" width="12" height="40" rx="6" fill="#ffd23a" stroke="#3b2418" stroke-width="2.6"/><circle cx="100" cy="196" r="6" fill="#ff6fa8" stroke="#3b2418" stroke-width="2"/></g>
+ <rect x="136" y="178" width="18" height="30" rx="4" fill="#ffe9a0" stroke="#3b2418" stroke-width="2.4"/><rect x="143" y="184" width="4" height="18" rx="2" fill="#3b2418"/><text x="145" y="221" text-anchor="middle" font-size="9" font-weight="900" fill="#fff">代幣</text>
+ <path d="M70 230h60v18a10 10 0 0 1-10 10H80a10 10 0 0 1-10-10z" fill="#3b2418"/><path d="M74 234h52v12a8 8 0 0 1-8 8H82a8 8 0 0 1-8-8z" fill="#5a3a2a"/>
+ <text x="100" y="146" text-anchor="middle" font-size="13" font-weight="900" fill="#ff3a7a" stroke="#fff" stroke-width="3" paint-order="stroke">限定扭蛋</text></svg>`}
+
+
+/* ---------- 扭蛋機畫面（獨立區塊） ---------- */
+function gachaShop(k){const S=gcState(k),left=GC_PITY-S.pity,last=left===1;
+ const groups=[1,2,3,4,5,6].map(r=>GC_GRAND.filter(p=>p.r===r));
+ return `<div class="gcbox"><div class="gchead ${last?'gclast':''}"><div class="gcmw">${gcMachine()}</div>
+   <div class="gcinfo"><h3>✨ 限定扭蛋機</h3><p>大獎只有扭蛋才拿得到！</p><div class="gccoin">${icon('coin','')}<b>${k.coins}</b><small>枚代幣</small></div>
+    <div class="gcpity ${last?'hot':''}"><small>${last?'✨ 下一抽必中大獎！':`距離必中大獎還差 <b>${left}</b> 抽`}</small><i style="width:${(S.pity/(GC_PITY-1)*100).toFixed(0)}%"></i></div>
+    <button class="btn big b-pink gcgo ${last?'gchot':''}" data-act="gacha" data-n="1" ${k.coins<1?'disabled':''}>${last?'✨ 必中大獎':'轉 1 次'}<small>${icon('coin','')}1</small></button>
+    <button class="btn big b-purple gcgo" data-act="gacha" data-n="5" ${k.coins<5?'disabled':''}>轉 5 次<small>${icon('coin','')}5</small></button></div></div>
+  <h3 class="hsec2">🏆 大獎（只有扭蛋拿得到）</h3>
+  <div class="gcgrand">${groups.map(g=>g.map(p=>{const own=gcOwned(k,p);return `<div class="gcg ${own?'own':''} k-${p.k} rk${p.r}"><span class="gcrk">${GC_RANK[p.r]}</span><div class="gca">${gcArt(p)}</div><b>${gcName(p)}</b><small>${GC_KIND[p.k]}</small>${own?'<span class="own">已擁有</span>':''}</div>`}).join('')).join('')}</div>
+  <details class="gcodds"><summary>📋 機率說明（給爸爸媽媽看）</summary>
+   <p>每轉一次用 1 枚代幣。大獎 8%、小獎 92%。連續 29 次沒中大獎，第 30 次一定中大獎，中大獎後重新算。</p>
+   <table><tr><th>稀有度</th><th>類別</th><th>每個機率</th><th>這類合計</th></tr>${groups.map((g,i)=>`<tr><td><span class="gcrk rk${i+1}">${GC_RANK[i+1]}</span></td><td>${GC_KIND[g[0].k]}</td><td>${(g[0].w/800*8).toFixed(2)}%</td><td>${(g[0].w*g.length/800*8).toFixed(1)}%</td></tr>`).join('')}</table>
+   <p>小獎：照顧用品、魚飼料、小屋家具、櫃子裝飾，還有還沒買的配件、櫃子顏色、造景、壁紙地板和魚缸背景（不含寵物和魚）。每份至少值 ${GC_MINV} 張彩票，便宜的東西會一次給好幾個。</p>
+   <p>寵物、壁紙、地板、魚缸背景拿過就不會再抽到，機率會分給其他大獎；娃娃和魚可以重複收集。</p></details></div>`}
+VIEWS.gacha=function(){const k=kid();return `<div class="wrap gacha-v">${hud('home')}<h1 class="title">限定扭蛋機</h1><p class="sub">用代幣轉！代幣要去森林遊戲區賺喔</p>${gachaShop(k)}</div>`};
+
+/* ---------- 轉扭蛋 ---------- */
+Object.assign(ACT,{
+ async gacha(el){const k=kid(),n=+el.dataset.n||1;if(k.coins<n){SFX.sad();toast('代幣不夠喔，去森林遊戲區賺代幣吧！');return}
+  unlock();k.coins-=n;const res=[];for(let i=0;i<n;i++){const p=gcRoll(k);gcGive(k,p);res.push(p)}
+  log(`扭蛋 ${n} 次：${res.map(p=>`${gcName(p)}${p.n>1?`×${p.n}`:''}`).join('、')}`,k);save();
+  await gcShow(res);const y=window.scrollY;render();window.scrollTo(0,y)}
+});
+function gcShow(res){return new Promise(done=>{
+ const best=Math.max(...res.map(p=>p.tier)),cap=['#7ad0ff','#7ad0ff','#c08aff','#ffd23a'][best];
+ openModal(`<div class="gcshow"><div class="gcdrop"><div class="gcm2">${gcMachine()}</div><div class="gccap" style="--cc:${cap}"><i></i><i></i></div></div>
+  <div class="gcres" hidden></div><button class="btn big b-green gcok" hidden>好棒！</button></div>`,p=>{
+  const m=p.querySelector('.gcm2');m.classList.add('turn');tone([392,440,494,523],.08,'square',.08);
+  setTimeout(()=>{p.querySelector('.gccap').classList.add('fall');tone([660,520],.08,'triangle',.12)},900);
+  setTimeout(()=>{p.querySelector('.gccap').classList.add('open');if(best===3){SFX.win();confetti(140)}else SFX.coin()},1700);
+  setTimeout(()=>{p.querySelector('.gcdrop').hidden=true;const R=p.querySelector('.gcres');R.hidden=false;R.className='gcres n'+res.length;
+   R.innerHTML=res.map((x,i)=>`<div class="gcr t${x.tier}" style="animation-delay:${i*.18}s"><div class="gcrays"></div><div class="gca">${gcArt(x)}</div><em>${gcLabel(x)}</em><b>${gcName(x)}${x.n>1?` ×${x.n}`:''}</b>${x.mail?'<small>小屋住滿了，先寄到信箱</small>':x.box?'<small>先放進收納箱</small>':''}</div>`).join('');
+   res.forEach((x,i)=>setTimeout(()=>tone(x.tier===3?[1047,1319,1568,2093]:x.tier===2?[880,1175]:[784],.07,'square',.08),i*180));
+   if(best===3&&speechOn())speak(`哇！抽到大獎${gcName(res.find(x=>x.tier===3))}！`);
+   const ok=p.querySelector('.gcok');ok.hidden=false;ok.onclick=()=>{closeModal();done()}},2300);
+ })})}
+
+/* ---------- 首頁卡片、底部選單 ---------- */
+ART.gacha=(()=>{const tw=(x,y,r,c='#fff')=>`<path d="M${x} ${y-r}Q${x+r*.2} ${y-r*.2} ${x+r} ${y}Q${x+r*.2} ${y+r*.2} ${x} ${y+r}Q${x-r*.2} ${y+r*.2} ${x-r} ${y}Q${x-r*.2} ${y-r*.2} ${x} ${y-r}z" fill="${c}"/>`;
+ const cap=(x,y,c,a=0,s=1)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><circle r="11" fill="#fff" stroke="#3b2418" stroke-width="1.8"/><path d="M-11 0a11 11 0 0 1 22 0z" fill="${c}" stroke="#3b2418" stroke-width="1.8"/><ellipse cx="-4" cy="-5" rx="3" ry="1.8" fill="#fff" opacity=".7"/></g>`;
+ return `<svg class="art" viewBox="0 0 200 170" aria-hidden="true"><defs>${_lg('hgB',[[0,'#ffd6ec'],[.55,'#e0b0ff'],[1,'#9a6aff']])}${_rg('hgG',[[0,'#ffffff'],[.5,'#eaf8ff',.6],[1,'#bfe6ff',.8]],'35%','30%','75%')}${_lg('hgR',[[0,'#ff7a9a'],[1,'#e0305a']])}</defs>
+  <rect width="200" height="170" fill="url(#hgB)"/><g opacity=".5" fill="#fff">${[...Array(10)].map((_,i)=>`<circle cx="${(i*53)%200}" cy="${(i*37)%120+8}" r="${i%3?1.4:2.4}"/>`).join('')}</g>
+  <g transform="translate(100 0)"><path d="M-34 22a34 12 0 0 1 68 0v6h-68z" fill="url(#hgR)" stroke="#3b2418" stroke-width="2.4"/><rect x="-8" y="8" width="16" height="9" rx="4" fill="#ffd23a" stroke="#3b2418" stroke-width="2"/>
+   <circle cy="66" r="42" fill="#eaf8ff" stroke="#3b2418" stroke-width="2.8"/>
+   ${cap(-18,52,'#ff6fa8',20)}${cap(6,44,'#ffd23a',-30)}${cap(22,66,'#7ad0ff',60)}${cap(-22,78,'#7fe07a',-10)}${cap(2,80,'#c08aff',40)}${cap(-4,62,'#ff9a4a',100,.9)}
+   <circle cy="66" r="42" fill="url(#hgG)" stroke="#3b2418" stroke-width="2.8"/><path d="M-28 42a34 34 0 0 1 20-14" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".9"/>
+   <path d="M-30 104h60l6 60h-72z" fill="url(#hgR)" stroke="#3b2418" stroke-width="2.6" stroke-linejoin="round"/><rect x="-30" y="100" width="60" height="9" rx="4" fill="#ffd23a" stroke="#3b2418" stroke-width="2"/>
+   <circle cy="128" r="11" fill="#fff" stroke="#3b2418" stroke-width="2.2"/><rect x="-3" y="118" width="6" height="20" rx="3" fill="#ffd23a" stroke="#3b2418" stroke-width="1.8"/></g>
+  ${cap(34,150,'#ffd23a',-20,1.25)}${cap(170,146,'#ff6fa8',30,1.15)}
+  <g class="gcstar">${tw(40,40,9,'#fff6b0')}${tw(164,32,7)}${tw(168,96,6,'#fff6b0')}${tw(30,100,5)}</g>
+  <path d="M14 10H186Q194 10 194 18V61Q100 82 6 61V18Q6 10 14 10z" fill="#fff" opacity=".16"/></svg>`})();
+TOY.gacha=`<svg viewBox="0 0 100 100" aria-hidden="true"><defs>${_rg('tyg1',[[0,'#ffe0ef'],[.5,'#ff7ab4'],[1,'#d0306e']])}${_rg('tyg2',[[0,'#ffffff'],[.6,'#e0f4ff'],[1,'#9ad4f8']])}</defs><ellipse cx="50" cy="93" rx="32" ry="5" fill="#2a3a6a" opacity=".18"/>
+ <path d="M28 62h44l4 26H24z" fill="url(#tyg1)" stroke="#9a1e4e" stroke-width="2.4" stroke-linejoin="round"/><circle cx="50" cy="38" r="27" fill="url(#tyg2)" stroke="#2a5a9a" stroke-width="2.4"/>
+ <g stroke="#3b2418" stroke-width="1.4"><circle cx="40" cy="44" r="8" fill="#ffd35a"/><circle cx="58" cy="46" r="8" fill="#7fe07a"/><circle cx="50" cy="30" r="8" fill="#ff6fa8"/></g><path d="M32 22Q38 14 50 12" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85"/><circle cx="50" cy="76" r="6" fill="#ffd35a" stroke="#b8700a" stroke-width="2"/></svg>`;
+TABS.splice(4,0,['gacha',TOY.gacha,'扭蛋']);TAB_OF.gacha='gacha';
 [...L1,...L2].forEach(g=>{if(g.pic)g.pic=glossify(g.pic)});
 /* ================= family sync (standalone build): one shared save across phones and iPads, via Firebase ================= */
 /* Paste the web-app config from the Firebase console here. It is not a secret: access is protected by the family code and the security rules. */
