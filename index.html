@@ -579,6 +579,16 @@ body.hastabs .toast{bottom:calc(90px + env(safe-area-inset-bottom))}
 @keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
 .caustic{position:absolute;inset:0;pointer-events:none;opacity:.18;background:radial-gradient(circle at 20% 30%,#fff 0 3%,transparent 6%) 0 0/90px 70px,radial-gradient(circle at 70% 60%,#fff 0 2%,transparent 5%) 0 0/70px 90px;animation:caus 9s linear infinite}
 @keyframes caus{to{background-position:90px 70px,-70px 90px}}
+.tbback{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.tbback .tbsw{transform-box:fill-box;transform-origin:50% 100%;animation:sway 4s ease-in-out infinite alternate}
+.tbback .tbfloat{animation:tbfl 6s ease-in-out infinite alternate}@keyframes tbfl{to{transform:translateY(-14px)}}
+.tbback .tbtw{animation:tbtw 2.4s ease-in-out infinite}@keyframes tbtw{50%{opacity:.25}}
+.tbback .tbtw2{animation:tbtw 3.2s ease-in-out infinite}
+.tbback .tbrise{animation:tbrise 9s linear infinite}@keyframes tbrise{from{transform:translateY(40px);opacity:0}15%{opacity:1}to{transform:translateY(-60px);opacity:0}}
+.tbback .tbaur{animation:tbaur 7s ease-in-out infinite alternate}@keyframes tbaur{to{transform:translateX(-20px) scaleY(1.2);opacity:.6}}
+.tbsw0{position:relative;width:100%;aspect-ratio:4/3;border-radius:12px;overflow:hidden;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
+.tbsw0 .tbback *{animation:none!important}.tbsw0 i{position:absolute;left:0;right:0;bottom:0;height:16%;background:linear-gradient(#e8cf8f,#cfa964)}
+.wpb .tbsw0{width:84px}
 .tank .sand{height:16%;background:linear-gradient(#e8cf8f,#cfa964);box-shadow:inset 0 6px 8px rgba(0,0,0,.15)}
 .tank .sand .pebs{position:absolute;inset:0;background:radial-gradient(circle,#ff9b8a 0 2.5px,transparent 3px) 0 4px/26px 18px,radial-gradient(circle,#8ad1ff 0 2px,transparent 2.5px) 11px 10px/31px 20px,radial-gradient(circle,#fff6 0 2px,transparent 2.5px) 5px 2px/17px 14px}
 .tank .tf{animation:none;width:18%;transform:translate(-50%,-50%);transition:none}
@@ -935,6 +945,113 @@ body.hastabs .toast{bottom:calc(90px + env(safe-area-inset-bottom))}
 .copts .btn.ok{--c:#58cc02;--d:#46a302;--t:#fff}.copts .btn.no{--c:#ff5a5f;--d:#d63c41;--t:#fff;animation:shake .4s}
 .nsec{font-size:20px;margin:18px 0 8px;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25)}.nsec small{display:block;font-size:13px;font-weight:700;opacity:.85}
 .gc.pachic{background:linear-gradient(135deg,#fff6e0,#ffe0b3)}.gc.pachic h3{color:#2b2420}.gc.pachic p{color:#6b5a48}.gc.pachic .tag{color:#2b2420;background:#fff}
+.booth.push{background:linear-gradient(160deg,#c08aff,#6a3ad0 70%)}
+.booth.bingo{background:linear-gradient(160deg,#ffb36a,#e0602a 70%)}
+.pushcv,.bingocv{width:auto;max-width:100%;max-height:50vh;margin:0 auto;display:block;border-radius:18px;touch-action:none;box-shadow:inset 0 0 0 4px rgba(0,0,0,.2),0 4px 0 rgba(0,0,0,.25)}
+.pushcv{aspect-ratio:300/440}.bingocv{aspect-ratio:300/460}
+.ptok{display:flex;gap:4px;justify-content:center;margin:10px 0;flex-wrap:wrap}
+.ptok i{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff6c0,#ffd23a 50%,#d9920e);border:2px solid #8a5208;box-sizing:border-box}
+.ptok i.used{opacity:.22}
+.booth.bingo .prow{margin-top:4px}
+@media (max-height:760px){.pushcv,.bingocv{max-height:calc(100dvh - 400px)}}
+.booth.slot{background:linear-gradient(#ff6a5a,#c8303a)}
+.booth.pachi.mary{background:linear-gradient(160deg,#f4f6f8,#c4ccd4 60%,#a8b2bc);border:2px solid #8a949e;box-shadow:inset 0 2px 0 #fff,0 8px 0 rgba(0,0,0,.35);padding:16px 14px 18px}
+.booth.pachi.mary::before,.booth.pachi.mary::after{content:"";position:absolute;top:8px;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#9aa4ae 60%,#5a646e)}
+.booth.pachi.mary::before{left:8px}.booth.pachi.mary::after{right:8px}
+#stage .wrap.mwide{max-width:min(100%,calc((100dvh - 120px) * .68),760px);padding-top:calc(36px + env(safe-area-inset-top))!important;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+#stage .booth.mary{margin-bottom:10px}
+.marym{display:flex;flex-direction:column;gap:10px}
+.mleds{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mleds>div{background:linear-gradient(#3a3a40,#1a1a1e);border:2px solid #000;border-radius:12px;display:flex;align-items:center;gap:8px;padding:5px 8px;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 3px 0 rgba(0,0,0,.3)}
+.mleds small{color:#ffcf4a;font:900 10px/1.1 Fredoka,'Noto Sans TC',sans-serif;letter-spacing:.5px;text-align:center}
+.led{position:relative;flex:1;display:block;background:#140303;border-radius:6px;box-shadow:inset 0 2px 6px #000;text-align:right;padding:0 8px;font:700 clamp(24px,7vw,40px)/1.15 Fredoka,monospace;letter-spacing:3px}
+.led i{position:absolute;right:8px;top:0;color:#3a0909;font-style:normal}
+.led b{position:relative;color:#ff2a2a;text-shadow:0 0 6px #ff1a1a,0 0 14px #ff000088}
+.led.sm{width:100%;box-sizing:border-box;font-size:clamp(16px,4.6vw,24px);padding:0 5px;border-radius:0 0 4px 4px;text-align:right;letter-spacing:1px}.led.sm i{right:5px}
+.led.dbl{flex:none;font-size:clamp(20px,6vw,32px);padding:0 10px;border:2px solid #000}.led.dbl i{right:10px}
+.mgrid{display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(7,1fr);gap:3px;aspect-ratio:1/1;background:linear-gradient(135deg,#fff2a0,#f2b818 40%,#c88a08);border:3px solid #2a1a08;border-radius:10px;padding:5px;width:100%;box-sizing:border-box;box-shadow:0 0 0 4px #e8ecf0,0 0 0 6px #8a949e,0 6px 14px rgba(0,0,0,.35)}
+.mgrid .mc{border-radius:5px;margin:0;width:auto;height:auto;min-width:0;min-height:0}
+.mc{background:linear-gradient(#ffffff,#f4eedc);border:1px solid #c8962a;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;line-height:1;box-shadow:inset 0 -3px 0 rgba(160,110,20,.18),inset 0 2px 0 #fff}
+.mi{width:76%;height:76%;filter:drop-shadow(0 1.5px 0 rgba(0,0,0,.25))}
+.msm{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;gap:0}
+.msm .mi{width:56%;height:56%}
+.msm b,.mx b{font:900 clamp(13px,4.2vw,24px)/1 Fredoka,sans-serif;color:#e8101e;-webkit-text-stroke:.6px #5a0008;text-shadow:0 1px 0 #fff;margin-top:1px}
+.mx{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%}.mx b{color:#1a5ad8;-webkit-text-stroke:.6px #0a2a6a}.mx .mi{width:62%;height:50%}
+.mo{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:linear-gradient(#ff5a7a,#d8102e);color:#fff;border-radius:6px;padding:3px 4px;box-shadow:0 2px 0 #7a0010,inset 0 1px 0 rgba(255,255,255,.5)}
+.mo b{font:900 clamp(10px,3vw,16px)/1.05 'Noto Sans TC',sans-serif;letter-spacing:1px}
+.mc{overflow:visible!important}.mc .lamp{position:absolute;width:24%;aspect-ratio:1;z-index:4;pointer-events:none;border-radius:2px;background:#5a0808;box-shadow:inset 0 0 0 1px #200000,inset 0 1px 0 rgba(255,255,255,.18),0 1px 1px rgba(0,0,0,.4)}
+.mc .lamp.lb{left:50%;bottom:0;transform:translate(-50%,62%)}.mc .lamp.lt{left:50%;top:0;transform:translate(-50%,-62%)}.mc .lamp.ll{left:0;top:50%;transform:translate(-62%,-50%)}.mc .lamp.lr{right:0;top:50%;transform:translate(62%,-50%)}
+.mc .lamp.lbr{left:auto;right:0;transform:translate(62%,62%)}.mc .lamp.lbl{left:0;transform:translate(-62%,62%)}.mc .lamp.ltl{left:0;transform:translate(-62%,-62%)}.mc .lamp.ltr{left:auto;right:0;transform:translate(62%,-62%)}
+.mc .lamp.on{background:#ff3030;box-shadow:inset 0 0 0 1px #ffc0c0,inset 0 0 3px 1px #fff,0 0 6px 2px rgba(255,40,40,.95),0 0 18px 6px rgba(255,30,30,.5)}
+.mc.on{background:#fff4f0;box-shadow:inset 0 0 0 2px #ff3a3a,inset 0 0 14px rgba(255,40,40,.35)}
+.mc.flash{animation:mflash .16s steps(2) 3}@keyframes mflash{0%{background:#fff}100%{background:#ffd23a}}
+.mc.once{background:linear-gradient(#fff4f6,#ffe0e6)}
+.mmid{z-index:1;grid-row:2/7;grid-column:2/7;gap:2%;padding:3% 0;background:radial-gradient(ellipse at 50% 25%,#7ac8ff,#2a64d0 60%,#183c90);border:3px solid #2a1a08;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;margin:3px;position:relative;overflow:hidden;box-shadow:inset 0 0 20px rgba(0,0,40,.5)}
+.mmid::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 15% 20%,#fff 1px,transparent 2px),radial-gradient(circle at 80% 15%,#fff 1.4px,transparent 2.4px),radial-gradient(circle at 70% 70%,#fff 1px,transparent 2px),radial-gradient(circle at 25% 75%,#fff 1.2px,transparent 2.2px),radial-gradient(circle at 55% 40%,#fff .8px,transparent 1.8px);opacity:.8}
+.msp{position:absolute;color:#fff;font-style:normal;animation:twk 1.8s ease-in-out infinite;text-shadow:0 0 8px #fff}
+.msp.s1{left:10%;top:30%;font-size:14px}.msp.s2{right:12%;top:12%;font-size:18px;animation-delay:.6s}.msp.s3{right:16%;bottom:26%;font-size:12px;animation-delay:1.2s}
+@keyframes twk{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+.mlogo{position:relative;font:900 clamp(26px,8.4vw,48px)/1 'Noto Sans TC',sans-serif;color:#ffe23a;-webkit-text-stroke:2px #c8101e;letter-spacing:4px;paint-order:stroke;text-shadow:0 3px 0 #7a0010,0 0 0 #fff,0 5px 10px rgba(0,0,0,.4);background:linear-gradient(#ffffff55,#ffffff22);padding:4px 14px;border-radius:12px;border:2px solid #ffffff88}
+.mshow{position:relative;width:100%;flex:1;min-height:0;display:flex;align-items:flex-end;justify-content:center;gap:4%;padding-bottom:2%}
+.mfloor{position:absolute;left:18%;right:18%;bottom:4%;height:16%;border-radius:50%;background:radial-gradient(ellipse,rgba(255,255,255,.45),rgba(255,255,255,0) 70%)}
+.mactor{position:relative;height:88%;display:flex;align-items:flex-end;transform-origin:50% 100%}
+.mactor .mbody{height:100%;transform-origin:50% 100%}
+.mactor svg{height:100%;width:auto;display:block;overflow:visible;filter:drop-shadow(0 4px 3px rgba(0,0,40,.35))}
+.mkid{height:92%}.mpet{height:66%}
+.mshow .mkid .mbody{animation:mkidIdle 2.4s ease-in-out infinite}
+.mshow .mpet .mbody{animation:mpetIdle 1.6s ease-in-out infinite}
+@keyframes mkidIdle{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(-2%)}}
+@keyframes mpetIdle{0%,100%{transform:translateY(0) scale(1,1)}45%{transform:translateY(0) scale(1.06,.94)}60%{transform:translateY(-10%) scale(.96,1.04)}}
+.mshow.spin .mkid .mbody{animation:mkidSpin .5s ease-in-out infinite}
+.mshow.spin .mpet .mbody{animation:mpetSpin .35s ease-in-out infinite}
+@keyframes mkidSpin{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6%) rotate(2deg)}}
+@keyframes mpetSpin{0%,100%{transform:translateX(-4%)}50%{transform:translateX(4%) translateY(-4%)}}
+.mshow.win .mkid .mbody,.mshow.big .mkid .mbody{animation:mjump .55s cubic-bezier(.3,1.6,.5,1) infinite}
+.mshow.win .mpet .mbody,.mshow.big .mpet .mbody{animation:mjump .45s cubic-bezier(.3,1.6,.5,1) infinite .1s}
+.mshow.big .mpet .mbody{animation:mflip .9s ease-in-out infinite}
+@keyframes mjump{0%,100%{transform:translateY(0) scale(1.05,.95)}40%{transform:translateY(-14%) scale(.95,1.06)}}
+@keyframes mflip{0%{transform:translateY(0) rotate(0)}40%{transform:translateY(-30%) rotate(180deg)}70%{transform:translateY(-10%) rotate(360deg)}100%{transform:translateY(0) rotate(360deg)}}
+.mshow.big::after{content:"✨";position:absolute;top:0;left:50%;font-size:clamp(18px,5vw,30px);animation:twk .6s infinite}
+.mshow.sad .mkid .mbody{animation:none;transform:rotate(-6deg) translateY(4%);filter:saturate(.6)}
+.mshow.sad .mpet .mbody{animation:none;transform:scale(1.04,.9);filter:saturate(.6)}
+.mshow.dbl .mkid .mbody{animation:mshake .12s linear infinite}.mshow.dbl .mpet .mbody{animation:mshake .1s linear infinite}
+@keyframes mshake{0%,100%{transform:translateX(-2%)}50%{transform:translateX(2%)}}
+.mspk{position:absolute;top:2%;left:50%;transform:translateX(-50%) scale(.6);background:#fff;color:#1a0c08;font:900 clamp(11px,3.4vw,17px)/1.2 'Noto Sans TC',sans-serif;padding:4px 10px;border-radius:14px;border:2px solid #2a1a08;white-space:nowrap;opacity:0;transition:.18s;z-index:3;max-width:96%;overflow:hidden;text-overflow:ellipsis}
+.mspk.mon{opacity:1;transform:translateX(-50%) scale(1)}
+.mtip{position:absolute;left:8%;right:8%;top:40%;background:#fff;color:#c8101e;font:900 clamp(12px,3.6vw,17px) 'Noto Sans TC',sans-serif;text-align:center;padding:6px 8px;border-radius:12px;border:2px solid #2a1a08;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;z-index:2}
+.mtip.mon{opacity:1;transform:none}
+.mboard{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;background:#1a1a1e;border-radius:8px;padding:4px;border:2px solid #000}
+.mcol{display:flex;flex-direction:column;align-items:center;background:linear-gradient(#ffffff,#efe8d4);border-radius:4px;overflow:hidden}
+.mcol>small{font:900 clamp(11px,3.2vw,16px) Fredoka,sans-serif;color:#fff;background:linear-gradient(#ff4a4a,#b80c14);width:100%;text-align:center;padding:1px 0}
+.mcol>span:not(.led){height:clamp(28px,8vw,44px);width:100%;display:flex;align-items:center;justify-content:center}
+.mcol .mi{width:auto;height:84%}.mcol .mx,.mcol .msm{transform:none}
+.mcol.mhas{box-shadow:0 0 0 2px #ff2a2a}
+.mpanel{background:linear-gradient(#26262c,#0e0e12);border:3px solid #c8a838;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:10px;box-shadow:inset 0 0 0 2px #000}
+.mfn{display:grid;grid-template-columns:.8fr 1.15fr 1.15fr 1fr 1fr 1.25fr;gap:5px}.mfn .mkey{font-size:clamp(12px,3.6vw,19px);padding:2px 1px}.mfn .mkey small{font-size:clamp(8px,2.3vw,11px);white-space:nowrap}.mfn .mkey.blue{font-size:clamp(15px,4.6vw,24px)}
+.mkeys{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}
+.mkey{font-family:inherit;border:1px solid #9aa0a8;border-radius:9px;background:linear-gradient(#ffffff 0%,#f0f2f4 55%,#cfd4da 100%);box-shadow:0 5px 0 #6a7078,0 7px 8px rgba(0,0,0,.55),inset 0 2px 0 #fff;min-height:clamp(46px,12vw,64px);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:clamp(14px,4vw,20px);color:#1a0c08;line-height:1.05;cursor:pointer;padding:2px;transition:transform .05s}
+.mkey small{font-size:clamp(9px,2.6vw,12px);font-weight:800;opacity:.75}
+.mkey:active{transform:translateY(4px);box-shadow:0 1px 0 #6a7078,inset 0 2px 0 #fff}
+.mkey:disabled{opacity:.45;filter:grayscale(.4)}
+.mkey.yel{background:linear-gradient(#fffbd0,#ffd84a 60%,#e8b010)}.mkey.org{background:linear-gradient(#ffe0c8,#ff9a4a 60%,#e86a10)}
+.mkey.blue{background:linear-gradient(#d0ecff,#4a9af8 60%,#1f6ad8);color:#fff;font-size:clamp(17px,5vw,24px);text-shadow:0 1px 0 #0a3a8a}.mkey.gray{font-size:clamp(12px,3.6vw,16px)}
+.mkey.sym .mi{width:auto;height:clamp(30px,8.4vw,46px)}.mkey.sym .msm,.mkey.sym .mx{transform:none}
+
+.slotm{display:flex;flex-direction:column;gap:10px}
+.slogo{text-align:center;font-weight:900;font-size:24px;color:#ffd23a;text-shadow:0 3px 0 #7a1010;letter-spacing:4px}
+.sbox{display:flex;gap:8px;align-items:center;background:#ffd23a;border:3px solid #3b2418;border-radius:20px;padding:10px;position:relative;box-shadow:inset 0 3px 0 rgba(255,255,255,.5),0 4px 0 rgba(0,0,0,.25)}
+.sbox.win{animation:swin .3s steps(2) 5}@keyframes swin{to{background:#fff6c0;box-shadow:0 0 24px #fff}}
+.reels{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;position:relative}
+.reel{height:174px;overflow:hidden;background:#fff;border:3px solid #3b2418;border-radius:12px;box-shadow:inset 0 14px 14px -8px rgba(0,0,0,.35),inset 0 -14px 14px -8px rgba(0,0,0,.35)}
+.strip{will-change:transform}.sc{height:58px;display:flex;align-items:center;justify-content:center;font-size:36px}
+.sline{position:absolute;left:-4px;right:-4px;top:50%;height:3px;margin-top:-1.5px;background:#ff3b6b;box-shadow:0 0 8px #ff3b6b;pointer-events:none}
+.lever{width:34px;height:174px;position:relative;flex:none;cursor:pointer;touch-action:none}
+.lstick{position:absolute;left:13px;top:22px;width:8px;height:140px;background:linear-gradient(90deg,#e8eef4,#9aa4b0);border:2px solid #3b2418;border-radius:5px;transform-origin:50% 100%;transition:transform .2s}
+.lknob{position:absolute;left:2px;top:2px;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff9a9a,#e8303a 60%,#a01818);border:2px solid #3b2418;transition:transform .2s}
+.lever.pull .lstick{transform:scaleY(-.2)}.lever.pull .lknob{transform:translateY(118px)}
+.spay{display:flex;flex-wrap:wrap;gap:4px 6px;justify-content:center;background:rgba(0,0,0,.22);border-radius:12px;padding:6px 8px}
+.spay span{background:#fff;border-radius:8px;padding:1px 6px;font-size:13px;display:flex;gap:4px;align-items:center}.spay b{color:#e8303a;font-weight:900;font-size:12px}
+.booth.slot .pctl{display:flex;flex-direction:column;gap:8px}
 .booth.pachi{background:linear-gradient(#3a6fb8,#2f5d9e);padding:8px 6px 10px;margin:0 -6px}.booth.pachi .marquee{display:none}
 .pcoin{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:4px 8px;font-weight:800;font-size:12px;min-width:62px}.pcoin svg{width:24px;height:24px}
 .pcoin.dim{opacity:.45}.pcash{background:#fff3c4}.pcash.pc2{background:#ffe2b8}
@@ -1809,7 +1926,7 @@ const VIEWS={
   <p class="sub">投代幣玩遊戲，贏彩票、夾娃娃、撈魚</p>
   <h2 class="nsec">🎪 小遊戲<small>投 ${cost} 枚代幣玩一局，每局次數有限，可以拿彩票和獎品</small></h2>
   <div class="gl">${L2.filter(g=>!g.sec).map(g=>`<button class="gc" data-act="play2" data-id="${g.id}">${g.pic}<div><h3>${g.name}</h3><p>${g.desc}</p><div class="tags"><span class="tag">${icon('coin','')}投 ${cost} 枚</span></div></div></button>`).join('')}</div>
-  <h2 class="nsec">🎯 小時候打彈珠<small>1 枚代幣換 10 顆彈珠。押彈珠、看倍數燈，打進亮燈的洞就贏「押的 × 倍數」顆。最後贏到幾顆，就換幾張彩票</small></h2>
+  <h2 class="nsec">🎯 小時候打彈珠<small>1 枚代幣換 10 顆彈珠。每台都是押彈珠、贏彈珠，最後贏到幾顆，就換幾張彩票</small></h2>
   <div class="gl">${L2.filter(g=>g.sec===2).map(g=>`<button class="gc pachic" data-act="play2" data-id="${g.id}">${g.pic}<div><h3>${g.name}</h3><p>${g.desc}</p><div class="tags"><span class="tag">${icon('coin','')}投 1 枚 = 10 顆</span><span class="tag g">1 顆 = 1 張彩票</span></div></div></button>`).join('')}</div>
   ${k.coins<cost?'<p class="note">代幣不夠了，先去森林遊戲區賺代幣吧！</p>':''}</div>`;
  },
@@ -1852,7 +1969,7 @@ const VIEWS={
     ${st('maxPerRound','每局最多代幣','一局遊戲最多拿幾枚',S.settings.maxPerRound)}
     ${st('dailyCap','每天代幣上限','控制遊戲時間，0 = 不限制',S.settings.dailyCap)}
     ${st('cost','夜市遊戲價格','玩一次要幾枚代幣',S.settings.cost)}</div>
-   ${extraSettings()}
+   ${extraSettings()}${typeof maryCard==='function'?maryCard():''}
    <div class="card" style="margin-top:14px"><div class="field"><label>點文字唸出來<small>小朋友點畫面上的字，就會唸給他聽</small></label><button class="btn sm ${S.settings.speech!==false?'b-green':''}" data-act="speechtog">${S.settings.speech!==false?'開啟中':'已關閉'}</button></div>${S.settings.speech!==false&&typeof voiceCard==='function'?voiceCard():''}</div>
    <div class="card" style="margin-top:14px"><div class="field"><label>背景音樂<small>音效仍會保留</small></label><button class="btn sm ${musicOn?'b-green':''}" data-act="music">${musicOn?'開啟中':'已關閉'}</button></div>
     <div class="field"><label>家長密碼<small>進家長區、兌換獎勵時使用</small></label><button class="btn sm" data-act="chpin">變更</button></div>
@@ -2397,7 +2514,7 @@ Object.assign(VIEWS,{
   else if(stab==='house')body=up(HOUSE,I.house.lv,'house')+`<div class="shopg">${HOUSE.items.filter(x=>!x[5]).map(([id,e,n,p,w])=>{const c=I.house.own.filter(o=>baseId(o)===id).length;return card(emo(e),n+`<small>${w==='w'?'掛牆上':'放地上'}${c?`・已有 ${c} 個`:''}</small>`,p,false,'house',id,'')}).join('')}</div>${wpShop(I)}`;
   else if(stab==='cab')body=up(CAB,I.cab.lv,'cab')+`<h3 class="hsec2">櫃子顏色</h3><div class="shopg">${CAB.themes.map(t=>{const [id,n,p]=t;return card(cabSwatch(t),n,p,I.cab.themes.includes(id),'theme',id,I.cab.theme===id?'<span class="own">使用中</span>':`<button class="btn sm b-green" data-act="usetheme" data-id="${id}">使用</button>`)}).join('')}</div>
    <h3 class="hsec2">櫃子裝飾</h3><p class="tip">裝飾可以重複買，同一種可以擺好幾個</p><div class="shopg">${CAB.items.map(([id,e,n,p])=>{const c=I.cab.own.filter(o=>baseId(o)===id).length;return card(emo(e),n+(c?`<small>已有 ${c} 個</small>`:''),p,false,'cab',id,'')}).join('')}</div>`;
-  else body=up(TANK,I.tank.lv,'tank')+`<h3 class="hsec2">🦐 魚飼料</h3><div class="shopg"><div class="item"><div class="ip">${emo('🦐')}</div><b>魚飼料<small>撒 5 次・飽足+35${I.items.fishfood?`・有 ${I.items.fishfood} 包`:''}</small></b><button class="btn sm b-yellow" data-act="buy" data-t="fishfood" data-id="fishfood">${icon('ticket','')}2</button></div></div><h3 class="hsec2">造景</h3><div class="shopg">${TANK.items.map(([id,e,n,p])=>card(emo(e),n,p,I.tank.own.includes(id),'tank',id,'<span class="own">已擁有</span>')).join('')}</div>`;
+  else body=up(TANK,I.tank.lv,'tank')+`<h3 class="hsec2">🦐 魚飼料</h3><div class="shopg"><div class="item"><div class="ip">${emo('🦐')}</div><b>魚飼料<small>撒 5 次・飽足+35${I.items.fishfood?`・有 ${I.items.fishfood} 包`:''}</small></b><button class="btn sm b-yellow" data-act="buy" data-t="fishfood" data-id="fishfood">${icon('ticket','')}2</button></div></div><h3 class="hsec2">造景</h3><div class="shopg">${TANK.items.map(([id,e,n,p])=>card(emo(e),n,p,I.tank.own.includes(id),'tank',id,'<span class="own">已擁有</span>')).join('')}</div>`+tbShop(I);
   return `<div class="wrap">${hud('home')}<h1 class="title">小商店</h1><p class="sub">用彩票買東西！彩票要去夜市玩遊戲贏喔</p>
   <div class="tabs stick">${Object.entries(tabs).map(([t,n])=>`<button class="btn sm ${stab===t?'on':''}" data-act="stab" data-v="${t}">${n}</button>`).join('')}</div>${body}</div>`;
  },
@@ -2447,7 +2564,7 @@ Object.assign(VIEWS,{
   const decoHTML=T.on.map(id=>{const x=ITEM(TANK.items,id);if(!x)return '';const p=posOf('tank',id);return `<div class="dg t ${justAdded===id?'drop':''}" data-id="${id}" style="--s:${sizeOf('tank',id)};left:${p.x}%;top:${p.y}%;z-index:${Math.round(p.y)}" role="button" aria-label="${x[2]}">${x[1]}</div>`}).join('');
   justAdded=null;
   return `<div class="wrap">${hud('home')}${colNav('tank')}<div class="trow"><h1 class="title">我的${L.n}</h1>${typeof visitBtn==='function'?visitBtn(k):''}</div>
-  <div class="tank t${T.lv}" id="scene" data-k="tank">${tankBG()}${decoHTML}<div class="fishes">${fishHTML}</div><div class="bubbles"><i></i><i></i><i></i><i></i></div>
+  <div class="tank t${T.lv}" id="scene" data-k="tank">${tankView(T)}${decoHTML}<div class="fishes">${fishHTML}</div><div class="bubbles"><i></i><i></i><i></i><i></i></div>
    <div class="bin" aria-hidden="true">${emo('🧺','')}收起來</div><div class="feedhint" id="fhint" hidden>點水面撒飼料！</div>${T.fish.length?'':'<div class="empty">去夜市撈魚放進來吧！</div>'}</div>
   <div class="card feedc"><div class="stt"><span>🦐</span><div><small>魚兒飽足 ${T.food<35?'・肚子餓了，游得好慢…':T.food>=80?'・精神很好！':''}</small><div class="bar bf"><i style="width:${T.food}%"></i></div></div></div>
    <div class="two" style="margin-top:8px"><button class="btn ${ff?'b-blue':''}" data-act="feedfish" ${T.fish.length?'':'disabled'}>🦐 撒飼料${ff?` ×${ff}`:''}</button><button class="btn" data-act="toshop" data-v="tank">買飼料</button></div></div>
@@ -2456,7 +2573,7 @@ Object.assign(VIEWS,{
    ${boxPanel('tank')}
    ${T.fish.length?`<div class="fl">${Object.entries(FISH).sort((a,b)=>a[1].r-b[1].r).map(([t,F])=>counts[t]?`<span class="fc"><svg viewBox="0 0 60 36"><use href="#${F.s}"/></svg>${F.n} ×${counts[t]}</span>`:'').join('')}</div>`:''}
    <details class="dex" ${dexOpen?'open':''}><summary>📖 魚圖鑑 <b>${T.dex.length}/${Object.keys(FISH).length}</b></summary><div class="dexg">${Object.entries(FISH).sort((a,b)=>a[1].r-b[1].r).map(([t,F])=>{const got=T.dex.includes(t);return `<div class="dx ${got?'':'no'} r${F.r}"><svg viewBox="0 0 60 36"><use href="#${F.s}"/></svg><b>${got?F.n:'？？？'}</b><small>${F.ev?`🎉 ${HOLI[F.ev].n}限定`:`${stars(F.r)} ${RARE[F.r]}`}</small></div>`}).join('')}</div>${(()=>{const nh=nextHoliday();return nh?`<p class="tip">🎉 下一個節日是「${HOLI[nh.h].n}」（${nh.t.getMonth()+1}/${nh.t.getDate()}），那天打開樂園就能拿到限定的${EVF[HOLI[nh.h].fish]}和裝飾！</p>`:''})()}</details>
-   ${T.own.length?`<p class="tip">點裝飾放進魚缸・按住可以拖曳移動・拖到「收起來」就收回</p><div class="deco">${T.own.map(id=>{const x=ITEM(TANK.items,id);return x?`<button class="dc ${T.on.includes(id)?'on':''}" data-act="place" data-t="tank" data-id="${id}">${x[1]}<small>${x[2]}</small></button>`:''}).join('')}</div>`:''}</div></div>`;
+   ${T.own.length?`<p class="tip">點裝飾放進魚缸・按住可以拖曳移動・拖到「收起來」就收回</p><div class="deco">${T.own.map(id=>{const x=ITEM(TANK.items,id);return x?`<button class="dc ${T.on.includes(id)?'on':''}" data-act="place" data-t="tank" data-id="${id}">${x[1]}<small>${x[2]}</small></button>`:''}).join('')}</div>`:''}</div>${tbCard(k)}</div>`;
  }
 });
 
@@ -2910,6 +3027,60 @@ Object.assign(ACT,{
   k.tickets-=x[2];wpOwned(H,key).push(x[0]);H[key]=x[0];log(`用 ${x[2]} 張彩票買了${key==='wp'?'壁紙':'地板'}「${x[1]}」`,k);save();SFX.win();confetti(40);toast(`換上「${x[1]}」了！到寵物小屋看看吧`);const y=window.scrollY;render();window.scrollTo(0,y)},
  wpset(el){const k=kid(),H=k.inv.house,key=el.dataset.k,id=el.dataset.id;if(id&&!wpOwned(H,key).includes(id))return;if((H[key]||'')===id)return;
   if(id)H[key]=id;else delete H[key];save();tone([660,880],.07,'triangle',.15);const y=window.scrollY;render();window.scrollTo(0,y)}
+});
+/* ================= 魚缸背景：12 款（普通／可愛／華麗各 4 款） =================
+   每款包含：水色、後方造景（SVG）、沙地，有些還有額外的動態效果。 */
+const _tb=(inner,vb='0 40 400 260')=>`<svg class="tbback" viewBox="${vb}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${inner}</svg>`;
+const _sw=(x,h,c,w=10,d=0)=>`<path class="tbsw" style="animation-delay:-${d}s" d="M${x} 300C${x-14} ${300-h*.35} ${x+14} ${300-h*.7} ${x} ${300-h}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
+const _starP=(x,y,r)=>'M'+[...Array(10)].map((_,i)=>{const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;return (x+rr*Math.cos(a)).toFixed(1)+' '+(y+rr*Math.sin(a)).toFixed(1)}).join('L')+'Z';
+const _heart=(x,y,s,c,o=1)=>`<path d="M${x} ${y+s*.9}C${x-s*1.4} ${y} ${x-s*.9} ${y-s*1.1} ${x} ${y-s*.35}C${x+s*.9} ${y-s*1.1} ${x+s*1.4} ${y} ${x} ${y+s*.9}Z" fill="${c}" opacity="${o}"/>`;
+const TBGS=[
+ /* ---------- 普通 ---------- */
+ {id:'tb_shallow',n:'晴天淺灘',p:15,tr:0,water:'linear-gradient(#d4fbff,#86e2f4 45%,#43bde6)',sand:'linear-gradient(#fff8e2,#f4deaa)',
+  back:_tb(`<path d="M0 300V230Q60 210 130 228T260 222T400 232V300Z" fill="#a8ecf6" opacity=".7"/><path d="M0 300V256Q80 240 170 254T330 248T400 254V300Z" fill="#c8f6fb" opacity=".8"/>${[[60,250],[210,256],[330,246]].map(([x,y])=>`<path d="M${x-9} ${y}a9 9 0 0 1 18 0z" fill="#ffd6e4" stroke="#e8a0b8" stroke-width="1.4"/>`).join('')}<path d="M290 270l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#ffb36b" opacity=".85"/>`)},
+ {id:'tb_coral',n:'繽紛珊瑚礁',p:15,tr:0,water:'linear-gradient(#9ee8ff,#3aa6e0 50%,#1670b0)',
+  back:_tb(`${[[40,'#ff8fb0',90],[95,'#ffb36b',70],[300,'#ff8fb0',80],[360,'#c9a6ff',100]].map(([x,c,h])=>`<g stroke="${c}" stroke-width="9" fill="none" stroke-linecap="round" opacity=".85"><path d="M${x} 300V${300-h}M${x} ${300-h*.5}q16-8 18-${h*.35}M${x} ${300-h*.7}q-14-6-16-${h*.3}"/></g>`).join('')}<g fill="#ffd23a" opacity=".75"><path d="M190 300q-30-60 0-90q30 30 0 90z"/></g><path d="M150 300c0-40 70-40 70 0z" fill="#ff7a8a" opacity=".6"/><g fill="#fff" opacity=".6"><circle cx="160" cy="282" r="3"/><circle cx="175" cy="274" r="3"/><circle cx="195" cy="280" r="3"/></g>`)},
+ {id:'tb_kelp',n:'海草森林',p:18,tr:0,water:'linear-gradient(#b8f5d8,#3fae8e 50%,#1a6458)',sand:'linear-gradient(#c8b07a,#9a8050)',
+  back:_tb(`${[15,45,80,120,165,210,250,290,330,370,395].map((x,i)=>_sw(x,150+(i%4)*35,['#2f8a5a','#3fae6a','#1f6e4a','#58c070'][i%4],12+(i%3)*4,i*.6)).join('')}<path d="M0 300V270Q100 255 200 268T400 262V300Z" fill="#14503a" opacity=".5"/>`)},
+ {id:'tb_rock',n:'岩石海岸',p:18,tr:0,water:'linear-gradient(#b8e2f6,#4f92c0 55%,#2a5680)',sand:'linear-gradient(#d8d4cc,#a8a29a)',
+  back:_tb(`<path d="M-10 300L20 200L70 180L110 230L140 300Z" fill="#7a8a9c"/><path d="M20 200L70 180L60 215Z" fill="#a8b6c6"/><path d="M260 300L290 220L330 160L380 190L410 300Z" fill="#6a7a8e"/><path d="M330 160L380 190L350 200Z" fill="#9aaabc"/><path d="M150 300Q170 255 210 262Q240 268 250 300Z" fill="#8a9aac" opacity=".85"/><g fill="#5ab06a"><path d="M60 300q-6-26 4-40q6 20-4 40z"/><path d="M300 300q-8-30 4-46q8 24-4 46z"/></g>`)},
+ /* ---------- 可愛 ---------- */
+ {id:'tb_candy',n:'糖果海',p:25,tr:1,water:'linear-gradient(#ffe0f4,#e2c0ff 55%,#b49af2)',sand:'radial-gradient(circle,#ff7ab0 0 2px,transparent 2.5px) 0 0/22px 18px,radial-gradient(circle,#6fd0ff 0 2px,transparent 2.5px) 11px 9px/22px 18px,linear-gradient(#fff0f7,#ffd0e6)',
+  back:_tb(`${[[60,180,'#ff7ab0'],[330,160,'#7ad0ff'],[200,210,'#ffd23a']].map(([x,y,c])=>`<path d="M${x} 300V${y+26}" stroke="#fff" stroke-width="6"/><circle cx="${x}" cy="${y}" r="28" fill="#fff"/><path d="M${x} ${y}m-20 0a20 20 0 0 1 40 0a14 14 0 0 1-28 0a8 8 0 0 1 16 0" fill="none" stroke="${c}" stroke-width="7"/><circle cx="${x}" cy="${y}" r="28" fill="none" stroke="${c}" stroke-width="3"/>`).join('')}<path d="M130 300V230a16 16 0 0 1 32 0" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M130 300V230a16 16 0 0 1 32 0" fill="none" stroke="#ff5a7a" stroke-width="10" stroke-dasharray="8 8" stroke-linecap="butt"/>${[[260,286,'#ff9ac0'],[285,288,'#9fe08a'],[110,288,'#ffd23a']].map(([x,y,c])=>`<path d="M${x-12} ${y+10}q0-22 12-22t12 22z" fill="${c}"/>`).join('')}`)},
+ {id:'tb_berry',n:'草莓牛奶',p:25,tr:1,water:'linear-gradient(#fff6fa,#ffd0e2 55%,#ffa8c8)',sand:'radial-gradient(circle,#ff8ab0 0 2px,transparent 2.6px) 0 0/20px 20px,linear-gradient(#fffafc,#ffe4ee)',
+  back:_tb(`${[[70,226,24],[320,216,30],[200,238,18]].map(([x,y,s])=>`<path d="M${x-s} ${y-s*.2}Q${x} ${y+s*1.6} ${x+s} ${y-s*.2}Q${x} ${y-s*.8} ${x-s} ${y-s*.2}Z" fill="#ff5a7a"/><g fill="#fff6a0">${[[-.4,.2],[.3,.1],[0,.6],[-.1,-.1],[.45,.55]].map(([a,b])=>`<ellipse cx="${x+a*s}" cy="${y+b*s}" rx="1.6" ry="2.4"/>`).join('')}</g><path d="M${x-s*.7} ${y-s*.3}l${s*.35} -${s*.4} ${s*.35} ${s*.25} ${s*.35} -${s*.3} ${s*.35} ${s*.35}" fill="#5ac83a" stroke="#3a9a2a" stroke-width="1.4"/>`).join('')}<g class="tbrise">${_heart(120,180,10,'#ff8ab0',.7)}${_heart(260,140,8,'#ff6fa0',.6)}${_heart(360,90,9,'#ffb0cc',.7)}${_heart(40,110,7,'#ff8ab0',.6)}</g>`)},
+ {id:'tb_rainbow',n:'彩虹泡泡',p:28,tr:1,water:'linear-gradient(#e0f6ff,#bfe6ff 40%,#d6c8ff)',sand:'linear-gradient(#fff3d0,#ffe0b0)',
+  back:_tb(`<g fill="none" stroke-width="12" opacity=".85">${['#ff8fb0','#ffb46b','#ffe066','#86dc8e','#6fc6ff','#b28cff'].map((c,i)=>`<path d="M${40+i*11} 300A${160-i*11} ${160-i*11} 0 0 1 ${360-i*11} 300" stroke="${c}"/>`).join('')}</g>${[[60,286],[340,286]].map(([x,y])=>`<g fill="#fff"><circle cx="${x-18}" cy="${y}" r="16"/><circle cx="${x}" cy="${y-10}" r="20"/><circle cx="${x+20}" cy="${y}" r="16"/></g>`).join('')}${[[120,120,14],[280,90,10],[200,170,8],[330,190,12]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#ffffff33" stroke="#fff" stroke-width="2"/><circle cx="${x-r*.35}" cy="${y-r*.35}" r="${r*.25}" fill="#fff"/>`).join('')}`)},
+ {id:'tb_jelly',n:'夜光水母',p:30,tr:1,water:'linear-gradient(#1c2c70,#101a4a 55%,#070c28)',sand:'radial-gradient(circle,#7af0ff 0 1.5px,transparent 2px) 0 0/24px 16px,linear-gradient(#2a3a7a,#18224e)',dark:1,
+  back:_tb(`<defs><radialGradient id="tbJp" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#ffd0f0"/><stop offset=".6" stop-color="#ff7ad0" stop-opacity=".7"/><stop offset="1" stop-color="#ff7ad0" stop-opacity="0"/></radialGradient><radialGradient id="tbJc" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#d0fbff"/><stop offset=".6" stop-color="#5ae0ff" stop-opacity=".7"/><stop offset="1" stop-color="#5ae0ff" stop-opacity="0"/></radialGradient></defs>${[[80,110,'tbJp',1],[300,70,'tbJc',1.3],[200,180,'tbJc',.8],[350,200,'tbJp',.9]].map(([x,y,g,s],i)=>`<g class="tbfloat" style="animation-delay:-${i*1.3}s"><circle cx="${x}" cy="${y}" r="${34*s}" fill="url(#${g})" opacity=".5"/><path d="M${x-20*s} ${y}a${20*s} ${18*s} 0 0 1 ${40*s} 0q-${5*s} ${4*s}-${10*s} 0q-${5*s} ${4*s}-${10*s} 0q-${5*s} ${4*s}-${10*s} 0q-${5*s} ${4*s}-${10*s} 0z" fill="url(#${g})"/>${[-12,-4,4,12].map(dx=>`<path d="M${x+dx*s} ${y+2}q${4*s} ${14*s} 0 ${28*s}" stroke="${g==='tbJp'?'#ff9ae0':'#8af0ff'}" stroke-width="1.6" fill="none" opacity=".75"/>`).join('')}</g>`).join('')}<g fill="#bff8ff">${[...Array(26)].map((_,i)=>`<circle class="tbtw" style="animation-delay:-${(i*.37).toFixed(2)}s" cx="${(i*67)%400}" cy="${(i*113)%260}" r="${1+(i%3)*.6}"/>`).join('')}</g>`)},
+ /* ---------- 華麗 ---------- */
+ {id:'tb_castle',n:'海底城堡',p:40,tr:2,water:'linear-gradient(#6ab4f0,#2462bc 55%,#0e2a70)',sand:'linear-gradient(#ffe28a,#e0a830)',
+  back:_tb(`<g fill="#3a5aa8" opacity=".9"><path d="M110 300V190h20v-14h10v14h20v-14h10v14h20v-14h10v14h20V300Z"/><path d="M150 300V130h50V300Z"/><path d="M145 130l30-46 30 46z" fill="#5a7ad0"/><path d="M90 300V210h24V300Z"/><path d="M86 210l14-24 14 24z" fill="#5a7ad0"/><path d="M236 300V200h26V300Z"/><path d="M232 200l17-28 17 28z" fill="#5a7ad0"/></g><g fill="#ffe27a" class="tbtw2">${[[175,160],[165,200],[185,200],[102,232],[249,226],[130,240],[220,240]].map(([x,y])=>`<path d="M${x-4} ${y+8}v-6a4 4 0 0 1 8 0v6z"/>`).join('')}</g><path d="M155 300v-26a20 20 0 0 1 40 0v26z" fill="#1a2a60"/><path d="M175 84v-18l14 6-14 6" fill="#ff5a7a"/>`)},
+ {id:'tb_mermaid',n:'美人魚宮殿',p:45,tr:2,water:'linear-gradient(#a8f6ee,#3ab8c6 55%,#14708a)',sand:'radial-gradient(circle,#fff 0 2px,transparent 2.6px) 0 0/26px 20px,linear-gradient(#fff0c8,#f0d090)',
+  back:_tb(`<defs><linearGradient id="tbSh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0f8"/><stop offset="1" stop-color="#ffb8d8"/></linearGradient></defs><path d="M120 300Q120 170 200 150Q280 170 280 300Z" fill="url(#tbSh)" stroke="#e890b8" stroke-width="3"/>${[-60,-36,-12,12,36,60].map(a=>`<path d="M200 296L${200+Math.sin(a*Math.PI/180)*120} ${296-Math.cos(a*Math.PI/180)*140}" stroke="#f0a8c8" stroke-width="3"/>`).join('')}<circle cx="200" cy="262" r="16" fill="#fff" stroke="#e8d0e0" stroke-width="2"/><circle cx="195" cy="256" r="5" fill="#fff" opacity=".9"/>${[70,330].map(x=>`<rect x="${x-10}" y="190" width="20" height="110" fill="#e8f8ff" opacity=".85"/><rect x="${x-14}" y="182" width="28" height="10" rx="3" fill="#fff"/>${[...Array(5)].map((_,i)=>`<path d="M${x-6+i*3} 196v96" stroke="#c8e8f8" stroke-width="1.2"/>`).join('')}`).join('')}<g fill="#fff" opacity=".85">${[[110,120,5],[290,100,4],[180,90,3],[240,130,4]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g><path d="${_starP(200,138,10)}" fill="#ffd23a" stroke="#c89010" stroke-width="1.4"/>`)},
+ {id:'tb_wreck',n:'沉船寶藏',p:45,tr:2,water:'linear-gradient(#5ac0c6,#1f6a7a 55%,#0b3446)',sand:'radial-gradient(circle,#ffd23a 0 2.2px,transparent 2.8px) 0 0/30px 22px,linear-gradient(#d8c088,#a88850)',
+  back:_tb(`<g transform="translate(0 -34) rotate(-8 200 250)"><path d="M60 250L100 300H300L340 250Z" fill="#6a4428" stroke="#3a2210" stroke-width="3"/><path d="M60 250H340" stroke="#3a2210" stroke-width="4"/><g stroke="#4a2c16" stroke-width="2">${[110,150,190,230,270,310].map(x=>`<path d="M${x} 254v40"/>`).join('')}</g><rect x="195" y="120" width="8" height="132" fill="#5a3a20"/><path d="M203 130q50 30 0 80z" fill="#e8dcc0" opacity=".75"/><path d="M150 160h100" stroke="#5a3a20" stroke-width="5"/><circle cx="130" cy="268" r="8" fill="#2a1a10"/><circle cx="260" cy="268" r="8" fill="#2a1a10"/></g><g transform="translate(0 -26)"><circle cx="320" cy="278" r="40" fill="#ffd23a" opacity=".25" class="tbtw2"/><rect x="300" y="266" width="40" height="26" rx="3" fill="#8a5a28" stroke="#3a2210" stroke-width="2"/><path d="M300 270q20-20 40 0z" fill="#a86c30" stroke="#3a2210" stroke-width="2"/><rect x="316" y="272" width="8" height="8" fill="#ffd23a"/><g fill="#ffd23a" stroke="#b07a10" stroke-width="1">${[[296,292],[306,294],[344,293],[350,291]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="5" ry="3"/>`).join('')}</g></g>`)},
+ {id:'tb_aurora',n:'極光冰海',p:50,tr:2,water:'linear-gradient(#e4f8ff,#86cce8 45%,#3a78b4)',sand:'radial-gradient(circle,#fff 0 2px,transparent 2.6px) 0 0/18px 14px,linear-gradient(#ffffff,#d8ecf8)',
+  back:_tb(`<defs><linearGradient id="tbAu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7affc8" stop-opacity=".9"/><stop offset="1" stop-color="#7affc8" stop-opacity="0"/></linearGradient><linearGradient id="tbAu2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8a0ff" stop-opacity=".85"/><stop offset="1" stop-color="#c8a0ff" stop-opacity="0"/></linearGradient></defs><g transform="translate(0 40)"><path class="tbaur" d="M0 10Q100 50 200 20T400 30V120Q300 90 200 120T0 100Z" fill="url(#tbAu)"/><path class="tbaur" style="animation-delay:-3s" d="M0 40Q120 10 220 50T400 20V110Q280 140 180 110T0 130Z" fill="url(#tbAu2)"/></g><path d="M20 300L60 190L110 220L140 300Z" fill="#eaf8ff" stroke="#9ad0ee" stroke-width="3"/><path d="M60 190L80 250L110 220Z" fill="#c8e8fa"/><path d="M250 300L300 170L350 210L390 300Z" fill="#f4fbff" stroke="#9ad0ee" stroke-width="3"/><path d="M300 170L320 260L350 210Z" fill="#c8e8fa"/><g fill="#fff">${[[150,130],[230,90],[190,170],[360,140],[90,150]].map(([x,y])=>`<path d="${_starP(x,y,4)}" class="tbtw"/>`).join('')}</g>`)}
+];
+const TBG=id=>TBGS.find(t=>t.id===id);
+const tbOwned=T=>(T.bgs=T.bgs||[]);
+// 畫魚缸背景：有選背景就用新的，沒有就用原本的
+function tankView(T){const b=T&&T.bg&&TBG(T.bg);if(!b)return tankBG();
+ return `<div class="water" style="background:${b.water}"></div>${b.dark?'':'<div class="rays"><i></i><i></i><i></i></div>'}${b.back}<div class="caustic"${b.dark?' style="opacity:.06"':''}></div><div class="sand"${b.sand?` style="background:${b.sand}"`:''}><i class="pebs"></i></div>`}
+const tbSwatch=b=>`<div class="tbsw0" style="background:${b?b.water:'linear-gradient(#7fd6f5,#2f9bd6 38%,#126aa8)'}">${b?b.back:''}<i style="${b&&b.sand?`background:${b.sand}`:''}"></i></div>`;
+function tbShop(I){const T=I.tank;
+ return `<h3 class="hsec2">🎨 魚缸背景</h3><p class="tip">買了會馬上換上，之後可以在魚缸下面隨時切換</p><div class="shopg">${TBGS.map(b=>{const own=tbOwned(T).includes(b.id);
+  return `<div class="item ${own?'owned':''}"><div class="ip">${tbSwatch(b)}</div>${b.tr===2?'<i class="leg">✨華麗</i>':''}<b>${b.n}<small>${WTIER[b.tr]}</small></b>${own?'<span class="own">已擁有</span>':`<button class="btn sm b-yellow ${kid().tickets<b.p?'poor':''}" data-act="buytb" data-id="${b.id}">${icon('ticket','')}${b.p}</button>`}</div>`}).join('')}</div>`}
+function tbCard(k){const T=k.inv.tank,own=tbOwned(T);
+ return `<div class="card" style="margin-top:14px"><h3 style="margin:0">🎨 換魚缸背景</h3>${own.length?`<div class="wprow"><button class="wpb ${!T.bg?'on':''}" data-act="tbset" data-id="">${tbSwatch(null)}<small>原本的</small></button>${own.map(id=>{const b=TBG(id);return b?`<button class="wpb ${T.bg===id?'on':''}" data-act="tbset" data-id="${id}">${tbSwatch(b)}<small>${b.n}</small></button>`:''}).join('')}</div>`:`<p class="tip">到商店「魚缸」可以買 12 種魚缸背景喔！</p><button class="btn sm b-yellow" data-act="toshop" data-v="tank">去商店</button>`}</div>`}
+Object.assign(ACT,{
+ async buytb(el){const k=kid(),b=TBG(el.dataset.id);if(!b)return;const T=k.inv.tank;
+  if(k.tickets<b.p){SFX.sad();toast(`彩票不夠喔，還差 ${b.p-k.tickets} 張`);return}
+  if(!await confirmBox(`買「${b.n}」？`,`要用 ${b.p} 張彩票嗎？買了會馬上換上喔`,'買！','先不要'))return;
+  k.tickets-=b.p;tbOwned(T).push(b.id);T.bg=b.id;log(`用 ${b.p} 張彩票買了魚缸背景「${b.n}」`,k);save();SFX.win();confetti(40);toast(`換上「${b.n}」了！到魚缸看看吧`);const y=window.scrollY;render();window.scrollTo(0,y)},
+ tbset(el){const k=kid(),T=k.inv.tank,id=el.dataset.id;if(id&&!tbOwned(T).includes(id))return;if((T.bg||'')===id)return;
+  if(id)T.bg=id;else delete T.bg;save();tone([660,880],.07,'triangle',.15);const y=window.scrollY;render();window.scrollTo(0,y)}
 });
 /* ---- 娃娃櫃主題：整組設計（框、頂飾、背板、層板、裝飾台一起換） ---- */
 const _hex=(cx,cy,r)=>'M'+[0,1,2,3,4,5].map(i=>{const a=Math.PI/180*(60*i-30);return (cx+r*Math.cos(a)).toFixed(1)+' '+(cy+r*Math.sin(a)).toFixed(1)}).join('L')+'Z';
@@ -3598,7 +3769,7 @@ const friendsOf=k=>S.kids.filter(f=>f.id!==k.id);
 const visitedToday=(k,f)=>visitLog(k).ids.includes(f.id);
 function visitBtn(k,label='去朋友家'){
  const fr=friendsOf(k);if(!fr.length)return '';const gift=fr.some(f=>!visitedToday(k,f));
- return `<button class="btn sm vbtn" data-act="vpick">🚪 ${label}${gift?'<i class="vdot" aria-label="有禮物"></i>':''}</button>`;
+ return `<button class="btn sm vbtn" data-act="vgo">🚪 ${label}${gift?'<i class="vdot" aria-label="有禮物"></i>':''}</button>`;
 }
 function startVisit(id,tab){visitTab=tab||(view==='tank'?'tank':view==='visit'?visitTab:'house');visitId=id;resetFeed();go('visit')}
 const vGot=(k,f)=>visitedToday(k,f)?`今天已經領過 ${esc(f.name)} 家的禮包囉，還是可以繼續餵！`:'餵寵物吃點心或餵魚吃飼料，就能領拜訪禮包！';
@@ -3622,7 +3793,7 @@ Object.assign(VIEWS,{
    const deco=T.on.map(id=>{const x=ITEM(TANK.items,id);if(!x)return '';const p=posOf('tank',id,f);return `<div class="dg t vst" style="--s:${sizeOf('tank',id,f)};left:${p.x}%;top:${p.y}%;z-index:${Math.round(p.y)}" aria-label="${x[2]}">${x[1]}</div>`}).join('');
    const kinds=[...new Set(T.fish)].sort((a,b)=>FISH[b].r-FISH[a].r);
    return `<div class="wrap">${hud('tank')}${nav}<h1 class="title">${esc(f.name)}的${TL.n}</h1>
-    <div class="tank t${T.lv} vtank" id="scene" data-k="vtank">${tankBG()}${deco}<div class="fishes">${fishHTML}</div><div class="bubbles"><i></i><i></i><i></i><i></i></div><div class="feedhint" id="fhint" hidden>點水面撒飼料！</div>${T.fish.length?'':'<div class="empty">這個魚缸還沒有魚喔</div>'}</div>
+    <div class="tank t${T.lv} vtank" id="scene" data-k="vtank">${tankView(T)}${deco}<div class="fishes">${fishHTML}</div><div class="bubbles"><i></i><i></i><i></i><i></i></div><div class="feedhint" id="fhint" hidden>點水面撒飼料！</div>${T.fish.length?'':'<div class="empty">這個魚缸還沒有魚喔</div>'}</div>
     <div class="card vfeed"><h3>🦐 帶飼料給魚吃</h3><p class="tip">${T.fish.length?vGot(k,f):'這個魚缸還沒有魚，去寵物小屋餵寵物吧！'}</p>
      ${kinds.length?`<div class="fl">${kinds.slice(0,8).map(t=>`<span class="fc"><svg viewBox="0 0 60 36"><use href="#${FISH[t].s}"/></svg>${FISH[t].n}</span>`).join('')}${kinds.length>8?`<span class="fc">…還有 ${kinds.length-8} 種</span>`:''}</div>`:''}
      <button class="btn big b-blue" data-act="vfish" style="width:100%;margin-top:8px" ${T.fish.length?'':'disabled'}>🦐 撒飼料</button></div>
@@ -3641,7 +3812,7 @@ Object.assign(VIEWS,{
  }
 });
 Object.assign(ACT,{
- vpick(){visitPicker()},
+ vgo(){visitPicker()},
  visit(el){const f=S.kids.find(x=>x.id===el.dataset.id);if(!f)return;SFX.ok();startVisit(f.id)},
  vtab(el){if(visitTab===el.dataset.v)return;SFX.tap();resetFeed();visitTab=el.dataset.v;render()},
  vfish(){const k=kid(),f=S.kids.find(x=>x.id===visitId);if(!f)return;const T=f.inv.tank;if(!T.fish.length||tankFeed.left>0)return;unlock();
@@ -4763,6 +4934,286 @@ function runL2(g){
 /* ================= start ================= */
 render();
 initCloud();initTTS();
+/* ================= 小時候打彈珠區：小瑪莉、拉霸 =================
+   跟「小時候打彈珠」一樣：1 枚代幣 = 10 顆彈珠，押彈珠贏彈珠，隨時可以換彩票（1 顆 = 1 張）或換回代幣（10 顆 = 1 枚）。 */
+function marbleShell(stage,ctx,o){
+ let mar=10*pachiStart,over=false;
+ const M={busy:false,paused:false,dead:false,get mar(){return mar},set mar(v){mar=Math.max(0,v);M.ui()},ui(){},refund(){return 0}};
+ arcadeBar(stage,o.title,'pachi '+o.cls,`<div class="stat pmar"><small>我的彈珠</small><b id="mMar">${mar}</b></div><button class="btn pcoin" id="mCoin">${icon('coin','')}<span>買彈珠</span></button><button class="btn pcoin pcash pc2" id="mToCoin">${icon('coin','')}<span>換代幣</span></button><button class="btn pcoin pcash" id="mCash">${icon('ticket','')}<span>換彩票</span></button>`,o.body);
+ const $m=q=>stage.querySelector(q),st=o.noStatus?(()=>{}):x=>$m('#aSt').textContent=x;
+ if(o.noStatus){$m('#aSt').remove();$m('.wrap').classList.add('mwide')}
+ const bud=o.noBud?{say(){},mood(){},remove(){}}:buddies(stage,{dark:true,mini:true,hello:o.hello,idle:o.idle});
+ const base=()=>{$m('#mMar').textContent=mar;['#mCash','#mToCoin','#mCoin'].forEach(s=>$m(s).classList.toggle('dim',M.busy||(s!=='#mCoin'&&mar+M.pending()<=0)))};
+ M.pending=()=>0;M.st=st;M.bud=bud;M.$=$m;M.base=base;
+ function finish(){if(over)return;over=true;M.dead=true;bud.remove();ctx.done({tickets:Math.max(0,mar),noMin:true})}
+ M.finish=finish;
+ M.checkEnd=()=>{if(mar<=0&&M.pending()<=0&&!M.busy){setTimeout(()=>{if(!M.dead&&mar<=0&&M.pending()<=0)finish()},1400)}};
+ $m('#mCash').onclick=async()=>{if(M.busy)return;unlock();mar+=M.refund();base();if(mar<=0)return;M.paused=true;
+  const ok=await confirmBox('換成彩票？',`把 ${mar} 顆彈珠換成 ${mar} 張彩票，這局就結束囉`,'換彩票','繼續玩');M.paused=false;if(ok)finish();else M.ui()};
+ $m('#mCoin').onclick=async()=>{if(M.busy)return;unlock();const k=kid();
+  if(k.coins<1){SFX.sad();st('代幣用完了，先去森林遊戲區賺代幣吧！');return}
+  M.paused=true;const n=await askPachiCoins(k,true);M.paused=false;if(!n||M.dead)return;
+  k.coins-=n;mar+=n*10;log(`${o.title}再換了 ${n} 枚代幣（${n*10} 顆彈珠）`,k);save();SFX.coin();st(`換到 ${n*10} 顆彈珠了！`);M.ui()};
+ $m('#mToCoin').onclick=async()=>{if(M.busy)return;unlock();const k=kid();mar+=M.refund();M.ui();
+  if(mar<10){SFX.sad();st('要有 10 顆彈珠才能換 1 枚代幣喔');return}
+  M.paused=true;const n=await askMarToCoins(mar);M.paused=false;if(!n||M.dead)return;
+  mar-=n*10;k.coins+=n;log(`${o.title}用 ${n*10} 顆彈珠換了 ${n} 枚代幣`,k);save();SFX.coin();bud.say(`換到 ${n} 枚代幣！`);st(`換到 ${n} 枚代幣了！`);M.ui();if(mar<=0)finish()};
+ quitBtn(stage,ctx,()=>{mar+=M.refund();return {tickets:Math.max(0,mar),noMin:true}},v=>{if(v==='stop'){over=true;M.dead=true;bud.remove()}else M.paused=v});
+ if(o.noMusic)music(null);else music('night');
+ return M;
+}
+const _sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* ---------- 小瑪莉（照柑仔店那台做） ----------
+   下面 8 個鍵押水果（按一下押一顆）→ 按「開始」，燈繞一圈停下。
+   停在大圖案：押那個圖案的彈珠 × 上面的倍數；停在「×2」小圖案：× 2；停在「再來一次」：免費再跑一次。
+   中獎先放在「WIN」，可以「收分」放進彈珠，或按「大／小」比大小：1～6 小、8～13 大、7 莊家贏，猜對加倍。
+   中獎率由家長區設定（機台會依押注調整停的位置，平均回收 = 設定的百分比）。 */
+const MS={bar:['BAR',100,'BAR'],seven:['77',40,'77'],star:['★★',30,'雙星'],melon:['🍉',20,'西瓜'],bell:['🔔',20,'鈴鐺'],mango:['🥭',15,'芒果'],orange:['🍊',10,'橘子'],apple:['🍎',5,'蘋果']};
+const MS_KEYS=['bar','seven','star','melon','bell','mango','orange','apple'];
+const MRING=[['orange',10],['bell',20],['bar',50],['bar',100],['bar',25],['apple',5],['mango',15],
+ ['melon',20],['melon',2],['once',0],['apple',5],['orange',2],
+ ['orange',10],['bell',20],['seven',2],['seven',40],['apple',5],['mango',2],['mango',15],
+ ['star',30],['star',2],['once',0],['apple',5],['bell',2]];
+const MARY_POS=(()=>{const p=[];for(let c=0;c<7;c++)p.push([0,c]);for(let r=1;r<6;r++)p.push([r,6]);for(let c=6;c>=0;c--)p.push([6,c]);for(let r=5;r>=1;r--)p.push([r,0]);return p})();
+/* ---- 機率權重表（總權重 1000，預設回收 95%）----
+   項目：[名稱, 跑道格子, 倍率, 預設權重, 是否為 X2 小獎] */
+const MITEMS=[['大BAR',[3],100,3],['中BAR',[2],50,5],['小BAR',[4],25,8],
+ ['大77',[15],40,18],['小77',[14],2,82,1],['大雙星',[19],30,24],['小雙星',[20],2,86,1],
+ ['大西瓜',[7],20,36],['小西瓜',[8],2,89,1],['大鈴鐺',[1,13],20,36],['小鈴鐺',[23],2,89,1],
+ ['大芒果',[6,18],15,48],['小芒果',[17],2,92,1],['大橘子',[0,12],10,70],['小橘子',[11],2,100,1],
+ ['蘋果',[5,10,16,22],5,178],['ONCE MORE',[9,21],0,36]];
+const MARY_RATES=[[75,'吃分'],[85,'小氣'],[95,'標準'],[105,'爽快'],[120,'超爽快']];
+const MELIG=MRING.map((c,i)=>i).filter(i=>MRING[i][0]!=='bar'&&MRING[i][0]!=='once');      // 送燈只會落在一般水果格（含 X2）
+const MALL=MRING.map((c,i)=>i).filter(i=>MRING[i][0]!=='once');
+const MBIG=s=>MRING.findIndex(([x,p])=>x===s&&p>2);
+// 依縮放係數 K 算新權重：大獎與特殊格 × K，剩下的平均分給 6 種 X2 小獎
+function maryWeights(K){const big=MITEMS.map(it=>it[4]?0:it[3]*K),sb=big.reduce((a,b)=>a+b,0),x2=Math.max(0,(1000-sb)/6);return MITEMS.map((it,i)=>it[4]?x2:big[i])}
+// 期望回收（8 種圖案各押 1 顆時，平均拿回幾成），含 BAR 送燈與 ONCE MORE
+function maryRTP(K){const w=maryWeights(K),W=w.reduce((a,b)=>a+b,0),avg=MELIG.reduce((a,i)=>a+MRING[i][1],0)/MELIG.length,all=MALL.reduce((a,i)=>a+MRING[i][1],0);
+ const once=(.6*1.5+.25*4)*avg+.1*(20+15+10)+.045*(40+30+20)+.005*all;
+ const bonus={100:2.65*avg,50:1.6*avg,25:1.1*avg};
+ return MITEMS.reduce((a,it,i)=>a+w[i]/W*(it[2]===0&&it[0]==='ONCE MORE'?once:it[2]+(it[1][0]>=2&&it[1][0]<=4?bonus[it[2]]:0)),0)/8}
+const maryTarget=()=>(S.settings.maryRate||95)/100;
+let _mk={};const maryK=()=>{const t=maryTarget();if(_mk[t])return _mk[t];let lo=.2,hi=4;for(let i=0;i<50;i++){const m=(lo+hi)/2;if(maryRTP(m)<t)lo=m;else hi=m}return _mk[t]=(lo+hi)/2};
+function maryCard(){const v=S.settings.maryRate||95;
+ return `<div class="card" style="margin-top:14px"><div class="field" style="flex-wrap:wrap"><label>小瑪莉回收率（RTP）<small>押 100 顆彈珠，長期平均會回來 ${v} 顆。${v>100?'比大小開出 7 算平手重來。':'比大小開出 7 算莊家贏。'}</small></label>
+  <div class="vchips">${MARY_RATES.map(([n,t])=>`<button class="btn sm ${v===n?'b-green':''}" data-act="maryrate" data-v="${n}">${t} ${n}%</button>`).join('')}</div></div></div>`}
+Object.assign(ACT,{maryrate(el){S.settings.maryRate=+el.dataset.v;save();SFX.tap();const y=window.scrollY;render();window.scrollTo(0,y)}});
+/* 小瑪莉圖案：亮面向量圖（共用同一組漸層） */
+const MDEFS=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="mgApple" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffb0a8"/><stop offset=".45" stop-color="#f2303a"/><stop offset="1" stop-color="#9a0a18"/></radialGradient>
+<radialGradient id="mgOrange" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffe0a0"/><stop offset=".5" stop-color="#ff9a1a"/><stop offset="1" stop-color="#c85400"/></radialGradient>
+<radialGradient id="mgMango" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#f6ffb0"/><stop offset=".5" stop-color="#9ad83a"/><stop offset="1" stop-color="#3a8a1a"/></radialGradient>
+<radialGradient id="mgBlush" cx=".7" cy=".7" r=".6"><stop offset="0" stop-color="#ff6a3a" stop-opacity=".85"/><stop offset="1" stop-color="#ff6a3a" stop-opacity="0"/></radialGradient>
+<linearGradient id="mgGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6b0"/><stop offset=".45" stop-color="#ffc81a"/><stop offset="1" stop-color="#b07a0a"/></linearGradient>
+<radialGradient id="mgMelon" cx=".5" cy=".2" r=".9"><stop offset="0" stop-color="#ff9aa0"/><stop offset="1" stop-color="#e8203a"/></radialGradient>
+<linearGradient id="mgRind" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ad84a"/><stop offset="1" stop-color="#1f7a2a"/></linearGradient>
+<linearGradient id="mgStar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff8c0"/><stop offset=".5" stop-color="#ffd21a"/><stop offset="1" stop-color="#e89a00"/></linearGradient>
+<linearGradient id="mgSeven" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a8a"/><stop offset=".5" stop-color="#e8101e"/><stop offset="1" stop-color="#8a0010"/></linearGradient>
+<linearGradient id="mgBar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4a52"/><stop offset=".5" stop-color="#121216"/><stop offset="1" stop-color="#000"/></linearGradient>
+</defs></svg>`;
+const _star=(x,y,r)=>'M'+[...Array(10)].map((_,i)=>{const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;return (x+rr*Math.cos(a)).toFixed(1)+' '+(y+rr*Math.sin(a)).toFixed(1)}).join('L')+'Z';
+const MICON={
+ apple:`<path d="M20 11C14 7 5 10 5 20C5 30 12 37 17 36C19 35.5 21 35.5 23 36C28 37 35 30 35 20C35 10 26 7 20 11Z" fill="url(#mgApple)" stroke="#5a0610" stroke-width="1.6"/><path d="M20 11C20 8 21 5 23 3" stroke="#6a3a10" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M21 8C24 3 30 3 32 5C29 9 24 9 21 8Z" fill="#5ac83a" stroke="#1f6a1a" stroke-width="1.2"/><ellipse cx="12" cy="17" rx="3.4" ry="5" fill="#fff" opacity=".75" transform="rotate(20 12 17)"/>`,
+ orange:`<circle cx="20" cy="22" r="15" fill="url(#mgOrange)" stroke="#7a3200" stroke-width="1.6"/><g fill="#d86a00" opacity=".45"><circle cx="16" cy="28" r=".9"/><circle cx="24" cy="30" r=".9"/><circle cx="28" cy="24" r=".9"/><circle cx="20" cy="26" r=".9"/><circle cx="25" cy="18" r=".9"/></g><path d="M20 8C22 4 28 3 31 5C28 9 23 9 20 8Z" fill="#5ac83a" stroke="#1f6a1a" stroke-width="1.2"/><circle cx="20" cy="8" r="1.6" fill="#3a6a1a"/><ellipse cx="13" cy="16" rx="3.6" ry="2.4" fill="#fff" opacity=".75" transform="rotate(-35 13 16)"/>`,
+ mango:`<path d="M9 26C6 14 16 4 27 7C36 10 36 22 30 30C24 37 12 36 9 26Z" fill="url(#mgMango)" stroke="#1f5a10" stroke-width="1.6"/><path d="M9 26C6 14 16 4 27 7C36 10 36 22 30 30C24 37 12 36 9 26Z" fill="url(#mgBlush)"/><path d="M26 7C27 4 30 2 33 2" stroke="#6a3a10" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M28 5C31 0 37 1 38 3C35 7 31 7 28 5Z" fill="#5ac83a" stroke="#1f6a1a" stroke-width="1.1"/><ellipse cx="15" cy="16" rx="3" ry="5.4" fill="#fff" opacity=".7" transform="rotate(30 15 16)"/>`,
+ bell:`<path d="M20 6C11 6 10 14 10 21C10 26 7 28 5 30H35C33 28 30 26 30 21C30 14 29 6 20 6Z" fill="url(#mgGold)" stroke="#7a4a00" stroke-width="1.6" stroke-linejoin="round"/><rect x="4" y="29" width="32" height="5" rx="2.5" fill="url(#mgGold)" stroke="#7a4a00" stroke-width="1.4"/><circle cx="20" cy="36" r="3.4" fill="#ffd21a" stroke="#7a4a00" stroke-width="1.3"/><path d="M13 13C14 10 16 9 18 9" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".85"/><path d="M20 6C16 1 11 3 13 6C15 8 18 7 20 6C22 7 25 8 27 6C29 3 24 1 20 6Z" fill="#e8202a" stroke="#6a0010" stroke-width="1.1"/>`,
+ melon:`<path d="M3 15A17 17 0 0 0 37 15Z" fill="url(#mgRind)" stroke="#0f4a1a" stroke-width="1.6"/><path d="M6 15A14 14 0 0 0 34 15Z" fill="#f4ffe0"/><path d="M7.5 15A12.5 12.5 0 0 0 32.5 15Z" fill="url(#mgMelon)"/><g fill="#2a0a0a"><ellipse cx="13" cy="19" rx="1" ry="1.6"/><ellipse cx="20" cy="22" rx="1" ry="1.6"/><ellipse cx="27" cy="19" rx="1" ry="1.6"/><ellipse cx="17" cy="25" rx="1" ry="1.6"/><ellipse cx="23" cy="25" rx="1" ry="1.6"/></g><path d="M3 15H37" stroke="#0f4a1a" stroke-width="1.6"/><path d="M10 17h8" stroke="#fff" stroke-width="1.6" opacity=".6" stroke-linecap="round"/>`,
+ star:`<path d="${_star(13,22,11)}" fill="url(#mgStar)" stroke="#b02a10" stroke-width="1.5" stroke-linejoin="round"/><path d="${_star(27,17,11)}" fill="url(#mgStar)" stroke="#b02a10" stroke-width="1.5" stroke-linejoin="round"/><circle cx="25" cy="13" r="1.6" fill="#fff"/>`,
+ seven:`<text x="20" y="31" text-anchor="middle" font-family="Fredoka,Arial Black,sans-serif" font-weight="700" font-size="30" letter-spacing="-3" fill="url(#mgSeven)" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">77</text><text x="20" y="31" text-anchor="middle" font-family="Fredoka,Arial Black,sans-serif" font-weight="700" font-size="30" letter-spacing="-3" fill="none" stroke="#5a0008" stroke-width="1.2">77</text>`,
+ bar:[8,17,26].map(y=>`<rect x="5" y="${y}" width="30" height="8" rx="2" fill="url(#mgBar)" stroke="#c8a030" stroke-width="1"/><text x="20" y="${y+6.6}" text-anchor="middle" font-family="Arial Black,sans-serif" font-weight="900" font-size="6.6" fill="#fff" letter-spacing=".6">BAR</text>`).join('')
+};
+const micon=(k,cls='')=>`<svg class="mi ${cls}" viewBox="0 0 40 40">${MICON[k]}</svg>`;
+function maryCell([s,p]){
+ if(s==='once')return `<div class="mo"><b>再來</b><b>一次</b></div>`;
+ if(s==='bar'&&p!==100)return `<div class="mx"><b>×${p}</b>${micon('bar','sm')}</div>`;
+ if(p===2)return `<div class="msm">${micon(s,'sm')}<b>×2</b></div>`;
+ return micon(s);
+}
+/* 小瑪莉機台音效：8-bit 方波嗶聲（照原機台的感覺合成） */
+const mSnd=(()=>{
+ const sq=(f,d,v=.05,t='square',at=0,to)=>{if(!ac)return;try{const s=ac.currentTime+.005+at,o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.setValueAtTime(f,s);if(to)o.frequency.linearRampToValueAtTime(to,s+d);g.gain.setValueAtTime(v,s);g.gain.setValueAtTime(v,s+d*.75);g.gain.linearRampToValueAtTime(0,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d+.02)}catch(e){}};
+ const seq=(notes,v=.05,t='square')=>{let at=0;for(const [f,d] of notes){if(f)sq(f,d*.9,v,t,at);at+=d}};
+ return {
+  bet(){sq(1976,.04,.045)},
+  start(){seq([[1047,.06],[1319,.06],[1568,.06],[2093,.12]],.045)},
+  step(){sq(1245,.028,.04)},
+  stop(){seq([[1568,.08],[0,.03],[1568,.16]],.05)},
+  lock(){seq([[2093,.05],[2637,.09]],.045)},
+  send(){sq(1661,.022,.032)},
+  once(){seq([[1047,.07],[1397,.07],[1760,.07],[1397,.07],[1760,.07],[2093,.16]],.045)},
+  win(){seq([[1568,.09],[1319,.09],[1568,.09],[2093,.18],[0,.04],[1760,.09],[2093,.27]],.045)},
+  big(){seq([[1047,.08],[1319,.08],[1568,.08],[2093,.08],[1568,.08],[2093,.08],[2637,.16],[0,.05],[2349,.08],[2637,.08],[3136,.32]],.045)},
+  miss(){seq([[659,.1],[523,.18]],.04,'triangle')},
+  count(){sq(2349,.018,.03)},
+  roll(i){sq(i%2?988:740,.04,.04)},
+  dwin(){seq([[1319,.07],[1568,.07],[2093,.07],[2637,.2]],.05)},
+  dlose(){seq([[523,.12],[415,.12],[330,.3]],.045,'triangle')},
+  tie(){seq([[988,.1],[988,.1]],.04)}
+ }})();
+function maryGame(stage,ctx){
+ const k0=kid();
+ let bets={},last={},win=0,pos=0,state='bet',lock=new Set(),earned=false;   // earned：這次的 WIN 是轉中的，才能比大小／加碼
+ const side=i=>({0:'lb lbr',6:'lb lbl',12:'lt ltl',18:'lt ltr'})[i]||(i<=6?'lb':i<=11?'ll':i<=18?'lt':'lr');
+ const M=marbleShell(stage,ctx,{title:'小瑪莉',cls:'mary',noBud:1,noStatus:1,noMusic:1,
+  body:`${MDEFS}<div class="marym">
+   <div class="mleds"><div><small>BONUS<br>WIN</small><span class="led"><i>8888</i><b id="mWin">0</b></span></div><div><small>CREDIT<br>彈珠</small><span class="led"><i>8888</i><b id="mCr">0</b></span></div></div>
+   <div class="mgrid">${MARY_POS.map(([r,c],i)=>`<div class="mc ${MRING[i][0]==='once'?'once':''}" data-i="${i}" style="grid-row:${r+1};grid-column:${c+1}">${maryCell(MRING[i])}<em class="lamp ${side(i)}"></em></div>`).join('')}
+    <div class="mmid"><i class="msp s1">✦</i><i class="msp s2">✧</i><i class="msp s3">✦</i><b class="mlogo">小瑪莉</b>
+     <div class="mshow" id="mShow"><div class="mfloor"></div><div class="mactor mkid"><div class="mbody">${kidSVG(k0.look)}</div></div><div class="mactor mpet"><div class="mbody">${petSVG(k0.pet)}</div></div><div class="mspk" id="mBub"></div></div>
+     <span class="led dbl"><i>88</i><b id="mDbl">--</b></span><div class="mtip" id="mTip"></div></div></div>
+   <div class="mboard">${MS_KEYS.map(k=>`<div class="mcol" data-k="${k}"><small>${MS[k][1]}</small><span>${maryCell([k,MS[k][1]])}</span><span class="led sm"><i>88</i><b id="mb-${k}">0</b></span></div>`).join('')}</div>
+   <div class="mpanel"><div class="mfn"><button class="mkey gray" id="mClr">清除</button><button class="mkey yel" id="mTake">◀ 收分<small>WIN→彈珠</small></button><button class="mkey yel" id="mAdd">加碼 ▶<small>彈珠→WIN</small></button><button class="mkey org" id="mSmall">小<small>1～6</small></button><button class="mkey org" id="mBig">大<small>8～13</small></button><button class="mkey blue" id="mGo">開始</button></div>
+    <div class="mkeys">${MS_KEYS.map(k=>`<button class="mkey sym" data-k="${k}">${maryCell([k,MS[k][1]])}</button>`).join('')}</div></div></div>`});
+ const $=M.$,cells=[...stage.querySelectorAll('.mc')],show=$('#mShow');let tipT=0,bubT=0;
+ const tip=x=>{const e=$('#mTip');e.textContent=x;e.classList.add('mon');clearTimeout(tipT);tipT=setTimeout(()=>e.classList.remove('mon'),2400)};
+ const say=x=>{const e=$('#mBub');e.textContent=x;e.classList.add('mon');clearTimeout(bubT);bubT=setTimeout(()=>e.classList.remove('mon'),2000)};
+ const act=m=>{show.className='mshow '+(m||'')};
+ const total=()=>Object.values(bets).reduce((a,b)=>a+b,0);
+ const busy=()=>state==='spin'||state==='dbl'||state==='count';
+ M.pending=()=>total()+win;
+ M.refund=()=>{if(busy())return 0;const t=total()+win;bets={};win=0;state='bet';upd();return t};
+ // 燈號：跑動的燈 + 已經停住的燈（送燈留著亮）
+ let lamps=[];const paint=(...run)=>cells.forEach((c,j)=>{const on=lock.has(j)||run.includes(j);c.classList.toggle('on',on);lamps[j]&&lamps[j].classList.toggle('on',on)});
+ function upd(){MS_KEYS.forEach(k=>{$('#mb-'+k).textContent=bets[k]||0;stage.querySelector(`.mcol[data-k=${k}]`).classList.toggle('mhas',!!bets[k])});
+  $('#mWin').textContent=win;$('#mCr').textContent=M.mar;const b=busy();
+  $('#mGo').disabled=b;$('#mClr').disabled=b||!total();$('#mTake').disabled=b||!win;if(!win)earned=false;$('#mAdd').disabled=b||M.mar<=0||!earned;$('#mSmall').disabled=b||!win||!earned;$('#mBig').disabled=b||!win||!earned;
+  stage.querySelectorAll('.mkey.sym').forEach(x=>x.disabled=b);M.busy=b;M.base()}
+ M.ui=upd;
+ // 按住連續動作（越按越快）
+ function hold(el,fn){let t=0,n=0;const stop=()=>{clearTimeout(t);n=0};
+  const go=()=>{if(!fn())return stop();n++;t=setTimeout(go,n<3?260:n<10?110:n<30?55:25)};
+  el.addEventListener('pointerdown',e=>{e.preventDefault();unlock();stop();if(!fn())return;n=1;t=setTimeout(go,420)});
+  ['pointerup','pointerleave','pointercancel'].forEach(ev=>el.addEventListener(ev,stop))}
+ // WIN 全部收進彈珠（一分一分數，像機台那樣）
+ async function collect(){if(!win)return;const old=state;state='count';upd();const step=Math.max(1,Math.ceil(win/40));
+  while(win>0&&!M.dead){const d=Math.min(step,win);win-=d;M.mar+=d;mSnd.count();upd();await _sleep(28)}
+  state='bet';act('');upd()}
+ function addBet(k){if(busy()||M.paused)return false;if(win){collect();return false}
+  if(M.mar<=0){SFX.sad();tip('彈珠不夠了，可以按上面「買彈珠」');return false}
+  if((bets[k]||0)>=99)return false;bets[k]=(bets[k]||0)+1;M.mar--;mSnd.bet();upd();return true}
+ stage.querySelectorAll('.mkey.sym').forEach(b=>hold(b,()=>addBet(b.dataset.k)));
+ // ◀ 收分：WIN → 彈珠；加碼 ▶：彈珠 → WIN（比大小的籌碼可以自由加減）
+ hold($('#mTake'),()=>{if(busy()||!win)return false;win--;M.mar++;mSnd.count();if(!win)state='bet';else state='win';upd();return win>0});
+ hold($('#mAdd'),()=>{if(busy()||M.mar<=0||M.paused||!earned||!win)return false;win++;M.mar--;state='win';mSnd.count();upd();return M.mar>0&&win<9999});
+ $('#mClr').onclick=()=>{if(busy())return;const t=total();bets={};M.mar+=t;mSnd.bet();upd()};
+ function pickItem(){const w=maryWeights(maryK()),W=w.reduce((a,b)=>a+b,0);let x=Math.random()*W;for(let i=0;i<w.length;i++){x-=w[i];if(x<0)return i}return w.length-1}
+ // 跑燈：起步加速、中間快跑、最後 10 格一格比一格慢
+ async function run(target,laps,fast,tail=0){const steps=24*laps+((target-pos+24)%24);
+  for(let s=1;s<=steps;s++){if(M.dead)return false;while(M.paused)await _sleep(100);pos=(pos+1)%24;
+   const tr=[];for(let j=0;j<=tail;j++)tr.push((pos-j+24)%24);paint(...tr);fast?mSnd.send():mSnd.step();
+   const left=steps-s,acc=fast?0:Math.max(0,8-s)*9,slow=left<10?(10-left)*(10-left)*(fast?2.6:4.6):0;await _sleep((fast?22:30)+acc+slow)}
+  return true}
+ const payOf=i=>(bets[MRING[i][0]]||0)*MRING[i][1];
+ const rnd=a=>a[Math.floor(Math.random()*a.length)];
+ async function addWin(i){const p=payOf(i);if(p){win=Math.min(9999,win+p);upd()}return p}
+ // 送燈：一顆一顆從目前位置跑過去停住
+ async function sendLights(list,label){if(!list.length)return;say(label);act('big');await _sleep(600);
+  for(const i of list){if(M.dead)return;if(lock.has(i))continue;if(!await run(i,1,true))return;lock.add(i);paint();cells[i].classList.add('flash');setTimeout(()=>cells[i].classList.remove('flash'),500);mSnd.lock();await addWin(i);await _sleep(420)}}
+ async function trainTo(list,label){say(label);act('big');await _sleep(600);const n=list.length,end=list[n-1];
+  if(!await run(end,1,true,n-1))return;list.forEach(i=>lock.add(i));paint();mSnd.lock();for(const i of list){await addWin(i);cells[i].classList.add('flash');setTimeout(()=>cells[i].classList.remove('flash'),500);mSnd.lock();await _sleep(220)}}
+ async function slam(label){say(label);act('big');await _sleep(500);for(const i of MALL.map((_,k)=>MALL[(MALL.indexOf(pos)+1+k)%MALL.length])){if(M.dead)return;lock.add(i);paint();mSnd.lock();await addWin(i);await _sleep(120)}}
+ const randLights=n=>{const pool=MELIG.filter(i=>i!==pos),out=[];while(out.length<n&&pool.length)out.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);return out};
+ const trainList=n=>{const ix=Math.floor(Math.random()*MELIG.length),out=[];for(let j=0;j<n;j++)out.push(MELIG[(ix+j)%MELIG.length]);return out};
+ async function bonus(item){const nm=MITEMS[item][0];const r=Math.random();
+  if(nm==='小BAR'){if(r<.2)return;const n=r<.7?1:2;return sendLights(randLights(n),`送 ${n} 燈！`)}
+  if(nm==='中BAR'){const n=r<.5?1:r<.9?2:3;return sendLights(randLights(n),`送 ${n} 燈！`)}
+  if(nm==='大BAR'){if(r<.85){const n=r<.5?2:3;return sendLights(randLights(n),`送 ${n} 燈！`)}return trainTo(trainList(4),'開小火車！')}
+  if(nm==='ONCE MORE'){mSnd.once();await _sleep(700);
+   if(r<.6){const n=Math.random()<.5?1:2;return sendLights(randLights(n),`送 ${n} 燈！`)}
+   if(r<.85){const n=3+Math.floor(Math.random()*3);return trainTo(trainList(n),`開火車！連亮 ${n} 燈`)}
+   if(r<.95)return sendLights(['bell','mango','orange'].map(MBIG),'小三元！');
+   if(r<.995)return sendLights(['seven','star','melon'].map(MBIG),'大三元！');
+   return slam('大滿貫！全部亮！')}}
+ async function spin(){
+  if(busy()||M.paused)return;unlock();if(win){await collect();say('收進彈珠了！要改押注就按水果鍵');return}
+  if(!total()){const need=Object.values(last).reduce((a,b)=>a+b,0);
+   if(!need){SFX.sad();tip('先按下面的水果鍵押彈珠');return}
+   if(need>M.mar){SFX.sad();tip(`彈珠不夠押跟上次一樣（要 ${need} 顆）`);return}
+   bets=Object.assign({},last);M.mar-=need}
+  last=Object.assign({},bets);state='spin';lock=new Set();paint(pos);act('spin');upd();mSnd.start();await _sleep(300);
+  const item=pickItem(),target=rnd(MITEMS[item][1]);
+  if(!await run(target,3,false))return;
+  lock.add(pos);paint();mSnd.stop();await _sleep(350);
+  const cell=cells[pos];await addWin(pos);
+  if(MITEMS[item][0]==='ONCE MORE'){cell.classList.add('flash');say('ONCE MORE！');await _sleep(500);cell.classList.remove('flash')}
+  else if(win){cell.classList.add('flash');setTimeout(()=>cell.classList.remove('flash'),900)}
+  await bonus(item);if(M.dead)return;
+  bets={};
+  if(win){state='win';earned=true;act(win>=30?'big':'win');(win>=30?mSnd.big:mSnd.win)();confetti(win>=50?110:win>=15?50:25);say(win>=50?'中大獎了！！':`中了 ${win} 顆！`);
+   setTimeout(()=>tip('收分，或按「大／小」比大小'),1200)}
+  else{state='bet';act('sad');setTimeout(mSnd.miss,150);say(['差一點點！','下次會中的！','再來一次！'][Math.floor(Math.random()*3)]);setTimeout(()=>{if(state==='bet')act('')},1800);M.checkEnd()}
+  upd()}
+ $('#mGo').onclick=spin;
+ async function dbl(big){if(state!=='win'||!win||!earned||M.paused)return;unlock();state='dbl';act('dbl');upd();const d=$('#mDbl');
+  const n=1+Math.floor(Math.random()*13);for(let i=0;i<16;i++){d.textContent=String(1+Math.floor(Math.random()*13)).padStart(2,'0');mSnd.roll(i);await _sleep(45+i*10)}
+  d.textContent=String(n).padStart(2,'0');
+  if(n===7&&maryTarget()>1){state='win';act('win');mSnd.tie();say('是 7，平手！再比一次');upd();return}
+  const ok=big?n>=8:n<=6;
+  if(ok){win=Math.min(9999,win*2);state='win';mSnd.dwin();act('big');say(`${n}！猜對了，變 ${win} 顆！`)}
+  else{win=0;state='bet';act('sad');mSnd.dlose();say(n===7?'是 7，莊家贏…':`${n}，猜錯了…`);setTimeout(()=>{if(state==='bet')act('')},1800);M.checkEnd()}
+  upd()}
+ $('#mBig').onclick=()=>dbl(true);$('#mSmall').onclick=()=>dbl(false);
+ lamps=[...stage.querySelectorAll('.mc .lamp')];paint(0);upd();setTimeout(()=>say('押水果，按開始！'),600);
+ return {stop(){M.dead=true}};
+}
+
+/* ---------- 拉霸 ----------
+   三個轉輪。押幾顆彈珠，拉下拉桿，中間那一排看結果。 */
+const SLOT={cherry:['🍒',3],lemon:['🍋',4],orange:['🍊',4],melon:['🍉',3],bell:['🔔',2],star:['⭐',1],crown:['👑',1]};
+const SLOT3={cherry:10,lemon:10,orange:15,melon:20,bell:30,star:50,crown:100};
+function slotGame(stage,ctx){
+ const KEYS=Object.keys(SLOT),WT=KEYS.reduce((a,k)=>a+SLOT[k][1],0),pick=()=>{let r=Math.random()*WT;for(const k of KEYS){r-=SLOT[k][1];if(r<0)return k}return 'cherry'};
+ let bet=1,want=1,spinning=false,cur=[pick(),pick(),pick()].map(k=>[pick(),k,pick()]);
+ const pay=`<div class="spay">${['crown','star','bell','melon','orange','lemon','cherry'].map(k=>`<span>${SLOT[k][0].repeat(3)}<b>×${SLOT3[k]}</b></span>`).join('')}<span>🍒🍒<b>×3</b></span><span>前兩個一樣<b>×2</b></span></div>`;
+ const M=marbleShell(stage,ctx,{title:'拉霸',cls:'slot',hello:'押好彈珠，用力拉下拉桿！',idle:['三個一樣就中大獎','兩個櫻桃也有獎喔','皇冠三個是 100 倍！'],
+  body:`<div class="slotm"><div class="slogo">★ 拉 霸 ★</div><div class="sbox"><div class="reels">${[0,1,2].map(i=>`<div class="reel"><div class="strip" id="r${i}"></div></div>`).join('')}<i class="sline"></i></div>
+   <div class="lever" id="sLev" aria-label="拉下拉桿"><i class="lstick"></i><b class="lknob"></b></div></div>${pay}
+   <div class="pctl"><div class="pbet" id="sBet"><button class="btn round p10" data-b="-10" aria-label="少十顆">−10</button><button class="btn round" data-b="-1" aria-label="少一顆">−</button><span>押 <b id="sBetN">1</b> 顆</span><button class="btn round" data-b="1" aria-label="多一顆">＋</button><button class="btn round p10" data-b="10" aria-label="多十顆">+10</button></div>
+   <button class="btn big b-red pmain" id="sGo">拉下去！</button></div></div>`});
+ const $=M.$,H=58;
+ const cellH=k=>`<div class="sc">${SLOT[k][0]}</div>`;
+ function show(i,list){const s=$('#r'+i);s.style.transition='none';s.style.transform='translateY(0)';s.innerHTML=list.map(cellH).join('')}
+ cur.forEach((c,i)=>show(i,c));
+ function upd(){bet=Math.max(1,Math.min(want,Math.max(1,M.mar)));$('#sBetN').textContent=bet;$('#sGo').disabled=spinning;$('#sBet').classList.toggle('off',spinning);M.base()}
+ M.ui=upd;
+ stage.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{if(spinning)return;unlock();want=Math.max(1,Math.min(99,bet+ +b.dataset.b,M.mar));upd();pSnd.marble()});
+ async function pull(){if(spinning||M.paused)return;unlock();
+  if(M.mar<=0){SFX.sad();tip('彈珠不夠了，可以按上面「買彈珠」');return}
+  if(bet>M.mar)upd();const b=bet;M.mar-=b;spinning=true;M.busy=true;upd();
+  const lev=$('#sLev');lev.classList.add('pull');pSnd.pull();setTimeout(()=>lev.classList.remove('pull'),450);M.st('轉轉轉…');
+  const res=[pick(),pick(),pick()];
+  const stops=[0,1,2].map(i=>new Promise(done=>{const s=$('#r'+i),n=18+i*7,list=[...cur[i]];for(let j=0;j<n;j++)list.push(pick());list.push(pick(),res[i],pick());
+   s.innerHTML=list.map(cellH).join('');s.style.transition='none';s.style.transform='translateY(0)';void s.offsetWidth;
+   const dist=(list.length-3)*H,dur=1100+i*450;s.style.transition=`transform ${dur}ms cubic-bezier(.15,.6,.25,1.04)`;s.style.transform=`translateY(-${dist}px)`;
+   let tk=0;const ti=setInterval(()=>{tk++;if(tk*90>dur-200){clearInterval(ti);return}pSnd.tick()},90);
+   setTimeout(()=>{cur[i]=list.slice(-3);show(i,cur[i]);pSnd.drop();done()},dur+30)}));
+  await Promise.all(stops);if(M.dead)return;
+  const [a,c,d]=res,ch=res.filter(x=>x==='cherry').length;let m=0,why='';
+  if(a===c&&c===d){m=SLOT3[a];why=`三個${SLOT[a][0]}`}else if(ch===2){m=3;why='兩個櫻桃'}else if(a===c){m=2;why=`前兩個${SLOT[a][0]}`}
+  stage.querySelector('.sbox').classList.toggle('win',!!m);
+  if(m){const w=b*m;M.mar+=w;SFX.win();confetti(m>=20?100:40);M.bud.mood('party',1300);M.bud.say(m>=20?'中大獎了！':'中了！');M.st(`${why}！押 ${b} 顆 × ${m} 倍，贏到 ${w} 顆彈珠！`);if(speechOn())speak(`贏到 ${w} 顆`)}
+  else{setTimeout(pSnd.miss,100);M.bud.say('差一點點！','pet');M.st('沒有中，再拉一次！')}
+  setTimeout(()=>stage.querySelector('.sbox').classList.remove('win'),1600);
+  spinning=false;M.busy=false;upd();M.checkEnd();
+ }
+ $('#sGo').onclick=pull;
+ // 拉桿也可以用手指往下拉
+ {const lev=$('#sLev');let y0=null;lev.addEventListener('pointerdown',e=>{y0=e.clientY;lev.setPointerCapture(e.pointerId)});
+  lev.addEventListener('pointerup',e=>{if(y0!=null&&(e.clientY-y0>20||Math.abs(e.clientY-y0)<6))pull();y0=null})}
+ upd();M.st('用 ＋／− 選要押幾顆，再拉下拉桿！');
+ return {stop(){M.dead=true;M.bud.remove()}};
+}
+
+const MARY_PIC=`<svg class="pic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#cfd6dc"/><rect x="8" y="6" width="84" height="88" rx="6" fill="#1a0c08"/><rect x="12" y="10" width="76" height="9" fill="#2a0a0a"/><text x="30" y="17.5" font-size="7" font-family="monospace" fill="#ff3a3a" text-anchor="middle">130</text><text x="70" y="17.5" font-size="7" font-family="monospace" fill="#ff3a3a" text-anchor="middle">25</text><rect x="12" y="22" width="76" height="62" fill="#ffd23a"/>${MARY_POS.map(([r,c],i)=>`<rect x="${13+c*10.6}" y="${23+r*8.6}" width="9.6" height="7.8" fill="${i===3?'#ff3b6b':'#fffaf0'}"/>`).join('')}<rect x="24" y="31" width="52" height="43" fill="#4a8ae0"/><text x="50" y="47" font-size="10" font-weight="900" text-anchor="middle" fill="#ffd23a" stroke="#c8303a" stroke-width=".6">小瑪莉</text><text x="50" y="66" font-size="12" text-anchor="middle">🍎🍉</text><rect x="12" y="86" width="76" height="6" fill="#2a0a0a"/></svg>`;
+const SLOT_PIC=`<svg class="pic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#c8303a"/><rect x="8" y="14" width="70" height="76" rx="10" fill="#ffd23a" stroke="#3b2418" stroke-width="2"/><rect x="14" y="34" width="58" height="34" rx="5" fill="#fff" stroke="#3b2418" stroke-width="2"/><text x="24" y="58" font-size="15" text-anchor="middle">🍒</text><text x="43" y="58" font-size="15" text-anchor="middle">🍒</text><text x="62" y="58" font-size="15" text-anchor="middle">🍒</text><path d="M14 51h58" stroke="#ff3b6b" stroke-width="1.6"/><text x="43" y="28" font-size="10" font-weight="900" text-anchor="middle" fill="#c8303a">拉霸</text><rect x="82" y="34" width="5" height="40" rx="2.5" fill="#c0c8d0" stroke="#3b2418" stroke-width="1.4"/><circle cx="84.5" cy="30" r="7" fill="#ff3b6b" stroke="#3b2418" stroke-width="1.6"/></svg>`;
+L2.push({id:'mary',name:'小瑪莉',desc:'柑仔店的水果盤！押水果、看燈停在哪裡，中了還能比大小',run:maryGame,pic:MARY_PIC,tmin:0,tmax:Infinity,sec:2},
+        {id:'slot',name:'拉霸',desc:'押彈珠、拉下拉桿，三個一樣就中大獎',run:slotGame,pic:SLOT_PIC,tmin:0,tmax:Infinity,sec:2});
+Object.assign(DEMO,{
+ mary:{t:'小瑪莉',say:'先按下面的水果鍵押彈珠，按一下押一顆，可以押好幾種喔。按藍色的開始，燈會繞著圈圈跑，停在哪一個圖案，押那個圖案的彈珠就會變好幾倍！停在再來一次，可以免費再跑一圈。中獎以後，可以按收分把彈珠收起來，也可以按大或小來比大小，猜對了就加倍！',scene:'<span class="em dBall">🍎</span>',hand:'tap'},
+ slot:{t:'拉霸',say:'先用加號、減號選要押幾顆彈珠，再拉下拉桿！三個轉輪會轉轉轉，中間那一排三個一樣就中大獎，兩個櫻桃，或是前面兩個一樣，也有獎喔！',scene:'<span class="em dBall">🍒</span>',hand:'swipe'}
+});
 [...L1,...L2].forEach(g=>{if(g.pic)g.pic=glossify(g.pic)});
 /* ================= family sync (standalone build): one shared save across phones and iPads, via Firebase ================= */
 /* Paste the web-app config from the Firebase console here. It is not a secret: access is protected by the family code and the security rules. */
