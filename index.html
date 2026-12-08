@@ -889,13 +889,22 @@ body.hastabs .toast{bottom:calc(90px + env(safe-area-inset-bottom))}
 .tmbox .btn.big{width:100%;margin-top:10px}.tmparent{margin-top:14px;opacity:.7}
 .tmkid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}.tmkid .btn{flex:1;flex-direction:column;display:flex;align-items:center;padding:14px 4px}.tmkid b{font:900 34px Fredoka,sans-serif}.tmkid small{font-size:14px}
 .tmbtn{margin-left:8px;font-size:22px}
-.slotm{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;margin:10px 0}
-.slotw{display:flex;gap:8px;padding:10px;border-radius:24px;background:linear-gradient(#ff7ab0,#e0457f);border:4px solid var(--ink);box-shadow:0 6px 0 rgba(0,0,0,.2)}
-.reel{width:74px;height:84px;overflow:hidden;border-radius:14px;background:#fff;border:3px solid var(--ink);box-shadow:inset 0 10px 10px -6px rgba(0,0,0,.25),inset 0 -10px 10px -6px rgba(0,0,0,.25)}
-.strip span{display:flex;height:84px;align-items:center;justify-content:center;font-size:48px;line-height:1}
-.lever{width:40px;height:96px;border:none;background:linear-gradient(90deg,#bbb,#eee,#bbb);border-radius:10px;position:relative;font-size:28px;display:flex;align-items:flex-start;justify-content:center;padding:0;cursor:pointer;transform-origin:50% 100%;transition:transform .25s}
-.lever::before{content:"";position:absolute;left:50%;bottom:6px;width:8px;height:70px;margin-left:-4px;background:#888;border-radius:4px;z-index:-1}
-.lever.down{transform:scaleY(.55)}
+/* 每日拉霸（三行，中間那行是獎品；上下各露一半） */
+.dslotm{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0}
+.dslotw{position:relative;display:flex;gap:8px;padding:10px 12px;border-radius:24px;background:linear-gradient(#ff7ab0,#e0457f);border:4px solid var(--ink);box-shadow:0 6px 0 rgba(0,0,0,.2)}
+.dreel{position:relative;width:76px;height:144px;overflow:hidden;border-radius:14px;background:#fff;border:3px solid var(--ink)}
+.dreel::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(60,30,40,.38),rgba(255,255,255,0) 28%,rgba(255,255,255,0) 72%,rgba(60,30,40,.38))}
+.dstrip{transform:translateY(-36px);will-change:transform}
+.dstrip span{display:flex;height:72px;align-items:center;justify-content:center;font-size:44px;line-height:1}
+.dpay{position:absolute;left:2px;right:2px;top:50%;height:76px;margin-top:-38px;border-top:3px solid #ffd23a;border-bottom:3px solid #ffd23a;pointer-events:none;z-index:2;box-shadow:0 0 8px rgba(255,210,58,.7)}
+.dpay::before,.dpay::after{content:"";position:absolute;top:50%;margin-top:-9px;border:9px solid transparent}
+.dpay::before{left:-6px;border-left:11px solid #ffd23a}
+.dpay::after{right:-6px;border-right:11px solid #ffd23a}
+.dslotw.won .dpay{animation:dpayw .45s ease-in-out 4}
+@keyframes dpayw{50%{border-color:#fff;box-shadow:0 0 18px #fff6a0}}
+.dlever{width:40px;height:110px;border:none;background:linear-gradient(90deg,#bbb,#eee,#bbb);border-radius:10px;position:relative;font-size:28px;display:flex;align-items:flex-start;justify-content:center;padding:0;cursor:pointer;transform-origin:50% 100%;transition:transform .25s}
+.dlever::before{content:"";position:absolute;left:50%;bottom:6px;width:8px;height:80px;margin-left:-4px;background:#888;border-radius:4px;z-index:-1}
+.dlever.down{transform:scaleY(.55)}
 .gpack{margin-top:6px}
 .coinin{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px auto 12px;padding:8px 14px;border-radius:999px;background:#fff3c4;width:max-content;max-width:100%}
 .coinin svg,.coinin .ic{width:34px;height:34px;flex:none}.coinin b{font:900 26px Fredoka,sans-serif}.coinin span{font-weight:800;font-size:14px}
@@ -1310,6 +1319,13 @@ body:is([data-ph=night],[data-ph=dusk]):has(#bg.p-night,#bg.p-dusk) :is(.sub,.hi
 .gcodds table{width:100%;border-collapse:collapse;font-weight:800;font-size:13px}
 .gcodds th,.gcodds td{padding:5px 4px;border-bottom:1px solid #f0e6da;text-align:center}
 .gcodds th{color:var(--ink)}
+
+.pchip small.dqta{display:block;position:static;background:#e8f8ee;color:#2a7a4a;font-size:10px;line-height:1.35;font-weight:800;margin-top:4px;padding:2px 6px;border-radius:8px;white-space:normal;box-shadow:none;transform:none}
+.dlim{text-align:center;font-size:13px;color:var(--sub);margin:0 0 8px;font-weight:700}
+.dlim b{color:var(--ink)}
+.chip:disabled{opacity:.35;cursor:not-allowed}
+.dlim.tst{color:#7a3ac0}
+[data-thold]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 </style>
 </head>
 <body>
@@ -1856,7 +1872,8 @@ function makeSong(def){
 function music(name,rate=1){
  try{
   if(bgm&&(bgmName!==name||!name||!musicOn)){bgm.pause()}
-  if(!name||!musicOn)return;
+  if(!name){bgmName='';return}
+  if(!musicOn)return;
   bgm=songs[name]=songs[name]||makeSong(SONGS[name]);bgmName=name;bgm.playbackRate=rate;
   const p=bgm.play();if(p&&p.catch)p.catch(()=>{});
  }catch(e){}
@@ -2090,7 +2107,7 @@ const VIEWS={
     <div class="field"><label>備份與還原<small>把資料複製成一段文字保存，換手機時貼回來</small></label><div class="step"><button class="btn sm" data-act="backup">備份</button><button class="btn sm" data-act="restore">還原</button></div></div>
     <div class="field"><label>清除全部資料<small>所有角色、章與設定都會刪除</small></label><button class="btn sm b-red" data-act="wipe">清除</button></div></div>`;
   }else if(ptab==='dep'){
-   const sel=S.kids.filter(k=>depSel.includes(k.id)),cur=depType==='coins'?'代幣':'彩票',ic=depType==='coins'?'coin':'ticket';
+   const sel=S.kids.filter(k=>depSel.includes(k.id)),cur=depType==='coins'?'代幣':'彩票',ic=depType==='coins'?'coin':'ticket',mx=depMax();depN=Math.max(mx?1:0,Math.min(depN,mx));
    body=`<div class="card">
     <h3 class="hsec" style="margin-top:0">存給誰？</h3>
     <div class="depk">${S.kids.map(k=>`<button class="pchip ${depSel.includes(k.id)?'on':''}" data-act="depkid" data-id="${k.id}">${kidFace(k.look)}<b>${esc(k.name)}</b><small class="bal">${icon('coin','')}${k.coins}・${icon('ticket','')}${k.tickets}</small></button>`).join('')}
@@ -2098,14 +2115,15 @@ const VIEWS={
     <h3 class="hsec">存什麼？</h3>
     <div class="seg"><button class="${depType==='coins'?'on':''}" data-act="deptype" data-v="coins">${icon('coin')} 代幣</button><button class="${depType==='tickets'?'on':''}" data-act="deptype" data-v="tickets">${icon('ticket')} 彩票</button></div>
     <h3 class="hsec">存多少？</h3>
+    ${TESTER?`<p class="dlim tst">✨ 金手指開啟中：不受每日額度限制 <button class="chip" data-act="testeroff">關閉</button></p>`:''}<p class="dlim" ${TESTER?'hidden':''}>全家今天還能存 <b>${depLeft(null,'coins')}</b>／${DEP_LIM.coins} 枚代幣、<b>${depLeft(null,'tickets')}</b>／${DEP_LIM.tickets} 張彩票${sel.length>1?`<br>存給 ${sel.length} 位，每人最多 <b>${mx}</b> ${depType==='coins'?'枚':'張'}`:''}</p>
     <div class="depamt"><button class="btn round" data-act="depn" data-d="-1">−</button><b class="num">${depN}</b><button class="btn round" data-act="depn" data-d="1">+</button></div>
-    <div class="chips" style="justify-content:center">${(depType==='coins'?[1,3,5,10,20]:[5,10,20,50,100]).map(n=>`<button class="chip ${depN===n?'on':''}" data-act="depset" data-v="${n}">${n}</button>`).join('')}</div>
+    <div class="chips" style="justify-content:center">${(depType==='coins'?[1,3,5,10,20]:[10,20,50,100,200]).filter(n=>n<=DEP_LIM[depType]).map(n=>`<button class="chip ${depN===n?'on':''}" data-act="depset" data-v="${n}" ${n>mx?'disabled':''}>${n}</button>`).join('')}</div>
     <h3 class="hsec">原因（小朋友會看到）</h3>
     <div class="chips">${DEP_REASONS.map(r=>`<button class="chip ${depWhy===r?'on':''}" data-act="depwhy" data-v="${r}">${r}</button>`).join('')}</div>
     <input class="inp s" id="depw" placeholder="或自己寫" maxlength="20" value="${esc(DEP_REASONS.includes(depWhy)?'':depWhy)}" style="margin-top:8px">
-    <button class="btn big b-green" data-act="deposit" style="margin-top:16px" ${sel.length?'':'disabled'}>${icon(ic)} 存入 ${depN} ${cur}${sel.length?`給 ${sel.length>1?sel.length+' 位小朋友':esc(sel[0].name)}`:''}</button>
+    <button class="btn big b-green" data-act="deposit" style="margin-top:16px" ${sel.length&&mx?'':'disabled'}>${sel.length&&!mx?`今天的${cur}額度用完了`:`${icon(ic)} 存入 ${depN} ${cur}${sel.length?`給 ${sel.length>1?sel.length+' 位小朋友':esc(sel[0].name)}`:''}`}</button>
    </div>
-   <p class="note">存入的代幣不受「每天代幣上限」限制。小朋友下次打開自己的畫面時，會看到爸爸媽媽送的禮物通知。要扣回，可以到「小朋友」分頁調整。</p>`;
+   <p class="note">額度是全家共用的，每天恢復；「小朋友」分頁按 ＋ 增加的代幣、彩票也算在額度裡。小朋友下次打開自己的畫面時，會看到爸爸媽媽送的禮物通知。要扣回，可以到「小朋友」分頁調整。</p>`;
   }else if(ptab==='kids'){
    const adj=(k,f,label)=>`<div class="step" style="justify-content:space-between"><span style="font-weight:700">${label}</span><span class="step"><button class="btn sm" data-act="adj" data-id="${k.id}" data-f="${f}" data-d="-1">−</button><b>${k[f]}</b><button class="btn sm" data-act="adj" data-id="${k.id}" data-f="${f}" data-d="1">+</button></span></div>`;
    body=S.kids.map(k=>`<div class="card" style="margin-bottom:14px"><div class="ph">${duo(k)}<div><h2>${esc(k.name)}</h2><div class="chips"><button class="chip" data-act="kedit" data-id="${k.id}">改角色</button><button class="chip" data-act="kdel" data-id="${k.id}">刪除</button></div></div></div>
@@ -2113,7 +2131,7 @@ const VIEWS={
   }else{
    body=`<div class="card"><ul class="logl">${S.log.map(l=>{const d=new Date(l.t);return `<li><time>${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}</time><span>${l.kid?'<b>'+esc(l.kid)+'</b> ':''}${esc(l.txt)}</span></li>`}).join('')||'<li>還沒有紀錄</li>'}</ul></div>`;
   }
-  return `<div class="wrap parent-v"><div class="hud"><h1 class="title" style="flex:1;margin:0">家長區</h1><button class="btn sm" data-act="pexit">離開家長區</button></div>
+  return `<div class="wrap parent-v"><div class="hud"><h1 class="title" style="flex:1;margin:0" data-thold>家長區</h1><button class="btn sm" data-act="pexit">離開家長區</button></div>
   ${timerCard()}<div class="tabs">${Object.entries(tabs).map(([k,v])=>`<button class="btn sm ${ptab===k?'on':''}" data-act="ptab" data-v="${k}">${v}</button>`).join('')}</div>${picker}${body}</div>`;
  }
 };
@@ -2150,7 +2168,7 @@ const TABS=[['home','🏠','首頁'],['forest','🌳','森林'],['night','🎪',
 const TAB_OF={home:'home',stamps:'home',forest:'forest',night:'night',shop:'shop',house:'house',cabinet:'house',tank:'house'};
 let hist=[];
 function back(){SFX.tap();const v=hist.pop()||(kid()?'home':'title');go(v,true)}
-function go(v,noPush){if(!noPush&&v!==view){hist.push(view);if(hist.length>30)hist.shift()}if(v==='home'||v==='title'||v==='profiles')hist=[];view=v;const a=$('#app');a.classList.add('anim');render();window.scrollTo(0,0);clearTimeout(go.t);go.t=setTimeout(()=>a.classList.remove('anim'),700)}
+function go(v,noPush){if(v!=='parent')TESTER=false;if(!noPush&&v!==view){hist.push(view);if(hist.length>30)hist.shift()}if(v==='home'||v==='title'||v==='profiles')hist=[];view=v;const a=$('#app');a.classList.add('anim');render();window.scrollTo(0,0);clearTimeout(go.t);go.t=setTimeout(()=>a.classList.remove('anim'),700)}
 
 /* ================= actions ================= */
 const BOUNDS={ratio:[1,50,1],maxPerRound:[1,5,1],dailyCap:[0,20,1],cost:[1,3,1],thr:[10,200,5]};
@@ -2200,14 +2218,15 @@ const ACT={
  depkid(el){const id=el.dataset.id;depSel=depSel.includes(id)?depSel.filter(x=>x!==id):[...depSel,id];SFX.tap();keepDep();render()},
  depall(){depSel=depSel.length===S.kids.length?[]:S.kids.map(k=>k.id);SFX.tap();keepDep();render()},
  deptype(el){depType=el.dataset.v;depN=depType==='coins'?3:10;SFX.tap();keepDep();render()},
- depn(el){depN=Math.max(1,Math.min(depType==='coins'?99:999,depN+ +el.dataset.d));keepDep();render()},
- depset(el){depN=+el.dataset.v;SFX.tap();keepDep();render()},
+ depn(el){depN=Math.max(1,Math.min(depMax(),depN+ +el.dataset.d));keepDep();render()},
+ depset(el){depN=Math.min(+el.dataset.v,depMax());SFX.tap();keepDep();render()},
  depwhy(el){depWhy=el.dataset.v;SFX.tap();keepDep();render()},
  async deposit(){
   keepDep();const sel=S.kids.filter(k=>depSel.includes(k.id));if(!sel.length)return;
+  const mx=depMax();if(mx<1||depN>mx){SFX.sad();toast('超過今天的存入額度了');render();return}
   const cur=depType==='coins'?'代幣':'彩票',who=sel.map(k=>esc(k.name)).join('、');
   if(!await confirmBox('確定存入？',`存入 <b>${depN} ${cur}</b> 給 ${who}<br>原因：${esc(depWhy)}`,'存入'))return;
-  sel.forEach(k=>{sendMail(k,{from:'爸爸媽媽',icon:'💌',title:`送你 ${depN} ${cur}`,msg:depWhy,[depType]:depN});log(`家長寄了 ${depN} ${cur}到信箱：${depWhy}`,k)});
+  sel.forEach(k=>{depAdd(k,depType,depN);sendMail(k,{from:'爸爸媽媽',icon:'💌',title:`送你 ${depN} ${cur}`,msg:depWhy,[depType]:depN});log(`家長寄了 ${depN} ${cur}到信箱：${depWhy}${TESTER?'（金手指）':''}`,k)});
   save();SFX.coin();toast(`已寄 ${depN} ${cur}到 ${sel.map(k=>k.name).join('、')} 的信箱`);render();
  },
  pkid(el){pkid=el.dataset.id;render()},
@@ -2235,7 +2254,9 @@ const ACT={
   if(!await confirmBox('真的要清除嗎？','這是最後確認。','全部清除'))return;
   S=newSave();curId=null;parentOK=false;save();go('title');
  },
- adj(el){const k=S.kids.find(x=>x.id===el.dataset.id),f=el.dataset.f;k[f]=Math.max(0,k[f]+ +el.dataset.d);log(`家長調整${{coins:'代幣',tickets:'彩票',stamps:'徽章'}[f]} ${+el.dataset.d>0?'+1':'−1'}`,k);save();render()},
+ adj(el){const k=S.kids.find(x=>x.id===el.dataset.id),f=el.dataset.f,d=+el.dataset.d;
+  if(f==='coins'||f==='tickets'){if(d>0){if(depLeft(k,f)<1){SFX.sad();toast(`全家今天的${f==='coins'?'代幣':'彩票'}額度用完了（每天 ${DEP_LIM[f]}），明天再來`);return}depAdd(k,f,1)}else if(k[f]>0)depAdd(k,f,-1)}
+  k[f]=Math.max(0,k[f]+ +el.dataset.d);log(`家長調整${{coins:'代幣',tickets:'彩票',stamps:'徽章'}[f]} ${+el.dataset.d>0?'+1':'−1'}`,k);save();render()},
  kedit(el){const k=S.kids.find(x=>x.id===el.dataset.id);etab='me';draft={isNew:false,id:k.id,name:k.name,look:Object.assign({},k.look),pet:Object.assign({},k.pet)};go('edit')},
  async kdel(el){const k=S.kids.find(x=>x.id===el.dataset.id);if(!await confirmBox('刪除角色',`確定刪除「${esc(k.name)}」和他所有的章？`,'刪除'))return;S.kids=S.kids.filter(x=>x!==k);if(curId===k.id)curId=null;log('刪除了角色 '+k.name);save();render()},
  backup(){
@@ -2264,6 +2285,18 @@ document.addEventListener('input',e=>{
  if(t.dataset&&t.dataset.rf){const k=S.kids.find(x=>x.id===pkid),w=k&&k.rewards.find(x=>x.id===t.dataset.id);if(w){w[t.dataset.rf]=t.value.slice(0,16);save()}}
  if(t.id==='rsn')preason=t.value.trim()||STAMP_REASONS[0];
 });
+/* 金手指（測試用後門）：在家長區長按標題「家長區」5 秒，輸入密碼，就不受每日存入額度限制。
+   不存檔、不跟著家庭同步；離開家長區（或重新整理）就自動關閉。程式裡只放密碼的雜湊，看原始碼也看不出密碼。 */
+let TESTER=false;try{localStorage.removeItem('park-tester')}catch(e){}
+const TESTER_HASH='4f91d7be7629945a63d1e220637fa436a8e4fb0f81e033ee0603e8bec9054a82';
+async function testerCheck(code){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(code.trim().toUpperCase()));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')===TESTER_HASH}catch(e){return false}}
+function testerAsk(){openModal(`<h2>✨ 金手指</h2><p>輸入金手指密碼</p><input class="inp" id="tcode" autocomplete="off" autocapitalize="characters" style="text-align:center"><div class="err" id="terr"></div><div class="two"><button class="btn" data-m="n">取消</button><button class="btn b-green" data-m="y">確定</button></div>`,p=>{
+ p.querySelector('[data-m=n]').onclick=closeModal;
+ p.querySelector('[data-m=y]').onclick=async()=>{if(await testerCheck(p.querySelector('#tcode').value)){TESTER=true;closeModal();SFX.win();toast('金手指開啟！離開家長區就會自動關閉');render()}else{SFX.sad();p.querySelector('#terr').textContent='密碼不對'}}})}
+ACT.testeroff=()=>{TESTER=false;toast('金手指已關閉');render()};
+let tHoldT=0;
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('[data-thold]'))return;clearTimeout(tHoldT);tHoldT=setTimeout(()=>{if(view==='parent'&&parentOK&&!TESTER)testerAsk()},5000)});
+['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,()=>clearTimeout(tHoldT),true));
 /* long-press parent lock */
 let holdT=0,holdStart=0,holdEl=null;
 function holdTick(){if(!holdEl)return;const p=Math.min(1,(performance.now()-holdStart)/2000);holdEl.style.setProperty('--p',p*100+'%');
@@ -2296,6 +2329,15 @@ $('#modal').addEventListener('click',e=>{if(e.target.id==='modal'&&$('#stage').h
 /* ---- parent deposits: coins or tickets straight into a child's account ---- */
 const DEP_REASONS=['表現很棒','完成約定','生日快樂','節日禮物','幫忙做家事','鼓勵一下'];
 let depSel=[],depType='coins',depN=3,depWhy=DEP_REASONS[0];
+/* 家長區每日存入上限（全家共用一個額度；「小朋友」分頁的手動 + 也算在內）。
+   預設值寫在這裡；有連 Firebase 的版本會再讀後台 config/limits 文件（depCoins、depTickets）蓋過去。 */
+const DEP_LIM={coins:20,tickets:200};
+try{const v=JSON.parse(localStorage.getItem('park-limits')||'null');if(v){if(v.coins>=0)DEP_LIM.coins=v.coins;if(v.tickets>=0)DEP_LIM.tickets=v.tickets}}catch(e){}
+const depUsed=t=>{const D=S.depD;return D&&D.d===today()?(D[t]||0):0};
+const depLeft=(k,t)=>TESTER?9999:Math.max(0,DEP_LIM[t]-depUsed(t));
+const depAdd=(k,t,n)=>{if(TESTER)return;if(!S.depD||S.depD.d!==today())S.depD={d:today()};S.depD[t]=Math.max(0,(S.depD[t]||0)+n)};
+/* 一次存給好幾位時，每人拿一樣多，合計不能超過全家剩下的額度 */
+const depMax=()=>{if(TESTER)return 999;const n=S.kids.filter(k=>depSel.includes(k.id)).length||1;return Math.floor(depLeft(null,depType)/n)};
 function keepDep(){const w=$('#depw');if(w&&w.value.trim())depWhy=w.value.trim()}
 document.addEventListener('input',e=>{if(e.target.id==='depw')depWhy=e.target.value.trim()||DEP_REASONS[0]});
 /* when the child opens their own screen, show what the parents sent */
@@ -2654,7 +2696,7 @@ Object.assign(VIEWS,{
    ${careTab?`<div class="tray">${CARE.filter(x=>x[4]===careTab).filter(x=>k.inv.items[x[0]]).map(x=>`<button class="dc" data-act="usecare" data-id="${x[0]}">${x[1]}<small>${x[2]} ×${k.inv.items[x[0]]}</small></button>`).join('')||`<p class="tip">沒有${CARE_KIND[careTab][0]}的東西了</p>`}<button class="dc buy" data-act="toshop" data-v="care">${emo('🛒','')}<small>去買</small></button></div>`:'<p class="tip">點上面的按鈕照顧牠，也可以直接摸摸房間裡的寵物</p>'}`}
   </div>
   <div class="card" style="margin-top:14px"><div class="cnt"><span>牆上 <b>${wall.length}/${L.wall}</b></span><span>地上 <b>${floor.length}/${L.floor}</b></span><button class="btn sm b-yellow" data-act="toshop" data-v="house">買家具</button></div>
-   ${H.own.length?`<p class="tip">點家具放進房間・按住可以拖到喜歡的位置・點一下可以調大小・拖到「收起來」就收回</p><div class="deco">${H.own.map(id=>{const x=ITEM(HOUSE.items,id);return x?`<button class="dc ${H.on.includes(id)?'on':''}" data-act="place" data-t="house" data-id="${id}">${x[1]}<small>${x[2]}</small></button>`:''}).join('')}</div>`:'<p class="tip">還沒有家具，用彩票到小商店買吧！</p>'}</div></div>${wpCard(k)}`;
+   ${H.own.length?`<p class="tip">點家具放進房間・按住可以拖到喜歡的位置・點一下可以調大小・拖到「收起來」就收回</p><div class="deco">${H.own.map(id=>{const x=ITEM(HOUSE.items,id);return x?`<button class="dc ${H.on.includes(id)?'on':''}" data-act="place" data-t="house" data-id="${id}">${x[1]}<small>${x[2]}</small></button>`:''}).join('')}</div>`:'<p class="tip">還沒有家具，用彩票到小商店買吧！</p>'}</div>${wpCard(k)}</div>`;
  },
  cabinet(){
   const k=kid(),C=k.inv.cab,L=CAB.lv[C.lv],th=ITEM(CAB.themes,C.theme)||CAB.themes[0],cap=L.r*L.c;
@@ -3333,20 +3375,20 @@ function dailyCheck(){
   const deco=its.find(i=>i.deco);
   log(`每日拉霸：${win==='tix'?'彩票 50 張＋':win==='coin'?'代幣 5 枚＋':''}${its.map(i=>i.n+(i.q>1?'×'+i.q:'')).join('、')}`,k);save();
   const SYM=['🍖','🧼','🧸','🎁','🎟️','🪙'],target=win==='tix'?['🎟️','🎟️','🎟️']:win==='coin'?['🪙','🪙','🪙']:win==='deco'?['🎁','🎁','🎁']:['🍖','🧼','🧸'];
-  const strip=t=>{const a=[];for(let i=0;i<44;i++)a.push(SYM[Math.floor(Math.random()*SYM.length)]);a.push(t);return a.map(x=>`<span>${x}</span>`).join('')};
-  openModal(`<h2 id="gh">今天的幸運拉霸！</h2><div class="slotm"><div class="slotw">${target.map(t=>`<div class="reel"><div class="strip">${strip(t)}</div></div>`).join('')}</div><button class="lever" data-m="pull" aria-label="拉一下">🔴</button></div>
+  const strip=t=>{const a=[];for(let i=0;i<44;i++)a.push(SYM[Math.floor(Math.random()*SYM.length)]);a.push(t,SYM[Math.floor(Math.random()*SYM.length)]);return a.map(x=>`<span>${x}</span>`).join('')};
+  openModal(`<h2 id="gh">今天的幸運拉霸！</h2><div class="dslotm"><div class="dslotw">${target.map(t=>`<div class="dreel"><div class="dstrip">${strip(t)}</div></div>`).join('')}<i class="dpay"></i></div><button class="dlever" data-m="pull" aria-label="拉一下">🔴</button></div>
    <p id="gp">拉一下拉霸，看看今天拿到什麼！<br><small>三個 🎟️ 有 50 張彩票，三個 🪙 有 5 枚代幣喔</small></p><div class="rwon gpack" hidden></div>
    <button class="btn big b-yellow" data-m="go">拉一下！</button><button class="btn big b-green" data-m="ok" style="display:none">收下了！</button>`,p=>{
    let pulled=false;
    const pull=()=>{if(pulled)return;pulled=true;unlock();
-    p.querySelector('[data-m=go]').style.display='none';p.querySelector('.lever').classList.add('down');
-    const reels=[...p.querySelectorAll('.strip')];
-    reels.forEach((st,i)=>{const h=st.firstElementChild.offsetHeight,n=st.children.length-1;st.style.transition=`transform ${2.4+i*.9}s cubic-bezier(.12,.6,.18,1)`;requestAnimationFrame(()=>st.style.transform=`translateY(${-h*n}px)`)});
+    p.querySelector('[data-m=go]').style.display='none';p.querySelector('.dlever').classList.add('down');
+    const reels=[...p.querySelectorAll('.dstrip')];
+    reels.forEach((st,i)=>{const h=st.firstElementChild.offsetHeight,n=st.children.length-2;st.style.transition=`transform ${2.4+i*.9}s cubic-bezier(.12,.6,.18,1)`;requestAnimationFrame(()=>st.style.transform=`translateY(${h/2-h*n}px)`)});
     let ticks=0;const tk=setInterval(()=>{tone([600+(ticks%4)*80],.03,'square',.06);if(++ticks>46)clearInterval(tk)},90);
     reels.forEach((st,i)=>setTimeout(()=>tone([523+i*130],.08,'triangle',.18),2400+i*900));
     setTimeout(()=>{
      if(!p.querySelector('#gh')||$('#modal').hidden){const y=window.scrollY;render();window.scrollTo(0,y);return}
-     const big=win==='tix'||win==='coin';
+     const big=win==='tix'||win==='coin';p.querySelector('.dslotw').classList.add('won');
      if(big){SFX.win();confetti(160);setTimeout(()=>confetti(120),500)}else{SFX.win();confetti(60)}
      p.querySelector('#gh').textContent=win==='tix'?'🎉 大獎！彩票 50 張！':win==='coin'?'🎉 大獎！代幣 5 枚！':win==='deco'?'三個禮物！多送一個裝飾！':'照顧禮包！';
      const g=p.querySelector('.gpack');g.hidden=false;
@@ -5143,7 +5185,7 @@ function marbleShell(stage,ctx,o){
   M.paused=true;const n=await askMarToCoins(mar);M.paused=false;if(!n||M.dead)return;
   mar-=n*10;k.coins+=n;log(`${o.title}用 ${n*10} 顆彈珠換了 ${n} 枚代幣`,k);save();SFX.coin();bud.say(`換到 ${n} 枚代幣！`);st(`換到 ${n} 枚代幣了！`);M.ui();if(mar<=0)finish()};
  quitBtn(stage,ctx,()=>{mar+=M.refund();return {tickets:Math.max(0,mar),noMin:true}},v=>{if(v==='stop'){over=true;M.dead=true;bud.remove()}else M.paused=v});
- if(o.noMusic)music(null);else music('night');
+ if(o.noMusic)music(null);else{music(o.music||'night');if(o.music==='mary'&&bgm)bgm.volume=.3}
  return M;
 }
 const _sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -5216,6 +5258,9 @@ function maryCell([s,p]){
  return micon(s);
 }
 /* 小瑪莉機台音效：8-bit 方波嗶聲（照原機台的感覺合成） */
+/* 小瑪莉機台專屬的 8-bit 背景音樂（輕快、音量較小，讓機台音效聽得清楚） */
+SONGS.mary={bpm:150,mel:[72,76,79,84,79,76,72,0,74,77,81,86,81,77,74,0,76,79,84,88,86,84,79,76,77,0,76,0,74,0,0,0,72,76,79,84,79,76,72,0,77,81,84,89,84,81,77,0,79,0,77,76,74,0,79,0,72,0,79,0,72,0,0,0],
+ ch:[[48,60,64,67],[50,62,65,69],[48,60,64,67],[43,55,59,62],[48,60,64,67],[41,53,57,60],[43,55,59,62],[48,60,64,67]]};
 const mSnd=(()=>{
  const sq=(f,d,v=.05,t='square',at=0,to)=>{if(!ac)return;try{const s=ac.currentTime+.005+at,o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.setValueAtTime(f,s);if(to)o.frequency.linearRampToValueAtTime(to,s+d);g.gain.setValueAtTime(v,s);g.gain.setValueAtTime(v,s+d*.75);g.gain.linearRampToValueAtTime(0,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d+.02)}catch(e){}};
  const seq=(notes,v=.05,t='square')=>{let at=0;for(const [f,d] of notes){if(f)sq(f,d*.9,v,t,at);at+=d}};
@@ -5240,7 +5285,7 @@ function maryGame(stage,ctx){
  const k0=kid();
  let bets={},last={},win=0,pos=0,state='bet',lock=new Set(),earned=false;   // earned：這次的 WIN 是轉中的，才能比大小／加碼
  const side=i=>({0:'lb lbr',6:'lb lbl',12:'lt ltl',18:'lt ltr'})[i]||(i<=6?'lb':i<=11?'ll':i<=18?'lt':'lr');
- const M=marbleShell(stage,ctx,{title:'小瑪莉',cls:'mary',noBud:1,noStatus:1,noMusic:1,
+ const M=marbleShell(stage,ctx,{title:'小瑪莉',cls:'mary',noBud:1,noStatus:1,music:'mary',
   body:`${MDEFS}<div class="marym">
    <div class="mleds"><div><small>BONUS<br>WIN</small><span class="led"><i>8888</i><b id="mWin">0</b></span></div><div><small>CREDIT<br>彈珠</small><span class="led"><i>8888</i><b id="mCr">0</b></span></div></div>
    <div class="mgrid">${MARY_POS.map(([r,c],i)=>`<div class="mc ${MRING[i][0]==='once'?'once':''}" data-i="${i}" style="grid-row:${r+1};grid-column:${c+1}">${maryCell(MRING[i])}<em class="lamp ${side(i)}"></em></div>`).join('')}
@@ -5845,8 +5890,8 @@ function gcCommon(k){const I=k.inv,L=[],q=pr=>Math.max(1,Math.ceil(GC_MINV/pr));
 /* ---------- 抽一次（經典歸零保底） ---------- */
 function gcRoll(k){const S=gcState(k);S.total++;
  if(S.pity>=GC_PITY-1||Math.random()<GC_P){S.pity=0;
-  /* 寵物、壁紙、地板、魚缸背景拿過就不會再抽到（娃娃和魚可以重複）；其餘照權重分配 */
-  let pool=GC_GRAND.filter(p=>p.k==='doll'||p.k==='fish'||!gcOwned(k,p));if(!pool.length)pool=GC_GRAND;
+  /* 壁紙、地板、魚缸背景拿過就不會再抽到；寵物、娃娃、魚可以重複；其餘照權重分配 */
+  let pool=GC_GRAND.filter(p=>p.k==='pet'||p.k==='doll'||p.k==='fish'||!gcOwned(k,p));if(!pool.length)pool=GC_GRAND;
   const W=pool.reduce((a,p)=>a+p.w,0);let x=Math.random()*W;
   for(const p of pool){x-=p.w;if(x<0)return Object.assign({tier:3},p)}return Object.assign({tier:3},pool[pool.length-1])}
  S.pity++;const L=gcCommon(k);return Object.assign({tier:1},L[Math.floor(Math.random()*L.length)])}
@@ -5896,7 +5941,7 @@ function gachaShop(k){const S=gcState(k),left=GC_PITY-S.pity,last=left===1;
    <p>每轉一次用 1 枚代幣。大獎 8%、小獎 92%。連續 29 次沒中大獎，第 30 次一定中大獎，中大獎後重新算。</p>
    <table><tr><th>稀有度</th><th>類別</th><th>每個機率</th><th>這類合計</th></tr>${groups.map((g,i)=>`<tr><td><span class="gcrk rk${i+1}">${GC_RANK[i+1]}</span></td><td>${GC_KIND[g[0].k]}</td><td>${(g[0].w/800*8).toFixed(2)}%</td><td>${(g[0].w*g.length/800*8).toFixed(1)}%</td></tr>`).join('')}</table>
    <p>小獎：照顧用品、魚飼料、小屋家具、櫃子裝飾，還有還沒買的配件、櫃子顏色、造景、壁紙地板和魚缸背景（不含寵物和魚）。每份至少值 ${GC_MINV} 張彩票，便宜的東西會一次給好幾個。</p>
-   <p>寵物、壁紙、地板、魚缸背景拿過就不會再抽到，機率會分給其他大獎；娃娃和魚可以重複收集。</p></details></div>`}
+   <p>寵物、娃娃和魚可以重複抽到；壁紙、地板、魚缸背景拿過就不會再抽到，機率會分給其他大獎。</p></details></div>`}
 VIEWS.gacha=function(){const k=kid();return `<div class="wrap gacha-v">${hud('home')}<h1 class="title">限定扭蛋機</h1><p class="sub">用代幣轉！代幣要去森林遊戲區賺喔</p>${gachaShop(k)}</div>`};
 
 /* ---------- 轉扭蛋 ---------- */
@@ -6127,6 +6172,15 @@ Object.assign(ACT,{
  }
 });
 if(SYNC.code&&fbCfg()){cloud='family';setTimeout(()=>syncStart(SYNC.code).catch(e=>{SYNC.err=fbErrFull(e);syncStatus(navigator.onLine?'error':'offline')}),300)}
+
+/* 後台：讀 Firestore 的 config/limits（欄位 depCoins、depTickets）。讀不到就用程式裡的預設值。 */
+(async()=>{try{const cfg=fbCfg();if(!cfg)return;
+ const r=await fetch(`https://firestore.googleapis.com/v1/projects/${encodeURIComponent(cfg.projectId)}/databases/(default)/documents/config/limits`,{cache:'no-store'});if(!r.ok)return;
+ const f=((await r.json())||{}).fields||{},num=x=>x?Number(x.integerValue!=null?x.integerValue:x.doubleValue):NaN;
+ const c=num(f.depCoins),t=num(f.depTickets);let ch=false;
+ if(c>=0&&c!==DEP_LIM.coins){DEP_LIM.coins=Math.floor(c);ch=true}if(t>=0&&t!==DEP_LIM.tickets){DEP_LIM.tickets=Math.floor(t);ch=true}
+ try{localStorage.setItem('park-limits',JSON.stringify(DEP_LIM))}catch(e){}
+ if(ch&&view==='parent')render()}catch(e){}})();
 }
 </script>
 </body></html>
