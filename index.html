@@ -1509,6 +1509,18 @@ body:is([data-ph=night],[data-ph=dusk]):has(#bg.p-night,#bg.p-dusk) :is(.sub,.hi
 .frop svg{width:62px;height:62px}.frop small{font-size:11px;font-weight:800;line-height:1.2}
 .frop.on{background:#fff6cc;box-shadow:0 0 0 3px #ffc82a inset}
 .frnone{width:62px;height:62px;display:grid;place-items:center;border:3px dashed #cbbfae;border-radius:12px;color:#a8998a;font-weight:900}
+
+/* 家具同款合併、換彩票 */
+.dgh{display:flex;align-items:center;justify-content:space-between;margin:8px 0;font-size:14px;color:var(--sub);font-weight:800}.dgh b{color:var(--ink)}
+.dgrid .dc{position:relative}
+.dcn{position:absolute;top:-6px;right:-6px;font-style:normal;font:900 11px/1 Fredoka,sans-serif;background:#fff;color:#5a4a3a;border-radius:10px;padding:4px 6px;box-shadow:0 2px 0 rgba(0,0,0,.12),0 0 0 2px #ffd23a}
+.dcn.all{background:#7fe07a;color:#fff;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.dsell em{font-style:normal;font-size:11px;font-weight:900;color:#c07a00;display:block}
+.dsell .dcn{box-shadow:0 2px 0 rgba(0,0,0,.12),0 0 0 2px #ff8ab0}
+.dgrid.selling .dc{background:#fff8e6}
+.dsell.dis{opacity:.45}
+.qrow{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0}.qrow .qn{font-size:30px;min-width:48px;text-align:center}
+.qrow .qmax{width:auto;padding:0 12px;font:900 14px Fredoka,sans-serif;background:#ffd23a;color:#5a3a00}
 </style>
 </head>
 <body>
@@ -2879,7 +2891,7 @@ Object.assign(VIEWS,{
    ${careTab?`<div class="tray">${CARE.filter(x=>x[4]===careTab).filter(x=>k.inv.items[x[0]]).map(x=>`<button class="dc" data-act="usecare" data-id="${x[0]}">${x[1]}<small>${x[2]} ×${k.inv.items[x[0]]}</small></button>`).join('')||`<p class="tip">沒有${CARE_KIND[careTab][0]}的東西了</p>`}<button class="dc buy" data-act="toshop" data-v="care">${emo('🛒','')}<small>去買</small></button></div>`:'<p class="tip">點上面的按鈕照顧牠，也可以直接摸摸房間裡的寵物</p>'}`}
   </div>
   <div class="card" style="margin-top:14px"><div class="cnt"><span>牆上 <b>${wall.length}/${L.wall}</b></span><span>地上 <b>${floor.length}/${L.floor}</b></span><button class="btn sm b-yellow" data-act="toshop" data-v="house">買家具</button></div>
-   ${H.own.length?`<p class="tip">點家具放進房間・按住可以拖到喜歡的位置・點一下可以調大小・拖到「收起來」就收回</p><div class="deco">${H.own.map(id=>{const x=ITEM(HOUSE.items,id);return x?`<button class="dc ${H.on.includes(id)?'on':''}" data-act="place" data-t="house" data-id="${id}">${x[1]}<small>${x[2]}</small></button>`:''}).join('')}</div>`:'<p class="tip">還沒有家具，用彩票到小商店買吧！</p>'}</div>${wpCard(k)}</div>`;
+   ${H.own.length?`<p class="tip">點家具放進房間・按住可以拖到喜歡的位置・點一下可以調大小・拖到「收起來」就收回</p>${decoGrid(k,'house')}`:'<p class="tip">還沒有家具，用彩票到小商店買吧！</p>'}</div>${wpCard(k)}</div>`;
  },
  cabinet(){
   const k=kid(),C=k.inv.cab,L=CAB.lv[C.lv],th=ITEM(CAB.themes,C.theme)||CAB.themes[0],cap=L.r*L.c;
@@ -2892,7 +2904,7 @@ Object.assign(VIEWS,{
    ${boxPanel('cab')}
    <details class="dex" ${dexOpen2?'open':''} data-dex="2"><summary>📖 娃娃圖鑑 <b>${C.dex.length}/${dexD(C).length}</b></summary><div class="dexg">${dexD(C).sort((a,b)=>a[1].r-b[1].r).map(([t,D])=>{const got=C.dex.includes(t);return `<div class="dx ${got?'':'no'} r${D.r}">${dollSVG({t},'')}<b>${got?D.n:'？？？'}</b><small>${stars(D.r)} ${RARE[D.r]}</small></div>`}).join('')}</div></details>
    ${C.themes.length>1?`<div class="deco">${C.themes.map(id=>{const t=ITEM(CAB.themes,id);return `<button class="dc ${C.theme===id?'on':''}" data-act="usetheme" data-id="${id}">${cabSwatch(t,1)}<small>${t[1]}</small></button>`}).join('')}</div>`:''}
-   ${C.own.length?`<div class="deco">${C.own.map(id=>{const x=ITEM(CAB.items,id);return x?`<button class="dc ${C.on.includes(id)?'on':''}" data-act="place" data-t="cab" data-id="${id}">${x[1]}<small>${x[2]}</small></button>`:''}).join('')}</div>`:''}</div></div>`;
+   ${C.own.length?decoGrid(k,'cab'):''}</div></div>`;
  },
  tank(){
   const k=kid(),T=k.inv.tank,L=TANK.lv[T.lv];tankTick(T);
@@ -6576,6 +6588,37 @@ makeShareCard=async function(k){
  const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.drawImage(im,0,0,W,H);
  return new Promise(r=>{try{c.toBlob(b=>r(b),'image/png')}catch(e){r(null)}});
 };
+/* ================= 家具、櫃子裝飾：同款合併計數、不需要的換彩票 =================
+   同一款只顯示一格，右上角寫「擺了幾個／共有幾個」。點一下：還有沒擺的就再擺一個，全部擺了就收回一個。
+   「換彩票」模式：沒擺出來的可以換成彩票（商店價格的一半），扭蛋限定的不能換。 */
+const DECO_SELL=.5,decoSell={house:0,cab:0};
+const decoVal=x=>Math.max(1,Math.floor((x[3]||0)*DECO_SELL));
+function decoGroups(box,L){const g=new Map();box.own.forEach(id=>{const b=baseId(id);if(!ITEM(L,b))return;if(!g.has(b))g.set(b,{b,ids:[],on:0});const o=g.get(b);o.ids.push(id);if(box.on.includes(id))o.on++});return [...g.values()]}
+function decoGrid(k,t){const box=k.inv[t],L=t==='house'?HOUSE.items:CAB.items,G=decoGroups(box,L);if(!G.length)return '';const sm=decoSell[t];
+ return `<div class="dgh"><span>${t==='house'?'家具':'裝飾'} <b>${G.length}</b> 種・共 <b>${box.own.length}</b> 個</span><button class="btn sm ${sm?'b-green':'b-yellow'}" data-act="decosellmode" data-t="${t}">${sm?'✓ 完成':'🎟️ 換彩票'}</button></div>
+ ${sm?'<p class="tip">點不需要的東西換成彩票。擺在房間裡的不會被換掉</p>':''}
+ <div class="deco dgrid ${sm?'selling':''}">${G.map(o=>{const x=ITEM(L,o.b),n=o.ids.length,spare=n-o.on;
+  if(sm)return `<button class="dc dsell ${spare&&x[3]?'':'dis'}" data-act="decosell" data-t="${t}" data-id="${o.b}">${x[1]}<small>${x[2]}</small><i class="dcn">可換 ${spare}</i><em>${x[3]?`🎟️ ${decoVal(x)}`:'扭蛋限定'}</em></button>`;
+  return `<button class="dc ${o.on?'on':''}" data-act="placeg" data-t="${t}" data-id="${o.b}">${x[1]}<small>${x[2]}</small>${n>1||o.on?`<i class="dcn ${o.on===n?'all':''}">${o.on}/${n}</i>`:''}</button>`}).join('')}</div>`}
+Object.assign(ACT,{
+ decosellmode(el){const t=el.dataset.t;decoSell[t]=decoSell[t]?0:1;SFX.tap();const y=window.scrollY;render();window.scrollTo(0,y)},
+ placeg(el){const k=kid(),t=el.dataset.t,b=el.dataset.id,box=k.inv[t];const ids=box.own.filter(id=>baseId(id)===b);
+  const free=ids.find(id=>!box.on.includes(id)),last=[...ids].reverse().find(id=>box.on.includes(id));
+  ACT.place({dataset:{t,id:free||last}})},
+ async decosell(el){const k=kid(),t=el.dataset.t,b=el.dataset.id,box=k.inv[t],L=t==='house'?HOUSE.items:CAB.items,x=ITEM(L,b);if(!x)return;
+  const spare=box.own.filter(id=>baseId(id)===b&&!box.on.includes(id));
+  if(!x[3]){toast('扭蛋限定的不能換彩票喔');return}if(!spare.length){toast('這個全部都擺出來了，先收起來才能換');return}
+  const v=decoVal(x);let n=1;
+  const ok=await new Promise(res=>openModal(`<h2>換成彩票</h2><div class="qpv">${x[1]}</div><p><b>${x[2]}</b>・沒擺出來的有 ${spare.length} 個</p>
+   <div class="qrow"><button class="btn round" data-q="-1">−</button><b id="dsN" class="qn">1</b><button class="btn round" data-q="1">＋</button><button class="btn round qmax" data-q="max">MAX</button></div>
+   <p>可以換 <b id="dsV">${v}</b> 張彩票</p><div class="two"><button class="btn" data-m="n">先不要</button><button class="btn b-yellow" data-m="y">換！</button></div>`,p=>{
+   const upd=()=>{p.querySelector('#dsN').textContent=n;p.querySelector('#dsV').textContent=n*v};
+   p.querySelectorAll('[data-q]').forEach(b2=>b2.onclick=()=>{const q=b2.dataset.q;n=q==='max'?spare.length:Math.max(1,Math.min(spare.length,n+ +q));SFX.tap();upd()});
+   p.querySelector('[data-m=n]').onclick=()=>{closeModal();res(false)};p.querySelector('[data-m=y]').onclick=()=>{closeModal();res(true)}}));
+  if(!ok)return;const gone=spare.slice(-n);box.own=box.own.filter(id=>!gone.includes(id));if(box.pos)gone.forEach(id=>delete box.pos[id]);
+  k.tickets+=n*v;log(`${x[2]} ×${n} 換了 ${n*v} 張彩票`,k);save();SFX.coin();toast(`換到 ${n*v} 張彩票！`);
+  if(!box.own.length)decoSell[t]=0;const y=window.scrollY;render();window.scrollTo(0,y)}
+});
 [...L1,...L2].forEach(g=>{if(g.pic)g.pic=glossify(g.pic)});
 /* ================= family sync (standalone build): one shared save across phones and iPads, via Firebase ================= */
 /* Paste the web-app config from the Firebase console here. It is not a secret: access is protected by the family code and the security rules. */
