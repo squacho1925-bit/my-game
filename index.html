@@ -2880,8 +2880,8 @@ Object.assign(VIEWS,{
   const k=kid(),H=k.inv.house,L=HOUSE.lv[H.lv];k.pets.forEach(petTick);
   if(!k.pets.some(p=>p.id===selPet))selPet=k.petId;
   const sp=k.pets.find(p=>p.id===selPet)||k.pet,sEgg=stageOf(sp)===0,sStill=stillOf(sp);
-  const on=H.on.map(id=>ITEM(HOUSE.items,id)).filter(Boolean),wall=on.filter(x=>x[4]==='w'),floor=on.filter(x=>x[4]==='f');
-  const items=on.map(x=>{const p=posOf('house',x[0]);return `<div class="dg ${x[4]==='w'?'w':'f'} ${justAdded===x[0]?'drop':''}" data-id="${x[0]}" style="--s:${sizeOf('house',x[0])};left:${p.x}%;top:${p.y}%;z-index:${dzOf('house',x[0],p.y)}" role="button" aria-label="${x[2]}">${x[1]}</div>`}).join('');
+  const onIds=H.on.filter(id=>ITEM(HOUSE.items,id)),on=onIds.map(id=>ITEM(HOUSE.items,id)),wall=on.filter(x=>x[4]==='w'),floor=on.filter(x=>x[4]==='f');
+  const items=onIds.map(id=>{const x=ITEM(HOUSE.items,id),p=posOf('house',id);return `<div class="dg ${x[4]==='w'?'w':'f'} ${justAdded===id?'drop':''}" data-id="${id}" style="--s:${sizeOf('house',id)};left:${p.x}%;top:${p.y}%;z-index:${dzOf('house',id,p.y)}" role="button" aria-label="${x[2]}">${x[1]}</div>`}).join('');
   justAdded=null;
   const PL=petLayout(k);
   const pets=k.pets.map((p,i)=>{const eg=stageOf(p)===0,need=eg?'':p.food<35?'🍖':p.clean<35?'💧':p.joy<35?'💭':'',st=stillOf(p)?'still':petState(p);return `<div class="rpet st-${st} ${p.id===selPet?'sel':''} ${p.clean<35?'dirty':''}" data-pid="${p.id}" style="${petStyle(PL[i])};--d:${-i*3.1}s;animation-duration:${12+(i%3)*3}s"><div class="pin">${(st==='sleep'?petSleepSVG(p):petSVG(p))}</div>${st==='sleep'?'<span class="zz">💤</span>':st==='play'?'<span class="pball">⚽</span>':''}${need&&st!=='sleep'?`<span class="need">${need}</span>`:''}${p.id===k.petId?'<span class="outi" aria-label="出門夥伴">🎒</span>':''}</div>`}).join('');
@@ -6261,7 +6261,9 @@ const GMCROWN=`<g class="gmc"><path d="M30 33L33 10L42 23L50 5L58 23L67 10L70 33
 const GMDEFS=`<defs><linearGradient id="gmcG" x1="0" x2="1"><stop offset="0" stop-color="#ff8ac8"/><stop offset=".3" stop-color="#ffd23a"/><stop offset=".65" stop-color="#7ae0ff"/><stop offset="1" stop-color="#b08aff"/></linearGradient></defs>`;
 ACCS.gmcrown='扭蛋大師皇冠';
 avatarSVG=(f=>(a,cls)=>a&&a.acc==='gmcrown'?f(Object.assign({},a,{acc:'none'}),cls).replace(MERCROWN,'').replace(/<\/svg>$/,GMDEFS+GMCROWN+'</svg>'):f(a,cls))(avatarSVG);
-HOUSE.items.push(['gcgold',`<svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="gcgB" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff0a0"/><stop offset=".5" stop-color="#ffc62a"/><stop offset="1" stop-color="#d88a0a"/></linearGradient></defs><ellipse cx="50" cy="94" rx="30" ry="5" fill="#2a1a3a" opacity=".15"/><path d="M26 58h48l4 34H22z" fill="url(#gcgB)" stroke="#6a4200" stroke-width="2.6" stroke-linejoin="round"/><circle cx="50" cy="34" r="26" fill="#eef8ff" stroke="#6a4200" stroke-width="2.6"/><g stroke="#3b2418" stroke-width="1.4"><circle cx="40" cy="40" r="7" fill="#ff6fa8"/><circle cx="58" cy="42" r="7" fill="#4ad0ff"/><circle cx="50" cy="27" r="7" fill="#7fe07a"/><circle cx="36" cy="27" r="5" fill="#ffd23a"/><circle cx="62" cy="28" r="5" fill="#c08aff"/></g><path d="M32 18q8-10 20-10" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".85"/><rect x="22" y="54" width="56" height="8" rx="4" fill="#fff2a8" stroke="#6a4200" stroke-width="2"/><circle cx="50" cy="76" r="8" fill="#fff" stroke="#6a4200" stroke-width="2.2"/><rect x="47.5" y="69" width="5" height="14" rx="2.5" fill="#ffc62a" stroke="#6a4200" stroke-width="1.6"/><path d="M50 2l2 5 5 .5-4 3 1.5 5-4.5-3-4.5 3 1.5-5-4-3 5-.5z" fill="#fff6b0" stroke="#d88a0a" stroke-width="1"/></svg>`,'金色扭蛋機',0,'f','g']);
+FURN_ART.gcgold=`<defs><linearGradient id="gcgB" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff0a0"/><stop offset=".5" stop-color="#ffc62a"/><stop offset="1" stop-color="#d88a0a"/></linearGradient></defs><ellipse cx="50" cy="94" rx="30" ry="5" fill="#2a1a3a" opacity=".15"/><path d="M26 58h48l4 34H22z" fill="url(#gcgB)" stroke="#6a4200" stroke-width="2.6" stroke-linejoin="round"/><circle cx="50" cy="34" r="26" fill="#eef8ff" stroke="#6a4200" stroke-width="2.6"/><g stroke="#3b2418" stroke-width="1.4"><circle cx="40" cy="40" r="7" fill="#ff6fa8"/><circle cx="58" cy="42" r="7" fill="#4ad0ff"/><circle cx="50" cy="27" r="7" fill="#7fe07a"/><circle cx="36" cy="27" r="5" fill="#ffd23a"/><circle cx="62" cy="28" r="5" fill="#c08aff"/></g><path d="M32 18q8-10 20-10" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".85"/><rect x="22" y="54" width="56" height="8" rx="4" fill="#fff2a8" stroke="#6a4200" stroke-width="2"/><circle cx="50" cy="76" r="8" fill="#fff" stroke="#6a4200" stroke-width="2.2"/><rect x="47.5" y="69" width="5" height="14" rx="2.5" fill="#ffc62a" stroke="#6a4200" stroke-width="1.6"/><path d="M50 2l2 5 5 .5-4 3 1.5 5-4.5-3-4.5 3 1.5-5-4-3 5-.5z" fill="#fff6b0" stroke="#d88a0a" stroke-width="1"/>`;
+HSIZE.gcgold=17;
+HOUSE.items.push(['gcgold',furnSVG('gcgold'),'金色扭蛋機',0,'f','g']);
 TBGS.push({id:'tb_starlight',n:'星光魚缸',p:0,tr:3,g:1,dark:1,water:'radial-gradient(ellipse at 50% 0%,#ff9ae0,transparent 50%),radial-gradient(ellipse at 15% 30%,#7ad8ff,transparent 40%),linear-gradient(#3a1a8a,#1a1060 55%,#0a0628)',sand:'radial-gradient(circle,#fff6b0 0 1.8px,transparent 2.4px) 0 0/18px 14px,linear-gradient(#5a3ab0,#2a1a6a)',
  back:_tb(`<g class="tbaur">${['#ff9ac0','#ffd08a','#fff08a','#a8eea0','#9ad8ff','#c8b0ff'].map((c,i)=>`<path d="M-20 ${150+i*10}Q200 ${60+i*10} 420 ${140+i*10}" fill="none" stroke="${c}" stroke-width="9" opacity=".35"/>`).join('')}</g><g class="tbfloat">${[[90,110,16],[300,90,22],[200,70,12]].map(([x,y,r])=>`<path d="M${x} ${y-r}L${x+r*.3} ${y-r*.3}L${x+r} ${y}L${x+r*.3} ${y+r*.3}L${x} ${y+r}L${x-r*.3} ${y+r*.3}L${x-r} ${y}L${x-r*.3} ${y-r*.3}z" fill="#fff6b0" opacity=".9"/>`).join('')}</g><g class="tbshoot"><path d="M380 40L300 80" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="300" cy="80" r="3" fill="#fff"/></g><g fill="#fff">${[...Array(36)].map((_,i)=>`<circle class="tbtw" style="animation-delay:${(i%7)*.4}s" cx="${(i*67)%400}" cy="${50+(i*41)%200}" r="${i%4?1.2:2.2}"/>`).join('')}</g>`)});
 const GC_STARX=[{k:'acc',id:'gmcrown',c:100,n:'扭蛋大師皇冠',d:'寵物戴的彩虹寶石皇冠'},{k:'house',id:'gcgold',c:80,n:'金色扭蛋機',d:'放在小屋裡的擺飾'},{k:'tb',id:'tb_starlight',c:120,n:'星光魚缸',d:'彩虹極光和流星的魚缸背景'}];
@@ -6552,6 +6554,10 @@ makeShareCard=async function(k){
  const polar=(x,y,w,h,a,inner,cap,capC,tapes)=>{const cx=x+w/2,cy=y+h/2;return `<g transform="rotate(${a} ${cx} ${cy})"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="#fff" filter="url(#shd)"/>${inner}<text x="${cx}" y="${y+h-34}" text-anchor="middle" font-size="34" font-weight="900" fill="${ink}" ${F}>${esc(cap)}</text><text x="${cx}" y="${y+h-34}" dx="0" dy="0" text-anchor="middle" font-size="34" fill="none"/>${capC?`<rect x="${cx-esc(cap).length*17-6}" y="${y+h-48}" width="${esc(cap).length*34+12}" height="16" rx="8" fill="${capC}" opacity=".35"/>`:''}${tapes||''}</g>`};
  const star=(x,y,r,c,a=0)=>`<path transform="translate(${x} ${y}) rotate(${a})" d="${_starP(0,0,r)}" fill="${c}"/>`,heart=(x,y,s,c,a=0)=>`<g transform="translate(${x} ${y}) rotate(${a})">${_heart(0,0,s,c)}</g>`;
  const spark=(x,y,r,c)=>`<path d="M${x} ${y-r}Q${x+r*.15} ${y-r*.15} ${x+r} ${y}Q${x+r*.15} ${y+r*.15} ${x} ${y+r}Q${x-r*.15} ${y+r*.15} ${x-r} ${y}Q${x-r*.15} ${y-r*.15} ${x} ${y-r}z" fill="${c}"/>`;
+ /* 手寫感小註記：白色便條＋手繪彎箭頭 */
+ const hand=(x,y,t,c,a=-4,size=30)=>{const tw=[...t].reduce((s2,ch)=>s2+(ch.charCodeAt(0)>255?size:size*.58),0)+30;return `<g transform="rotate(${a} ${x} ${y})"><rect x="${x-tw/2}" y="${y-size*.9}" width="${tw}" height="${size*1.5}" rx="${size*.5}" fill="#fff" stroke="${c}" stroke-width="3" stroke-dasharray="1 0"/><text x="${x}" y="${y+size*.18}" text-anchor="middle" font-size="${size}" font-weight="900" fill="${c}" ${F}>${esc(t)}</text></g>`};
+ const arrow=(x1,y1,x2,y2,c,bend=40)=>{const mx=(x1+x2)/2+bend,my=(y1+y2)/2-bend*.6,ang=Math.atan2(y2-my,x2-mx),h=16,a1=ang+2.6,a2=ang-2.6;return `<path d="M${x1} ${y1}Q${mx} ${my} ${x2} ${y2}" fill="none" stroke="${c}" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="2 9"/><path d="M${x2+Math.cos(a1)*h} ${y2+Math.sin(a1)*h}L${x2} ${y2}L${x2+Math.cos(a2)*h} ${y2+Math.sin(a2)*h}" fill="none" stroke="${c}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>`};
+ const hp=k.pets.find(p=>p.id===k.petId)||k.pets[0],hpN=hp?(hp.name||ALLP[hp.animal]||'寵物'):'';
  let y=70,body='';
  /* 1. 抬頭 */
  body+=`<rect x="64" y="${y}" width="300" height="46" rx="23" fill="${ink}"/><text x="214" y="${y+31}" text-anchor="middle" font-size="22" font-weight="900" fill="#fff" letter-spacing="5" ${F}>MY ANIMAL PARK</text>`;
@@ -6571,7 +6577,20 @@ makeShareCard=async function(k){
   medal:(c)=>`<path d="M-9-20l-6 12h10l5-12zM9-20l6 12h-10l-5-12z" fill="#ff8ab0"/><circle cy="6" r="14" fill="${c}"/>${_starP?`<path d="${_starP(0,6,8)}" fill="#fff"/>`:''}`};
  const tiles=[['寵物',k.pets.length,'隻','#ffe6ef','#e0507e','paw'],['娃娃圖鑑',dollG,'/'+dollA,'#efe8ff','#7a4ad8','bear'],['魚圖鑑',fishG,'/'+fishA,'#e2f3ff','#2a86c8','fish'],['好習慣獎章',k.medals||0,'枚','#fff3cf','#d08a00','medal']];
  tiles.forEach(([l,n,u,bg,fg,i],j)=>{const tx=64+j*244,tw=220;body+=`<rect x="${tx}" y="${y}" width="${tw}" height="150" rx="30" fill="${bg}"/><g transform="translate(${tx+40} ${y+44})">${ic[i](fg)}</g><text x="${tx+tw-24}" y="${y+56}" text-anchor="end" font-size="22" font-weight="800" fill="${fg}" opacity=".75" ${F}>${esc(l)}</text><text x="${tx+24}" y="${y+124}" font-size="58" font-weight="900" fill="${fg}" ${F}>${n}<tspan font-size="26" dx="6">${esc(String(u))}</tspan></text>`});
- y+=150+70;
+ y+=150+50;
+ /* 2.5 今天的主角 */
+ if(hp){const sv=petSVG(hp),hw=250,hh=hw*vbRatio(sv),st=stageOf(hp);
+  const say=hp.food<35?'肚子有點餓了…快來餵我！':hp.clean<35?'我想洗香香泡泡澡～':hp.joy<35?'陪我玩好不好？':st===0?'我快要孵出來了！':['歡迎來我家玩！','今天也超開心的！',`我最喜歡${k.name}了！`,'一起來照顧我們吧！'][now.getDate()%4];
+  const hy=y,boxH=Math.max(300,hh+60);
+  body+=`<rect x="64" y="${hy}" width="952" height="${boxH}" rx="44" fill="#fff" filter="url(#shd)"/><g transform="translate(250 ${hy+boxH/2})"><g opacity=".9">${[...Array(12)].map((_,i)=>`<path d="M0 0L${Math.cos(i*Math.PI/6-.12)*170} ${Math.sin(i*Math.PI/6-.12)*170}L${Math.cos(i*Math.PI/6+.12)*170} ${Math.sin(i*Math.PI/6+.12)*170}z" fill="${i%2?'#fff3c4':'#ffe4ef'}"/>`).join('')}</g><circle r="118" fill="#fff8e8" opacity=".9"/></g>`;
+  body+=`<ellipse cx="250" cy="${hy+boxH/2+hh/2-6}" rx="96" ry="16" fill="#e8d6c6" opacity=".7"/>`+nest(sv,250-hw/2,hy+boxH/2-hh/2-12,hw,hh);
+  body+=`<rect x="64" y="${hy}" width="220" height="52" rx="26" fill="#ffd23a" transform="translate(30 -20) rotate(-4 174 ${hy+26})"/><text x="204" y="${hy+15}" text-anchor="middle" font-size="27" font-weight="900" fill="#6a4200" transform="rotate(-4 174 ${hy+26})" ${F}>今天的主角</text>`;
+  const bx=440,bw2=540,by2=hy+boxH/2-80;
+  body+=`<path d="M${bx+20} ${by2}h${bw2-40}q20 0 20 20v96q0 20-20 20H${bx+50}l-46 30 12-30h-${-0}H${bx+20}q-20 0-20-20v-96q0-20 20-20z" fill="#fff6fa" stroke="#ff8ab0" stroke-width="4"/>`;
+  body+=`<text x="${bx+30}" y="${by2+50}" font-size="28" font-weight="800" fill="#c08a9a" ${F}>${esc(hpN)}：</text><text x="${bx+30}" y="${by2+104}" font-size="${say.length>11?36:42}" font-weight="900" fill="${ink}" ${F}>${esc(say)}</text>`;
+  body+=heart(bx+bw2-30,by2-14,18,'#ff6f9a',12)+star(bx+bw2-6,by2+150,14,'#ffd23a',20)+spark(206,hy+38,14,'#c8a8ff');
+  y+=boxH+70}
+ else y+=20;
  /* 3. 寵物小屋（拍立得） */
  const rw=840,rh=630,fr=frameSVG(H0.frame,0,0,rw,rh),ft=fr?fr.top:0,fb=fr?fr.bot:0,pw=rw+(fr?90:48),ph=24+ft+rh+fb+(fr?30:24)+86,px=(W-pw)/2,py=y;
  const rx0=(W-rw)/2,ry0=py+24+ft;
@@ -6611,6 +6630,141 @@ makeShareCard=async function(k){
  const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.drawImage(im,0,0,W,H);
  return new Promise(r=>{try{c.toBlob(b=>r(b),'image/png')}catch(e){r(null)}});
 };
+/* ================= 分享卡：5 種版面（參考用） =================
+   magazine 雜誌封面、night 夜空星光、minimal 極簡、story 繪本童話、game 遊戲收藏卡 */
+const SF='font-family="PingFang TC,Noto Sans TC,Microsoft JhengHei,sans-serif"',SERIF='font-family="Songti TC,Noto Serif TC,PMingLiU,serif"';
+const tx=(x,y,s,size,w,fill,anchor='start',ex='')=>`<text x="${x}" y="${y}" font-size="${size}" font-weight="${w}" fill="${fill}" text-anchor="${anchor}" ${SF} ${ex}>${esc(String(s))}</text>`;
+function shareData(k){const C=k.inv.cab,T=k.inv.tank,H0=k.inv.house,hp=k.pets.find(p=>p.id===k.petId)||k.pets[0],now=new Date();
+ const st=hp?stageOf(hp):0;
+ const say=!hp?'':hp.food<35?'肚子有點餓了…快來餵我！':hp.clean<35?'我想洗香香泡泡澡～':hp.joy<35?'陪我玩好不好？':st===0?'我快要孵出來了！':['歡迎來我家玩！','今天也超開心的！',`我最喜歡${k.name}了！`,'一起來照顧我們吧！'][now.getDate()%4];
+ return {k,C,T,H0,hp,hpN:hp?(hp.name||ALLP[hp.animal]||'寵物'):'',say,now,date:`${now.getFullYear()}.${String(now.getMonth()+1).padStart(2,'0')}.${String(now.getDate()).padStart(2,'0')}`,
+  HL:HOUSE.lv[H0.lv],CL:CAB.lv[C.lv],TL:TANK.lv[T.lv],pets:k.pets.length,cap:petCap(k),dollG:C.dex.length,dollA:dexD(C).length,
+  fishG:T.dex.filter(f=>FISH[f]&&!FISH[f].ev).length,fishA:dexF(T).filter(([,f])=>!f.ev).length,medals:k.medals||0,dolls:C.dolls.length,fish:T.fish.length,stars:k.gstar||0}}
+/* 小屋、櫃子、魚缸：給 x、y、寬度，回傳 {svg,h}（含外框） */
+function roomArt(k,x,y,w,rx=18,ring){const H0=k.inv.house,rh=w*.75,fr=frameSVG(H0.frame,0,0,w,rh),ft=fr?fr.top:0,fb=fr?fr.bot:0,id=sid('rm'),ry=y+ft;
+ let s=`<defs><clipPath id="${id}"><rect x="${x}" y="${ry}" width="${w}" height="${rh}" rx="${rx}"/></clipPath></defs><g clip-path="url(#${id})"><svg x="${x}" y="${ry}" width="${w}" height="${rh}" viewBox="0 0 400 300">${roomScene(k)}</svg></g>`;
+ s+=fr?`<g transform="translate(${x} ${ry})">${fr.over}</g>`:(ring||'');return {svg:s,h:ft+rh+fb,top:ft}}
+function cabArt(k,x,y,w){const C=k.inv.cab,CL=CAB.lv[C.lv],sh=CAB_STY[C.theme]&&CAB_STY[C.theme].shape,h=Math.round(w*(CL.r/CL.c)*1.05+(sh?w*.5:w*.28));
+ return {svg:`<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" overflow="visible">${cabScene2(k,w,h)}</svg>`,h}}
+function tankArt(k,x,y,w,rx=18,ring){const T=k.inv.tank,asp=[.75,.625,.75,1][T.lv]||.75,th=w*asp,tf=frameSVG(T.frame,0,0,w,th),tt=tf?tf.top:0,tb=tf?tf.bot:0,id=sid('tk'),ty=y+tt,vh=Math.round(400*asp);
+ let s=`<defs><clipPath id="${id}"><rect x="${x}" y="${ty}" width="${w}" height="${th}" rx="${rx}"/></clipPath></defs><g clip-path="url(#${id})"><svg x="${x}" y="${ty}" width="${w}" height="${th}" viewBox="0 0 400 ${vh}">${tankScene2(k,vh)}</svg></g>`;
+ s+=tf?`<g transform="translate(${x} ${ty})">${tf.over}</g>`:(ring||'');return {svg:s,h:tt+th+tb}}
+const heroArt=(d,cx,by,w)=>{if(!d.hp)return {svg:'',h:0};const sv=petSVG(d.hp),h=w*vbRatio(sv);return {svg:nest(sv,cx-w/2,by-h,w,h),h}};
+const kidArt=(k,cx,cy,r)=>{const id=sid('av');return `<defs><clipPath id="${id}"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath></defs><g clip-path="url(#${id})">${nest(kidSVG(k.look),cx-r*.84,cy-r*.88,r*1.68,r*2.45)}</g>`};
+const twinkle=(x,y,r,c)=>`<path d="M${x} ${y-r}Q${x+r*.15} ${y-r*.15} ${x+r} ${y}Q${x+r*.15} ${y+r*.15} ${x} ${y+r}Q${x-r*.15} ${y+r*.15} ${x-r} ${y}Q${x-r*.15} ${y-r*.15} ${x} ${y-r}z" fill="${c}"/>`;
+async function svgToPng(svg,W,H){const docDefs=[...document.querySelectorAll('svg defs')].map(d=>d.innerHTML).join('');
+ const full=`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><style>.ec,.m1,.m3{display:none}</style><defs>${docDefs}${typeof FISH_GRAD==='string'?FISH_GRAD:''}
+  <filter id="sh3" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#5a3a2a" flood-opacity=".18"/></filter>
+  <filter id="glow3" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="blur3" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="50"/></filter></defs>${svg}</svg>`;
+ const im=await new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(full)});if(!im)return null;
+ const c=document.createElement('canvas');c.width=W;c.height=H;c.getContext('2d').drawImage(im,0,0,W,H);return new Promise(r=>{try{c.toBlob(b=>r(b),'image/png')}catch(e){r(null)}})}
+
+const SHARE_STYLES={
+/* ---------- 1. 雜誌封面 ---------- */
+magazine(k){const d=shareData(k),W=1080;let b='',y=0;
+ const CH=1260;b+=`<defs><linearGradient id="mgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9ab8"/><stop offset=".55" stop-color="#ff7a8e"/><stop offset="1" stop-color="#ffb36a"/></linearGradient></defs><rect width="${W}" height="${CH}" fill="url(#mgB)"/>`;
+ b+=`<circle cx="760" cy="760" r="330" fill="#fff" opacity=".16"/><circle cx="760" cy="760" r="250" fill="#fff" opacity=".18"/>`;
+ b+=tx(W/2,200,'ANIMAL PARK',150,900,'#fff','middle','letter-spacing="-4"')+`<rect x="60" y="224" width="960" height="4" fill="#fff" opacity=".8"/>`;
+ b+=tx(60,270,`VOL.${d.now.getMonth()+1}  ·  ${d.date}`,26,800,'#fff','start','letter-spacing="4"')+tx(1020,270,'小動物樂園 特別號',26,900,'#fff','end');
+ const hero=heroArt(d,760,1110,560);b+=hero.svg;
+ b+=tx(60,420,'本期封面主角',28,800,'#fff','start','opacity=".85"')+tx(60,500,d.hpN,76,900,'#fff');
+ b+=`<rect x="60" y="530" width="${Math.min(440,d.say.length*30+40)}" height="64" rx="12" fill="#2b2420"/>`+tx(80,573,`「${d.say}」`,28,800,'#fff');
+ [[`${d.pets}`,'隻寵物一起住'],[`${d.dollG}/${d.dollA}`,'娃娃圖鑑收集中'],[`${d.fishG}/${d.fishA}`,'魚兒圖鑑'],[`${d.medals}`,'枚好習慣獎章']].forEach(([n,l],i)=>{const yy=680+i*92;b+=tx(60,yy,n,58,900,'#fff')+tx(60,yy+30,l,22,800,'#fff','start','opacity=".85"')});
+ b+=`<rect x="60" y="${CH-150}" width="${Math.max(360,[...k.name].length*60+260)}" height="96" fill="#2b2420"/>`+tx(84,CH-86,`${k.name} 的小動物樂園`,48,900,'#fff');
+ b+=`<g transform="translate(900 ${CH-160})">${[...Array(18)].map((_,i)=>`<rect x="${i*7}" y="0" width="${i%3?3:5}" height="70" fill="#2b2420"/>`).join('')}</g>`+tx(963,CH-70,d.date.replace(/\./g,''),18,800,'#2b2420','middle');
+ y=CH;b+=`<rect y="${y}" width="${W}" height="2400" fill="#fffaf4"/>`;y+=90;
+ b+=tx(60,y,'IN THIS ISSUE',30,900,'#ff7a8e','start','letter-spacing="6"')+`<rect x="60" y="${y+20}" width="960" height="3" fill="#2b2420"/>`;y+=70;
+ b+=tx(60,y+10,'P.01',26,900,'#ff7a8e')+tx(140,y+10,`寵物小屋 · ${d.HL.n}`,40,900,'#2b2420');y+=40;
+ const ra=roomArt(k,60,y,960,8);b+=ra.svg;y+=ra.h+80;
+ b+=tx(60,y,'P.02',26,900,'#ff7a8e')+tx(140,y,`娃娃櫃 · ${d.dolls} 隻`,36,900,'#2b2420')+tx(580,y,'P.03',26,900,'#ff7a8e')+tx(660,y,`魚缸 · ${d.fish} 條`,36,900,'#2b2420');y+=40;
+ const ca=cabArt(k,60,y,440),ta=tankArt(k,580,y+20,440,8);b+=ca.svg+ta.svg;y+=Math.max(ca.h,ta.h+20)+80;
+ b+=`<rect x="60" y="${y-30}" width="960" height="3" fill="#2b2420"/>`+tx(60,y+30,'每天一起照顧小動物吧！',30,900,'#2b2420')+tx(1020,y+30,'ANIMAL PARK',30,900,'#ff7a8e','end','letter-spacing="4"');y+=90;
+ return {W,H:y,svg:b}},
+/* ---------- 2. 夜空星光 ---------- */
+night(k){const d=shareData(k),W=1080;let b='',y=80;
+ const glass=(x,yy,w,h)=>`<rect x="${x}" y="${yy}" width="${w}" height="${h}" rx="36" fill="#fff" fill-opacity=".08" stroke="#ffe08a" stroke-opacity=".7" stroke-width="2"/>`;
+ b+=tx(W/2,y+40,'✦ GOOD NIGHT, ANIMAL PARK ✦',24,800,'#ffe08a','middle','letter-spacing="6"');y+=90;
+ b+=`<g filter="url(#glow3)">${tx(W/2,y+70,k.name,96,900,'#fff','middle')}</g>`+tx(W/2,y+130,'的小動物樂園',36,800,'#ffe08a','middle');y+=180;
+ /* 月亮上的主角 */
+ b+=`<g transform="translate(${W/2} ${y+250})"><circle r="230" fill="#ffe9a8" opacity=".12"/><path d="M-170 -60A190 190 0 1 0 170 -60A150 150 0 1 1 -170 -60z" fill="#ffe08a" filter="url(#glow3)"/></g>`;
+ const hero=heroArt(d,W/2,y+300,300);b+=hero.svg;
+ b+=`<rect x="${W/2-260}" y="${y+430}" width="520" height="84" rx="42" fill="#fff" fill-opacity=".12" stroke="#ffe08a" stroke-opacity=".6"/>`+tx(W/2,y+484,`${d.hpN}：「${d.say}」`,30,800,'#fff','middle');y+=560;
+ [[d.pets,'寵物'],[`${d.dollG}/${d.dollA}`,'娃娃圖鑑'],[`${d.fishG}/${d.fishA}`,'魚圖鑑'],[d.medals,'獎章']].forEach(([n,l],i)=>{const cx=150+i*260;b+=`<circle cx="${cx}" cy="${y+70}" r="80" fill="#fff" fill-opacity=".07" stroke="#ffe08a" stroke-width="2.4"/>`+tx(cx,y+82,n,44,900,'#fff','middle')+tx(cx,y+122,l,20,800,'#ffe08a','middle')});y+=210;
+ const ra=roomArt(k,90,y+80,900,22);b+=glass(60,y,960,ra.h+130)+tx(100,y+52,`寵物小屋 · ${d.HL.n}`,32,900,'#ffe08a')+ra.svg;y+=ra.h+170;
+ const ca=cabArt(k,90,y+70,400),ta=tankArt(k,590,y+90,400,20),bh=Math.max(ca.h,ta.h+20)+110;
+ b+=glass(60,y,465,bh)+glass(555,y,465,bh)+tx(100,y+50,`娃娃櫃 · ${d.dolls} 隻`,28,900,'#ffe08a')+tx(595,y+50,`魚缸 · ${d.fish} 條`,28,900,'#ffe08a')+ca.svg+ta.svg;y+=bh+70;
+ b+=tx(W/2,y+20,'晚安，明天也一起照顧小動物吧 ☾',30,800,'#ffe08a','middle');y+=90;
+ const bg=`<defs><radialGradient id="ngB" cx="50%" cy="0%" r="120%"><stop offset="0" stop-color="#3a3a8a"/><stop offset=".5" stop-color="#1c1c4e"/><stop offset="1" stop-color="#0b0b24"/></radialGradient></defs><rect width="${W}" height="${y}" fill="url(#ngB)"/><g filter="url(#blur3)" opacity=".45"><ellipse cx="200" cy="${y*.3}" rx="400" ry="120" fill="#7a5aff"/><ellipse cx="900" cy="${y*.65}" rx="380" ry="120" fill="#3ac0ff"/></g><g fill="#fff">${Array.from({length:120},(_,i)=>`<circle cx="${(i*263)%W}" cy="${(i*397)%y}" r="${i%7?1.2:2.6}" opacity="${.4+(i%5)/8}"/>`).join('')}</g>${[[120,160],[960,300],[880,90],[80,y-200],[1000,y-420]].map(([x,yy])=>twinkle(x,yy,12,'#ffe08a')).join('')}`;
+ return {W,H:y,svg:bg+b}},
+/* ---------- 3. 極簡 ---------- */
+minimal(k){const d=shareData(k),W=1080,ink='#1e1e1e',g='#9a948c',ac='#ff6f6f';let b='',y=110;
+ b+=tx(80,y,'ANIMAL PARK',24,800,g,'start','letter-spacing="8"')+tx(1000,y,d.date,24,600,g,'end');y+=40;b+=`<rect x="80" y="${y}" width="920" height="2" fill="${ink}"/>`;y+=140;
+ b+=tx(80,y,k.name,120,900,ink)+`<circle cx="${80+[...k.name].reduce((s,c)=>s+(c.charCodeAt(0)>255?120:62),0)+24}" cy="${y-14}" r="14" fill="${ac}"/>`;y+=60;b+=tx(84,y,'的小動物樂園',38,600,g);y+=90;
+ [[String(d.pets).padStart(2,'0'),'寵物'],[`${d.dollG}/${d.dollA}`,'娃娃圖鑑'],[`${d.fishG}/${d.fishA}`,'魚圖鑑'],[String(d.medals).padStart(2,'0'),'獎章']].forEach(([n,l],i)=>{const x=80+i*235;b+=tx(x,y+60,n,64,300,ink)+tx(x,y+100,l,22,700,g)+(i?`<rect x="${x-24}" y="${y}" width="1.5" height="110" fill="#d8d2ca"/>`:'')});y+=170;
+ if(d.hp){const hero=heroArt(d,230,y+300,280);b+=`<circle cx="230" cy="${y+170}" r="150" fill="#efe9e1"/>`+hero.svg+tx(440,y+140,`TODAY'S STAR`,22,800,ac,'start','letter-spacing="6"')+tx(440,y+200,d.hpN,54,900,ink)+tx(440,y+260,`「${d.say}」`,30,600,g);y+=420}
+ const sec=(n,t)=>tx(80,y,n,22,800,ac,'start','letter-spacing="4"')+tx(140,y,t,30,800,ink);
+ b+=sec('01',`寵物小屋 — ${d.HL.n}`);y+=36;const ra=roomArt(k,80,y,920,0,`<rect x="80" y="${y+0}" width="920" height="${920*.75}" fill="none" stroke="${ink}" stroke-width="2"/>`);b+=ra.svg;y+=ra.h+90;
+ b+=sec('02',`娃娃櫃 — ${d.dolls} 隻`)+tx(560,y,'03',22,800,ac,'start','letter-spacing="4"')+tx(620,y,`魚缸 — ${d.fish} 條`,30,800,ink);y+=40;
+ const ca=cabArt(k,80,y,420),ta=tankArt(k,560,y+20,440,0,`<rect x="560" y="${y+20}" width="440" height="${440*([.75,.625,.75,1][k.inv.tank.lv]||.75)}" fill="none" stroke="${ink}" stroke-width="2"/>`);b+=ca.svg+ta.svg;y+=Math.max(ca.h,ta.h+20)+90;
+ b+=`<rect x="80" y="${y-30}" width="920" height="2" fill="${ink}"/>`+tx(80,y+20,'每天一起照顧小動物',24,700,g)+tx(1000,y+20,'小動物樂園',24,900,ink,'end');y+=80;
+ return {W,H:y,svg:`<rect width="${W}" height="${y}" fill="#f7f4ef"/>`+b}},
+/* ---------- 4. 繪本童話（一張螢幕：1080×1920） ---------- */
+story(k){const d=shareData(k),W=1080,H=1920,ink='#5a3a24',gold='#c8963a',soft='#a08a74';let b='',y;
+ const st=(x,yy,s,size,w,fill,a='middle')=>`<text x="${x}" y="${yy}" font-size="${size}" font-weight="${w}" fill="${fill}" text-anchor="${a}" ${SERIF}>${esc(String(s))}</text>`;
+ const vine=(cy,half=300)=>`<g transform="translate(${W/2} ${cy})"><path d="M-${half} 0Q-${half/2} -16 0 0T${half} 0" fill="none" stroke="${gold}" stroke-width="3"/>${[-half*.72,-half*.38,half*.38,half*.72].map((x,i)=>`<ellipse cx="${x}" cy="${i%2?-7:7}" rx="14" ry="6" fill="#8ab86a" transform="rotate(${i%2?-30:30} ${x} ${i%2?-7:7})"/>`).join('')}<circle r="9" fill="#ff9ab0" stroke="${gold}" stroke-width="2"/></g>`;
+ const ribbon=(cx,cy,t,size=30)=>{const rw=Math.max(260,[...t].reduce((a,c)=>a+(c.charCodeAt(0)>255?size*1.05:size*.6),0)+70),hh=size*1.7;return `<path d="M${cx-rw/2-32} ${cy-hh/2}h${rw+64}l-22 ${hh/2} 22 ${hh/2}h-${rw+64}l22-${hh/2}z" fill="#e88a8a"/><path d="M${cx-rw/2} ${cy-hh/2}h${rw}v${hh}h-${rw}z" fill="#f4a8a0"/>`+st(cx,cy+size*.36,t,size,900,'#fff')};
+ /* 抬頭 */
+ y=104;b+=tx(96,y,'ANIMAL PARK',24,800,'#b09a80','start','letter-spacing="8"')+tx(984,y,d.date,24,700,'#b09a80','end');y+=30;b+=`<rect x="96" y="${y}" width="888" height="2.5" fill="${ink}" opacity=".7"/>`;y+=118;
+ b+=tx(96,y,k.name,100,900,ink)+`<circle cx="${96+[...k.name].reduce((a2,c)=>a2+(c.charCodeAt(0)>255?100:52),0)+26}" cy="${y-14}" r="13" fill="#e88a8a"/>`;y+=52;b+=tx(100,y,'的小動物樂園',34,700,soft);
+ /* 主角：左邊相框、右邊說明 */
+ y+=26;const cx0=300,cy0=y+150;
+ b+=`<ellipse cx="${cx0}" cy="${cy0}" rx="210" ry="148" fill="#fff8ea" stroke="${gold}" stroke-width="5"/><ellipse cx="${cx0}" cy="${cy0}" rx="194" ry="132" fill="none" stroke="${gold}" stroke-width="2" stroke-dasharray="4 8"/>`;
+ const kid=kidSVG(k.look),kw=140,kh=kw*vbRatio(kid),kx=cx0-(d.hp?78:0);b+=`<ellipse cx="${kx}" cy="${cy0+118}" rx="62" ry="10" fill="#e8d4b0" opacity=".7"/>`+nest(kid,kx-kw/2,cy0+122-kh,kw,kh);
+ if(d.hp){const sv=petSVG(d.hp),pw=150,ph=pw*vbRatio(sv);b+=`<ellipse cx="${cx0+88}" cy="${cy0+118}" rx="56" ry="9" fill="#e8d4b0" opacity=".7"/>`+nest(sv,cx0+88-pw/2,cy0+124-ph,pw,ph)+_heart(cx0+6,cy0-84,13,'#ff8ab0')}
+ b+=[[cx0-190,cy0-90],[cx0+196,cy0-70],[cx0-200,cy0+60]].map(([x,yy],i)=>twinkle(x,yy,i%2?8:11,'#e8b84a')).join('');
+ const rx2=765;b+=ribbon(rx2,cy0-215,d.hp?`${k.name} 和 ${d.hpN}`:k.name,d.hp&&(k.name.length+d.hpN.length)>7?32:38);
+ if(d.hp)b+=st(rx2,cy0-128,`${d.hpN}說：`,32,700,soft)+st(rx2,cy0-58,`「${d.say}」`,d.say.length>9?36:46,900,ink);
+ [[`寵物 ${d.pets} 隻`,`獎章 ${d.medals} 枚`],[`娃娃 ${d.dollG}/${d.dollA}`,`魚兒 ${d.fishG}/${d.fishA}`]].forEach((r,i)=>r.forEach((t,j)=>{const x=rx2-117+j*234,yy=cy0+30+i*72;b+=`<rect x="${x-110}" y="${yy-42}" width="220" height="60" rx="30" fill="#fff6e4" stroke="${gold}" stroke-opacity=".55" stroke-width="2"/>`+st(x,yy,t,31,800,gold)}));
+ y=cy0+168;b+=vine(y,260);y+=26;
+ /* 下半部：照尺寸自動縮放，塞進一張螢幕 */
+ const foot=78,avail=H-46-foot-y;
+ const T=k.inv.tank,asp=[.75,.625,.75,1][T.lv]||.75,C=k.inv.cab,CL=CAB.lv[C.lv],sh=CAB_STY[C.theme]&&CAB_STY[C.theme].shape;
+ const tfr=frameSVG(T.frame,0,0,100,100*asp),tR=asp+(tfr?(tfr.top+tfr.bot)/100:0),cR=(CL.r/CL.c)*1.05+(sh?.5:.28);
+ let colW=380,rowH=Math.max(colW*cR,colW*tR);if(rowH>avail*.42){colW*=avail*.42/rowH;rowH=avail*.42}
+ const rfr=frameSVG(k.inv.house.frame,0,0,100,75),rR=.75+(rfr?(rfr.top+rfr.bot)/100:0),roomAvail=avail-rowH-48-48-14;
+ const rw=Math.min(880,roomAvail/rR);
+ b+=ribbon(W/2,y+20,`溫暖的${d.HL.n}`,24);y+=48;
+ const ra=roomArt(k,(W-rw)/2,y,rw,22,`<rect x="${(W-rw)/2-5}" y="${y-5}" width="${rw+10}" height="${rw*.75+10}" rx="26" fill="none" stroke="${gold}" stroke-width="4"/>`);b+=ra.svg;y+=ra.h+14;
+ const lx=W/2-colW/2-60,rxx=W/2+colW/2+60;b+=st(lx,y+30,`娃娃們的家 · ${d.dolls}`,28,900,ink)+st(rxx,y+30,`魚兒的海洋 · ${d.fish}`,28,900,ink);y+=48;
+ const ca=cabArt(k,lx-colW/2,y+(rowH-colW*cR)/2,colW),tY=y+(rowH-colW*tR)/2,ta=tankArt(k,rxx-colW/2,tY,colW,18,`<rect x="${rxx-colW/2-4}" y="${tY-4}" width="${colW+8}" height="${colW*asp+8}" rx="21" fill="none" stroke="${gold}" stroke-width="4"/>`);b+=ca.svg+ta.svg;
+ b+=st(W/2,H-70,'～ 每天一起照顧小動物吧 ～',28,800,gold);
+ const frame=`<rect x="24" y="24" width="${W-48}" height="${H-48}" rx="30" fill="none" stroke="${gold}" stroke-width="6"/><rect x="42" y="42" width="${W-84}" height="${H-84}" rx="22" fill="none" stroke="${gold}" stroke-width="2" stroke-dasharray="2 10"/>${[[60,60],[W-60,60],[60,H-60],[W-60,H-60]].map(([x,yy])=>`<circle cx="${x}" cy="${yy}" r="16" fill="#ff9ab0" stroke="${gold}" stroke-width="3"/>`).join('')}`;
+ return {W,H,svg:`<defs><radialGradient id="stB" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#fffaf0"/><stop offset=".75" stop-color="#fbefd8"/><stop offset="1" stop-color="#efd9b4"/></radialGradient></defs><rect width="${W}" height="${H}" fill="url(#stB)"/><g fill="#e8c890" opacity=".35">${Array.from({length:60},(_,i)=>`<circle cx="${(i*263)%W}" cy="${(i*397)%H}" r="${1+(i%3)}"/>`).join('')}</g>${frame}${b}`}},
+/* ---------- 5. 遊戲收藏卡 ---------- */
+game(k){const d=shareData(k),W=1080,ink='#fff';let b='',y=60;
+ const panel=(x,yy,w,h,c)=>`<rect x="${x}" y="${yy}" width="${w}" height="${h}" rx="28" fill="#1a1440" stroke="${c||'#7a5aff'}" stroke-width="4"/><rect x="${x+4}" y="${yy+4}" width="${w-8}" height="36" rx="24" fill="#fff" opacity=".05"/>`;
+ const bar=(x,yy,w,v,max,c,l)=>{const p=Math.max(.04,Math.min(1,max?v/max:0));return tx(x,yy,l,24,800,'#bcb4ff')+tx(x+w,yy,`${v}/${max}`,24,900,ink,'end')+`<rect x="${x}" y="${yy+14}" width="${w}" height="20" rx="10" fill="#2e2766"/><rect x="${x}" y="${yy+14}" width="${w*p}" height="20" rx="10" fill="${c}"/>`};
+ b+=`<rect x="60" y="${y}" width="960" height="64" rx="32" fill="#ffd23a"/>`+tx(W/2,y+44,'★ PLAYER CARD ★  小動物樂園',30,900,'#3a2a00','middle','letter-spacing="3"');y+=100;
+ b+=panel(60,y,960,300);const hx=200,hy=y+150;b+=`<path d="M${hx} ${hy-110}l95 55v110l-95 55-95-55v-110z" fill="url(#gmH)" stroke="#ffd23a" stroke-width="6"/>`;
+ const id=sid('hx');b+=`<defs><clipPath id="${id}"><path d="M${hx} ${hy-100}l86 50v100l-86 50-86-50v-100z"/></clipPath></defs><g clip-path="url(#${id})">${nest(kidSVG(k.look),hx-90,hy-110,180,262)}</g>`;
+ b+=tx(330,y+90,k.name,64,900,ink)+`<rect x="330" y="${y+112}" width="220" height="44" rx="22" fill="#ff5a8a"/>`+tx(440,y+142,`LV.${k.inv.house.lv+1} ${d.HL.n}`,24,900,ink,'middle');
+ b+=bar(330,y+200,300,d.pets,d.cap,'#ff8ab0','寵物')+bar(660,y+200,320,d.dollG,d.dollA,'#b08aff','娃娃圖鑑')+bar(330,y+268,300,d.medals,Math.max(10,d.medals),'#ffd23a','獎章')+bar(660,y+268,320,d.fishG,d.fishA,'#4ad0ff','魚圖鑑');y+=340;
+ if(d.hp){const hp=d.hp;b+=`<rect x="60" y="${y}" width="960" height="380" rx="32" fill="url(#gmHolo)"/><rect x="72" y="${y+12}" width="936" height="356" rx="24" fill="#1a1440"/>`;
+  b+=`<rect x="100" y="${y+40}" width="320" height="300" rx="20" fill="url(#gmCard)"/>`+heroArt(d,260,y+320,230).svg+tx(120,y+76,'★★★★',26,900,'#ffd23a');
+  b+=tx(460,y+90,'FEATURED PET',22,900,'#ffd23a','start','letter-spacing="5"')+tx(460,y+150,d.hpN,58,900,ink)+tx(460,y+196,`「${d.say}」`,26,800,'#bcb4ff');
+  b+=bar(460,y+236,520,Math.round(hp.food||0),100,'#ff9a4a','飽足')+bar(460,y+306,250,Math.round(hp.clean||0),100,'#4ad0ff','乾淨')+bar(730,y+306,250,Math.round(hp.joy||0),100,'#ff6fa8','開心');y+=420}
+ const ra=roomArt(k,90,y+70,900,16);b+=panel(60,y,960,ra.h+110,'#ff8ab0')+tx(96,y+48,'▶ 寵物小屋',30,900,'#ff8ab0')+tx(990,y+48,d.HL.n,24,800,'#bcb4ff','end')+ra.svg;y+=ra.h+140;
+ const ca=cabArt(k,90,y+70,410),ta=tankArt(k,580,y+90,410,16),bh=Math.max(ca.h,ta.h+20)+100;
+ b+=panel(60,y,470,bh,'#b08aff')+panel(550,y,470,bh,'#4ad0ff')+tx(96,y+48,`▶ 娃娃櫃 ×${d.dolls}`,28,900,'#b08aff')+tx(586,y+48,`▶ 魚缸 ×${d.fish}`,28,900,'#4ad0ff')+ca.svg+ta.svg;y+=bh+60;
+ b+=tx(W/2,y+10,'PRESS START・一起照顧小動物！',28,900,'#ffd23a','middle','letter-spacing="2"');y+=80;
+ const defs=`<defs><linearGradient id="gmBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a1a8a"/><stop offset="1" stop-color="#0e2a6a"/></linearGradient><linearGradient id="gmH" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9ac0"/><stop offset="1" stop-color="#8ac8ff"/></linearGradient><linearGradient id="gmHolo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5a8a"/><stop offset=".25" stop-color="#ffd23a"/><stop offset=".5" stop-color="#4ae07a"/><stop offset=".75" stop-color="#3ab8ff"/><stop offset="1" stop-color="#b050ff"/></linearGradient><radialGradient id="gmCard" cx="50%" cy="40%"><stop offset="0" stop-color="#fff6c8"/><stop offset="1" stop-color="#ffb0d0"/></radialGradient><pattern id="gmSt" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><rect width="20" height="40" fill="#fff" opacity=".03"/></pattern></defs>`;
+ return {W,H:y,svg:defs+`<rect width="${W}" height="${y}" fill="url(#gmBg)"/><rect width="${W}" height="${y}" fill="url(#gmSt)"/>`+b}}
+};
+async function makeShareStyle(k,style){const r=SHARE_STYLES[style](k);return svgToPng(r.svg,r.W,r.H)}
+
+/* 分享卡採用「繪本童話」版 */
+makeShareCard=k=>makeShareStyle(k,'story');
 /* ================= 家具、櫃子裝飾：同款合併計數、不需要的換彩票 =================
    同一款只顯示一格，右上角寫「擺了幾個／共有幾個」。點一下：還有沒擺的就再擺一個，全部擺了就收回一個。
    「換彩票」模式：沒擺出來的可以換成彩票（商店價格的一半），扭蛋限定的不能換。 */
