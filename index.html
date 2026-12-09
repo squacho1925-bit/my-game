@@ -1444,6 +1444,37 @@ body:is([data-ph=night],[data-ph=dusk]):has(#bg.p-night,#bg.p-dusk) :is(.sub,.hi
 .cflame{transform-origin:70px 18px;animation:cflame .5s ease-in-out infinite alternate}@keyframes cflame{to{transform:scale(.85,1.12) rotate(-4deg)}}
 .cabx.cs-cake{isolation:isolate}
 .gcg .own{white-space:nowrap;font-size:11px}
+
+.gccap.ssrcap{filter:drop-shadow(0 0 8px #fff3a0) drop-shadow(0 0 16px #ffc82a)}
+.gccap.ssrcap i:first-child::after{content:"✦";position:absolute;left:8px;top:1px;color:#fff;font-size:11px}
+/* 開獎卡片依稀有度換色：SSR 金、SR 紫、R 藍 */
+.gcr.t3.rk1{background:linear-gradient(160deg,#fff8c8,#ffe9a0 50%,#ffd8ec);box-shadow:0 0 0 4px #ffc82a inset,0 0 26px rgba(255,200,40,.75)}
+.gcr.t3.rk1 em{background:linear-gradient(90deg,#ffb020,#ff8ab8,#ffb020)}
+.gcr.t3.rk2,.gcr.t3.rk3{background:linear-gradient(160deg,#f6eeff,#e6d4ff);box-shadow:0 0 0 4px #a060ff inset,0 0 20px rgba(160,96,255,.5)}
+.gcr.t3.rk2 em,.gcr.t3.rk3 em{background:linear-gradient(90deg,#8a4ae8,#c08aff)}
+.gcr.t3.rk4,.gcr.t3.rk5,.gcr.t3.rk6{background:linear-gradient(160deg,#eef8ff,#d4ecff);box-shadow:0 0 0 4px #3ab8ff inset,0 0 18px rgba(58,184,255,.45)}
+.gcr.t3.rk4 em,.gcr.t3.rk5 em,.gcr.t3.rk6 em{background:linear-gradient(90deg,#2a8ae0,#6ac8ff)}
+.gcr.t1{background:#effcf5;box-shadow:0 0 0 3px #7fe0b0 inset}.gcr.t1 em{background:#3ab880}
+
+/* 設備小劇場 */
+.dfx{position:absolute;z-index:80;pointer-events:none}
+.dfx.fxdev{width:52px;height:52px;animation:fxdev 3.4s ease-in-out both;filter:drop-shadow(0 0 6px #fff6b0)}
+.dfx.fxdev .devart{width:100%;height:100%}
+@keyframes fxdev{0%{opacity:0;transform:translateY(-16px) scale(.5)}12%{opacity:1;transform:none}20%,40%{transform:rotate(-8deg)}30%,50%{transform:rotate(8deg)}60%{transform:none}85%{opacity:1}100%{opacity:0;transform:translateY(-12px) scale(.6)}}
+.dfx.fxpel{width:7px;height:7px;border-radius:50%;border:1.2px solid #2b2420;opacity:0;animation:fxpel 1.1s cubic-bezier(.4,0,.8,.6) forwards}
+@keyframes fxpel{0%{opacity:1;transform:none}90%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
+.dfx.fxbowl{width:40px;animation:fxfade 3.2s ease both}
+@keyframes fxfade{0%,100%{opacity:0}10%,85%{opacity:1}}
+.dfx.fxheart,.dfx.fxnote{font-size:18px;color:#ff5a8a;opacity:0;animation:fxup 1.4s ease-out forwards;font-weight:900}
+.dfx.fxnote{color:#7a5ad8}
+@keyframes fxup{0%{opacity:0;transform:translateY(0) scale(.5)}20%{opacity:1;transform:translateY(-10px) scale(1.1)}100%{opacity:0;transform:translateY(-44px) scale(.9)}}
+.dfx.fxbub{border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff 0 20%,rgba(200,236,255,.55) 40%,rgba(150,210,255,.35));border:1.5px solid rgba(120,180,240,.7);opacity:0;animation:fxbub 1.8s ease-out forwards}
+@keyframes fxbub{0%{opacity:0;transform:scale(.3)}20%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translate(6px,-50px) scale(1.15)}}
+.dfx.fxspk{color:#fff6b0;font-size:16px;text-shadow:0 0 6px #fff;opacity:0;animation:urtwk 1s ease-in-out forwards}
+.dfx.fxball{width:20px;height:20px;opacity:0;animation:fxball 1.4s ease-in .4s forwards}
+@keyframes fxball{0%{opacity:1;transform:translate(0,0) rotate(0)}40%{transform:translate(calc(var(--dx)*.5),-40px) rotate(200deg)}75%{transform:translate(calc(var(--dx)*.9),10px) rotate(400deg)}88%{transform:translate(var(--dx),-6px) rotate(460deg)}100%{opacity:1;transform:translate(var(--dx),6px) rotate(500deg)}}
+.rpet svg.fxhop{animation:fxhop 1.2s ease-in-out!important}
+@keyframes fxhop{0%,100%{transform:none}20%{transform:translateY(-14px) scale(1.05,.95)}35%{transform:none}55%{transform:translateY(-9px)}70%{transform:none}}
 </style>
 </head>
 <body>
@@ -6167,9 +6198,11 @@ Object.assign(ACT,{
 });
 /* UR：彩虹流光外框、星空底、會閃的星星、掃過的光 */
 const UR_FX=`<i class="ursw"></i>${[[12,18,0],[82,14,.6],[20,62,1.1],[86,56,.3],[50,8,1.6],[70,80,.9],[30,84,1.9]].map(([x,y,d])=>`<i class="urtw" style="left:${x}%;top:${y}%;animation-delay:${d}s">✦</i>`).join('')}`;
+/* 扭蛋殼的顏色跟著稀有度：UR 彩虹、SSR 金色、SR 紫色、R 藍色、小獎薄荷綠 */
+const GC_CAP={0:'#ffd23a',1:'linear-gradient(135deg,#fff8b0,#ffd23a 40%,#e8960a)',2:'linear-gradient(135deg,#f0dcff,#b07aff 50%,#7a3ad0)',3:'linear-gradient(135deg,#f0dcff,#b07aff 50%,#7a3ad0)',4:'linear-gradient(135deg,#dcf4ff,#5ab8ff 50%,#2a7ad0)',5:'linear-gradient(135deg,#dcf4ff,#5ab8ff 50%,#2a7ad0)',6:'linear-gradient(135deg,#dcf4ff,#5ab8ff 50%,#2a7ad0)',9:'linear-gradient(135deg,#e0fff0,#7fe0b0 50%,#3ab880)'};
 function gcShow(res){return new Promise(done=>{
- const best=Math.max(...res.map(p=>p.tier)),cap=['#7ad0ff','#7ad0ff','#c08aff','#ffd23a'][best],ur=res.some(x=>x.tier===3&&x.r===0),X=ur?1300:0;
- openModal(`<div class="gcshow"><div class="gcdrop"><div class="gcm2">${gcMachine()}</div><div class="gccap ${ur?'urcap':''}" style="--cc:${cap}"><i></i><i></i></div></div>
+ const best=Math.max(...res.map(p=>p.tier)),bestR=best===3?Math.min(...res.filter(p=>p.tier===3).map(p=>p.r)):9,cap=best===3?GC_CAP[bestR]:GC_CAP[9],ur=res.some(x=>x.tier===3&&x.r===0),X=ur?1300:0;
+ openModal(`<div class="gcshow"><div class="gcdrop"><div class="gcm2">${gcMachine()}</div><div class="gccap ${ur?'urcap':''} ${best===3&&bestR===1?'ssrcap':''}" style="--cc:${cap}"><i></i><i></i></div></div>
   <div class="gcres" hidden></div><button class="btn big b-green gcok" hidden>好棒！</button></div>`,p=>{
   const m=p.querySelector('.gcm2');m.classList.add('turn');tone([392,440,494,523],.08,'square',.08);
   setTimeout(()=>{p.querySelector('.gccap').classList.add('fall');tone([660,520],.08,'triangle',.12)},900);
@@ -6179,7 +6212,7 @@ function gcShow(res){return new Promise(done=>{
     [[1047,1319,1568,2093],[1175,1480,1760,2349],[1319,1661,1976,2637]].forEach((c,i)=>setTimeout(()=>tone(c,.16,'square',.09),i*260));confetti(220);setTimeout(()=>confetti(180),700)}
    else if(best===3){SFX.win();confetti(140)}else SFX.coin()},1700+X);
   setTimeout(()=>{p.querySelector('.gcdrop').hidden=true;const R=p.querySelector('.gcres');R.hidden=false;R.className='gcres n'+res.length;
-   R.innerHTML=res.map((x,i)=>{const u=x.tier===3&&x.r===0;return `<div class="gcr t${x.tier} ${u?'ur':''}" style="animation-delay:${i*.18}s"><div class="gcrays"></div>${u?UR_FX:''}<div class="gca">${gcArt(x)}</div><em>${u?'✨ UR 超稀有大獎 ✨':gcLabel(x)}</em><b>${gcName(x)}${x.n>1?` ×${x.n}`:''}</b>${x.star?`<small class="gcstarw">已經有了，換成 ⭐ ${x.star} 顆星星</small>`:x.mail?'<small>小屋住滿了，先寄到信箱</small>':x.box?'<small>先放進收納箱</small>':u?`<small class="urtip">${DEVS[x.id].kind==='fish'?'魚兒肚子餓時會自動餵飼料':'寵物需要照顧時會自動幫忙'}</small>`:''}</div>`}).join('');
+   R.innerHTML=res.map((x,i)=>{const u=x.tier===3&&x.r===0;return `<div class="gcr t${x.tier} ${u?'ur':''} ${x.tier===3?'rk'+x.r:''}" style="animation-delay:${i*.18}s"><div class="gcrays"></div>${u?UR_FX:''}<div class="gca">${gcArt(x)}</div><em>${u?'✨ UR 超稀有大獎 ✨':gcLabel(x)}</em><b>${gcName(x)}${x.n>1?` ×${x.n}`:''}</b>${x.star?`<small class="gcstarw">已經有了，換成 ⭐ ${x.star} 顆星星</small>`:x.mail?'<small>小屋住滿了，先寄到信箱</small>':x.box?'<small>先放進收納箱</small>':u?`<small class="urtip">${DEVS[x.id].kind==='fish'?'魚兒肚子餓時會自動餵飼料':'寵物需要照顧時會自動幫忙'}</small>`:''}</div>`}).join('');
    res.forEach((x,i)=>setTimeout(()=>tone(x.tier===3?[1047,1319,1568,2093]:x.tier===2?[880,1175]:[784],.07,'square',.08),i*180));
    if(best===3&&speechOn())speak(ur?`哇！超稀有的 UR 大獎，${gcName(res.find(x=>x.tier===3&&x.r===0))}！`:`哇！抽到大獎${gcName(res.find(x=>x.tier===3))}！`);
    const ok=p.querySelector('.gcok');ok.hidden=false;ok.onclick=()=>{closeModal();done()}},2300+X);
@@ -6290,6 +6323,38 @@ const devCard=k=>{const own=devOwn(k);if(!own.length)return '';
   if(devMsg){const m=devMsg;devMsg=null;setTimeout(()=>toast(m),500)}return h};
  VIEWS.tank=function(){const k=kid();autoCare(k);let h=TK.apply(this,arguments);h=h.replace(/(<div class="tank t\d+"[^>]*>)/,'$1'+devHud(k,'tank'));if(devMsg){const m=devMsg;devMsg=null;setTimeout(()=>toast(m),500)}return h};
 })();
+
+/* ---------- 設備不定時的小劇場（純觀賞，不影響數值） ----------
+   小屋：自動餵食器撒飼料、泡泡洗澡機冒泡泡、陪玩機器人丟球；魚缸：自動投餵器撒飼料。每 8～16 秒隨機演一段。 */
+let devFxNext=Date.now()+4000;
+const _fxEl=(sc,cls,x,y,html='',st='')=>{const e=document.createElement('div');e.className='dfx '+cls;e.style.cssText=`left:${x}px;top:${y}px;${st}`;e.innerHTML=html;sc.appendChild(e);return e};
+function devFxPlay(kind){const sc=document.getElementById('scene');if(!sc)return;const R=sc.getBoundingClientRect();if(!R.width)return;
+ const bits=[],add=(...a)=>{const e=_fxEl(sc,...a);bits.push(e);return e};
+ if(kind==='fish'){const D=DEVS.fishbot,cx=R.width*(.3+Math.random()*.4);
+  add('fxdev',cx-22,6,D.art);
+  for(let i=0;i<12;i++)add('fxpel',cx-30+Math.random()*60,40,'',`--dx:${(Math.random()-.5)*60}px;--dy:${R.height*(.45+Math.random()*.3)}px;animation-delay:${.5+i*.08}s;background:${['#ff9a5a','#ffcf3a','#ff7a8a'][i%3]}`);
+  for(let i=0;i<4;i++)add('fxspk',cx-40+Math.random()*80,R.height*(.3+Math.random()*.4),'✦',`animation-delay:${1.2+i*.25}s`);
+ }else{const all=[...sc.querySelectorAll('.rpet')],awake=all.filter(e=>!e.querySelector('svg.sleeping')),pets=awake.length?awake:all;if(!pets.length)return;const P=pets[Math.floor(Math.random()*pets.length)],pr=P.getBoundingClientRect();
+  const px=pr.left-R.left+pr.width/2,py=pr.top-R.top,ph=pr.height;const sv=P.querySelector('svg');
+  const hop=()=>{if(!sv)return;sv.classList.remove('fxhop');void sv.offsetWidth;sv.classList.add('fxhop');setTimeout(()=>sv.classList.remove('fxhop'),1300)};
+  if(kind==='food'){add('fxdev',px-20,Math.max(4,py-58),DEVS.feeder.art);
+   add('fxbowl',px+pr.width*.28,py+ph*.78,`<svg viewBox="0 0 40 20"><path d="M2 6h36q-2 12-18 12T2 6z" fill="#ff7aa0" stroke="#2b2420" stroke-width="2"/><ellipse cx="20" cy="6" rx="18" ry="4" fill="#c98a50" stroke="#2b2420" stroke-width="1.6"/></svg>`);
+   for(let i=0;i<8;i++)add('fxpel',px-6+Math.random()*12,Math.max(4,py-18),'',`--dx:${pr.width*.28+10+(Math.random()-.5)*14}px;--dy:${ph*.78+Math.min(py,58)-40}px;animation-delay:${.45+i*.09}s;background:#c98a50`);
+   setTimeout(hop,1500);for(let i=0;i<3;i++)add('fxheart',px-14+i*14,py+10,'❤',`animation-delay:${1.6+i*.2}s`);}
+  if(kind==='bath'){add('fxdev',px-20,Math.max(4,py-58),DEVS.washer.art);
+   for(let i=0;i<14;i++){const r=6+Math.random()*12;add('fxbub',px-pr.width*.55+Math.random()*pr.width*1.1,py+ph*(.4+Math.random()*.55),'',`width:${r}px;height:${r}px;animation-delay:${.3+Math.random()*1.4}s`)}
+   for(let i=0;i<5;i++)add('fxspk',px-pr.width*.5+Math.random()*pr.width,py+Math.random()*ph*.8,'✦',`animation-delay:${1.4+i*.2}s`);setTimeout(hop,1700);}
+  if(kind==='play'){const left=px>R.width/2,bx=left?Math.max(4,px-pr.width*1.4):Math.min(R.width-48,px+pr.width*.9);
+   add('fxdev',bx,py+ph*.25,DEVS.player.art);
+   add('fxball',bx+18,py+ph*.3,'<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#d8f060" stroke="#2b2420" stroke-width="1.6"/><path d="M3 6q7 4 14 0M3 14q7-4 14 0" stroke="#fff" stroke-width="1.6" fill="none"/></svg>',`--dx:${px-bx-28}px`);
+   setTimeout(hop,1300);for(let i=0;i<3;i++)add('fxnote',px-16+i*14,py+8,['♪','♫','♪'][i],`animation-delay:${1.4+i*.25}s`);}
+ }
+ setTimeout(()=>bits.forEach(e=>e.remove()),3600)}
+setInterval(()=>{if(Date.now()<devFxNext)return;devFxNext=Date.now()+8000+Math.random()*8000;
+ if(document.hidden||(view!=='house'&&view!=='tank'))return;const k=kid();if(!k)return;
+ const own=devOwn(k).filter(id=>DEVS[id]&&(view==='tank'?DEVS[id].kind==='fish':DEVS[id].kind!=='fish'));if(!own.length)return;
+ if(view==='tank'&&!k.inv.tank.fish.length)return;
+ devFxPlay(DEVS[own[Math.floor(Math.random()*own.length)]].kind)},1000);
 [...L1,...L2].forEach(g=>{if(g.pic)g.pic=glossify(g.pic)});
 /* ================= family sync (standalone build): one shared save across phones and iPads, via Firebase ================= */
 /* Paste the web-app config from the Firebase console here. It is not a secret: access is protected by the family code and the security rules. */
