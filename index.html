@@ -1330,6 +1330,26 @@ body:is([data-ph=night],[data-ph=dusk]):has(#bg.p-night,#bg.p-dusk) :is(.sub,.hi
 .bxlock{position:absolute;top:4px;right:4px;width:30px;height:30px;border-radius:50%;border:none;background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.12);font-size:15px;line-height:30px;padding:0;cursor:pointer;z-index:2}
 .bx.lk .bxlock{background:#ffe9a8}
 .bxlk{font-size:12px;font-weight:800;color:#b07a10;align-self:center}
+
+.pcx .qmax{width:auto;padding:0 12px;font:900 14px Fredoka,sans-serif;background:#ffd23a;color:#5a3a00}
+.careall{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.careall>.btn{width:100%;display:flex;flex-direction:column;align-items:center;gap:2px}
+.careall>.btn small{font-size:12px;opacity:.85}
+.devs{display:flex;flex-wrap:wrap;gap:6px}
+.dev{display:flex;align-items:center;gap:6px;background:#eef8ff;border-radius:14px;padding:4px 10px 4px 4px;font-size:12px}
+.dev .devart{width:34px;height:34px}
+.dev b{font-size:12px}.dev small{color:#2a8a5a;font-weight:800}
+.dev.off{background:#fff0f0}.dev.off small{color:#d04a4a}
+.cause{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:8px 0}
+.cause span{display:flex;flex-direction:column;align-items:center;background:#fff8ec;border-radius:12px;padding:6px 8px;min-width:58px}
+.cause span>*:first-child{width:36px;height:36px;font-size:28px}
+.cause small{font-weight:800;font-size:11px}
+.cwarn{color:#d04a4a;font-weight:800}
+.cleft{display:flex;flex-direction:column;gap:4px;background:#f6f2ff;border-radius:14px;padding:10px;margin:8px 0;text-align:left;font-size:14px}
+.cleft .low{color:#d04a4a}
+.gcrk.rk0,.gcg.rk0 .gcrk{background:linear-gradient(90deg,#2a2a6a,#7a3ac0,#2a2a6a);box-shadow:0 0 0 1.5px #ffd23a}
+.gcg.rk0{background:radial-gradient(circle at 50% 30%,#fff8d0,#ffe0f4 45%,#d8d4ff);box-shadow:0 0 0 3px #7a3ac0 inset,0 0 0 5px #ffd23a inset,0 0 14px rgba(160,96,255,.5)}
+.gcg.rk0 .devart{width:100%;height:100%}
 </style>
 </head>
 <body>
@@ -2804,7 +2824,7 @@ function askQty(k,name,price,card){
  return new Promise(res=>{const mx=Math.max(1,Math.min(99,Math.floor(k.tickets/price)));let n=1;const pv=card&&card.querySelector('.ip')?card.querySelector('.ip').innerHTML:'';
   const friends=S.kids.filter(x=>x.id!==k.id);
   openModal(`<div class="qpv">${pv}</div><h2>買「${esc(name)}」</h2><p>一個 ${price} 張彩票・最多可以買 ${mx} 個</p>
-   <div class="pcx"><button class="btn round p10" data-m="-5" aria-label="少五個">−5</button><button class="btn round" data-m="-1" aria-label="少一個">−</button><div><b id="qN">1</b><small>個</small></div><button class="btn round" data-m="1" aria-label="多一個">＋</button><button class="btn round p10" data-m="5" aria-label="多五個">+5</button></div>
+   <div class="pcx"><button class="btn round p10" data-m="-5" aria-label="少五個">−5</button><button class="btn round" data-m="-1" aria-label="少一個">−</button><div><b id="qN">1</b><small>個</small></div><button class="btn round" data-m="1" aria-label="多一個">＋</button><button class="btn round p10" data-m="5" aria-label="多五個">+5</button><button class="btn round qmax" data-m="99" aria-label="買最多">MAX</button></div>
    <p class="qtot">共 <b id="qT">${price}</b> 張彩票・買完還剩 <b id="qL">${k.tickets-price}</b> 張</p>
    <div class="qbtns"><button class="btn" data-m="x">先不要</button>${friends.length?'<button class="btn b-pink" data-m="g">🎁 送朋友</button>':''}<button class="btn b-green" data-m="y">買給自己</button></div>
    <div class="qfr" hidden><p><b>要送給誰？</b>會寄到對方的信箱</p><div class="qfl">${friends.map(f=>`<button class="qf" data-f="${f.id}">${kidFace(f.look)}<b>${esc(f.name)}</b></button>`).join('')}</div><button class="btn sm" data-m="b" style="margin-top:10px">← 回去</button></div>`,p=>{
@@ -5839,7 +5859,7 @@ TBGS.push(
 const GC_GRAND_E=[{k:'pet',id:'robodog'},{k:'pet',id:'alien'},{k:'doll',id:'rocket'},{k:'doll',id:'saturn'},{k:'doll',id:'moonbaby'},{k:'fish',id:'An'},{k:'fish',id:'Sf'},{k:'fish',id:'Fy'},{k:'wall',id:'w_station'},{k:'wall',id:'w_planets'},{k:'floor',id:'f_moon'},{k:'floor',id:'f_ship'},{k:'tb',id:'tb_space'},{k:'tb',id:'tb_deepsea'}];
 /* ================= 限定扭蛋機（獨立區塊，只能用代幣轉） =================
    規格：一次 1 枚代幣。大獎 8%、一般獎 92%。30 抽經典歸零保底（連續 29 抽沒中大獎，第 30 抽必中）。
-   大獎依權重（總和 800）抽出；一般獎是商店裡寵物和魚以外的東西，每份至少值 15 張彩票（便宜的用數量補）。 */
+   大獎依權重抽出（各獎項機率＝權重 ÷ 權重總和 × 8%）；一般獎是商店裡寵物和魚以外的東西，每份至少值 15 張彩票（便宜的用數量補）。 */
 
 /* ---------- 只留下這次選中的大獎（其他預覽版本的東西拿掉） ---------- */
 ['donutcat','opaluni','seal','starsprite','cloudbaby','conebear','rocket','saturn','moonbaby'].forEach(id=>delete DOLLS[id]);
@@ -5861,8 +5881,9 @@ const MERCROWN=`<g transform="translate(50 30)"><path d="M-14 8Q-14 -10 0 -12Q14
 avatarSVG=(f=>(a,cls)=>a&&a.animal==='mercat'?f(Object.assign({},a,{animal:'cat'}),cls).replace(/<\/svg>$/,MERCROWN+'</svg>'):f(a,cls))(avatarSVG);
 petSleepSVG0=(f=>(p,cls)=>p&&p.animal==='mercat'?f(Object.assign({},p,{animal:'cat'}),cls):f(p,cls))(petSleepSVG0);
 
-/* ---------- 大獎池（稀有度 1→6 遞減，權重總和 800） ---------- */
+/* ---------- 大獎池（稀有度 0→6 遞減；0 是 UR 自動照顧設備，最稀有） ---------- */
 const GC_GRAND=[
+ {k:'dev',id:'feeder',r:0,w:15},{k:'dev',id:'washer',r:0,w:15},{k:'dev',id:'player',r:0,w:15},{k:'dev',id:'fishbot',r:0,w:15},
  {k:'pet',id:'robodog',r:1,w:25},{k:'pet',id:'mercat',r:1,w:25},
  {k:'doll',id:'mintbear',r:2,w:40},{k:'doll',id:'otter',r:2,w:40},{k:'doll',id:'giraffe',r:2,w:40},
  {k:'fish',id:'Rg',r:3,w:50},{k:'fish',id:'Wb',r:3,w:50},{k:'fish',id:'Jf',r:3,w:50},
@@ -5870,20 +5891,22 @@ const GC_GRAND=[
  {k:'floor',id:'f_disco',r:5,w:80},{k:'floor',id:'f_rbwood',r:5,w:80},
  {k:'tb',id:'tb_festival',r:6,w:90},{k:'tb',id:'tb_park',r:6,w:90}];
 const GC_P=.08,GC_PITY=30,GC_MINV=15;
-const GC_RANK=['','SSR','SR','SR','R','R','R'],GC_KIND={pet:'限定寵物',doll:'限定娃娃',fish:'限定魚',wall:'小窩壁紙',floor:'小窩地板',tb:'魚缸背景'};
+const GC_W=GC_GRAND.reduce((a,p)=>a+p.w,0);
+const GC_RANK=['UR','SSR','SR','SR','R','R','R'],GC_KIND={dev:'自動照顧設備',pet:'限定寵物',doll:'限定娃娃',fish:'限定魚',wall:'小窩壁紙',floor:'小窩地板',tb:'魚缸背景'};
 /* 扭蛋限定的娃娃、魚換彩票的價值：抽中這一項平均要花的代幣（1 ÷ 單品機率）× 1 枚代幣 10 張彩票 × 60% */
 const GC_TIX=10,GC_SELL=.6;
-GC_GRAND.forEach(p=>{const L=p.k==='doll'?DOLLS:p.k==='fish'?FISH:null;if(L&&L[p.id])L[p.id].bv=Math.round(1/(GC_P*p.w/800)*GC_TIX*GC_SELL)});
+GC_GRAND.forEach(p=>{const L=p.k==='doll'?DOLLS:p.k==='fish'?FISH:null;if(L&&L[p.id])L[p.id].bv=Math.round(1/(GC_P*p.w/GC_W)*GC_TIX*GC_SELL)});
 ['crystalbear','goldcat','sakurabun'].forEach(id=>{if(DOLLS[id])DOLLS[id].bv=DOLLS.mintbear.bv});
 ['Gc','Nw'].forEach(id=>{if(FISH[id])FISH[id].bv=FISH.Jf.bv});
 const gcState=k=>{const S=(k.gacha=k.gacha||{});if(S.pity==null)S.pity=S.n||0;S.total=S.total||0;return S};
 const gcPetColor=id=>LIMP[id]?LK_MARK:(PET_DEF_COLOR[id]||'#ffffff');
 function gcOwned(k,p){const I=k.inv;
- return p.k==='pet'?ownsSpecies(k,p.id):p.k==='doll'?I.cab.dex.includes(p.id):p.k==='fish'?I.tank.dex.includes(p.id)
+ return p.k==='dev'?(I.dev||[]).includes(p.id):p.k==='pet'?ownsSpecies(k,p.id):p.k==='doll'?I.cab.dex.includes(p.id):p.k==='fish'?I.tank.dex.includes(p.id)
   :p.k==='wall'?wpOwned(I.house,'wp').includes(p.id):p.k==='floor'?wpOwned(I.house,'fl').includes(p.id):p.k==='tb'?tbOwned(I.tank).includes(p.id):false}
-const gcName=p=>p.k==='pet'?ALLP[p.id]:p.k==='doll'?DOLLS[p.id].n:p.k==='fish'?FISH[p.id].n:p.k==='wall'?ITEM(WALLS,p.id)[1]:p.k==='floor'?ITEM(FLOORS,p.id)[1]:p.k==='tb'?TBG(p.id).n:p.name;
+const gcName=p=>p.k==='dev'?DEVS[p.id].n:p.k==='pet'?ALLP[p.id]:p.k==='doll'?DOLLS[p.id].n:p.k==='fish'?FISH[p.id].n:p.k==='wall'?ITEM(WALLS,p.id)[1]:p.k==='floor'?ITEM(FLOORS,p.id)[1]:p.k==='tb'?TBG(p.id).n:p.name;
 const _gcRoom=(w,f)=>`<div class="gcroom"><i style="background:${w}"></i><i style="background:${f}"></i></div>`;
 function gcArt(p){
+ if(p.k==='dev')return DEVS[p.id].art;
  if(p.k==='pet')return petSVG({animal:p.id,color:gcPetColor(p.id),acc:'none'});
  if(p.k==='doll')return dollSVG({t:p.id},'doll');
  if(p.k==='fish')return fishSVG(p.id);
@@ -5919,6 +5942,7 @@ function gcRoll(k){const S=gcState(k);S.total++;
   for(const p of pool){x-=p.w;if(x<0)return Object.assign({tier:3},p)}return Object.assign({tier:3},pool[pool.length-1])}
  S.pity++;const L=gcCommon(k);return Object.assign({tier:1},L[Math.floor(Math.random()*L.length)])}
 function gcGive(k,p){const I=k.inv;
+ if(p.k==='dev'){(I.dev=I.dev||[]);if(!I.dev.includes(p.id))I.dev.push(p.id);return}
  if(p.k==='pet'){const pet=mkPet({animal:p.id,color:gcPetColor(p.id),name:ALLP[p.id]});
   if(houseFull(k)){sendMail(k,{from:'扭蛋機',icon:'🎰',title:`${ALLP[p.id]}在寵物店等你`,msg:`小屋住滿了，限定寵物「${ALLP[p.id]}」先在寵物店等你。升級小屋後打開這封信，就能接牠回家！`,pet:JSON.parse(JSON.stringify(pet))});p.mail=1}else k.pets.push(pet);return}
  if(p.k==='doll'){p.box=addDoll({t:p.id})===2;return}
@@ -5952,7 +5976,7 @@ function gcMachine(){const caps=[[64,70,'#ff6fa8'],[96,58,'#ffd23a'],[128,72,'#7
 
 /* ---------- 扭蛋機畫面（獨立區塊） ---------- */
 function gachaShop(k){const S=gcState(k),left=GC_PITY-S.pity,last=left===1;
- const groups=[1,2,3,4,5,6].map(r=>GC_GRAND.filter(p=>p.r===r));
+ const groups=[0,1,2,3,4,5,6].map(r=>GC_GRAND.filter(p=>p.r===r));
  return `<div class="gcbox"><div class="gchead ${last?'gclast':''}"><div class="gcmw">${gcMachine()}</div>
    <div class="gcinfo"><h3>✨ 限定扭蛋機</h3><p>大獎只有扭蛋才拿得到！</p><div class="gccoin">${icon('coin','')}<b>${k.coins}</b><small>枚代幣</small></div>
     <div class="gcpity ${last?'hot':''}"><small>${last?'✨ 下一抽必中大獎！':`距離必中大獎還差 <b>${left}</b> 抽`}</small><i style="width:${(S.pity/(GC_PITY-1)*100).toFixed(0)}%"></i></div>
@@ -5962,9 +5986,9 @@ function gachaShop(k){const S=gcState(k),left=GC_PITY-S.pity,last=left===1;
   <div class="gcgrand">${groups.map(g=>g.map(p=>{const own=gcOwned(k,p);return `<div class="gcg ${own?'own':''} k-${p.k} rk${p.r}"><span class="gcrk">${GC_RANK[p.r]}</span><div class="gca">${gcArt(p)}</div><b>${gcName(p)}</b><small>${GC_KIND[p.k]}</small>${own?'<span class="own">已擁有</span>':''}</div>`}).join('')).join('')}</div>
   <details class="gcodds"><summary>📋 機率說明（給爸爸媽媽看）</summary>
    <p>每轉一次用 1 枚代幣。大獎 8%、小獎 92%。連續 29 次沒中大獎，第 30 次一定中大獎，中大獎後重新算。</p>
-   <table><tr><th>稀有度</th><th>類別</th><th>每個機率</th><th>這類合計</th></tr>${groups.map((g,i)=>`<tr><td><span class="gcrk rk${i+1}">${GC_RANK[i+1]}</span></td><td>${GC_KIND[g[0].k]}</td><td>${(g[0].w/800*8).toFixed(2)}%</td><td>${(g[0].w*g.length/800*8).toFixed(1)}%</td></tr>`).join('')}</table>
+   <table><tr><th>稀有度</th><th>類別</th><th>每個機率</th><th>這類合計</th></tr>${groups.map((g,i)=>`<tr><td><span class="gcrk rk${i}">${GC_RANK[i]}</span></td><td>${GC_KIND[g[0].k]}</td><td>${(g[0].w/GC_W*GC_P*100).toFixed(2)}%</td><td>${(g[0].w*g.length/GC_W*GC_P*100).toFixed(2)}%</td></tr>`).join('')}</table>
    <p>小獎：照顧用品、魚飼料、小屋家具、櫃子裝飾，還有還沒買的配件、櫃子顏色、造景、壁紙地板和魚缸背景（不含寵物和魚）。每份至少值 ${GC_MINV} 張彩票，便宜的東西會一次給好幾個。</p>
-   <p>寵物、娃娃和魚可以重複抽到；壁紙、地板、魚缸背景拿過就不會再抽到，機率會分給其他大獎。</p></details></div>`}
+   <p>寵物、娃娃和魚可以重複抽到；自動照顧設備、壁紙、地板、魚缸背景拿過就不會再抽到，機率會分給其他大獎。</p></details></div>`}
 VIEWS.gacha=function(){const k=kid();return `<div class="wrap gacha-v">${hud('home')}<h1 class="title">限定扭蛋機</h1><p class="sub">用代幣轉！代幣要去森林遊戲區賺喔</p>${gachaShop(k)}</div>`};
 
 /* ---------- 轉扭蛋 ---------- */
@@ -6006,6 +6030,77 @@ TOY.gacha=`<svg viewBox="0 0 100 100" aria-hidden="true"><defs>${_rg('tyg1',[[0,
  <path d="M28 62h44l4 26H24z" fill="url(#tyg1)" stroke="#9a1e4e" stroke-width="2.4" stroke-linejoin="round"/><circle cx="50" cy="38" r="27" fill="url(#tyg2)" stroke="#2a5a9a" stroke-width="2.4"/>
  <g stroke="#3b2418" stroke-width="1.4"><circle cx="40" cy="44" r="8" fill="#ffd35a"/><circle cx="58" cy="46" r="8" fill="#7fe07a"/><circle cx="50" cy="30" r="8" fill="#ff6fa8"/></g><path d="M32 22Q38 14 50 12" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85"/><circle cx="50" cy="76" r="6" fill="#ffd35a" stroke="#b8700a" stroke-width="2"/></svg>`;
 TABS.splice(4,0,['gacha',TOY.gacha,'扭蛋']);TAB_OF.gacha='gacha';
+/* ================= 照顧全部、自動照顧設備 =================
+   一鍵照顧全部：成長中的寵物優先，餵食→洗澡→玩耍，用便宜的照顧用品先。
+   自動照顧設備（扭蛋 UR 大獎）：寵物數值低於 50 時，自動用庫存的照顧用品照顧。 */
+const _dv=(body,defs='')=>`<svg class="devart" viewBox="0 0 100 100" aria-hidden="true"><defs>${defs}</defs><ellipse cx="50" cy="93" rx="32" ry="5" fill="#2a1a3a" opacity=".15"/>${body}</svg>`;
+const _dg=(id,a,b)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+const _eyes=(y)=>`<circle cx="42" cy="${y}" r="3.4" fill="#1a1414"/><circle cx="58" cy="${y}" r="3.4" fill="#1a1414"/><circle cx="41" cy="${y-1.2}" r="1.1" fill="#fff"/><circle cx="57" cy="${y-1.2}" r="1.1" fill="#fff"/><path d="M45 ${y+5}q5 4 10 0" stroke="#1a1414" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="36" cy="${y+5}" rx="3.4" ry="2" fill="#ff8ab0" opacity=".6"/><ellipse cx="64" cy="${y+5}" rx="3.4" ry="2" fill="#ff8ab0" opacity=".6"/>`;
+const DEVS={
+ feeder:{n:'自動餵食器',kind:'food',e:'🍖',art:_dv(`<rect x="28" y="8" width="44" height="40" rx="10" fill="url(#dvF1)" stroke="#2b2420" stroke-width="2.6"/><rect x="34" y="14" width="32" height="16" rx="6" fill="#dff4ff" stroke="#2b2420" stroke-width="2"/><g fill="#c98a50" stroke="#7a4a22" stroke-width="1">${[[40,25],[46,22],[52,26],[58,23],[44,27],[55,27]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.6"/>`).join('')}</g>${_eyes(38)}
+  <path d="M44 48h12l-2 10h-8z" fill="#9ad0ff" stroke="#2b2420" stroke-width="2"/><path d="M18 62h64q-4 24-32 24T18 62z" fill="url(#dvF2)" stroke="#2b2420" stroke-width="2.6"/><ellipse cx="50" cy="62" rx="32" ry="7" fill="#c98a50" stroke="#2b2420" stroke-width="2.2"/><g fill="#e0a868">${[[38,61],[48,59],[58,61],[44,64],[54,64]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3"/>`).join('')}</g><path d="M28 70q4 10 14 12" stroke="#fff" stroke-width="3" fill="none" opacity=".6" stroke-linecap="round"/>`,_dg('dvF1','#ffe27a','#ffb02a')+_dg('dvF2','#ff9ab8','#ff5a8a'))},
+ washer:{n:'泡泡洗澡機',kind:'bath',e:'🫧',art:_dv(`<path d="M60 10q14 0 14 14v6" stroke="#2b2420" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M66 30h16l-3 8H69z" fill="#c8d8e8" stroke="#2b2420" stroke-width="2.2"/><g stroke="#6fc6ff" stroke-width="2.4" stroke-linecap="round"><path d="M70 42l-3 8M75 42v9M80 42l3 8"/></g>
+  <path d="M10 52h80v8q0 26-40 26T10 60z" fill="url(#dvW1)" stroke="#2b2420" stroke-width="2.6"/><rect x="6" y="46" width="88" height="10" rx="5" fill="#fff" stroke="#2b2420" stroke-width="2.4"/>${_eyes(68)}
+  <g fill="#fff" stroke="#8ab8e8" stroke-width="1.6">${[[20,40,9],[34,34,7],[28,22,5],[46,38,6],[16,26,4]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g><g fill="#fff" opacity=".9">${[[18,37],[32,31],[44,35]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.8"/>`).join('')}</g><path d="M14 90l-4 4M86 90l4 4" stroke="#2b2420" stroke-width="3" stroke-linecap="round"/>`,_dg('dvW1','#9ae8ff','#4ab0f0'))},
+ player:{n:'陪玩機器人',kind:'play',e:'🎾',art:_dv(`<path d="M50 8v8" stroke="#2b2420" stroke-width="3"/><circle cx="50" cy="7" r="4.4" fill="#ff5a7a" stroke="#2b2420" stroke-width="2"/><rect x="26" y="16" width="48" height="38" rx="14" fill="url(#dvP1)" stroke="#2b2420" stroke-width="2.6"/><rect x="32" y="22" width="36" height="24" rx="9" fill="#2a3a6a"/><circle cx="42" cy="32" r="4" fill="#7af0ff"/><circle cx="58" cy="32" r="4" fill="#7af0ff"/><path d="M44 39q6 5 12 0" stroke="#7af0ff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  <rect x="32" y="56" width="36" height="26" rx="10" fill="url(#dvP1)" stroke="#2b2420" stroke-width="2.6"/><path d="M44 66l4 4 8-8" stroke="#ff8ab0" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 62q-12 -2 -16 -12" stroke="#2b2420" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="14" cy="44" r="9" fill="#d8f060" stroke="#2b2420" stroke-width="2.2"/><path d="M7 40q7 4 14 0M7 48q7 -4 14 0" stroke="#fff" stroke-width="1.8" fill="none"/><path d="M68 62q10 0 14 -10" stroke="#2b2420" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="84" cy="48" r="5" fill="#fff" stroke="#2b2420" stroke-width="2"/>
+  <rect x="34" y="82" width="10" height="8" rx="3" fill="#8a9ab8" stroke="#2b2420" stroke-width="2"/><rect x="56" y="82" width="10" height="8" rx="3" fill="#8a9ab8" stroke="#2b2420" stroke-width="2"/>`,_dg('dvP1','#ffffff','#c8d4f0'))},
+ fishbot:{n:'魚缸自動投餵器',kind:'fish',e:'🐟',art:_dv(`<rect x="8" y="40" width="84" height="48" rx="8" fill="url(#dvT1)" stroke="#2b2420" stroke-width="2.6"/><path d="M8 50q42 -8 84 0" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/><g transform="translate(30 70)"><path d="M14 0l8 -6v12z" fill="#ff9a4a" stroke="#2b2420" stroke-width="1.6"/><ellipse rx="14" ry="8" fill="#ffb04a" stroke="#2b2420" stroke-width="1.8"/><circle cx="-7" cy="-2" r="2" fill="#1a1414"/></g><g transform="translate(70 76) scale(-.8 .8)"><path d="M14 0l8 -6v12z" fill="#ff8ab8" stroke="#2b2420" stroke-width="1.8"/><ellipse rx="14" ry="8" fill="#ffb8d8" stroke="#2b2420" stroke-width="2"/><circle cx="-7" cy="-2" r="2" fill="#1a1414"/></g>
+  <rect x="34" y="8" width="32" height="30" rx="9" fill="url(#dvT2)" stroke="#2b2420" stroke-width="2.6"/><rect x="40" y="12" width="20" height="10" rx="4" fill="#fff6d0" stroke="#2b2420" stroke-width="1.6"/><circle cx="44" cy="28" r="2.6" fill="#1a1414"/><circle cx="56" cy="28" r="2.6" fill="#1a1414"/><path d="M47 33q3 2 6 0" stroke="#1a1414" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M46 38h8v6h-8z" fill="#ffd23a" stroke="#2b2420" stroke-width="1.8"/><g fill="#ff7a5a">${[[48,50],[53,55],[49,59]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.8"/>`).join('')}</g>`,_dg('dvT1','#bfeaff','#5ab8e8')+_dg('dvT2','#ffd8a8','#ff9a5a'))}
+};
+const CARE_STAT={food:'food',bath:'clean',play:'joy'};
+const devOwn=k=>(k.inv.dev=k.inv.dev||[]);
+const AUTO_AT=50;
+/* 成長中的寵物優先（蛋不用照顧），同一階段的照年紀小的先 */
+const careOrder=k=>k.pets.filter(p=>stageOf(p)>0).sort((a,b)=>((stageOf(a)>=3)-(stageOf(b)>=3))||(stageOf(a)-stageOf(b)));
+const careStock=(k,kind)=>CARE.filter(x=>x[4]===kind&&k.inv.items[x[0]]).sort((a,b)=>a[3]-b[3]);
+const careLeft=(k,kind)=>CARE.filter(x=>x[4]===kind).reduce((a,x)=>a+(k.inv.items[x[0]]||0),0);
+/* 用照顧用品把一項數值補到 upTo；回傳用了哪些 */
+function careUp(k,p,kind,upTo,used){const s=CARE_STAT[kind];let n=0;
+ while((p[s]??0)<upTo&&n<20){const L=careStock(k,kind);if(!L.length)return false;const x=L[0],fx=x[5];
+  k.inv.items[x[0]]--;if(!k.inv.items[x[0]])delete k.inv.items[x[0]];
+  ['food','clean','joy'].forEach(t=>{if(fx[t])p[t]=Math.min(100,(p[t]||0)+fx[t])});used[x[0]]=(used[x[0]]||0)+1;n++;grow(p,kind==='bath'?5:6,'care')}
+ p.t=Date.now();return true}
+const careNeedy=k=>careOrder(k).filter(p=>p.food<90||p.clean<90||p.joy<90);
+
+/* ---------- 一鍵照顧全部 ---------- */
+ACT.careall=async()=>{if(typeof busy!=='undefined'&&busy)return;const k=kid();k.pets.forEach(petTick);
+ const need=careNeedy(k);if(!need.length){toast('大家都很好，不用照顧喔！');return}
+ if(!await confirmBox(`要照顧 ${need.length} 隻寵物嗎？`,'會用掉一些照顧用品，還在長大的寵物先照顧','照顧！','先不要'))return;k.pets.forEach(petTick);
+ const used={},done=[],miss=new Set(),grew=[];let cared=0;const tot=()=>Object.values(used).reduce((a,b)=>a+b,0);
+ need.forEach(p=>{let ok=true;const g0=p.g||0,u0=tot();['food','bath','play'].forEach(kd=>{if((p[CARE_STAT[kd]]??0)<90&&!careUp(k,p,kd,90,used)){ok=false;miss.add(kd)}});
+  if(ok)done.push(p);if(tot()>u0)cared++;if((p.g||0)>g0)grew.push(p)});
+ save();SFX.ok();const y=window.scrollY;render();window.scrollTo(0,y);need.forEach(p=>careFx(p.id,'love'));
+ const usedL=Object.entries(used),left=['food','bath','play'].map(kd=>[kd,careLeft(k,kd)]),n=k.pets.filter(p=>stageOf(p)>0).length;
+ await new Promise(res=>openModal(`<h2>✨ ${usedL.length?'照顧好了！':'照顧用品不夠了'}</h2>
+  <p>${usedL.length?`照顧了 ${cared} 隻寵物${grew.length?`，${grew.length} 隻正在長大的有成長喔`:''}`:'沒有東西可以用了'}</p>
+  ${usedL.length?`<div class="cause">${usedL.map(([id,c])=>{const x=ITEM(CARE,id);return `<span>${x[1]}<small>${x[2]} ×${c}</small></span>`}).join('')}</div>`:''}
+  ${miss.size?`<p class="cwarn">還有 ${need.length-done.length} 隻沒照顧完：${[...miss].map(kd=>CARE_KIND[kd][0]+'的東西').join('、')}用完了</p>`:''}
+  <div class="cleft"><b>剩下的照顧用品</b>${left.map(([kd,c])=>`<span class="${c<n*2?'low':''}">${CARE_KIND[kd][1]} ${CARE_KIND[kd][0]} <b>${c}</b> 個${c===0?'・沒了':c<n*2?'・快用完了':''}</span>`).join('')}</div>
+  <div class="two"><button class="btn" data-m="ok">好</button><button class="btn b-yellow" data-m="shop">🛒 去買照顧用品</button></div>`,p=>{
+  p.querySelector('[data-m=ok]').onclick=()=>{closeModal();res()};p.querySelector('[data-m=shop]').onclick=()=>{closeModal();res();ACT.toshop({dataset:{v:'care'}})}}));
+};
+
+/* ---------- 自動照顧設備 ---------- */
+let devMsg=null;
+function autoCare(k){const own=devOwn(k);if(!own.length)return;const msg=[],empty=[];
+ const pets=k.pets.filter(p=>stageOf(p)>0);pets.forEach(petTick);
+ own.forEach(id=>{const D=DEVS[id];if(!D)return;
+  if(D.kind==='fish'){const T=k.inv.tank;tankTick(T);if(!T.fish.length||(T.food??80)>=AUTO_AT)return;let c=0;
+   while(T.food<80&&k.inv.items.fishfood){k.inv.items.fishfood--;if(!k.inv.items.fishfood)delete k.inv.items.fishfood;T.food=Math.min(100,T.food+35);c++}T.t=Date.now();
+   if(c)msg.push(`${D.n}餵了魚兒`);else empty.push(D.n);return}
+  const s=CARE_STAT[D.kind];let c=0,out=false;
+  careOrder(k).forEach(p=>{if((p[s]??0)<AUTO_AT){const u={};if(!careUp(k,p,D.kind,90,u))out=true;if(Object.keys(u).length)c++}});
+  if(c)msg.push(`${D.n}照顧了 ${c} 隻`);if(out)empty.push(D.n)});
+ if(msg.length||empty.length){save();devMsg=msg.length?'🤖 自動照顧設備幫忙照顧好了！':`🤖 ${empty[0]}缺貨了，要補貨喔`}}
+const devCard=k=>{const own=devOwn(k);if(!own.length)return '';
+ return `<div class="devs">${own.map(id=>{const D=DEVS[id],c=D.kind==='fish'?(k.inv.items.fishfood||0):careLeft(k,D.kind);return `<span class="dev ${c?'':'off'}">${D.art}<b>${D.n}</b><small>${c?`運作中・庫存 ${c}`:'缺貨中'}</small></span>`}).join('')}</div>`};
+(()=>{const H=VIEWS.house,TK=VIEWS.tank;
+ VIEWS.house=function(){const k=kid();autoCare(k);let h=H.apply(this,arguments);const nd=careNeedy(k).length;
+  h=h.replace('<div class="ch">',`<div class="careall"><button class="btn ${nd?'b-green':''}" data-act="careall">✨ 一鍵照顧全部<small>${nd?`${nd} 隻需要照顧`:'大家都很好'}</small></button>${devCard(k)}</div><div class="ch">`);
+  if(devMsg){const m=devMsg;devMsg=null;setTimeout(()=>toast(m),500)}return h};
+ VIEWS.tank=function(){const k=kid();autoCare(k);const h=TK.apply(this,arguments);if(devMsg){const m=devMsg;devMsg=null;setTimeout(()=>toast(m),500)}return h};
+})();
 [...L1,...L2].forEach(g=>{if(g.pic)g.pic=glossify(g.pic)});
 /* ================= family sync (standalone build): one shared save across phones and iPads, via Firebase ================= */
 /* Paste the web-app config from the Firebase console here. It is not a secret: access is protected by the family code and the security rules. */
