@@ -1347,9 +1347,103 @@ body:is([data-ph=night],[data-ph=dusk]):has(#bg.p-night,#bg.p-dusk) :is(.sub,.hi
 .cwarn{color:#d04a4a;font-weight:800}
 .cleft{display:flex;flex-direction:column;gap:4px;background:#f6f2ff;border-radius:14px;padding:10px;margin:8px 0;text-align:left;font-size:14px}
 .cleft .low{color:#d04a4a}
-.gcrk.rk0,.gcg.rk0 .gcrk{background:linear-gradient(90deg,#2a2a6a,#7a3ac0,#2a2a6a);box-shadow:0 0 0 1.5px #ffd23a}
-.gcg.rk0{background:radial-gradient(circle at 50% 30%,#fff8d0,#ffe0f4 45%,#d8d4ff);box-shadow:0 0 0 3px #7a3ac0 inset,0 0 0 5px #ffd23a inset,0 0 14px rgba(160,96,255,.5)}
+/* ===== UR：越稀有越華麗 ===== */
+.gcrk.rk0,.gcg.rk0 .gcrk{background:linear-gradient(90deg,#ff3a7a,#ffb02a,#ffe14a,#4ae07a,#3ab8ff,#a050ff,#ff3a7a);background-size:300% 100%;animation:urflow 2s linear infinite,urpulse 1.2s ease-in-out infinite;box-shadow:0 0 0 1.5px #fff,0 0 10px #ffe14a;font-size:12px;letter-spacing:1px}
+.gcg.rk0{position:relative;overflow:hidden;isolation:isolate;background:transparent!important;box-shadow:0 0 18px rgba(170,110,255,.75),0 0 4px #ffe14a!important;animation:urglowc 2.4s ease-in-out infinite}
+.gcg.rk0::before{content:"";position:absolute;left:-60%;top:-60%;width:220%;height:220%;background:conic-gradient(#ff3a7a,#ffb02a,#ffe14a,#4ae07a,#3ab8ff,#a050ff,#ff3a7a);animation:urspin 3s linear infinite;z-index:-2}
+.gcg.rk0::after{content:"";position:absolute;inset:4px;border-radius:13px;z-index:-1;background:radial-gradient(1.2px 1.2px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 20%,#fff,transparent),radial-gradient(1.4px 1.4px at 40% 75%,#fff,transparent),radial-gradient(1px 1px at 85% 65%,#fff,transparent),radial-gradient(circle at 50% 38%,#7a4ad8 0,#3a2490 45%,#160f40 100%)}
+.gcg.rk0 b{color:#fff;text-shadow:0 0 6px #b08aff}.gcg.rk0 small{color:#ffe14a}
+.gcg.rk0 .gca{animation:urbob 2s ease-in-out infinite;filter:drop-shadow(0 0 6px #fff6b0) drop-shadow(0 0 14px rgba(255,220,100,.6))}
 .gcg.rk0 .devart{width:100%;height:100%}
+.gcg.rk0.own{opacity:1}
+.ursw{position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);animation:ursweep 2.6s ease-in-out infinite;pointer-events:none;z-index:1}
+.urtw{position:absolute;font-style:normal;color:#fff6b0;font-size:13px;text-shadow:0 0 6px #fff;animation:urtwk 1.8s ease-in-out infinite;pointer-events:none;z-index:1}
+@keyframes urspin{to{transform:rotate(360deg)}}
+@keyframes urflow{to{background-position:300% 0}}
+@keyframes urpulse{50%{box-shadow:0 0 0 1.5px #fff,0 0 18px #ffe14a}}
+@keyframes urglowc{50%{box-shadow:0 0 28px rgba(255,120,220,.9),0 0 6px #ffe14a!important}}
+@keyframes urbob{50%{transform:translateY(-5px) scale(1.04)}}
+@keyframes ursweep{0%{left:-60%}55%,100%{left:130%}}
+@keyframes urtwk{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(45deg)}}
+/* 開獎：彩虹扭蛋、整個畫面閃光 */
+.gccap.urcap i:first-child{background:conic-gradient(#ff3a7a,#ffb02a,#ffe14a,#4ae07a,#3ab8ff,#a050ff,#ff3a7a)}
+.gccap.urglow{filter:drop-shadow(0 0 12px #fff) drop-shadow(0 0 26px #ffd23a)}
+.gccap.urglow i{animation:urshk .12s linear infinite}
+@keyframes urshk{25%{transform:translate(2px,-1px)}75%{transform:translate(-2px,1px)}}
+.urflash{position:fixed;inset:0;z-index:9999;pointer-events:none;animation:urfl 1.5s ease-out forwards;background:radial-gradient(circle,#fff 0,#fff6c0 30%,rgba(255,140,220,.6) 60%,rgba(140,120,255,0) 100%)}
+@keyframes urfl{0%{opacity:0}10%{opacity:1}100%{opacity:0}}
+.gcr.ur{background:radial-gradient(circle at 50% 38%,#7a4ad8,#3a2490 50%,#160f40)!important;box-shadow:0 0 0 4px #ffe14a inset,0 0 30px rgba(255,140,230,.8)!important;animation:gcpop .45s cubic-bezier(.3,1.6,.5,1) both,urglowc 2.4s ease-in-out infinite .5s}
+.gcr.ur .gcrays{opacity:.9;background:repeating-conic-gradient(rgba(255,80,160,.45) 0 8deg,rgba(255,220,80,.45) 8deg 16deg,rgba(80,200,255,.45) 16deg 24deg,transparent 24deg 32deg);animation-duration:4s}
+.gcr.ur b{color:#fff;text-shadow:0 0 8px #ff9ae0;font-size:20px}
+.gcr.ur em{background:linear-gradient(90deg,#ff3a7a,#ffb02a,#ffe14a,#4ae07a,#3ab8ff,#a050ff,#ff3a7a)!important;background-size:300% 100%!important;animation:urflow 2s linear infinite;font-size:14px;padding:2px 10px}
+.gcr.ur .gca{animation:urbob 1.6s ease-in-out infinite;filter:drop-shadow(0 0 8px #fff) drop-shadow(0 0 18px #ffd23a)}
+.gcr.ur .urtip{color:#ffe9a0}
+.gcr.ur .urtw{font-size:18px}
+/* 小屋裡的設備 */
+.dev.ur{position:relative;border:2px solid transparent;background:linear-gradient(#f4f0ff,#f4f0ff) padding-box,linear-gradient(90deg,#ff3a7a,#ffb02a,#ffe14a,#4ae07a,#3ab8ff,#a050ff,#ff3a7a) border-box;background-size:100% 100%,300% 100%;animation:urflowb 3s linear infinite;box-shadow:0 0 8px rgba(170,110,255,.45)}
+.dev.ur.off{background:linear-gradient(#fff0f0,#fff0f0) padding-box,linear-gradient(90deg,#ff3a7a,#ffb02a,#ffe14a,#4ae07a,#3ab8ff,#a050ff,#ff3a7a) border-box;background-size:100% 100%,300% 100%}
+.dev.ur .devart{filter:drop-shadow(0 0 4px #ffe14a);animation:urbob 2s ease-in-out infinite}
+.urb{position:absolute;top:-8px;left:-4px;font:900 9px/1 Fredoka,sans-serif;font-style:normal;color:#fff;padding:2px 5px;border-radius:6px;background:linear-gradient(90deg,#ff3a7a,#ffb02a,#3ab8ff,#a050ff);box-shadow:0 0 6px #ffe14a}
+@keyframes urflowb{to{background-position:0 0,300% 0}}
+
+/* 星星兌換所 */
+.gstar{background:linear-gradient(160deg,#fff8d8,#ffeef8 60%,#eee8ff);border-radius:20px;padding:12px 14px;margin:14px 0;box-shadow:0 3px 0 rgba(0,0,0,.06)}
+.gsth{display:flex;align-items:center;justify-content:space-between}.gsth h3{margin:0}
+.gsbal{background:#fff;border-radius:14px;padding:4px 12px;font-weight:900;box-shadow:0 2px 0 rgba(0,0,0,.08)}.gsbal b{font-size:20px;color:#e09a00}
+.gsx4{margin:12px 0 6px;font-size:15px}
+.gsxg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gsx{background:#fff;border-radius:16px;padding:8px 6px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:0 3px 0 rgba(0,0,0,.06)}
+.gsx .gca{width:100%;height:64px;display:flex;align-items:center;justify-content:center}.gsx .gca>svg,.gsx .gca>.gcroom,.gsx .gca>*{max-height:64px;max-width:100%}
+.gsx b{font-size:13px;line-height:1.2}.gsx small{font-size:10px;color:var(--sub);line-height:1.2}
+.gsx .btn{margin-top:4px;width:100%}
+.gsx.poor{opacity:.8}.gsx.own{opacity:.6}
+.gsx.xcl{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#ff8ac8,#ffd23a,#7ae0ff,#b08aff) border-box;border:2.5px solid transparent}
+.gsx.rk0{box-shadow:0 0 0 2px #a060ff inset,0 0 8px rgba(160,96,255,.5)}
+.gcstarw{color:#c07a00!important;font-size:13px!important}
+
+.devhud{position:absolute;top:8px;right:8px;z-index:90;display:flex;gap:6px}
+.dvh{position:relative;width:46px;height:46px;border-radius:14px;padding:3px;border:2px solid transparent;cursor:pointer;
+ background:linear-gradient(rgba(255,255,255,.9),rgba(255,255,255,.9)) padding-box,linear-gradient(90deg,#ff3a7a,#ffb02a,#ffe14a,#4ae07a,#3ab8ff,#a050ff,#ff3a7a) border-box;background-size:100% 100%,300% 100%;animation:urflowb 3s linear infinite;box-shadow:0 2px 8px rgba(120,80,200,.35)}
+.dvh .devart{width:100%;height:100%;display:block}
+.dvh i{position:absolute;right:-3px;top:-3px;width:12px;height:12px;border-radius:50%;border:2px solid #fff;background:#3ad06a;box-shadow:0 0 6px #3ad06a}
+.dvh.off i{background:#ff4a4a;box-shadow:0 0 6px #ff4a4a;animation:dvblink 1s step-end infinite}
+.dvh.off .devart{filter:grayscale(.6);opacity:.75}
+@keyframes dvblink{50%{opacity:.2}}
+@container (max-width:380px){.dvh{width:38px;height:38px;border-radius:12px}}
+
+/* ===== 扭蛋限定造型娃娃櫃 ===== */
+.cabsw.shp{background:none;box-shadow:none;padding:0;width:72px;height:72px}.cabsw.shp svg{width:100%;height:100%;display:block}
+.cabsw.shp.sm{width:44px;height:44px}
+.cflag{animation:cflag 1.4s ease-in-out infinite}@keyframes cflag{50%{transform:skewY(-8deg) scaleX(.9)}}
+.cspark circle{animation:urtwk 1.8s ease-in-out infinite}.cspark circle:nth-child(2){animation-delay:.6s}.cspark circle:nth-child(3){animation-delay:1.2s}
+/* 城堡 */
+.cab.cs-castle{margin-top:96px;margin-left:16px;margin-right:16px;border-radius:10px 10px 18px 18px}
+.cs-castle .corn{width:150px;top:-104px}
+.cs-castle .ctw{position:absolute;top:-6px;bottom:-4px;width:34px;z-index:3;border-radius:6px 6px 8px 8px;border:2.4px solid #2b2420;
+ background:repeating-linear-gradient(#0000 0 14px,#e7b9dc 14px 16px),linear-gradient(90deg,#efc4e4,#fbe6f6 50%,#e3acd6)}
+.cs-castle .ctw.L{left:-20px}.cs-castle .ctw.R{right:-20px}
+.cs-castle .ctw svg{position:absolute;left:-5px;top:-40px;width:44px;overflow:visible}
+.cs-castle .ctw::after{content:"";position:absolute;left:9px;top:30%;width:12px;height:18px;border-radius:6px 6px 2px 2px;background:#5a3a8a;box-shadow:0 70px 0 #5a3a8a}
+/* 旋轉木馬 */
+.cab.cs-carousel{margin-top:150px;margin-left:12px;margin-right:12px;margin-bottom:34px;border-radius:8px}
+.cs-carousel .corn{width:calc(100% + 56px);top:auto;bottom:calc(100% - 16px);z-index:4}
+.cs-carousel .ccrest{top:auto;bottom:-14px;height:22px;z-index:3}
+.cs-carousel .cpole{position:absolute;top:-30px;bottom:-14px;width:14px;z-index:3;border:2.2px solid #2b2420;border-radius:7px;background:repeating-linear-gradient(135deg,#ffd23a 0 8px,#fff 8px 13px)}
+.cs-carousel .cpole.L{left:-16px}.cs-carousel .cpole.R{right:-16px}
+.cs-carousel .cbase{position:absolute;left:-26px;right:-26px;bottom:-34px;height:30px;border-radius:50%;background:linear-gradient(#ffe08a,#e8a820);border:2.4px solid #2b2420;z-index:2;box-shadow:0 6px 0 rgba(0,0,0,.15)}
+.cs-carousel .cbase i{position:absolute;inset:6px 16px;border-radius:50%;background:radial-gradient(circle,#fff6a0 0 3px,transparent 4px) 0 50%/20px 100% repeat-x}
+.cbulb circle{animation:cbulb 1s ease-in-out infinite}@keyframes cbulb{50%{fill:#ff8ab8}}
+.cs-carousel .ccrest{animation:ccrestb 1.2s steps(2) infinite}@keyframes ccrestb{50%{filter:hue-rotate(120deg) brightness(1.15)}}
+/* 蛋糕 */
+.cab.cs-cake{margin-top:84px;margin-left:10px;margin-right:10px;margin-bottom:30px;border-radius:40px 40px 22px 22px;border:2.4px solid #e0b890}
+.cs-cake .corn{width:170px;top:-82px}
+.cs-cake .ccrest{left:0;right:0;border-radius:38px 38px 0 0;height:28px}
+.cs-cake .cdots{position:absolute;top:30px;bottom:10px;width:14px;z-index:3;background:radial-gradient(circle at 50% 50%,#fffdf8 0 5px,#e8c8a8 5.5px,transparent 6.5px) 0 0/14px 16px repeat-y}
+.cs-cake .cdots.L{left:-8px}.cs-cake .cdots.R{right:-8px}
+.cs-cake .cplate{position:absolute;left:-22px;right:-22px;bottom:-26px;height:26px;border-radius:50%;z-index:-1;background:radial-gradient(circle,#fff 0 2px,transparent 2.6px) 0 50%/14px 100% repeat-x,linear-gradient(#f4fbff,#cfe8f8);border:2.2px solid #9ab8d0;box-shadow:0 5px 0 rgba(0,0,0,.12)}
+.cflame{transform-origin:70px 18px;animation:cflame .5s ease-in-out infinite alternate}@keyframes cflame{to{transform:scale(.85,1.12) rotate(-4deg)}}
+.cabx.cs-cake{isolation:isolate}
+.gcg .own{white-space:nowrap;font-size:11px}
 </style>
 </head>
 <body>
@@ -2691,7 +2785,7 @@ Object.assign(VIEWS,{
   else if(stab==='care')body=`<p class="tip">寵物肚子餓、髒髒的時候，用這些照顧牠。用完就要再買喔</p>${Object.entries(CARE_KIND).map(([kd,[n,e]])=>`<h3 class="hsec2">${e} ${n}</h3><div class="shopg">${CARE.filter(x=>x[4]===kd).map(([id,em,nm,p,,fx])=>`<div class="item"><div class="ip">${emo(em)}</div><b>${nm}<small>${fxText(fx)}${I.items[id]?`・有 ${I.items[id]} 個`:''}</small></b><button class="btn sm b-yellow ${k.tickets<p?'poor':''}" data-act="buy" data-t="care" data-id="${id}">${icon('ticket','')}${p}</button></div>`).join('')}</div>`).join('')}`;
   else if(stab==='acc')body=`<div class="shopg">${ACC_SHOP.map(([id,p])=>card(petSVG({animal:k.pet.animal,color:k.pet.color,acc:id}),ACCS[id],p,I.acc.includes(id),'acc',id,k.pet.acc===id?'<span class="own">戴著中</span>':`<button class="btn sm b-green" data-act="wear" data-id="${id}">戴上</button>`)).join('')}</div>`;
   else if(stab==='house')body=up(HOUSE,I.house.lv,'house')+`<div class="shopg">${HOUSE.items.filter(x=>!x[5]).map(([id,e,n,p,w])=>{const c=I.house.own.filter(o=>baseId(o)===id).length;return card(emo(e),n+`<small>${w==='w'?'掛牆上':'放地上'}${c?`・已有 ${c} 個`:''}</small>`,p,false,'house',id,'')}).join('')}</div>${wpShop(I)}`;
-  else if(stab==='cab')body=up(CAB,I.cab.lv,'cab')+`<h3 class="hsec2">櫃子顏色</h3><div class="shopg">${CAB.themes.map(t=>{const [id,n,p]=t;return card(cabSwatch(t),n,p,I.cab.themes.includes(id),'theme',id,I.cab.theme===id?'<span class="own">使用中</span>':`<button class="btn sm b-green" data-act="usetheme" data-id="${id}">使用</button>`)}).join('')}</div>
+  else if(stab==='cab')body=up(CAB,I.cab.lv,'cab')+`<h3 class="hsec2">櫃子顏色</h3><div class="shopg">${CAB.themes.filter(t=>!t[5]).map(t=>{const [id,n,p]=t;return card(cabSwatch(t),n,p,I.cab.themes.includes(id),'theme',id,I.cab.theme===id?'<span class="own">使用中</span>':`<button class="btn sm b-green" data-act="usetheme" data-id="${id}">使用</button>`)}).join('')}</div>
    <h3 class="hsec2">櫃子裝飾</h3><p class="tip">裝飾可以重複買，同一種可以擺好幾個</p><div class="shopg">${CAB.items.map(([id,e,n,p])=>{const c=I.cab.own.filter(o=>baseId(o)===id).length;return card(emo(e),n+(c?`<small>已有 ${c} 個</small>`:''),p,false,'cab',id,'')}).join('')}</div>`;
   else body=up(TANK,I.tank.lv,'tank')+`<h3 class="hsec2">🦐 魚飼料</h3><div class="shopg"><div class="item"><div class="ip">${emo('🦐')}</div><b>魚飼料<small>撒 5 次・飽足+35${I.items.fishfood?`・有 ${I.items.fishfood} 包`:''}</small></b><button class="btn sm b-yellow" data-act="buy" data-t="fishfood" data-id="fishfood">${icon('ticket','')}2</button></div></div><h3 class="hsec2">造景</h3><div class="shopg">${TANK.items.map(([id,e,n,p])=>card(emo(e),n,p,I.tank.own.includes(id),'tank',id,'<span class="own">已擁有</span>')).join('')}</div>`+tbShop(I);
   return `<div class="wrap">${hud('home')}<h1 class="title">小商店</h1><p class="sub">用彩票買東西！彩票要去夜市玩遊戲贏喔</p>
@@ -2726,7 +2820,7 @@ Object.assign(VIEWS,{
   const k=kid(),C=k.inv.cab,L=CAB.lv[C.lv],th=ITEM(CAB.themes,C.theme)||CAB.themes[0],cap=L.r*L.c;
   const sty=cabSty(th[0]);
   return `<div class="wrap">${hud('home')}${colNav('cabinet')}<h1 class="title">我的${L.n}</h1>
-  <div class="cab ${sty?'cabx'+(sty.dn?' dn':''):''}" style="${cabVars(th)}">${sty?`<div class="ccrest" style="background:${sty.crest}"></div><div class="corn">${sty.orn}</div>`:''}<div class="ctop">${C.on.map(id=>{const x=ITEM(CAB.items,id);return x?`<span>${x[1]}</span>`:''}).join('')||'<span class="ph">娃娃櫃</span>'}</div>
+  <div class="cab ${sty?'cabx'+(sty.dn?' dn':'')+(sty.shape?' cs-'+sty.shape:''):''}" style="${cabVars(th)}">${sty?`${sty.deco||''}<div class="ccrest" style="background:${sty.crest}"></div><div class="corn">${sty.orn}</div>`:''}<div class="ctop">${C.on.map(id=>{const x=ITEM(CAB.items,id);return x?`<span>${x[1]}</span>`:''}).join('')||'<span class="ph">娃娃櫃</span>'}</div>
    <div class="shelves" style="grid-template-columns:repeat(${L.c},minmax(0,1fr))">${Array.from({length:cap},(_,i)=>{const d=C.dolls[i],D=d&&DOLLS[d.t];return `<div class="cell ${D&&D.r>=3?'rare':''}">${d?dollSVG(d):''}</div>`}).join('')}</div></div>
   <div class="card"><div class="cnt"><span>娃娃 <b>${C.dolls.length}/${cap}</b></span><span>裝飾 <b>${C.on.length}/${L.d}</b></span><button class="btn sm b-yellow" data-act="toshop" data-v="cab">去商店</button></div>
    <p class="tip">${C.dolls.length>=cap?'櫃子滿了！再夾到的娃娃會放進收納箱，也可以到商店升級更大的櫃子':'娃娃只能從夜市的夾娃娃機夾到喔'}</p>
@@ -3336,6 +3430,45 @@ function cabVars(t){const s=CAB_STY[t[0]];if(!s)return `--f:${t[3]};--bg:${t[4]}
 function cabSwatch(t,sm){const s=CAB_STY[t[0]];
  if(!s)return `<span class="thm ${sm?'sm':''}" style="--f:${t[3]};--b:${t[4].startsWith('#')?t[4]:'#fff'};${t[4].startsWith('#')?'':`background:${t[4]}`}"></span>`;
  return `<span class="cabsw ${sm?'sm':''}" style="${cabVars(t)}"><span class="cswc" style="background:${s.crest}"></span><span class="cswin"><i></i><i></i></span></span>`}
+/* ---- 扭蛋限定（SSR）造型娃娃櫃：不是方方正正的櫃子 ----
+   夢幻城堡櫃、旋轉木馬櫃、草莓蛋糕櫃。只能從扭蛋機拿到（CAB.themes 第 6 欄 'g' 表示扭蛋限定，商店不賣） */
+const _cbz=(c,x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+const _flag=(x,y,c)=>`<g class="cflag" style="transform-origin:${x}px ${y}px"><path d="M${x} ${y}v-16" stroke="#7a4a2a" stroke-width="2"/><path d="M${x} ${y-16}q8 -2 14 2q-6 4 -14 4z" fill="${c}"/></g>`;
+const _roof=(cx,by,w,h,c1,c2,fl)=>`<path d="M${cx-w/2} ${by}L${cx} ${by-h}L${cx+w/2} ${by}z" fill="${c1}" stroke="#2b2420" stroke-width="2.4" stroke-linejoin="round"/><path d="M${cx} ${by-h}L${cx+w/2} ${by}h-${w*.22}z" fill="${c2}" opacity=".55"/><ellipse cx="${cx}" cy="${by}" rx="${w/2+2}" ry="3.4" fill="#ffd23a" stroke="#2b2420" stroke-width="1.8"/>${fl?_flag(cx,by-h,fl):''}`;
+Object.assign(CAB_STY,{
+ cs_castle:{shape:'castle',f:'linear-gradient(90deg,#f3cde9,#fbe6f6 45%,#e9b6dd)',fd:'#a8689e',
+  bg:svgBg('<rect width="40" height="22" fill="#fff2fb"/><path d="M0 11h40M0 22h40M20 0v11M10 11v11M30 11v11" stroke="#f4d2ea" stroke-width="2"/><path d="M33 4l1 2 2 .3-1.5 1.4.4 2-1.9-1-1.9 1 .4-2L30 6.3l2-.3z" fill="#ffe9a8"/>',40,22)+',#fff2fb',
+  sh:'linear-gradient(#fff3b8 0 2px,#ffcf3a 2px,#d89a10)',top:'linear-gradient(#9ad8ff,#5aa8f0)',ink:'#fff',
+  crest:_cr('<path d="M0 22V7h9v6h7V7h9v15z" fill="#f6d2ee" stroke="#a8689e" stroke-width="1.6"/><path d="M2 9h5M18 9h5" stroke="#fff" stroke-width="1.4" opacity=".8"/>',25,22),
+  orn:`<svg viewBox="0 0 140 96"><rect x="52" y="40" width="36" height="54" rx="3" fill="#fbe2f4" stroke="#2b2420" stroke-width="2.4"/><path d="M60 94V74a10 10 0 0 1 20 0v20z" fill="#ff8ab8" stroke="#2b2420" stroke-width="2"/><path d="M70 56c-4-5-10-1-6 4l6 5 6-5c4-5-2-9-6-4z" fill="#ff5a8a" stroke="#2b2420" stroke-width="1.6"/>${_roof(70,40,46,34,'#6aa8ff','#fff','#ff5a8a')}
+   <rect x="18" y="58" width="22" height="36" rx="3" fill="#fbe2f4" stroke="#2b2420" stroke-width="2.2"/><rect x="25" y="68" width="8" height="12" rx="4" fill="#5a3a8a"/>${_roof(29,58,30,24,'#b08aff','#fff','#ffd23a')}
+   <rect x="100" y="58" width="22" height="36" rx="3" fill="#fbe2f4" stroke="#2b2420" stroke-width="2.2"/><rect x="107" y="68" width="8" height="12" rx="4" fill="#5a3a8a"/>${_roof(111,58,30,24,'#b08aff','#fff','#7ad0ff')}
+   <g class="cspark" fill="#fff6b0">${_cbz('#fff6b0',10,30,2.4)}${_cbz('#fff',130,26,2)}${_cbz('#fff6b0',46,14,1.8)}</g></svg>`,
+  deco:`<div class="ctw L"><svg viewBox="0 0 40 44">${_roof(20,42,38,38,'#6aa8ff','#fff','#ffd23a')}</svg></div><div class="ctw R"><svg viewBox="0 0 40 44">${_roof(20,42,38,38,'#6aa8ff','#fff','#ff8ab8')}</svg></div>`,
+  mini:`<svg viewBox="0 0 100 100"><rect x="16" y="34" width="68" height="58" rx="6" fill="#fbe2f4" stroke="#2b2420" stroke-width="2.4"/><rect x="24" y="42" width="52" height="42" rx="4" fill="#fff2fb" stroke="#a8689e" stroke-width="2"/><path d="M24 63h52" stroke="#ffcf3a" stroke-width="4"/><rect x="6" y="30" width="14" height="62" rx="3" fill="#f3cde9" stroke="#2b2420" stroke-width="2"/><rect x="80" y="30" width="14" height="62" rx="3" fill="#f3cde9" stroke="#2b2420" stroke-width="2"/>${_roof(13,30,18,20,'#6aa8ff','#fff','#ff5a8a')}${_roof(87,30,18,20,'#6aa8ff','#fff','#ffd23a')}<path d="M16 34V28h8v4h8v-4h8v4h8v-4h8v4h8v-4h8v4h8v-4h4v6" fill="#f6d2ee" stroke="#a8689e" stroke-width="1.6"/>${_roof(50,26,26,22,'#b08aff','#fff','#7ad0ff')}<circle cx="40" cy="54" r="5" fill="#ffb0d0"/><circle cx="60" cy="74" r="5" fill="#9ad8ff"/></svg>`},
+ cs_carousel:{shape:'carousel',f:'linear-gradient(90deg,#e84a7a,#ff8ab0 45%,#e04070)',fd:'#a82050',
+  bg:'repeating-linear-gradient(90deg,#fff7fb 0 20px,#ffe2ee 20px 40px)',
+  sh:'linear-gradient(#fff3b8 0 2px,#ffcf3a 2px,#d89a10)',top:'linear-gradient(#fff6c8,#ffe08a)',ink:'#c0306a',
+  crest:_cr('<circle cx="10" cy="15" r="4.4" fill="#fff6a0" stroke="#d89a10" stroke-width="1.6"/><circle cx="9" cy="14" r="1.4" fill="#fff"/>',20,22),
+  orn:`<svg viewBox="0 0 220 92"><path d="M110 6L6 70h208z" fill="#fff" stroke="#2b2420" stroke-width="2.6" stroke-linejoin="round"/>${[0,1,2,3,4,5,6,7].map(i=>`<path d="M110 6L${6+i*26} 70h13z" fill="${i%2?'#ff5a8a':'#ff8ab0'}"/>`).join('')}<path d="M110 6L6 70h208z" fill="none" stroke="#2b2420" stroke-width="2.6" stroke-linejoin="round"/>
+   <path d="M2 68${[...Array(9)].map((_,i)=>`a12.2 12.2 0 0 0 24.4 0`).join('')}" fill="#ffd23a" stroke="#2b2420" stroke-width="2.2"/><g class="cbulb">${[...Array(9)].map((_,i)=>`<circle cx="${14.2+i*24.4}" cy="80" r="3.6" fill="#fff6a0" stroke="#d89a10" stroke-width="1.2" style="animation-delay:${(i%3)*.33}s"/>`).join('')}</g>
+   <circle cx="110" cy="6" r="6" fill="#ffd23a" stroke="#2b2420" stroke-width="2"/>${_flag(110,1,'#7ad0ff')}
+   <g transform="translate(110 44)"><circle r="15" fill="#fff6c8" stroke="#2b2420" stroke-width="2.2"/><circle r="11" fill="none" stroke="#ffcf3a" stroke-width="2"/><path d="M0 -8l2.4 5 5.4.6-4 3.7 1.1 5.3L0 3.9l-4.9 2.7 1.1-5.3-4-3.7 5.4-.6z" fill="#ff5a8a" stroke="#2b2420" stroke-width="1.2"/></g></svg>`,
+  deco:`<div class="cpole L"></div><div class="cpole R"></div><div class="cbase"><i></i></div>`,
+  mini:`<svg viewBox="0 0 100 100"><rect x="14" y="40" width="72" height="48" rx="6" fill="#ff8ab0" stroke="#2b2420" stroke-width="2.4"/><rect x="21" y="46" width="58" height="36" rx="4" fill="#fff7fb" stroke="#a82050" stroke-width="2"/><path d="M21 64h58" stroke="#ffcf3a" stroke-width="4"/><rect x="8" y="38" width="6" height="52" fill="#ffd23a" stroke="#2b2420" stroke-width="1.6"/><rect x="86" y="38" width="6" height="52" fill="#ffd23a" stroke="#2b2420" stroke-width="1.6"/><path d="M50 6L2 38h96z" fill="#ff5a8a" stroke="#2b2420" stroke-width="2.4" stroke-linejoin="round"/><path d="M50 6L26 38h12zM50 6L62 38h12z" fill="#fff"/><path d="M2 38a6 6 0 0 0 12 0a6 6 0 0 0 12 0a6 6 0 0 0 12 0a6 6 0 0 0 12 0a6 6 0 0 0 12 0a6 6 0 0 0 12 0a6 6 0 0 0 12 0a6 6 0 0 0 12 0" fill="#ffd23a" stroke="#2b2420" stroke-width="1.8"/><circle cx="50" cy="6" r="4" fill="#ffd23a" stroke="#2b2420" stroke-width="1.6"/><ellipse cx="50" cy="92" rx="46" ry="6" fill="#ffd23a" stroke="#2b2420" stroke-width="2"/></svg>`},
+ cs_cake:{shape:'cake',dn:1,f:'linear-gradient(90deg,#ffe8cc,#fff8ee 45%,#ffe0c0)',fd:'#d8a878',
+  bg:svgBg('<circle cx="8" cy="8" r="1.4" fill="#ff8ab0"/><circle cx="24" cy="18" r="1.4" fill="#ffb0c8"/><circle cx="16" cy="28" r="1.2" fill="#ff8ab0"/><path d="M28 4q2 2 0 4" stroke="#7fc66a" stroke-width="1.4" fill="none"/>',32,32)+',linear-gradient(#ffeaf2,#ffd6e6)',
+  sh:'linear-gradient(#fff 0 3px,#ffb0c8 3px 6px,#8a4a2a 6px,#5a2a14)',top:'linear-gradient(#ffb0c8,#ff7aa0)',ink:'#fff',
+  crest:_cr('<path d="M0 0h32v8q-4 0-4 7a3 3 0 0 1-6 0v-3q0-4-4-4t-4 9a3.6 3.6 0 0 1-7.2 0q0-9-6.8-9z" fill="#fffdf8" stroke="#e8c8a8" stroke-width="1"/><ellipse cx="26" cy="12" rx="1" ry="1.8" fill="#fff" opacity=".9"/>',32,26),
+  orn:`<svg viewBox="0 0 140 86"><g fill="#fffdf8" stroke="#e8c8a8" stroke-width="1.6">${[22,46,70,94,118].map(x=>`<path d="M${x-12} 82q0-12 12-14q-4-8 4-10q6 0 6 6q8 2 2 18z"/>`).join('')}</g>
+   <rect x="64" y="22" width="12" height="42" rx="3" fill="url(#cstripe)" stroke="#2b2420" stroke-width="2"/><defs><pattern id="cstripe" width="12" height="10" patternUnits="userSpaceOnUse"><rect width="12" height="10" fill="#fff"/><path d="M0 10L12 0" stroke="#7ad0ff" stroke-width="3"/></pattern></defs><path d="M70 22v-6" stroke="#2b2420" stroke-width="1.8"/><g class="cflame"><path d="M70 4q7 8 0 14q-7-6 0-14z" fill="#ffb02a"/><path d="M70 9q3 4 0 7q-3-3 0-7z" fill="#fff6a0"/></g>
+   ${[[30,56,1],[110,56,1],[50,50,.85],[90,50,.85]].map(([x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 -12q14 0 12 12q-2 12 -12 16q-10 -4 -12 -16q-2 -12 12 -12z" fill="#ff3a5a" stroke="#2b2420" stroke-width="2"/><path d="M-6 -12q6 -8 12 0q-6 -2 -12 0z" fill="#5ac05a" stroke="#2b2420" stroke-width="1.4"/><g fill="#ffe9a0">${_cbz('#ffe9a0',-4,0,1.2)}${_cbz('#ffe9a0',4,2,1.2)}${_cbz('#ffe9a0',0,8,1.2)}${_cbz('#ffe9a0',-5,7,1)}${_cbz('#ffe9a0',5,-4,1)}</g><ellipse cx="-5" cy="-6" rx="2.4" ry="1.4" fill="#fff" opacity=".7"/></g>`).join('')}</svg>`,
+  deco:`<div class="cdots L"></div><div class="cdots R"></div><div class="cplate"></div>`,
+  mini:`<svg viewBox="0 0 100 100"><ellipse cx="50" cy="90" rx="46" ry="7" fill="#e8f6ff" stroke="#2b2420" stroke-width="2"/><rect x="12" y="30" width="76" height="58" rx="14" fill="#fff8ee" stroke="#2b2420" stroke-width="2.4"/><rect x="20" y="42" width="60" height="40" rx="6" fill="#ffe0ec" stroke="#d8a878" stroke-width="2"/><path d="M20 62h60" stroke="#8a4a2a" stroke-width="5"/><path d="M20 60h60" stroke="#ffb0c8" stroke-width="2"/><path d="M12 36q0-6 8-6h60q8 0 8 6v4q-4 0-4 6a3 3 0 0 1-6 0q0-6-6-6t-4 8a3.5 3.5 0 0 1-7 0q0-8-7-8t-5 6a3 3 0 0 1-6 0q0-6-7-6t-5 9a3.5 3.5 0 0 1-7 0q0-9-4-9z" fill="#fffdf8" stroke="#2b2420" stroke-width="1.8"/><path d="M50 26V12" stroke="#7ad0ff" stroke-width="5"/><path d="M50 4q5 5 0 8q-5-3 0-8z" fill="#ffb02a"/><path d="M30 28q0-10 8-10q8 0 8 10z" fill="#ff3a5a" stroke="#2b2420" stroke-width="1.6"/><path d="M54 28q0-10 8-10q8 0 8 10z" fill="#ff3a5a" stroke="#2b2420" stroke-width="1.6"/></svg>`}
+});
+CAB.themes.push(['cs_castle','夢幻城堡',0,'#e9b6dd','#fff2fb','g'],['cs_carousel','旋轉木馬',0,'#ff8ab0','#fff7fb','g'],['cs_cake','草莓蛋糕',0,'#fff8ee','#ffe0ec','g']);
+/* 造型櫃的小預覽用專屬插圖 */
+cabSwatch=(f=>(t,sm)=>{const s=CAB_STY[t[0]];return s&&s.mini?`<span class="cabsw shp ${sm?'sm':''}">${s.mini}</span>`:f(t,sm)})(cabSwatch);
 /* ================= holidays: things you can only get by opening the app on that day ================= */
 const LUNAR={2026:{cny:'2-17',db:'6-19',ma:'9-25'},2027:{cny:'2-6',db:'6-9',ma:'9-15'},2028:{cny:'1-26',db:'5-28',ma:'10-3'},2029:{cny:'2-13',db:'6-16',ma:'9-22'},2030:{cny:'2-3',db:'6-5',ma:'9-12'},2031:{cny:'1-23',db:'6-24',ma:'10-1'}};
 const HOLI={
@@ -5751,7 +5884,7 @@ petSVG0=(f=>(p,cls)=>{
   s=s.replace(/<ellipse cx="38" cy="117"[^>]*\/>/,'').replace(/<ellipse cx="62" cy="117"[^>]*\/>/,'');
   const tail=`<path d="M30 104Q24 124 46 126Q70 128 80 114Q86 104 78 94" fill="url(#dMer)" stroke="#2b2420" stroke-width="3" stroke-linejoin="round"/><g fill="none" stroke="#fff" stroke-width="1.6" opacity=".75"><path d="M36 116a5 5 0 0 0 10 0M46 120a5 5 0 0 0 10 0M56 118a5 5 0 0 0 10 0M66 112a5 5 0 0 0 10 0"/></g><path d="M78 108Q98 90 100 106Q92 110 98 124Q84 120 78 114Z" fill="url(#dFin)" stroke="#2b2420" stroke-width="2.6" stroke-linejoin="round"/><path d="M84 110l12-10M84 112l11 6" stroke="#fff" stroke-width="1.4" opacity=".8"/>`;
   s=s.replace('<ellipse cx="50" cy="100" rx="23" ry="17"',tail+'<ellipse cx="50" cy="100" rx="23" ry="17"');
-  s=s.replace(/<\/svg>$/,`<g transform="translate(50 30)"><path d="M-14 8Q-14 -10 0 -12Q14 -10 14 8Z" fill="#ffd8ec" stroke="#2b2420" stroke-width="2.2"/><path d="M0 -12V8M-7 -9L-5 8M7 -9L5 8" stroke="#ff9ac8" stroke-width="1.6"/><circle cy="-13" r="3" fill="#fff" stroke="#c8a0d0" stroke-width="1.2"/></g><g fill="#fff" stroke="#d0b8e0" stroke-width="1">${[-12,-6,0,6,12].map(x=>`<circle cx="${50+x}" cy="${88+Math.abs(x)*.25}" r="2.6"/>`).join('')}</g></svg>`);
+  s=s.replace(/<\/svg>$/,`${p.acc==='gmcrown'?'':'<g transform="translate(50 30)"><path d="M-14 8Q-14 -10 0 -12Q14 -10 14 8Z" fill="#ffd8ec" stroke="#2b2420" stroke-width="2.2"/><path d="M0 -12V8M-7 -9L-5 8M7 -9L5 8" stroke="#ff9ac8" stroke-width="1.6"/><circle cy="-13" r="3" fill="#fff" stroke="#c8a0d0" stroke-width="1.2"/></g>'}<g fill="#fff" stroke="#d0b8e0" stroke-width="1">${[-12,-6,0,6,12].map(x=>`<circle cx="${50+x}" cy="${88+Math.abs(x)*.25}" r="2.6"/>`).join('')}</g></svg>`);
   return lkFx(s,'crystal',null,128)}
  if(p&&p.animal==='pegasus'){let s=f(p,cls);
   const wing=(sx)=>`<g transform="translate(50 92) scale(${sx} 1)"><path d="M18 0Q40 -30 62 -22Q54 -14 60 -8Q50 -4 54 4Q42 6 40 12Q28 12 18 8Z" fill="url(#dWing)" stroke="#2b2420" stroke-width="2.6" stroke-linejoin="round"/><path d="M26 2Q40 -14 56 -16M28 6Q42 -4 52 -2" fill="none" stroke="#c8d0ff" stroke-width="1.6"/></g>`;
@@ -5885,6 +6018,7 @@ petSleepSVG0=(f=>(p,cls)=>p&&p.animal==='mercat'?f(Object.assign({},p,{animal:'c
 const GC_GRAND=[
  {k:'dev',id:'feeder',r:0,w:15},{k:'dev',id:'washer',r:0,w:15},{k:'dev',id:'player',r:0,w:15},{k:'dev',id:'fishbot',r:0,w:15},
  {k:'pet',id:'robodog',r:1,w:25},{k:'pet',id:'mercat',r:1,w:25},
+ {k:'theme',id:'cs_castle',r:1,w:25},{k:'theme',id:'cs_carousel',r:1,w:25},{k:'theme',id:'cs_cake',r:1,w:25},
  {k:'doll',id:'mintbear',r:2,w:40},{k:'doll',id:'otter',r:2,w:40},{k:'doll',id:'giraffe',r:2,w:40},
  {k:'fish',id:'Rg',r:3,w:50},{k:'fish',id:'Wb',r:3,w:50},{k:'fish',id:'Jf',r:3,w:50},
  {k:'wall',id:'w_station',r:4,w:70},{k:'wall',id:'w_porthole',r:4,w:70},
@@ -5892,7 +6026,7 @@ const GC_GRAND=[
  {k:'tb',id:'tb_festival',r:6,w:90},{k:'tb',id:'tb_park',r:6,w:90}];
 const GC_P=.08,GC_PITY=30,GC_MINV=15;
 const GC_W=GC_GRAND.reduce((a,p)=>a+p.w,0);
-const GC_RANK=['UR','SSR','SR','SR','R','R','R'],GC_KIND={dev:'自動照顧設備',pet:'限定寵物',doll:'限定娃娃',fish:'限定魚',wall:'小窩壁紙',floor:'小窩地板',tb:'魚缸背景'};
+const GC_RANK=['UR','SSR','SR','SR','R','R','R'],GC_KIND={dev:'自動照顧設備',theme:'造型娃娃櫃',pet:'限定寵物',doll:'限定娃娃',fish:'限定魚',wall:'小窩壁紙',floor:'小窩地板',tb:'魚缸背景'};
 /* 扭蛋限定的娃娃、魚換彩票的價值：抽中這一項平均要花的代幣（1 ÷ 單品機率）× 1 枚代幣 10 張彩票 × 60% */
 const GC_TIX=10,GC_SELL=.6;
 GC_GRAND.forEach(p=>{const L=p.k==='doll'?DOLLS:p.k==='fish'?FISH:null;if(L&&L[p.id])L[p.id].bv=Math.round(1/(GC_P*p.w/GC_W)*GC_TIX*GC_SELL)});
@@ -5901,9 +6035,9 @@ GC_GRAND.forEach(p=>{const L=p.k==='doll'?DOLLS:p.k==='fish'?FISH:null;if(L&&L[p
 const gcState=k=>{const S=(k.gacha=k.gacha||{});if(S.pity==null)S.pity=S.n||0;S.total=S.total||0;return S};
 const gcPetColor=id=>LIMP[id]?LK_MARK:(PET_DEF_COLOR[id]||'#ffffff');
 function gcOwned(k,p){const I=k.inv;
- return p.k==='dev'?(I.dev||[]).includes(p.id):p.k==='pet'?ownsSpecies(k,p.id):p.k==='doll'?I.cab.dex.includes(p.id):p.k==='fish'?I.tank.dex.includes(p.id)
+ return p.k==='dev'?(I.dev||[]).includes(p.id):p.k==='theme'?I.cab.themes.includes(p.id):p.k==='pet'?ownsSpecies(k,p.id):p.k==='doll'?I.cab.dex.includes(p.id):p.k==='fish'?I.tank.dex.includes(p.id)
   :p.k==='wall'?wpOwned(I.house,'wp').includes(p.id):p.k==='floor'?wpOwned(I.house,'fl').includes(p.id):p.k==='tb'?tbOwned(I.tank).includes(p.id):false}
-const gcName=p=>p.k==='dev'?DEVS[p.id].n:p.k==='pet'?ALLP[p.id]:p.k==='doll'?DOLLS[p.id].n:p.k==='fish'?FISH[p.id].n:p.k==='wall'?ITEM(WALLS,p.id)[1]:p.k==='floor'?ITEM(FLOORS,p.id)[1]:p.k==='tb'?TBG(p.id).n:p.name;
+const gcName=p=>p.k==='dev'?DEVS[p.id].n:p.k==='theme'&&!p.name?ITEM(CAB.themes,p.id)[1]+'櫃':p.k==='pet'?ALLP[p.id]:p.k==='doll'?DOLLS[p.id].n:p.k==='fish'?FISH[p.id].n:p.k==='wall'?ITEM(WALLS,p.id)[1]:p.k==='floor'?ITEM(FLOORS,p.id)[1]:p.k==='tb'?TBG(p.id).n:p.name;
 const _gcRoom=(w,f)=>`<div class="gcroom"><i style="background:${w}"></i><i style="background:${f}"></i></div>`;
 function gcArt(p){
  if(p.k==='dev')return DEVS[p.id].art;
@@ -5936,12 +6070,13 @@ function gcCommon(k){const I=k.inv,L=[],q=pr=>Math.max(1,Math.ceil(GC_MINV/pr));
 /* ---------- 抽一次（經典歸零保底） ---------- */
 function gcRoll(k){const S=gcState(k);S.total++;
  if(S.pity>=GC_PITY-1||Math.random()<GC_P){S.pity=0;
-  /* 壁紙、地板、魚缸背景拿過就不會再抽到；寵物、娃娃、魚可以重複；其餘照權重分配 */
-  let pool=GC_GRAND.filter(p=>p.k==='pet'||p.k==='doll'||p.k==='fish'||!gcOwned(k,p));if(!pool.length)pool=GC_GRAND;
+  /* 機率固定：永遠照權重從全部大獎抽。拿過的唯一獎項重複時，在 gcGive 換成扭蛋星星 */
+  const pool=GC_GRAND;
   const W=pool.reduce((a,p)=>a+p.w,0);let x=Math.random()*W;
   for(const p of pool){x-=p.w;if(x<0)return Object.assign({tier:3},p)}return Object.assign({tier:3},pool[pool.length-1])}
  S.pity++;const L=gcCommon(k);return Object.assign({tier:1},L[Math.floor(Math.random()*L.length)])}
 function gcGive(k,p){const I=k.inv;
+ if(p.tier===3&&GC_UNIQUE(p)&&gcOwned(k,p)){const n=GC_STAR_DUP[p.k];k.gstar=(k.gstar||0)+n;p.star=n;return}
  if(p.k==='dev'){(I.dev=I.dev||[]);if(!I.dev.includes(p.id))I.dev.push(p.id);return}
  if(p.k==='pet'){const pet=mkPet({animal:p.id,color:gcPetColor(p.id),name:ALLP[p.id]});
   if(houseFull(k)){sendMail(k,{from:'扭蛋機',icon:'🎰',title:`${ALLP[p.id]}在寵物店等你`,msg:`小屋住滿了，限定寵物「${ALLP[p.id]}」先在寵物店等你。升級小屋後打開這封信，就能接牠回家！`,pet:JSON.parse(JSON.stringify(pet))});p.mail=1}else k.pets.push(pet);return}
@@ -5956,6 +6091,38 @@ function gcGive(k,p){const I=k.inv;
  grantItem(k,p.k,p.id,p.n);
 }
 const GC_TIER=['','小獎','','大獎'];
+/* ---------- 扭蛋星星：唯一獎項重複時拿到，可以到兌換所換大獎 ---------- */
+const GC_UNIQUE=p=>!['doll','fish'].includes(p.k);
+const GC_STAR_DUP={dev:10,pet:6,theme:6,wall:2,floor:2,tb:2};
+const GC_STAR_COST={dev:60,pet:40,theme:40,doll:25,fish:20,wall:15,floor:15,tb:15};
+/* 只有星星能換的收藏品 */
+const GMCROWN=`<g class="gmc"><path d="M30 33L33 10L42 23L50 5L58 23L67 10L70 33z" fill="url(#gmcG)" stroke="#2b2420" stroke-width="2.4" stroke-linejoin="round"/><rect x="29" y="30" width="42" height="7" rx="3" fill="#ffcf3a" stroke="#2b2420" stroke-width="2.2"/><circle cx="50" cy="20" r="4.4" fill="#ff5ab0" stroke="#2b2420" stroke-width="1.6"/><circle cx="38" cy="26" r="2.8" fill="#4ad0ff" stroke="#2b2420" stroke-width="1.2"/><circle cx="62" cy="26" r="2.8" fill="#6ae07a" stroke="#2b2420" stroke-width="1.2"/><circle cx="50" cy="33.5" r="2" fill="#fff"/><path d="M33 12l1.5-3 1.5 3-3 0zM65 12l1.5-3 1.5 3z" fill="#fff6b0"/></g>`;
+const GMDEFS=`<defs><linearGradient id="gmcG" x1="0" x2="1"><stop offset="0" stop-color="#ff8ac8"/><stop offset=".3" stop-color="#ffd23a"/><stop offset=".65" stop-color="#7ae0ff"/><stop offset="1" stop-color="#b08aff"/></linearGradient></defs>`;
+ACCS.gmcrown='扭蛋大師皇冠';
+avatarSVG=(f=>(a,cls)=>a&&a.acc==='gmcrown'?f(Object.assign({},a,{acc:'none'}),cls).replace(MERCROWN,'').replace(/<\/svg>$/,GMDEFS+GMCROWN+'</svg>'):f(a,cls))(avatarSVG);
+HOUSE.items.push(['gcgold',`<svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="gcgB" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff0a0"/><stop offset=".5" stop-color="#ffc62a"/><stop offset="1" stop-color="#d88a0a"/></linearGradient></defs><ellipse cx="50" cy="94" rx="30" ry="5" fill="#2a1a3a" opacity=".15"/><path d="M26 58h48l4 34H22z" fill="url(#gcgB)" stroke="#6a4200" stroke-width="2.6" stroke-linejoin="round"/><circle cx="50" cy="34" r="26" fill="#eef8ff" stroke="#6a4200" stroke-width="2.6"/><g stroke="#3b2418" stroke-width="1.4"><circle cx="40" cy="40" r="7" fill="#ff6fa8"/><circle cx="58" cy="42" r="7" fill="#4ad0ff"/><circle cx="50" cy="27" r="7" fill="#7fe07a"/><circle cx="36" cy="27" r="5" fill="#ffd23a"/><circle cx="62" cy="28" r="5" fill="#c08aff"/></g><path d="M32 18q8-10 20-10" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".85"/><rect x="22" y="54" width="56" height="8" rx="4" fill="#fff2a8" stroke="#6a4200" stroke-width="2"/><circle cx="50" cy="76" r="8" fill="#fff" stroke="#6a4200" stroke-width="2.2"/><rect x="47.5" y="69" width="5" height="14" rx="2.5" fill="#ffc62a" stroke="#6a4200" stroke-width="1.6"/><path d="M50 2l2 5 5 .5-4 3 1.5 5-4.5-3-4.5 3 1.5-5-4-3 5-.5z" fill="#fff6b0" stroke="#d88a0a" stroke-width="1"/></svg>`,'金色扭蛋機',0,'f','g']);
+TBGS.push({id:'tb_starlight',n:'星光魚缸',p:0,tr:3,g:1,dark:1,water:'radial-gradient(ellipse at 50% 0%,#ff9ae0,transparent 50%),radial-gradient(ellipse at 15% 30%,#7ad8ff,transparent 40%),linear-gradient(#3a1a8a,#1a1060 55%,#0a0628)',sand:'radial-gradient(circle,#fff6b0 0 1.8px,transparent 2.4px) 0 0/18px 14px,linear-gradient(#5a3ab0,#2a1a6a)',
+ back:_tb(`<g class="tbaur">${['#ff9ac0','#ffd08a','#fff08a','#a8eea0','#9ad8ff','#c8b0ff'].map((c,i)=>`<path d="M-20 ${150+i*10}Q200 ${60+i*10} 420 ${140+i*10}" fill="none" stroke="${c}" stroke-width="9" opacity=".35"/>`).join('')}</g><g class="tbfloat">${[[90,110,16],[300,90,22],[200,70,12]].map(([x,y,r])=>`<path d="M${x} ${y-r}L${x+r*.3} ${y-r*.3}L${x+r} ${y}L${x+r*.3} ${y+r*.3}L${x} ${y+r}L${x-r*.3} ${y+r*.3}L${x-r} ${y}L${x-r*.3} ${y-r*.3}z" fill="#fff6b0" opacity=".9"/>`).join('')}</g><g class="tbshoot"><path d="M380 40L300 80" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="300" cy="80" r="3" fill="#fff"/></g><g fill="#fff">${[...Array(36)].map((_,i)=>`<circle class="tbtw" style="animation-delay:${(i%7)*.4}s" cx="${(i*67)%400}" cy="${50+(i*41)%200}" r="${i%4?1.2:2.2}"/>`).join('')}</g>`)});
+const GC_STARX=[{k:'acc',id:'gmcrown',c:100,n:'扭蛋大師皇冠',d:'寵物戴的彩虹寶石皇冠'},{k:'house',id:'gcgold',c:80,n:'金色扭蛋機',d:'放在小屋裡的擺飾'},{k:'tb',id:'tb_starlight',c:120,n:'星光魚缸',d:'彩虹極光和流星的魚缸背景'}];
+const gcxOwned=(k,x)=>x.k==='acc'?k.inv.acc.includes(x.id):x.k==='house'?k.inv.house.own.some(o=>baseId(o)===x.id):tbOwned(k.inv.tank).includes(x.id);
+const gcxArt=(k,x)=>x.k==='acc'?petSVG({animal:k.pet.animal,color:k.pet.color,acc:x.id}):x.k==='house'?ITEM(HOUSE.items,x.id)[1]:tbSwatch(TBG(x.id));
+function gcStarShop(k){const s=k.gstar||0;
+ const L=GC_GRAND.filter(p=>!GC_UNIQUE(p)||!gcOwned(k,p));
+ const card=(art,name,sub,cost,act,id,cls)=>`<div class="gsx ${cls||''} ${s<cost?'poor':''}"><div class="gca">${art}</div><b>${name}</b><small>${sub}</small><button class="btn sm ${s>=cost?'b-yellow':''}" data-act="${act}" data-id="${id}" ${s<cost?'disabled':''}>⭐ ${cost}</button></div>`;
+ return `<div class="gstar"><div class="gsth"><h3>⭐ 星星兌換所</h3><span class="gsbal">⭐ <b>${s}</b> 顆</span></div>
+  <p class="tip">抽到已經有的設備、寵物、造型櫃、壁紙、地板、魚缸背景時，會換成星星（UR 10 顆、SSR 6 顆、R 2 顆）。集滿星星就能自己挑大獎！</p>
+  <h4 class="gsx4">🌟 星星限定收藏（抽不到也買不到）</h4><div class="gsxg">${GC_STARX.map(x=>gcxOwned(k,x)?`<div class="gsx own"><div class="gca">${gcxArt(k,x)}</div><b>${x.n}</b><small>已擁有</small></div>`:card(gcxArt(k,x),x.n,x.d,x.c,'gcstarx',x.id,'xcl')).join('')}</div>
+  <h4 class="gsx4">🏆 用星星換大獎</h4><div class="gsxg">${L.map(p=>card(gcArt(p),gcName(p),`${GC_RANK[p.r]}・${GC_KIND[p.k]}`,GC_STAR_COST[p.k],'gcstar',p.k+':'+p.id,'rk'+p.r)).join('')||'<p class="tip">大獎都換齊了！</p>'}</div></div>`}
+Object.assign(ACT,{
+ async gcstar(el){const k=kid(),[kk,id]=el.dataset.id.split(':'),p=GC_GRAND.find(x=>x.k===kk&&x.id===id),c=GC_STAR_COST[kk];if(!p||(k.gstar||0)<c)return;
+  if(GC_UNIQUE(p)&&gcOwned(k,p))return;
+  if(!await confirmBox(`用 ${c} 顆星星換「${gcName(p)}」？`,`換完還剩 ${(k.gstar||0)-c} 顆星星`,'換！','先不要'))return;
+  k.gstar-=c;const q=Object.assign({tier:3},p);gcGive(k,q);log(`用 ${c} 顆扭蛋星星換了 ${gcName(p)}`,k);save();await gcShow([q]);const y=window.scrollY;render();window.scrollTo(0,y)},
+ async gcstarx(el){const k=kid(),x=GC_STARX.find(z=>z.id===el.dataset.id);if(!x||(k.gstar||0)<x.c||gcxOwned(k,x))return;
+  if(!await confirmBox(`用 ${x.c} 顆星星換「${x.n}」？`,`換完還剩 ${(k.gstar||0)-x.c} 顆星星`,'換！','先不要'))return;
+  k.gstar-=x.c;if(x.k==='acc')k.inv.acc.push(x.id);else if(x.k==='house')grantItem(k,'house',x.id,1);else tbOwned(k.inv.tank).push(x.id);
+  log(`用 ${x.c} 顆扭蛋星星換了 ${x.n}`,k);save();SFX.win();confetti(160);toast(`換到「${x.n}」了！${x.k==='acc'?'到小屋幫寵物打扮戴上吧':x.k==='house'?'到小屋把它擺出來吧':'到魚缸換背景吧'}`);const y=window.scrollY;render();window.scrollTo(0,y)}
+});
 const gcLabel=x=>x.tier===3?`${GC_RANK[x.r]} 大獎`:'小獎';
 
 /* ---------- 扭蛋機的樣子 ---------- */
@@ -5976,19 +6143,19 @@ function gcMachine(){const caps=[[64,70,'#ff6fa8'],[96,58,'#ffd23a'],[128,72,'#7
 
 /* ---------- 扭蛋機畫面（獨立區塊） ---------- */
 function gachaShop(k){const S=gcState(k),left=GC_PITY-S.pity,last=left===1;
- const groups=[0,1,2,3,4,5,6].map(r=>GC_GRAND.filter(p=>p.r===r));
+ const groups=[...new Set(GC_GRAND.map(p=>p.r+'|'+p.k))].map(key=>GC_GRAND.filter(p=>p.r+'|'+p.k===key));
  return `<div class="gcbox"><div class="gchead ${last?'gclast':''}"><div class="gcmw">${gcMachine()}</div>
    <div class="gcinfo"><h3>✨ 限定扭蛋機</h3><p>大獎只有扭蛋才拿得到！</p><div class="gccoin">${icon('coin','')}<b>${k.coins}</b><small>枚代幣</small></div>
     <div class="gcpity ${last?'hot':''}"><small>${last?'✨ 下一抽必中大獎！':`距離必中大獎還差 <b>${left}</b> 抽`}</small><i style="width:${(S.pity/(GC_PITY-1)*100).toFixed(0)}%"></i></div>
     <button class="btn big b-pink gcgo ${last?'gchot':''}" data-act="gacha" data-n="1" ${k.coins<1?'disabled':''}>${last?'✨ 必中大獎':'轉 1 次'}<small>${icon('coin','')}1</small></button>
     <button class="btn big b-purple gcgo" data-act="gacha" data-n="5" ${k.coins<5?'disabled':''}>轉 5 次<small>${icon('coin','')}5</small></button></div></div>
   <h3 class="hsec2">🏆 大獎（只有扭蛋拿得到）</h3>
-  <div class="gcgrand">${groups.map(g=>g.map(p=>{const own=gcOwned(k,p);return `<div class="gcg ${own?'own':''} k-${p.k} rk${p.r}"><span class="gcrk">${GC_RANK[p.r]}</span><div class="gca">${gcArt(p)}</div><b>${gcName(p)}</b><small>${GC_KIND[p.k]}</small>${own?'<span class="own">已擁有</span>':''}</div>`}).join('')).join('')}</div>
-  <details class="gcodds"><summary>📋 機率說明（給爸爸媽媽看）</summary>
+  <div class="gcgrand">${groups.map(g=>g.map(p=>{const own=gcOwned(k,p);return `<div class="gcg ${own?'own':''} k-${p.k} rk${p.r}">${p.r===0?UR_FX:''}<span class="gcrk">${GC_RANK[p.r]}</span><div class="gca">${gcArt(p)}</div><b>${gcName(p)}</b><small>${GC_KIND[p.k]}</small>${own?`<span class="own">已擁有</span>`:''}</div>`}).join('')).join('')}</div>
+  ${gcStarShop(k)}<details class="gcodds"><summary>📋 機率說明（給爸爸媽媽看）</summary>
    <p>每轉一次用 1 枚代幣。大獎 8%、小獎 92%。連續 29 次沒中大獎，第 30 次一定中大獎，中大獎後重新算。</p>
-   <table><tr><th>稀有度</th><th>類別</th><th>每個機率</th><th>這類合計</th></tr>${groups.map((g,i)=>`<tr><td><span class="gcrk rk${i}">${GC_RANK[i]}</span></td><td>${GC_KIND[g[0].k]}</td><td>${(g[0].w/GC_W*GC_P*100).toFixed(2)}%</td><td>${(g[0].w*g.length/GC_W*GC_P*100).toFixed(2)}%</td></tr>`).join('')}</table>
+   <table><tr><th>稀有度</th><th>類別</th><th>每個機率</th><th>這類合計</th></tr>${groups.map((g,i)=>`<tr><td><span class="gcrk rk${g[0].r}">${GC_RANK[g[0].r]}</span></td><td>${GC_KIND[g[0].k]}</td><td>${(g[0].w/GC_W*GC_P*100).toFixed(2)}%</td><td>${(g[0].w*g.length/GC_W*GC_P*100).toFixed(2)}%</td></tr>`).join('')}</table>
    <p>小獎：照顧用品、魚飼料、小屋家具、櫃子裝飾，還有還沒買的配件、櫃子顏色、造景、壁紙地板和魚缸背景（不含寵物和魚）。每份至少值 ${GC_MINV} 張彩票，便宜的東西會一次給好幾個。</p>
-   <p>寵物、娃娃和魚可以重複抽到；自動照顧設備、壁紙、地板、魚缸背景拿過就不會再抽到，機率會分給其他大獎。</p></details></div>`}
+   <p>機率永遠照上表，不會因為拿過什麼而改變。娃娃和魚重複抽到會再給一個；自動照顧設備、寵物、造型娃娃櫃、壁紙、地板、魚缸背景重複抽到，會換成扭蛋星星（UR 10 顆、SSR 6 顆、R 2 顆），可以到星星兌換所自己挑大獎。</p></details></div>`}
 VIEWS.gacha=function(){const k=kid();return `<div class="wrap gacha-v">${hud('home')}<h1 class="title">限定扭蛋機</h1><p class="sub">用代幣轉！代幣要去森林遊戲區賺喔</p>${gachaShop(k)}</div>`};
 
 /* ---------- 轉扭蛋 ---------- */
@@ -5998,18 +6165,24 @@ Object.assign(ACT,{
   log(`扭蛋 ${n} 次：${res.map(p=>`${gcName(p)}${p.n>1?`×${p.n}`:''}`).join('、')}`,k);save();
   await gcShow(res);const y=window.scrollY;render();window.scrollTo(0,y)}
 });
+/* UR：彩虹流光外框、星空底、會閃的星星、掃過的光 */
+const UR_FX=`<i class="ursw"></i>${[[12,18,0],[82,14,.6],[20,62,1.1],[86,56,.3],[50,8,1.6],[70,80,.9],[30,84,1.9]].map(([x,y,d])=>`<i class="urtw" style="left:${x}%;top:${y}%;animation-delay:${d}s">✦</i>`).join('')}`;
 function gcShow(res){return new Promise(done=>{
- const best=Math.max(...res.map(p=>p.tier)),cap=['#7ad0ff','#7ad0ff','#c08aff','#ffd23a'][best];
- openModal(`<div class="gcshow"><div class="gcdrop"><div class="gcm2">${gcMachine()}</div><div class="gccap" style="--cc:${cap}"><i></i><i></i></div></div>
+ const best=Math.max(...res.map(p=>p.tier)),cap=['#7ad0ff','#7ad0ff','#c08aff','#ffd23a'][best],ur=res.some(x=>x.tier===3&&x.r===0),X=ur?1300:0;
+ openModal(`<div class="gcshow"><div class="gcdrop"><div class="gcm2">${gcMachine()}</div><div class="gccap ${ur?'urcap':''}" style="--cc:${cap}"><i></i><i></i></div></div>
   <div class="gcres" hidden></div><button class="btn big b-green gcok" hidden>好棒！</button></div>`,p=>{
   const m=p.querySelector('.gcm2');m.classList.add('turn');tone([392,440,494,523],.08,'square',.08);
   setTimeout(()=>{p.querySelector('.gccap').classList.add('fall');tone([660,520],.08,'triangle',.12)},900);
-  setTimeout(()=>{p.querySelector('.gccap').classList.add('open');if(best===3){SFX.win();confetti(140)}else SFX.coin()},1700);
+  if(ur)setTimeout(()=>{p.querySelector('.gccap').classList.add('urglow');[523,659,784,1047,1319,1568].forEach((f,i)=>setTimeout(()=>tone([f],.12,'square',.07),i*160))},1500);
+  setTimeout(()=>{p.querySelector('.gccap').classList.add('open');
+   if(ur){const fl=document.createElement('div');fl.className='urflash';document.body.appendChild(fl);setTimeout(()=>fl.remove(),1600);
+    [[1047,1319,1568,2093],[1175,1480,1760,2349],[1319,1661,1976,2637]].forEach((c,i)=>setTimeout(()=>tone(c,.16,'square',.09),i*260));confetti(220);setTimeout(()=>confetti(180),700)}
+   else if(best===3){SFX.win();confetti(140)}else SFX.coin()},1700+X);
   setTimeout(()=>{p.querySelector('.gcdrop').hidden=true;const R=p.querySelector('.gcres');R.hidden=false;R.className='gcres n'+res.length;
-   R.innerHTML=res.map((x,i)=>`<div class="gcr t${x.tier}" style="animation-delay:${i*.18}s"><div class="gcrays"></div><div class="gca">${gcArt(x)}</div><em>${gcLabel(x)}</em><b>${gcName(x)}${x.n>1?` ×${x.n}`:''}</b>${x.mail?'<small>小屋住滿了，先寄到信箱</small>':x.box?'<small>先放進收納箱</small>':''}</div>`).join('');
+   R.innerHTML=res.map((x,i)=>{const u=x.tier===3&&x.r===0;return `<div class="gcr t${x.tier} ${u?'ur':''}" style="animation-delay:${i*.18}s"><div class="gcrays"></div>${u?UR_FX:''}<div class="gca">${gcArt(x)}</div><em>${u?'✨ UR 超稀有大獎 ✨':gcLabel(x)}</em><b>${gcName(x)}${x.n>1?` ×${x.n}`:''}</b>${x.star?`<small class="gcstarw">已經有了，換成 ⭐ ${x.star} 顆星星</small>`:x.mail?'<small>小屋住滿了，先寄到信箱</small>':x.box?'<small>先放進收納箱</small>':u?`<small class="urtip">${DEVS[x.id].kind==='fish'?'魚兒肚子餓時會自動餵飼料':'寵物需要照顧時會自動幫忙'}</small>`:''}</div>`}).join('');
    res.forEach((x,i)=>setTimeout(()=>tone(x.tier===3?[1047,1319,1568,2093]:x.tier===2?[880,1175]:[784],.07,'square',.08),i*180));
-   if(best===3&&speechOn())speak(`哇！抽到大獎${gcName(res.find(x=>x.tier===3))}！`);
-   const ok=p.querySelector('.gcok');ok.hidden=false;ok.onclick=()=>{closeModal();done()}},2300);
+   if(best===3&&speechOn())speak(ur?`哇！超稀有的 UR 大獎，${gcName(res.find(x=>x.tier===3&&x.r===0))}！`:`哇！抽到大獎${gcName(res.find(x=>x.tier===3))}！`);
+   const ok=p.querySelector('.gcok');ok.hidden=false;ok.onclick=()=>{closeModal();done()}},2300+X);
  })})}
 
 /* ---------- 首頁卡片、底部選單 ---------- */
@@ -6061,19 +6234,29 @@ function careUp(k,p,kind,upTo,used){const s=CARE_STAT[kind];let n=0;
   k.inv.items[x[0]]--;if(!k.inv.items[x[0]])delete k.inv.items[x[0]];
   ['food','clean','joy'].forEach(t=>{if(fx[t])p[t]=Math.min(100,(p[t]||0)+fx[t])});used[x[0]]=(used[x[0]]||0)+1;n++;grow(p,kind==='bath'?5:6,'care')}
  p.t=Date.now();return true}
-const careNeedy=k=>careOrder(k).filter(p=>p.food<90||p.clean<90||p.joy<90);
+/* 成長中的寵物今天還能從照顧拿到的成長分數（每天上限 GCAP.care） */
+const growLeft=p=>{const st=stageOf(p);if(st<1||st>=3)return 0;const used=p.gd&&p.gd.d===today()?(p.gd.care||0):0;return Math.max(0,GCAP.care-used)};
+const canGrowCare=(k,p)=>growLeft(p)>0&&['food','bath','play'].some(kd=>(p[CARE_STAT[kd]]??0)<100&&careStock(k,kd).length);
+const careNeedy=k=>careOrder(k).filter(p=>p.food<90||p.clean<90||p.joy<90||canGrowCare(k,p));
+/* 成長中的寵物：數值補好後，再用最便宜的用品照顧，直到拿滿今天的成長分數（數值滿 100 的那類不用） */
+function careGrow(k,p,used){let n=0;
+ while(growLeft(p)>0&&n<20){const L=['food','bath','play'].filter(kd=>(p[CARE_STAT[kd]]??0)<100).flatMap(kd=>careStock(k,kd));if(!L.length)return;
+  const x=L.sort((a,b)=>a[3]-b[3])[0],fx=x[5];k.inv.items[x[0]]--;if(!k.inv.items[x[0]])delete k.inv.items[x[0]];
+  ['food','clean','joy'].forEach(t=>{if(fx[t])p[t]=Math.min(100,(p[t]||0)+fx[t])});used[x[0]]=(used[x[0]]||0)+1;n++;grow(p,x[4]==='bath'?5:6,'care')}
+ p.t=Date.now()}
 
 /* ---------- 一鍵照顧全部 ---------- */
 ACT.careall=async()=>{if(typeof busy!=='undefined'&&busy)return;const k=kid();k.pets.forEach(petTick);
  const need=careNeedy(k);if(!need.length){toast('大家都很好，不用照顧喔！');return}
- if(!await confirmBox(`要照顧 ${need.length} 隻寵物嗎？`,'會用掉一些照顧用品，還在長大的寵物先照顧','照顧！','先不要'))return;k.pets.forEach(petTick);
+ if(!await confirmBox(`要照顧 ${need.length} 隻寵物嗎？`,'會先用便宜的照顧用品；還在長大的寵物先照顧，也會照顧到拿滿今天的成長分數','照顧！','先不要'))return;k.pets.forEach(petTick);
  const used={},done=[],miss=new Set(),grew=[];let cared=0;const tot=()=>Object.values(used).reduce((a,b)=>a+b,0);
  need.forEach(p=>{let ok=true;const g0=p.g||0,u0=tot();['food','bath','play'].forEach(kd=>{if((p[CARE_STAT[kd]]??0)<90&&!careUp(k,p,kd,90,used)){ok=false;miss.add(kd)}});
+  if(growLeft(p))careGrow(k,p,used);
   if(ok)done.push(p);if(tot()>u0)cared++;if((p.g||0)>g0)grew.push(p)});
  save();SFX.ok();const y=window.scrollY;render();window.scrollTo(0,y);need.forEach(p=>careFx(p.id,'love'));
  const usedL=Object.entries(used),left=['food','bath','play'].map(kd=>[kd,careLeft(k,kd)]),n=k.pets.filter(p=>stageOf(p)>0).length;
  await new Promise(res=>openModal(`<h2>✨ ${usedL.length?'照顧好了！':'照顧用品不夠了'}</h2>
-  <p>${usedL.length?`照顧了 ${cared} 隻寵物${grew.length?`，${grew.length} 隻正在長大的有成長喔`:''}`:'沒有東西可以用了'}</p>
+  <p>${usedL.length?`照顧了 ${cared} 隻寵物${grew.length?`，${grew.length} 隻正在長大的有成長喔${grew.every(p=>!growLeft(p))?'（今天的成長分數都拿滿了）':''}`:''}`:'沒有東西可以用了'}</p>
   ${usedL.length?`<div class="cause">${usedL.map(([id,c])=>{const x=ITEM(CARE,id);return `<span>${x[1]}<small>${x[2]} ×${c}</small></span>`}).join('')}</div>`:''}
   ${miss.size?`<p class="cwarn">還有 ${need.length-done.length} 隻沒照顧完：${[...miss].map(kd=>CARE_KIND[kd][0]+'的東西').join('、')}用完了</p>`:''}
   <div class="cleft"><b>剩下的照顧用品</b>${left.map(([kd,c])=>`<span class="${c<n*2?'low':''}">${CARE_KIND[kd][1]} ${CARE_KIND[kd][0]} <b>${c}</b> 個${c===0?'・沒了':c<n*2?'・快用完了':''}</span>`).join('')}</div>
@@ -6093,13 +6276,19 @@ function autoCare(k){const own=devOwn(k);if(!own.length)return;const msg=[],empt
   careOrder(k).forEach(p=>{if((p[s]??0)<AUTO_AT){const u={};if(!careUp(k,p,D.kind,90,u))out=true;if(Object.keys(u).length)c++}});
   if(c)msg.push(`${D.n}照顧了 ${c} 隻`);if(out)empty.push(D.n)});
  if(msg.length||empty.length){save();devMsg=msg.length?'🤖 自動照顧設備幫忙照顧好了！':`🤖 ${empty[0]}缺貨了，要補貨喔`}}
+/* 小窩、魚缸右上角的設備狀態：亮綠燈＝運作中，紅燈閃＝缺貨。點一下看庫存 */
+const devHud=(k,where)=>{const own=devOwn(k).filter(id=>DEVS[id]&&(where==='tank'?DEVS[id].kind==='fish':DEVS[id].kind!=='fish'));if(!own.length)return '';
+ return `<div class="devhud">${own.map(id=>{const D=DEVS[id],c=D.kind==='fish'?(k.inv.items.fishfood||0):careLeft(k,D.kind);return `<button class="dvh ${c?'on':'off'}" data-act="devinfo" data-id="${id}" aria-label="${D.n}${c?'運作中':'缺貨中'}">${D.art}<i></i></button>`}).join('')}</div>`};
+ACT.devinfo=el=>{const k=kid(),D=DEVS[el.dataset.id];if(!D)return;const c=D.kind==='fish'?(k.inv.items.fishfood||0):careLeft(k,D.kind);SFX.tap();
+ toast(c?`🤖 ${D.n}運作中・${D.kind==='fish'?'魚飼料':CARE_KIND[D.kind][0]+'用品'}還有 ${c} 個`:`⚠️ ${D.n}缺貨了，去商店買${D.kind==='fish'?'魚飼料':CARE_KIND[D.kind][0]+'用品'}吧`)};
 const devCard=k=>{const own=devOwn(k);if(!own.length)return '';
- return `<div class="devs">${own.map(id=>{const D=DEVS[id],c=D.kind==='fish'?(k.inv.items.fishfood||0):careLeft(k,D.kind);return `<span class="dev ${c?'':'off'}">${D.art}<b>${D.n}</b><small>${c?`運作中・庫存 ${c}`:'缺貨中'}</small></span>`}).join('')}</div>`};
+ return `<div class="devs">${own.map(id=>{const D=DEVS[id],c=D.kind==='fish'?(k.inv.items.fishfood||0):careLeft(k,D.kind);return `<span class="dev ur ${c?'':'off'}"><i class="urb">UR</i>${D.art}<b>${D.n}</b><small>${c?`運作中・庫存 ${c}`:'缺貨中'}</small></span>`}).join('')}</div>`};
 (()=>{const H=VIEWS.house,TK=VIEWS.tank;
  VIEWS.house=function(){const k=kid();autoCare(k);let h=H.apply(this,arguments);const nd=careNeedy(k).length;
   h=h.replace('<div class="ch">',`<div class="careall"><button class="btn ${nd?'b-green':''}" data-act="careall">✨ 一鍵照顧全部<small>${nd?`${nd} 隻需要照顧`:'大家都很好'}</small></button>${devCard(k)}</div><div class="ch">`);
+  h=h.replace(/(<div class="room r\d+" id="scene" data-k="house">)/,'$1'+devHud(k,'house'));
   if(devMsg){const m=devMsg;devMsg=null;setTimeout(()=>toast(m),500)}return h};
- VIEWS.tank=function(){const k=kid();autoCare(k);const h=TK.apply(this,arguments);if(devMsg){const m=devMsg;devMsg=null;setTimeout(()=>toast(m),500)}return h};
+ VIEWS.tank=function(){const k=kid();autoCare(k);let h=TK.apply(this,arguments);h=h.replace(/(<div class="tank t\d+"[^>]*>)/,'$1'+devHud(k,'tank'));if(devMsg){const m=devMsg;devMsg=null;setTimeout(()=>toast(m),500)}return h};
 })();
 [...L1,...L2].forEach(g=>{if(g.pic)g.pic=glossify(g.pic)});
 /* ================= family sync (standalone build): one shared save across phones and iPads, via Firebase ================= */
