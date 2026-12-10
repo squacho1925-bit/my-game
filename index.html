@@ -1609,6 +1609,7 @@ body:is([data-ph=night],[data-ph=dusk]):has(#bg.p-night,#bg.p-dusk) :is(.sub,.hi
 .obmiss{text-align:center;padding:16px;border-radius:18px;background:#fff6fa}.obmiss b{font-size:20px}.obmiss p{font-weight:800;margin:6px 0}.obmiss small{color:#8a6aa0;font-weight:800}
 .owhow{margin:0 0 8px;padding:8px 10px;border-radius:12px;background:#fff4fa;font-size:13px;font-weight:700;color:#7a4a8a;line-height:1.5}
 .owcur{width:110px;margin:0 auto 4px}.owcur svg{width:100%;height:auto;overflow:visible}.owcol{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:4px 0 10px}.owh{width:56px;padding:4px;border-radius:14px;border:3px solid #eadff0;background:#fff;cursor:pointer}.owh.on{border-color:#57c443;box-shadow:0 0 0 3px #c8f0b8}.owh svg{width:100%;height:auto;overflow:visible}
+.owacc{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;margin:4px 0 10px}.owa{display:flex;flex-direction:column;align-items:center;padding:4px 2px;border-radius:14px;border:3px solid #eadff0;background:#fff;cursor:pointer;font:inherit}.owa svg{width:100%;max-width:54px;height:auto}.owa small{font-size:11px;font-weight:800;line-height:1.2;text-align:center}.owa.on{border-color:#57c443;box-shadow:0 0 0 3px #c8f0b8}
 </style>
 </head>
 <body>
@@ -7152,6 +7153,8 @@ ACT.wardrobe=()=>{const k=kid(),own=outOwn(k);
    :`<div class="opts owcol">${OUTC.map(c=>`<button class="sw ${L.outfitColor===c?'on':''}" style="background:${c}" data-c="${c}" aria-label="顏色"></button>`).join('')}</div>`;
   p.innerHTML=`<h2>👗 我的造型</h2><div class="owcur">${kidSVG(Object.assign({},L,{acc:L.acc}),'')}</div>
    <h3 class="hsec2">🎨 ${ltd?'造型配色':'衣服顏色'}</h3>${colors}
+   <h3 class="hsec2">👑 頭飾</h3><div class="owacc">${Object.keys(KACC).map(a=>`<button class="owa ${(L.acc||'none')===a?'on':''}" data-a="${a}" aria-label="${KACC[a]}">${kidFace(Object.assign({},L,{acc:a}),'')}<small>${a==='none'?(ltd?'無（造型原配）':'無'):KACC[a]}</small></button>`).join('')}</div>
+   ${ltd?'<p class="tip" style="margin:-4px 0 8px;text-align:center">選「無」就會戴上限定造型原本的頭飾，呈現完整造型</p>':''}
    <p class="owhow">✨ 限定造型怎麼拿：到「扭蛋 → ⭐ 星星兌換所」用星星碎片開「服裝盲盒」。星星碎片可以從每日拉霸、或扭蛋抽到重複的大獎得到。</p>
    ${own.length?`<h3 class="hsec2">✨ 限定造型</h3><div class="owg">${own.map(id=>card(id,OUT_N[id],OUT_RANK(id))).join('')}</div>`:'<p class="tip">還沒有限定造型喔！</p>'}
    <h3 class="hsec2">👕 一般衣服</h3><div class="owg">${Object.keys(OUTFITS).map(id=>card(id,OUTFITS[id])).join('')}</div>
@@ -7160,6 +7163,7 @@ ACT.wardrobe=()=>{const k=kid(),own=outOwn(k);
   p.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>set({outfit:b.dataset.o}));
   p.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>set({outfitHue:+b.dataset.h}));
   p.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>set({outfitColor:b.dataset.c}));
+  p.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>set({acc:b.dataset.a}));
   p.querySelector('[data-m=x]').onclick=()=>{closeModal();const y=window.scrollY;render();window.scrollTo(0,y)}};
  openModal('<div class="owwrap"></div>',p=>draw(p.querySelector('.owwrap')||p))};
 /* ================= 照顧全部、自動照顧設備 =================
