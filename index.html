@@ -1544,6 +1544,15 @@ body:is([data-ph=night],[data-ph=dusk]):has(#bg.p-night,#bg.p-dusk) :is(.sub,.hi
 .wcs.on{background:#5ac05a;color:#fff}.wcp.on{background:#ffd23a;color:#5a3a00}
 .wcsl{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;margin-top:8px}
 .wcsl input{flex:1;accent-color:#ff8ab0}.wcsl em{font-style:normal;min-width:48px;text-align:right;color:var(--sub)}
+
+.wcfr{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:6px}
+.wcf{border:none;background:#f6f2ea;border-radius:12px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;font:inherit}
+.wcf small{font-size:10px;font-weight:800;color:#6a5a4a}.wcf.on{background:#fff3c4;box-shadow:0 0 0 2px #ffc82a inset}
+.wcfi{width:34px;height:40px;border-radius:3px;position:relative;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.wcfi::after{content:"";position:absolute;left:5px;right:5px;top:5px;bottom:12px;background:#9ad0ff;border-radius:1px}
+.fi-classic{background:#fffdf8}.fi-kraft{background:#d9b98a;outline:1.5px dashed #fff;outline-offset:-4px}
+.fi-lace{background:#fffdf8;box-shadow:0 0 0 3px #fffdf8,0 0 0 4px #f0a0b0}.fi-gingham{background:repeating-linear-gradient(0deg,#f8c8d0 0 4px,#fff 4px 8px),#fff;background-blend-mode:multiply}
+.fi-candy{background:radial-gradient(circle,#ff9ac0 0 1.6px,transparent 2px) 0 0/8px 8px,#fff6dc;border-radius:6px}.fi-wood{background:linear-gradient(135deg,#c8925a,#8a5a30)}
 </style>
 </head>
 <body>
@@ -6787,18 +6796,29 @@ const SHARE_THEMES=[
  {id:'lav',n:'薰衣草',a:'#f3eefc',b:'#e0d4f4',acc:'#9a7ac8',rib:'#f0a0c0',ink:'#4a3a6a',soft:'#958aaa',wood:'#c0aedc',dot:'#d8cbf0'},
  {id:'lemon',n:'檸檬黃',a:'#fff8dc',b:'#ffecb0',acc:'#d0a020',rib:'#f09a7a',ink:'#5a4a20',soft:'#a8986a',wood:'#e0bc6a',dot:'#f4dc98'}];
 const SHARE_SCENES=[['house','🏠','寵物小屋'],['cab','🧸','娃娃櫃'],['tank','🐠','魚缸']];
-const shareOptDef=()=>({theme:'cream',scenes:['house','cab','tank'],adj:{house:{r:0,s:1},cab:{r:0,s:1},tank:{r:0,s:1}}});
+/* 相框樣式：裝飾只畫在相片白邊和外側，不會蓋到照片 */
+const PHOTO_FRAMES=[{id:'classic',n:'經典白'},{id:'kraft',n:'牛皮紙'},{id:'lace',n:'蕾絲花邊'},{id:'gingham',n:'格子布'},{id:'candy',n:'星星糖果'},{id:'wood',n:'木頭相框'}];
+function photoMat(fid,nw,nh,pad,capH,T){const id=sid('pm');
+ if(fid==='kraft')return `<rect width="${nw}" height="${nh}" rx="4" fill="#d9b98a"/><rect width="${nw}" height="${nh}" rx="4" fill="url(#${id})" opacity=".35"/><defs><pattern id="${id}" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".9" fill="#8a6a40"/><circle cx="6" cy="7" r=".7" fill="#fff"/></pattern></defs><rect x="10" y="10" width="${nw-20}" height="${nh-20}" rx="3" fill="none" stroke="#fff" stroke-width="2.4" stroke-dasharray="9 7"/>`;
+ if(fid==='lace'){const r=11,sc=[];for(let x=r;x<nw;x+=r*2)sc.push(`<circle cx="${x}" cy="0" r="${r}"/><circle cx="${x}" cy="${nh}" r="${r}"/>`);for(let y=r;y<nh;y+=r*2)sc.push(`<circle cx="0" cy="${y}" r="${r}"/><circle cx="${nw}" cy="${y}" r="${r}"/>`);
+  return `<g fill="#fffdf8">${sc.join('')}</g><rect width="${nw}" height="${nh}" fill="#fffdf8"/><g fill="${T.dot}">${sc.map((_,i)=>'').join('')}</g><rect x="9" y="9" width="${nw-18}" height="${nh-18}" fill="none" stroke="${T.rib}" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round"/><rect x="15" y="15" width="${nw-30}" height="${nh-30}" fill="none" stroke="${T.rib}" stroke-opacity=".4" stroke-width="1.4"/>`}
+ if(fid==='gingham')return `<defs><pattern id="${id}" width="28" height="28" patternUnits="userSpaceOnUse"><rect width="28" height="28" fill="#fff"/><rect width="14" height="28" fill="${T.rib}" opacity=".32"/><rect width="28" height="14" fill="${T.rib}" opacity=".32"/></pattern></defs><rect width="${nw}" height="${nh}" rx="6" fill="url(#${id})"/><rect x="${pad*.45}" y="${nh-capH+6}" width="${nw-pad*.9}" height="${capH-pad*.6}" rx="10" fill="#fffdf8"/>`;
+ if(fid==='candy'){const pts=[];for(let i=0;i<34;i++){const t=i/34,side=i%4;let x,y;if(side===0){x=pad*.5;y=nh*t}else if(side===1){x=nw-pad*.5;y=nh*((t*1.7)%1)}else if(side===2){x=nw*((t*2.3)%1);y=pad*.5}else{x=nw*((t*1.9)%1);y=nh-pad*.4}pts.push([x,y,i])}
+  return `<rect width="${nw}" height="${nh}" rx="14" fill="${T.a}"/><rect width="${nw}" height="${nh}" rx="14" fill="none" stroke="${T.acc}" stroke-width="4"/>${pts.map(([x,y,i])=>i%3===0?twinkle(x,y,7,['#ffd23a','#ff9ac0','#9ad0ff'][i%3]):`<circle cx="${x}" cy="${y}" r="${i%2?3.4:4.6}" fill="${['#ff9ac0','#9ad0ff','#b8e8a0','#ffd23a'][i%4]}"/>`).join('')}<rect x="${pad*.4}" y="${nh-capH+6}" width="${nw-pad*.8}" height="${capH-pad*.55}" rx="${(capH-pad*.55)/2}" fill="#fffdf8"/>`}
+ if(fid==='wood')return `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c8925a"/><stop offset=".5" stop-color="#a8703e"/><stop offset="1" stop-color="#8a5a30"/></linearGradient></defs><rect width="${nw}" height="${nh}" rx="8" fill="url(#${id})"/>${[...Array(9)].map((_,i)=>`<path d="M0 ${12+i*(nh/9)}q${nw/2} ${i%2?8:-8} ${nw} 0" stroke="#6a4020" stroke-opacity=".18" stroke-width="2" fill="none"/>`).join('')}<rect x="${pad-8}" y="${pad-8}" width="${nw-pad*2+16}" height="${nh-pad-capH+16}" rx="4" fill="none" stroke="#ffe08a" stroke-width="3"/><rect x="${pad*.5}" y="${nh-capH+8}" width="${nw-pad}" height="${capH-pad*.6}" rx="6" fill="#fff6e0"/>`;
+ return `<rect width="${nw}" height="${nh}" rx="6" fill="#fffdf8"/>`}
+const shareOptDef=()=>({frame:'classic',theme:'cream',scenes:['house','cab','tank'],adj:{house:{r:0,s:1},cab:{r:0,s:1},tank:{r:0,s:1}}});
 const shareOpt=k=>{const o=k.shareOpt||(k.shareOpt=shareOptDef());if(!o.adj)o.adj=shareOptDef().adj;SHARE_SCENES.forEach(([id])=>{if(!o.adj[id])o.adj[id]={r:0,s:1}});if(!o.scenes||!o.scenes.length)o.scenes=['house','cab','tank'];return o};
 /* 照片位置：依照放幾張決定（中心點、可用寬高、基本角度） */
 const WALL_SLOTS={1:[[540,1190,900,1120,-2]],2:[[430,850,740,600,-4],[650,1440,720,540,4]],3:[[540,880,800,640,-2],[290,1450,480,520,-5],[790,1470,480,520,5]]};
-function wallPhoto(k,id,T,slot,adj,i){const [cx,cy,mw,mh,br]=slot,cw=600,pad=28,capH=82;let art,cap;
+function wallPhoto(k,id,T,slot,adj,i,opt){const [cx,cy,mw,mh,br]=slot,cw=600,pad=34,capH=86;let art,cap;
  const d=shareData(k);
- if(id==='house'){const w=cw*.9;art=roomArt(k,pad+(cw-w)/2,pad,w,14);cap=`寵物小屋・${d.HL.n}`}
- else if(id==='cab'){const w=cw*.84;art=cabArt(k,pad+(cw-w)/2,pad,w);cap=`娃娃櫃・${d.dolls} 隻`}
- else{const w=cw*.9;art=tankArt(k,pad+(cw-w)/2,pad,w,14);cap=`魚缸・${d.fish} 條`}
- const nw=cw+pad*2,nh=art.h+pad*2+capH,sc=Math.min(mw/nw,mh/nh)*(adj.s||1),rot=br+(adj.r||0),cid=sid('ph');
+ if(id==='house'){const w=cw*.9;art=roomArt(k,pad+(cw-w)/2,pad,w,14);cap=d.HL.n}
+ else if(id==='cab'){const w=cw*.84;art=cabArt(k,pad+(cw-w)/2,pad,w);cap=d.CL.n}
+ else{const w=cw*.9;art=tankArt(k,pad+(cw-w)/2,pad,w,14);cap=d.TL.n}
+ const fid=(opt&&opt.frame)||'classic',nw=cw+pad*2,nh=art.h+pad*2+capH,sc=Math.min(mw/nw,mh/nh)*(adj.s||1),rot=br+(adj.r||0),cid=sid('ph');
  const pin=i%2?`<g transform="translate(${nw/2} 6)"><circle r="17" fill="${T.rib}" stroke="#00000022" stroke-width="2"/><circle cx="-5" cy="-5" r="5" fill="#fff" opacity=".7"/></g>`:`<g transform="translate(${nw*.18} 4) rotate(-28)"><rect x="-58" y="-17" width="116" height="34" fill="${T.acc}" opacity=".55"/></g><g transform="translate(${nw*.82} 4) rotate(26)"><rect x="-58" y="-17" width="116" height="34" fill="${T.rib}" opacity=".55"/></g>`;
- return `<g transform="translate(${cx} ${cy}) rotate(${rot}) scale(${sc.toFixed(3)}) translate(${-nw/2} ${-nh/2})"><rect x="6" y="14" width="${nw}" height="${nh}" rx="6" fill="#000" opacity=".12" filter="url(#wblur)"/><rect width="${nw}" height="${nh}" rx="6" fill="#fffdf8"/><defs><clipPath id="${cid}"><rect x="${pad-60}" y="${pad-200}" width="${cw+120}" height="${art.h+200}"/></clipPath></defs>${art.svg}<text x="${nw/2}" y="${nh-capH/2+12}" text-anchor="middle" font-size="34" font-weight="900" fill="${T.ink}" ${SERIF}>${esc(cap)}</text>${pin}</g>`}
+ return `<g transform="translate(${cx} ${cy}) rotate(${rot}) scale(${sc.toFixed(3)}) translate(${-nw/2} ${-nh/2})"><rect x="6" y="14" width="${nw}" height="${nh}" rx="6" fill="#000" opacity=".12" filter="url(#wblur)"/>${photoMat(fid,nw,nh,pad,capH,T)}${art.svg}<text x="${nw/2}" y="${nh-capH/2+12}" text-anchor="middle" font-size="34" font-weight="900" fill="${fid==='kraft'?'#fff':fid==='wood'?'#6a4020':T.ink}" ${SERIF}>${esc(cap)}</text>${pin}</g>`}
 function wallCard(k,opt){const d=shareData(k),T=SHARE_THEMES.find(t=>t.id===opt.theme)||SHARE_THEMES[0],W=1080,H=1920,st=(x,y,s,size,w,fill,a='start')=>`<text x="${x}" y="${y}" font-size="${size}" font-weight="${w}" fill="${fill}" text-anchor="${a}" ${SERIF}>${esc(String(s))}</text>`;
  let b='';
  /* 牆面：直條紋壁紙＋上方彩旗＋下方木頭腰板 */
@@ -6819,7 +6839,7 @@ function wallCard(k,opt){const d=shareData(k),T=SHARE_THEMES.find(t=>t.id===opt.
  b+=`<g transform="translate(${hx} ${hy+hr+30}) rotate(-3)"><rect x="-150" y="-26" width="300" height="52" rx="8" fill="#fffdf8" stroke="${T.acc}" stroke-width="2"/>${st(0,10,d.hp?`${k.name} 和 ${d.hpN}`:k.name,(k.name.length+d.hpN.length)>7?24:28,900,T.ink,'middle')}</g>`;
  /* 照片 */
  const sc=SHARE_SCENES.map(s=>s[0]).filter(s=>opt.scenes.includes(s)),slots=WALL_SLOTS[sc.length]||WALL_SLOTS[3];
- sc.forEach((id,i)=>{b+=wallPhoto(k,id,T,slots[i],opt.adj[id]||{r:0,s:1},i)});
+ sc.forEach((id,i)=>{b+=wallPhoto(k,id,T,slots[i],opt.adj[id]||{r:0,s:1},i,opt)});
  b+=st(W/2,H-62,'～ 每天一起照顧小動物吧 ～',30,800,'#fff','middle');
  return {W,H,svg:b}}
 const wallSvgFull=(r)=>{const docDefs=[...document.querySelectorAll('svg defs')].map(d=>d.innerHTML).join('');
@@ -6831,6 +6851,7 @@ makeShareCard=async k=>{const r=wallCard(k,shareOpt(k));return svgToPng(r.svg,r.
  ACT.sharecard=async function(){const k=kid(),o=JSON.parse(JSON.stringify(shareOpt(k)));let cur=o.scenes[0],tm=0;
   const go=await new Promise(res=>openModal(`<h2>📸 做一張成果卡</h2><div class="wcpv"><img id="wcImg" alt="預覽"></div>
    <div class="wcsec"><b>卡片顏色</b><div class="wcth">${SHARE_THEMES.map(t=>`<button class="wcsw" data-th="${t.id}" style="background:linear-gradient(${t.a},${t.b});--c:${t.acc}"><i style="background:${t.rib}"></i><small>${t.n}</small></button>`).join('')}</div></div>
+   <div class="wcsec"><b>相框樣式</b><div class="wcfr">${PHOTO_FRAMES.map(f=>`<button class="wcf" data-fr="${f.id}"><span class="wcfi fi-${f.id}"></span><small>${f.n}</small></button>`).join('')}</div></div>
    <div class="wcsec"><b>要放的照片</b><small class="wcn">（1～3 張）</small><div class="wcsc">${SHARE_SCENES.map(([id,e,n])=>`<button class="wcs" data-sc="${id}">${e} ${n}</button>`).join('')}</div></div>
    <div class="wcsec"><b>調整照片</b><div class="wcpick" id="wcPick"></div>
     <label class="wcsl">↻ 旋轉 <input type="range" id="wcR" min="-180" max="180" step="1"><em id="wcRv"></em></label>
@@ -6839,7 +6860,8 @@ makeShareCard=async k=>{const r=wallCard(k,shareOpt(k));return svgToPng(r.svg,r.
    <div class="two"><button class="btn" data-m="n">取消</button><button class="btn big b-green" data-m="y">做成卡片</button></div>`,p=>{
    const img=p.querySelector('#wcImg'),R=p.querySelector('#wcR'),Sx=p.querySelector('#wcS');
    const draw=()=>{clearTimeout(tm);tm=setTimeout(()=>{img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(wallSvgFull(wallCard(k,o)))},60)};
-   const ui=()=>{p.querySelectorAll('.wcsw').forEach(b=>b.classList.toggle('on',b.dataset.th===o.theme));
+   p.querySelectorAll('.wcf').forEach(b=>b.onclick=()=>{o.frame=b.dataset.fr;SFX.tap();ui();draw()});
+   const ui=()=>{p.querySelectorAll('.wcf').forEach(b=>b.classList.toggle('on',b.dataset.fr===(o.frame||'classic')));p.querySelectorAll('.wcsw').forEach(b=>b.classList.toggle('on',b.dataset.th===o.theme));
     p.querySelectorAll('.wcs').forEach(b=>b.classList.toggle('on',o.scenes.includes(b.dataset.sc)));
     if(!o.scenes.includes(cur))cur=o.scenes[0];
     p.querySelector('#wcPick').innerHTML=SHARE_SCENES.filter(s=>o.scenes.includes(s[0])).map(([id,e,n])=>`<button class="wcp ${cur===id?'on':''}" data-pk="${id}">${e} ${n}</button>`).join('');
