@@ -1529,6 +1529,21 @@ body:is([data-ph=night],[data-ph=dusk]):has(#bg.p-night,#bg.p-dusk) :is(.sub,.hi
 .editing .rpet,.editing .fishes,.editing .rsp,.editing .dfx{display:none!important}
 .editing{outline:4px dashed rgba(90,192,90,.9);outline-offset:-4px}
 .editing .edtip{position:absolute;left:50%;top:52px;transform:translateX(-50%);z-index:95;background:rgba(43,36,32,.72);color:#fff;font-size:13px;font-weight:800;padding:6px 12px;border-radius:14px;white-space:nowrap;pointer-events:none}
+
+/* 成果卡設定 */
+.wcpv{background:#f4efe6;border-radius:16px;padding:8px;display:flex;justify-content:center;margin:6px 0 10px}
+.wcpv img{height:min(34vh,360px);aspect-ratio:9/16;border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,.15);background:#fff}
+.wcsec{text-align:left;margin:8px 0}.wcsec>b{font-size:15px}.wcn{color:var(--sub);font-weight:700}
+.wcth{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:6px}
+.wcsw{position:relative;border:none;border-radius:12px;height:48px;cursor:pointer;box-shadow:inset 0 0 0 2px var(--c);padding:0;font:inherit}
+.wcsw i{position:absolute;top:6px;right:6px;width:10px;height:10px;border-radius:50%}
+.wcsw small{position:absolute;left:0;right:0;bottom:3px;font-size:10px;font-weight:800;color:#5a4a3a}
+.wcsw.on{box-shadow:inset 0 0 0 2px var(--c),0 0 0 3px #2b2420}
+.wcsc,.wcpick{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.wcs,.wcp{border:none;border-radius:14px;padding:8px 12px;font:800 14px inherit;font-family:inherit;background:#f2ece2;color:#8a7a6a;cursor:pointer}
+.wcs.on{background:#5ac05a;color:#fff}.wcp.on{background:#ffd23a;color:#5a3a00}
+.wcsl{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;margin-top:8px}
+.wcsl input{flex:1;accent-color:#ff8ab0}.wcsl em{font-style:normal;min-width:48px;text-align:right;color:var(--sub)}
 </style>
 </head>
 <body>
@@ -6344,7 +6359,7 @@ function gcShow(res){return new Promise(done=>{
     [[1047,1319,1568,2093],[1175,1480,1760,2349],[1319,1661,1976,2637]].forEach((c,i)=>setTimeout(()=>tone(c,.16,'square',.09),i*260));confetti(220);setTimeout(()=>confetti(180),700)}
    else if(best===3){SFX.win();confetti(140)}else SFX.coin()},1700+X);
   setTimeout(()=>{p.querySelector('.gcdrop').hidden=true;const R=p.querySelector('.gcres');R.hidden=false;R.className='gcres n'+res.length;
-   R.innerHTML=res.map((x,i)=>{const u=x.tier===3&&x.r===0;return `<div class="gcr t${x.tier} ${u?'ur':''} ${x.tier===3?'rk'+x.r:''}" style="animation-delay:${i*.18}s"><div class="gcrays"></div>${u?UR_FX:''}<div class="gca">${gcArt(x)}</div><em>${u?'✨ UR 超稀有大獎 ✨':gcLabel(x)}</em><b>${gcName(x)}${x.n>1?` ×${x.n}`:''}</b>${x.star?`<small class="gcstarw">已經有了，換成 ⭐ ${x.star} 顆星星</small>`:x.mail?'<small>小屋住滿了，先寄到信箱</small>':x.box?'<small>先放進收納箱</small>':u?`<small class="urtip">${DEVS[x.id].kind==='fish'?'魚兒肚子餓時會自動餵飼料':'寵物需要照顧時會自動幫忙'}</small>`:''}</div>`}).join('');
+   R.innerHTML=res.map((x,i)=>{const u=x.tier===3&&x.r===0;return `<div class="gcr t${x.tier} ${u?'ur':''} ${x.tier===3?'rk'+x.r:''}" style="animation-delay:${i*.18}s"><div class="gcrays"></div>${u?UR_FX:''}<div class="gca">${gcArt(x)}</div><em>${u?'✨ UR 超稀有大獎 ✨':gcLabel(x)}</em><b>${gcName(x)}${x.n>1?` ×${x.n}`:''}</b>${x.star?`<small class="gcstarw">已經有了，換成 ⭐ ${x.star} 顆星星</small>`:x.mail?'<small>小屋住滿了，先寄到信箱</small>':x.box?'<small>先放進收納箱</small>':u?`<small class="urtip">${DEVS[x.id].kind==='fish'?'魚兒的飽足會一直維持在 70 分，不用飼料':'寵物的數值會一直維持在 70 分，不用補貨'}</small>`:''}</div>`}).join('');
    res.forEach((x,i)=>setTimeout(()=>tone(x.tier===3?[1047,1319,1568,2093]:x.tier===2?[880,1175]:[784],.07,'square',.08),i*180));
    if(best===3&&speechOn())speak(ur?`哇！超稀有的 UR 大獎，${gcName(res.find(x=>x.tier===3&&x.r===0))}！`:`哇！抽到大獎${gcName(res.find(x=>x.tier===3))}！`);
    const ok=p.querySelector('.gcok');ok.hidden=false;ok.onclick=()=>{closeModal();done()}},2300+X);
@@ -6431,23 +6446,20 @@ ACT.careall=async()=>{if(typeof busy!=='undefined'&&busy)return;const k=kid();k.
 
 /* ---------- 自動照顧設備 ---------- */
 let devMsg=null;
-function autoCare(k){const own=devOwn(k);if(!own.length)return;const msg=[],empty=[];
+/* UR 設備：不用消耗任何庫存。數值低於 70 時自動補到 70（不給成長分數），想讓寵物更開心、長更大，還是要自己照顧 */
+const DEV_KEEP=70;
+function autoCare(k){const own=devOwn(k);if(!own.length)return;let did=false;
  const pets=k.pets.filter(p=>stageOf(p)>0);pets.forEach(petTick);
  own.forEach(id=>{const D=DEVS[id];if(!D)return;
-  if(D.kind==='fish'){const T=k.inv.tank;tankTick(T);if(!T.fish.length||(T.food??80)>=AUTO_AT)return;let c=0;
-   while(T.food<80&&k.inv.items.fishfood){k.inv.items.fishfood--;if(!k.inv.items.fishfood)delete k.inv.items.fishfood;T.food=Math.min(100,T.food+35);c++}T.t=Date.now();
-   if(c)msg.push(`${D.n}餵了魚兒`);else empty.push(D.n);return}
-  const s=CARE_STAT[D.kind];let c=0,out=false;
-  careOrder(k).forEach(p=>{if((p[s]??0)<AUTO_AT){const u={};if(!careUp(k,p,D.kind,90,u))out=true;if(Object.keys(u).length)c++}});
-  if(c)msg.push(`${D.n}照顧了 ${c} 隻`);if(out)empty.push(D.n)});
- if(msg.length||empty.length){save();devMsg=msg.length?'🤖 自動照顧設備幫忙照顧好了！':`🤖 ${empty[0]}缺貨了，要補貨喔`}}
-/* 小窩、魚缸右上角的設備狀態：亮綠燈＝運作中，紅燈閃＝缺貨。點一下看庫存 */
+  if(D.kind==='fish'){const T=k.inv.tank;tankTick(T);if(T.fish.length&&(T.food??80)<DEV_KEEP){T.food=DEV_KEEP;T.t=Date.now();did=true}return}
+  const s=CARE_STAT[D.kind];pets.forEach(p=>{if((p[s]??0)<DEV_KEEP){p[s]=DEV_KEEP;did=true}})});
+ if(did){save();devMsg='🤖 自動照顧設備幫大家維持在 70 分喔'}}
+/* 小窩、魚缸右上角的設備狀態（設備一直運作，不用補貨） */
 const devHud=(k,where)=>{const own=devOwn(k).filter(id=>DEVS[id]&&(where==='tank'?DEVS[id].kind==='fish':DEVS[id].kind!=='fish'));if(!own.length)return '';
- return `<div class="devhud">${own.map(id=>{const D=DEVS[id],c=D.kind==='fish'?(k.inv.items.fishfood||0):careLeft(k,D.kind);return `<button class="dvh ${c?'on':'off'}" data-act="devinfo" data-id="${id}" aria-label="${D.n}${c?'運作中':'缺貨中'}">${D.art}<i></i></button>`}).join('')}</div>`};
-ACT.devinfo=el=>{const k=kid(),D=DEVS[el.dataset.id];if(!D)return;const c=D.kind==='fish'?(k.inv.items.fishfood||0):careLeft(k,D.kind);SFX.tap();
- toast(c?`🤖 ${D.n}運作中・${D.kind==='fish'?'魚飼料':CARE_KIND[D.kind][0]+'用品'}還有 ${c} 個`:`⚠️ ${D.n}缺貨了，去商店買${D.kind==='fish'?'魚飼料':CARE_KIND[D.kind][0]+'用品'}吧`)};
+ return `<div class="devhud">${own.map(id=>{const D=DEVS[id];return `<button class="dvh on" data-act="devinfo" data-id="${id}" aria-label="${D.n}運作中">${D.art}<i></i></button>`}).join('')}</div>`};
+ACT.devinfo=el=>{const D=DEVS[el.dataset.id];if(!D)return;SFX.tap();toast(`🤖 ${D.n}運作中：${D.kind==='fish'?'魚兒的飽足':CARE_KIND[D.kind][0]==='餵食'?'寵物的飽足':CARE_KIND[D.kind][0]==='洗澡'?'寵物的乾淨':'寵物的開心'}會一直維持在 70 分以上，不用補貨`)};
 const devCard=k=>{const own=devOwn(k);if(!own.length)return '';
- return `<div class="devs">${own.map(id=>{const D=DEVS[id],c=D.kind==='fish'?(k.inv.items.fishfood||0):careLeft(k,D.kind);return `<span class="dev ur ${c?'':'off'}"><i class="urb">UR</i>${D.art}<b>${D.n}</b><small>${c?`運作中・庫存 ${c}`:'缺貨中'}</small></span>`}).join('')}</div>`};
+ return `<div class="devs">${own.map(id=>{const D=DEVS[id];return `<span class="dev ur"><i class="urb">UR</i>${D.art}<b>${D.n}</b><small>運作中・維持 70 分</small></span>`}).join('')}</div>`};
 (()=>{const H=VIEWS.house,TK=VIEWS.tank;
  VIEWS.house=function(){const k=kid();autoCare(k);let h=H.apply(this,arguments);const nd=careNeedy(k).length;
   h=h.replace('<div class="ch">',`<div class="careall"><button class="btn ${nd?'b-green':''}" data-act="careall">✨ 一鍵照顧全部<small>${nd?`${nd} 隻需要照顧`:'大家都很好'}</small></button>${devCard(k)}</div><div class="ch">`);
@@ -6765,6 +6777,85 @@ async function makeShareStyle(k,style){const r=SHARE_STYLES[style](k);return svg
 
 /* 分享卡採用「繪本童話」版 */
 makeShareCard=k=>makeShareStyle(k,'story');
+/* ================= 分享卡：照片牆 =================
+   照片用圖釘、紙膠帶貼在牆上。分享前可以選：卡片顏色（6 種）、要放哪幾張照片（1～3 張）、每張照片的旋轉角度和大小。 */
+const SHARE_THEMES=[
+ {id:'cream',n:'奶油米',a:'#fbf1dc',b:'#f1dfbd',acc:'#c8963a',rib:'#e88a8a',ink:'#5a3a24',soft:'#a08a74',wood:'#c99a64',dot:'#e3c99a'},
+ {id:'peach',n:'蜜桃粉',a:'#ffeee9',b:'#ffd9d0',acc:'#d98a7a',rib:'#f08aa0',ink:'#6a3a3a',soft:'#b08a84',wood:'#d9a08a',dot:'#f4c4b8'},
+ {id:'mint',n:'薄荷綠',a:'#ecf7ef',b:'#d2ecdc',acc:'#6aa88a',rib:'#f0a0a0',ink:'#2f5a48',soft:'#7a9a8a',wood:'#a8c4a0',dot:'#bfe0cc'},
+ {id:'sky',n:'天空藍',a:'#edf4fc',b:'#d3e4f6',acc:'#6a94c8',rib:'#f4a8a0',ink:'#2f4a6a',soft:'#7a90aa',wood:'#a8bcd8',dot:'#c4d8ee'},
+ {id:'lav',n:'薰衣草',a:'#f3eefc',b:'#e0d4f4',acc:'#9a7ac8',rib:'#f0a0c0',ink:'#4a3a6a',soft:'#958aaa',wood:'#c0aedc',dot:'#d8cbf0'},
+ {id:'lemon',n:'檸檬黃',a:'#fff8dc',b:'#ffecb0',acc:'#d0a020',rib:'#f09a7a',ink:'#5a4a20',soft:'#a8986a',wood:'#e0bc6a',dot:'#f4dc98'}];
+const SHARE_SCENES=[['house','🏠','寵物小屋'],['cab','🧸','娃娃櫃'],['tank','🐠','魚缸']];
+const shareOptDef=()=>({theme:'cream',scenes:['house','cab','tank'],adj:{house:{r:0,s:1},cab:{r:0,s:1},tank:{r:0,s:1}}});
+const shareOpt=k=>{const o=k.shareOpt||(k.shareOpt=shareOptDef());if(!o.adj)o.adj=shareOptDef().adj;SHARE_SCENES.forEach(([id])=>{if(!o.adj[id])o.adj[id]={r:0,s:1}});if(!o.scenes||!o.scenes.length)o.scenes=['house','cab','tank'];return o};
+/* 照片位置：依照放幾張決定（中心點、可用寬高、基本角度） */
+const WALL_SLOTS={1:[[540,1190,900,1120,-2]],2:[[430,850,740,600,-4],[650,1440,720,540,4]],3:[[540,880,800,640,-2],[290,1450,480,520,-5],[790,1470,480,520,5]]};
+function wallPhoto(k,id,T,slot,adj,i){const [cx,cy,mw,mh,br]=slot,cw=600,pad=28,capH=82;let art,cap;
+ const d=shareData(k);
+ if(id==='house'){const w=cw*.9;art=roomArt(k,pad+(cw-w)/2,pad,w,14);cap=`寵物小屋・${d.HL.n}`}
+ else if(id==='cab'){const w=cw*.84;art=cabArt(k,pad+(cw-w)/2,pad,w);cap=`娃娃櫃・${d.dolls} 隻`}
+ else{const w=cw*.9;art=tankArt(k,pad+(cw-w)/2,pad,w,14);cap=`魚缸・${d.fish} 條`}
+ const nw=cw+pad*2,nh=art.h+pad*2+capH,sc=Math.min(mw/nw,mh/nh)*(adj.s||1),rot=br+(adj.r||0),cid=sid('ph');
+ const pin=i%2?`<g transform="translate(${nw/2} 6)"><circle r="17" fill="${T.rib}" stroke="#00000022" stroke-width="2"/><circle cx="-5" cy="-5" r="5" fill="#fff" opacity=".7"/></g>`:`<g transform="translate(${nw*.18} 4) rotate(-28)"><rect x="-58" y="-17" width="116" height="34" fill="${T.acc}" opacity=".55"/></g><g transform="translate(${nw*.82} 4) rotate(26)"><rect x="-58" y="-17" width="116" height="34" fill="${T.rib}" opacity=".55"/></g>`;
+ return `<g transform="translate(${cx} ${cy}) rotate(${rot}) scale(${sc.toFixed(3)}) translate(${-nw/2} ${-nh/2})"><rect x="6" y="14" width="${nw}" height="${nh}" rx="6" fill="#000" opacity=".12" filter="url(#wblur)"/><rect width="${nw}" height="${nh}" rx="6" fill="#fffdf8"/><defs><clipPath id="${cid}"><rect x="${pad-60}" y="${pad-200}" width="${cw+120}" height="${art.h+200}"/></clipPath></defs>${art.svg}<text x="${nw/2}" y="${nh-capH/2+12}" text-anchor="middle" font-size="34" font-weight="900" fill="${T.ink}" ${SERIF}>${esc(cap)}</text>${pin}</g>`}
+function wallCard(k,opt){const d=shareData(k),T=SHARE_THEMES.find(t=>t.id===opt.theme)||SHARE_THEMES[0],W=1080,H=1920,st=(x,y,s,size,w,fill,a='start')=>`<text x="${x}" y="${y}" font-size="${size}" font-weight="${w}" fill="${fill}" text-anchor="${a}" ${SERIF}>${esc(String(s))}</text>`;
+ let b='';
+ /* 牆面：直條紋壁紙＋上方彩旗＋下方木頭腰板 */
+ b+=`<defs><linearGradient id="wbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${T.a}"/><stop offset="1" stop-color="${T.b}"/></linearGradient><pattern id="wst" width="60" height="60" patternUnits="userSpaceOnUse"><rect width="30" height="60" fill="#fff" opacity=".28"/><circle cx="45" cy="30" r="2.6" fill="${T.dot}"/></pattern><filter id="wblur" x="-10%" y="-10%" width="120%" height="130%"><feGaussianBlur stdDeviation="10"/></filter></defs>`;
+ b+=`<rect width="${W}" height="${H}" fill="url(#wbg)"/><rect width="${W}" height="${H-150}" fill="url(#wst)"/>`;
+ b+=`<path d="M-20 70Q540 150 1100 70" fill="none" stroke="${T.ink}" stroke-opacity=".5" stroke-width="3"/>`+[...Array(13)].map((_,i)=>{const x=20+i*82,yy=70+80*Math.sin(Math.PI*(x+20)/1120)*.95,c=[T.rib,T.acc,'#fff',T.wood][i%4];return `<path d="M${x-26} ${yy-2}L${x+26} ${yy+2}L${x} ${yy+48}z" fill="${c}" stroke="#00000014"/>`}).join('');
+ b+=`<rect y="${H-150}" width="${W}" height="150" fill="${T.wood}"/><rect y="${H-150}" width="${W}" height="14" fill="#fff" opacity=".35"/>${[...Array(12)].map((_,i)=>`<rect x="${i*92}" y="${H-136}" width="2" height="136" fill="#000" opacity=".06"/>`).join('')}`;
+ /* 左上：名字（極簡排法） */
+ b+=tx(80,210,'ANIMAL PARK',24,800,T.soft,'start','letter-spacing="8"')+tx(80,250,d.date,24,700,T.soft)+`<rect x="80" y="268" width="420" height="2.5" fill="${T.ink}" opacity=".6"/>`;
+ b+=tx(80,372,k.name,92,900,T.ink)+`<circle cx="${80+[...k.name].reduce((a,c)=>a+(c.charCodeAt(0)>255?92:48),0)+24}" cy="${358}" r="12" fill="${T.rib}"/>`+tx(84,424,'的小動物樂園',34,700,T.soft);
+ if(d.hp)b+=st(80,486,`${d.hpN}說：「${d.say}」`,d.say.length>10?26:30,800,T.ink);
+ /* 右上：小朋友和寵物的圓框照片，掛在釘子上 */
+ const hx=820,hy=330,hr=150;b+=`<circle cx="${hx}" cy="${hy-hr-62}" r="8" fill="${T.ink}" opacity=".7"/><path d="M${hx} ${hy-hr-62}L${hx-hr*.62} ${hy-hr*.78}M${hx} ${hy-hr-62}L${hx+hr*.62} ${hy-hr*.78}" stroke="${T.ink}" stroke-opacity=".55" stroke-width="3"/>`;
+ b+=`<circle cx="${hx+6}" cy="${hy+12}" r="${hr+18}" fill="#000" opacity=".12" filter="url(#wblur)"/><circle cx="${hx}" cy="${hy}" r="${hr+18}" fill="${T.acc}"/><circle cx="${hx}" cy="${hy}" r="${hr+8}" fill="#fffdf8"/><circle cx="${hx}" cy="${hy}" r="${hr}" fill="${T.a}"/>`;
+ const hid=sid('hc');b+=`<defs><clipPath id="${hid}"><circle cx="${hx}" cy="${hy}" r="${hr}"/></clipPath></defs><g clip-path="url(#${hid})">`;
+ const kid=kidSVG(k.look),kw=d.hp?150:190,kh=kw*vbRatio(kid);b+=nest(kid,hx-(d.hp?62:0)-kw/2,hy+hr*.92-kh,kw,kh);
+ if(d.hp){const sv=petSVG(d.hp),pw=150,ph=pw*vbRatio(sv);b+=nest(sv,hx+66-pw/2,hy+hr*.88-ph,pw,ph)}b+='</g>';
+ b+=`<g transform="translate(${hx} ${hy+hr+30}) rotate(-3)"><rect x="-150" y="-26" width="300" height="52" rx="8" fill="#fffdf8" stroke="${T.acc}" stroke-width="2"/>${st(0,10,d.hp?`${k.name} 和 ${d.hpN}`:k.name,(k.name.length+d.hpN.length)>7?24:28,900,T.ink,'middle')}</g>`;
+ /* 照片 */
+ const sc=SHARE_SCENES.map(s=>s[0]).filter(s=>opt.scenes.includes(s)),slots=WALL_SLOTS[sc.length]||WALL_SLOTS[3];
+ sc.forEach((id,i)=>{b+=wallPhoto(k,id,T,slots[i],opt.adj[id]||{r:0,s:1},i)});
+ b+=st(W/2,H-62,'～ 每天一起照顧小動物吧 ～',30,800,'#fff','middle');
+ return {W,H,svg:b}}
+const wallSvgFull=(r)=>{const docDefs=[...document.querySelectorAll('svg defs')].map(d=>d.innerHTML).join('');
+ return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${r.W}" height="${r.H}" viewBox="0 0 ${r.W} ${r.H}"><style>.ec,.m1,.m3{display:none}</style><defs>${docDefs}${typeof FISH_GRAD==='string'?FISH_GRAD:''}</defs>${r.svg}</svg>`};
+makeShareCard=async k=>{const r=wallCard(k,shareOpt(k));return svgToPng(r.svg,r.W,r.H)};
+
+/* ---------- 分享前的設定畫面 ---------- */
+(()=>{const orig=ACT.sharecard;
+ ACT.sharecard=async function(){const k=kid(),o=JSON.parse(JSON.stringify(shareOpt(k)));let cur=o.scenes[0],tm=0;
+  const go=await new Promise(res=>openModal(`<h2>📸 做一張成果卡</h2><div class="wcpv"><img id="wcImg" alt="預覽"></div>
+   <div class="wcsec"><b>卡片顏色</b><div class="wcth">${SHARE_THEMES.map(t=>`<button class="wcsw" data-th="${t.id}" style="background:linear-gradient(${t.a},${t.b});--c:${t.acc}"><i style="background:${t.rib}"></i><small>${t.n}</small></button>`).join('')}</div></div>
+   <div class="wcsec"><b>要放的照片</b><small class="wcn">（1～3 張）</small><div class="wcsc">${SHARE_SCENES.map(([id,e,n])=>`<button class="wcs" data-sc="${id}">${e} ${n}</button>`).join('')}</div></div>
+   <div class="wcsec"><b>調整照片</b><div class="wcpick" id="wcPick"></div>
+    <label class="wcsl">↻ 旋轉 <input type="range" id="wcR" min="-180" max="180" step="1"><em id="wcRv"></em></label>
+    <label class="wcsl">🔍 大小 <input type="range" id="wcS" min="50" max="150" step="1"><em id="wcSv"></em></label>
+    <button class="btn sm" id="wcReset">重設這張</button></div>
+   <div class="two"><button class="btn" data-m="n">取消</button><button class="btn big b-green" data-m="y">做成卡片</button></div>`,p=>{
+   const img=p.querySelector('#wcImg'),R=p.querySelector('#wcR'),Sx=p.querySelector('#wcS');
+   const draw=()=>{clearTimeout(tm);tm=setTimeout(()=>{img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(wallSvgFull(wallCard(k,o)))},60)};
+   const ui=()=>{p.querySelectorAll('.wcsw').forEach(b=>b.classList.toggle('on',b.dataset.th===o.theme));
+    p.querySelectorAll('.wcs').forEach(b=>b.classList.toggle('on',o.scenes.includes(b.dataset.sc)));
+    if(!o.scenes.includes(cur))cur=o.scenes[0];
+    p.querySelector('#wcPick').innerHTML=SHARE_SCENES.filter(s=>o.scenes.includes(s[0])).map(([id,e,n])=>`<button class="wcp ${cur===id?'on':''}" data-pk="${id}">${e} ${n}</button>`).join('');
+    p.querySelectorAll('.wcp').forEach(b=>b.onclick=()=>{cur=b.dataset.pk;SFX.tap();ui()});
+    const a=o.adj[cur];R.value=a.r;Sx.value=Math.round(a.s*100);p.querySelector('#wcRv').textContent=a.r+'°';p.querySelector('#wcSv').textContent=Math.round(a.s*100)+'%'};
+   p.querySelectorAll('.wcsw').forEach(b=>b.onclick=()=>{o.theme=b.dataset.th;SFX.tap();ui();draw()});
+   p.querySelectorAll('.wcs').forEach(b=>b.onclick=()=>{const id=b.dataset.sc,on=o.scenes.includes(id);
+    if(on&&o.scenes.length===1){toast('至少要放一張照片喔');return}o.scenes=on?o.scenes.filter(x=>x!==id):[...o.scenes,id];SFX.tap();ui();draw()});
+   R.oninput=()=>{o.adj[cur].r=+R.value;p.querySelector('#wcRv').textContent=R.value+'°';draw()};
+   Sx.oninput=()=>{o.adj[cur].s=Sx.value/100;p.querySelector('#wcSv').textContent=Sx.value+'%';draw()};
+   p.querySelector('#wcReset').onclick=()=>{o.adj[cur]={r:0,s:1};SFX.tap();ui();draw()};
+   p.querySelector('[data-m=n]').onclick=()=>{closeModal();res(false)};
+   p.querySelector('[data-m=y]').onclick=()=>{closeModal();res(true)};
+   ui();draw()}));
+  if(!go)return;k.shareOpt=o;save();return orig.apply(this,arguments)};
+})();
 /* ================= 家具、櫃子裝飾：同款合併計數、不需要的換彩票 =================
    同一款只顯示一格，右上角寫「擺了幾個／共有幾個」。點一下：還有沒擺的就再擺一個，全部擺了就收回一個。
    「換彩票」模式：沒擺出來的可以換成彩票（商店價格的一半），扭蛋限定的不能換。 */
