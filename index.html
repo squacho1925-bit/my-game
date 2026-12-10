@@ -1608,6 +1608,7 @@ body:is([data-ph=night],[data-ph=dusk]):has(#bg.p-night,#bg.p-dusk) :is(.sub,.hi
 .obres{width:100%;display:flex;justify-content:center}.obres .gcr{max-width:260px;width:100%}
 .obmiss{text-align:center;padding:16px;border-radius:18px;background:#fff6fa}.obmiss b{font-size:20px}.obmiss p{font-weight:800;margin:6px 0}.obmiss small{color:#8a6aa0;font-weight:800}
 .owhow{margin:0 0 8px;padding:8px 10px;border-radius:12px;background:#fff4fa;font-size:13px;font-weight:700;color:#7a4a8a;line-height:1.5}
+.owcur{width:110px;margin:0 auto 4px}.owcur svg{width:100%;height:auto;overflow:visible}.owcol{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:4px 0 10px}.owh{width:56px;padding:4px;border-radius:14px;border:3px solid #eadff0;background:#fff;cursor:pointer}.owh.on{border-color:#57c443;box-shadow:0 0 0 3px #c8f0b8}.owh svg{width:100%;height:auto;overflow:visible}
 </style>
 </head>
 <body>
@@ -1748,7 +1749,8 @@ function kidSVG(L,cls='kid'){
   case 'star':acc=`<path d="M28 26l3 6 6.5.8-4.8 4.5 1.3 6.5L28 40.6l-5.9 3.2 1.3-6.5-4.8-4.5 6.5-.8z" fill="#ffd23f" ${ink}/>`;break;
  }
  if(XO&&XO.head&&L.acc==='none')acc=XO.head;
- return `<svg class="${cls}" viewBox="0 0 100 146" overflow="visible" aria-hidden="true">${XO&&XO.under||''}${back}${body}${arms}${face}${front}${acc}${XO&&XO.over||''}</svg>`;
+ const HF=XO&&+L.outfitHue?` filter="url(#ohue${+L.outfitHue})"`:'';
+ return `<svg class="${cls}" viewBox="0 0 100 146" overflow="visible" aria-hidden="true"><g${HF}>${XO&&XO.under||''}</g>${back}<g${HF}>${body}</g>${arms}${face}${front}<g${HF}>${XO&&XO.head&&L.acc==='none'?acc:''}</g>${XO&&XO.head&&L.acc==='none'?'':acc}${XO&&XO.over||''}</svg>`;
 }
 function kidFace(L,cls='face'){
  return kidSVG(L,cls).replace('viewBox="0 0 100 146" overflow="visible"','viewBox="6 0 88 92" overflow="hidden"');
@@ -2287,7 +2289,7 @@ const VIEWS={
    <div class="row"><b>髮型</b><div class="opts">${Object.keys(HAIRS).map(h=>`<button class="opt ${L.hair===h?'on':''}" data-act="dset" data-o="look" data-k="hair" data-v="${h}" aria-label="${HAIRS[h]}">${kidFace(Object.assign({},L,{hair:h,acc:'none'}),'')}</button>`).join('')}</div></div>
    <div class="row"><b>頭髮顏色</b><div class="opts">${sw(HAIRC,'hairColor',L)}</div></div>
    <div class="row"><b>衣服</b><p class="tip" style="margin:0 0 6px">✨ 限定造型：到「扭蛋 → ⭐ 星星兌換所」用星星碎片開「服裝盲盒」取得</p><div class="opts">${Object.keys(OUTFITS).concat(dInv().outfits||[]).map(o=>`<button class="opt ${L.outfit===o?'on':''}" data-act="dset" data-o="look" data-k="outfit" data-v="${o}" aria-label="${OUTFITS[o]||OUT_N[o]}">${kidSVG(Object.assign({},L,{outfit:o}),'')}</button>`).join('')}</div></div>
-   <div class="row"><b>衣服顏色</b><div class="opts">${sw(OUTC,'outfitColor',L)}</div></div>
+   <div class="row"><b>衣服顏色</b><div class="opts">${isLtdOut(L.outfit)?OUT_HUES.map(h=>`<button class="opt ${(+L.outfitHue||0)===h?'on':''}" data-act="dset" data-o="look" data-k="outfitHue" data-v="${h}" aria-label="顏色">${kidSVG(Object.assign({},L,{outfitHue:h}),'')}</button>`).join(''):sw(OUTC,'outfitColor',L)}</div></div>
    <div class="row"><b>配件</b><div class="opts">${Object.keys(KACC).map(a=>`<button class="opt ${L.acc===a?'on':''}" data-act="dset" data-o="look" data-k="acc" data-v="${a}" aria-label="${KACC[a]}">${kidFace(Object.assign({},L,{acc:a}),'')}</button>`).join('')}</div></div>
    <div class="row"><b>我的名字</b><input class="inp" id="nm" maxlength="8" value="${esc(d.name)}" placeholder="請爸爸媽媽幫忙打字" autocomplete="off">
     <div class="chips">${NAME_IDEAS.map(n=>`<button class="chip" data-act="dname" data-f="nm" data-v="${n}">${n}</button>`).join('')}</div></div>`;
@@ -7137,6 +7139,29 @@ ACT.obox=async()=>{const k=kid();if((k.gstar||0)<OBOX_COST||!oboxLeft(k).length)
     :`<div class="obmiss"><b>這次沒開到造型</b><p>退回 ⭐ ${OBOX_BACK} 顆碎片＋${icon('ticket')} ${OBOX_TIX} 張彩票</p><small>${oboxState(k).miss>=OBOX_PITY?'下次一定開到造型！':`再 ${OBOX_PITY+1-oboxState(k).miss} 次內一定開到`}</small></div>`;
    const ok=p.querySelector('.btn');ok.hidden=false;ok.onclick=()=>{closeModal();done()}},1900)}));
  if(set)await outPick(k,set);const y=window.scrollY;render();window.scrollTo(0,y)};
+
+/* ================= 限定造型也能換顏色：整套換色（色相旋轉），皮膚和臉不受影響 ================= */
+const OUT_HUES=[0,40,160,220,300];
+document.getElementById('outdefs').insertAdjacentHTML('beforeend',`<defs>${OUT_HUES.filter(h=>h).map(h=>`<filter id="ohue${h}" color-interpolation-filters="sRGB"><feColorMatrix type="hueRotate" values="${h}"/></filter>`).join('')}</defs>`);
+const isLtdOut=id=>!!KID_EXT[id];
+/* 我的造型：加上顏色選擇 */
+ACT.wardrobe=()=>{const k=kid(),own=outOwn(k);
+ const draw=p=>{const L=k.look||DEF_LOOK(),ltd=isLtdOut(L.outfit);
+  const card=(id,name,rk)=>`<button class="owc ${L.outfit===id?'on':''} ${rk!=null?'rk'+rk:''}" data-o="${id}"><div class="opa">${outArt(id,Object.assign({},L,{outfitHue:0}))}</div><b>${name}</b></button>`;
+  const colors=ltd?`<div class="owcol">${OUT_HUES.map(h=>`<button class="owh ${(+L.outfitHue||0)===h?'on':''}" data-h="${h}" aria-label="顏色">${outArt(L.outfit,Object.assign({},L,{outfitHue:h}))}</button>`).join('')}</div>`
+   :`<div class="opts owcol">${OUTC.map(c=>`<button class="sw ${L.outfitColor===c?'on':''}" style="background:${c}" data-c="${c}" aria-label="顏色"></button>`).join('')}</div>`;
+  p.innerHTML=`<h2>👗 我的造型</h2><div class="owcur">${kidSVG(Object.assign({},L,{acc:L.acc}),'')}</div>
+   <h3 class="hsec2">🎨 ${ltd?'造型配色':'衣服顏色'}</h3>${colors}
+   <p class="owhow">✨ 限定造型怎麼拿：到「扭蛋 → ⭐ 星星兌換所」用星星碎片開「服裝盲盒」。星星碎片可以從每日拉霸、或扭蛋抽到重複的大獎得到。</p>
+   ${own.length?`<h3 class="hsec2">✨ 限定造型</h3><div class="owg">${own.map(id=>card(id,OUT_N[id],OUT_RANK(id))).join('')}</div>`:'<p class="tip">還沒有限定造型喔！</p>'}
+   <h3 class="hsec2">👕 一般衣服</h3><div class="owg">${Object.keys(OUTFITS).map(id=>card(id,OUTFITS[id])).join('')}</div>
+   <button class="btn b-green" data-m="x" style="margin-top:10px">完成</button>`;
+  const set=v=>{k.look=Object.assign({},k.look,v);save();SFX.tap();draw(p)};
+  p.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>set({outfit:b.dataset.o}));
+  p.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>set({outfitHue:+b.dataset.h}));
+  p.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>set({outfitColor:b.dataset.c}));
+  p.querySelector('[data-m=x]').onclick=()=>{closeModal();const y=window.scrollY;render();window.scrollTo(0,y)}};
+ openModal('<div class="owwrap"></div>',p=>draw(p.querySelector('.owwrap')||p))};
 /* ================= 照顧全部、自動照顧設備 =================
    一鍵照顧全部：成長中的寵物優先，餵食→洗澡→玩耍，用便宜的照顧用品先。
    自動照顧設備（扭蛋 UR 大獎）：寵物數值低於 50 時，自動用庫存的照顧用品照顧。 */
