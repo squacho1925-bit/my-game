@@ -1553,6 +1553,8 @@ body:is([data-ph=night],[data-ph=dusk]):has(#bg.p-night,#bg.p-dusk) :is(.sub,.hi
 .fi-classic{background:#fffdf8}.fi-kraft{background:#d9b98a;outline:1.5px dashed #fff;outline-offset:-4px}
 .fi-lace{background:#fffdf8;box-shadow:0 0 0 3px #fffdf8,0 0 0 4px #f0a0b0}.fi-gingham{background:repeating-linear-gradient(0deg,#f8c8d0 0 4px,#fff 4px 8px),#fff;background-blend-mode:multiply}
 .fi-candy{background:radial-gradient(circle,#ff9ac0 0 1.6px,transparent 2px) 0 0/8px 8px,#fff6dc;border-radius:6px}.fi-wood{background:linear-gradient(135deg,#c8925a,#8a5a30)}
+.fdrop{font-weight:900;font-size:18px;margin:6px 0;color:#2a7a3a}
+.dsi{width:50px;height:50px}.dsi.tk{width:60px;height:40px}.rwi{width:36px;height:36px;display:block}.rwi.tk{width:42px;height:28px;margin:4px 0}
 </style>
 </head>
 <body>
@@ -3695,6 +3697,9 @@ function giveItem(k,it){
  else if(!I[it.k].own.includes(it.id)){I[it.k].own.push(it.id);tryPlace(it.k,it.id,true)}
 }
 const whereOf=t=>t==='house'?'寵物小屋':t==='cab'?'娃娃櫃':t==='tank'?'魚缸':'寵物小屋的照顧箱';
+/* daily slot odds: [kind, amount, weight%] */
+const DSLOT=[['tix',5,30],['tix',10,20],['tix',15,12],['tix',20,8],['tix',30,4],['coin',5,10],['coin',10,6],['coin',20,3],['coin',30,1],['deco',0,6]];
+function dslotSpin(){let r=Math.random()*DSLOT.reduce((a,x)=>a+x[2],0);for(const [k,n,w] of DSLOT){if((r-=w)<0)return {k,n}}return {k:'tix',n:5}}
 function dailyCheck(){
  const k=kid();if(!k||view!=='home'||!$('#modal').hidden||!$('#stage').hidden)return;
  if(k.gifts&&k.gifts.length)return; // parent gifts first
@@ -3715,15 +3720,15 @@ function dailyCheck(){
  if(k.giftD!==td){
   /* daily slot machine: everyone gets the care pack; the reels decide the bonus */
   k.giftD=td;
-  const r=Math.random(),win=r<.04?'tix':r<.07?'coin':r<.27?'deco':'pack';
+  const sp=dslotSpin(),win=sp.k,amt=sp.n;
   const its=dailyGiftPick(k,win==='deco');its.forEach(it=>giveItem(k,it));
-  if(win==='tix')k.tickets+=50;if(win==='coin')k.coins+=5;
+  if(win==='tix')k.tickets+=amt;if(win==='coin')k.coins+=amt;
   const deco=its.find(i=>i.deco);
-  log(`每日拉霸：${win==='tix'?'彩票 50 張＋':win==='coin'?'代幣 5 枚＋':''}${its.map(i=>i.n+(i.q>1?'×'+i.q:'')).join('、')}`,k);save();
-  const SYM=['🍖','🧼','🧸','🎁','🎟️','🪙'],target=win==='tix'?['🎟️','🎟️','🎟️']:win==='coin'?['🪙','🪙','🪙']:win==='deco'?['🎁','🎁','🎁']:['🍖','🧼','🧸'];
+  log(`每日拉霸：${win==='tix'?`彩票 ${amt} 張＋`:win==='coin'?`代幣 ${amt} 枚＋`:''}${its.map(i=>i.n+(i.q>1?'×'+i.q:'')).join('、')}`,k);save();
+  const TK=icon('ticket','dsi tk'),CN=icon('coin','dsi'),SYM=['🍖','🧼','🧸','🎁',TK,CN],target=win==='tix'?[TK,TK,TK]:win==='coin'?[CN,CN,CN]:win==='deco'?['🎁','🎁','🎁']:['🍖','🧼','🧸'];
   const strip=t=>{const a=[];for(let i=0;i<44;i++)a.push(SYM[Math.floor(Math.random()*SYM.length)]);a.push(t,SYM[Math.floor(Math.random()*SYM.length)]);return a.map(x=>`<span>${x}</span>`).join('')};
   openModal(`<h2 id="gh">今天的幸運拉霸！</h2><div class="dslotm"><div class="dslotw">${target.map(t=>`<div class="dreel"><div class="dstrip">${strip(t)}</div></div>`).join('')}<i class="dpay"></i></div><button class="dlever" data-m="pull" aria-label="拉一下">🔴</button></div>
-   <p id="gp">拉一下拉霸，看看今天拿到什麼！<br><small>三個 🎟️ 有 50 張彩票，三個 🪙 有 5 枚代幣喔</small></p><div class="rwon gpack" hidden></div>
+   <p id="gp">拉一下拉霸，看看今天拿到什麼！<br><small>三個 ${icon('ticket')} 拿 5～30 張彩票，三個 ${icon('coin')} 拿 5～30 枚代幣喔</small></p><div class="rwon gpack" hidden></div>
    <button class="btn big b-yellow" data-m="go">拉一下！</button><button class="btn big b-green" data-m="ok" style="display:none">收下了！</button>`,p=>{
    let pulled=false;
    const pull=()=>{if(pulled)return;pulled=true;unlock();
@@ -3734,11 +3739,11 @@ function dailyCheck(){
     reels.forEach((st,i)=>setTimeout(()=>tone([523+i*130],.08,'triangle',.18),2400+i*900));
     setTimeout(()=>{
      if(!p.querySelector('#gh')||$('#modal').hidden){const y=window.scrollY;render();window.scrollTo(0,y);return}
-     const big=win==='tix'||win==='coin';p.querySelector('.dslotw').classList.add('won');
+     const big=(win==='tix'||win==='coin')&&amt>=20;p.querySelector('.dslotw').classList.add('won');
      if(big){SFX.win();confetti(160);setTimeout(()=>confetti(120),500)}else{SFX.win();confetti(60)}
-     p.querySelector('#gh').textContent=win==='tix'?'🎉 大獎！彩票 50 張！':win==='coin'?'🎉 大獎！代幣 5 枚！':win==='deco'?'三個禮物！多送一個裝飾！':'照顧禮包！';
+     p.querySelector('#gh').innerHTML=win==='tix'?`${big?'🎉 大獎！':icon('ticket')+' '}彩票 ${amt} 張！`:win==='coin'?`${big?'🎉 大獎！':icon('coin')+' '}代幣 ${amt} 枚！`:'三個禮物！多送一個裝飾！';
      const g=p.querySelector('.gpack');g.hidden=false;
-     g.innerHTML=(win==='tix'?`<div class="rare"><span class="em">🎟️</span><small>彩票 ×50</small></div>`:win==='coin'?`<div class="rare"><span class="em">🪙</span><small>代幣 ×5</small></div>`:'')+its.map(i=>`<div class="${i.deco?'rare':''}"><span class="em">${i.em}</span><small>${i.n}${i.q>1?' ×'+i.q:''}</small></div>`).join('');
+     g.innerHTML=(win==='tix'?`<div class="rare"><span class="em">${icon('ticket','rwi tk')}</span><small>彩票 ×${amt}</small></div>`:win==='coin'?`<div class="rare"><span class="em">${icon('coin','rwi')}</span><small>代幣 ×${amt}</small></div>`:'')+its.map(i=>`<div class="${i.deco?'rare':''}"><span class="em">${i.em}</span><small>${i.n}${i.q>1?' ×'+i.q:''}</small></div>`).join('');
      p.querySelector('#gp').innerHTML=`照顧用品放進寵物小屋了${deco?`，${esc(deco.n)}放進${whereOf(deco.k)}了`:''}。明天再來拉一次喔！`;
      p.querySelector('[data-m=ok]').style.display='';
      if(speechOn())speak(p.querySelector('#gh').textContent);
@@ -5466,13 +5471,13 @@ function runL1(g){
   if(k.daily.d!==today())k.daily={d:today(),n:0};
   let earn=Math.min(S.settings.maxPerRound,Math.floor(score/target)),capped=false;
   const left=dailyLeft(k);if(earn>left){earn=left;capped=true}
-  k.coins+=earn;k.daily.n+=earn;growOut(k);
-  log(`${g.name} ${score} 分${earn?`，得到 ${earn} 枚代幣`:''}`,k);save();
+  k.coins+=earn;k.daily.n+=earn;growOut(k);const drop=forestDrop(k,score>=target);
+  log(`${g.name} ${score} 分${earn?`，得到 ${earn} 枚代幣`:''}${drop?`，撿到${drop[2]}`:''}`,k);save();
   music(null);
   const msg=earn?`<div class="earn">${Array.from({length:earn},()=>icon('coin','')).join('')}<span>得到 ${earn} 枚代幣！</span></div>`
    :capped?'<p style="font-weight:900">今天的代幣拿完囉，明天再來！</p>':`<p style="font-weight:900">再 ${target-score%target} 分就能拿代幣，加油！</p>`;
   if(earn||rec){SFX.win();confetti(rec?90:50)}else SFX.sad();
-  openModal(`${mduo(k,!earn&&!rec)}<h2>${rec?'新紀錄！':earn?'好棒喔！':'時間到！'}</h2><div class="res-big">${score}</div><p>分・最高分 ${k.best[g.id]||0}</p>${msg}
+  openModal(`${mduo(k,!earn&&!rec)}<h2>${rec?'新紀錄！':earn?'好棒喔！':'時間到！'}</h2><div class="res-big">${score}</div><p>分・最高分 ${k.best[g.id]||0}</p>${msg}${drop?`<p class="fdrop">${drop[1]} 還撿到了「${drop[2]}」！</p>`:''}
    <div class="two"><button class="btn" data-m="b">回森林</button><button class="btn b-green" data-m="a">再玩一次</button></div>`,p=>{
    p.querySelector('[data-m=b]').onclick=()=>{closeModal();closeStage()};
    p.querySelector('[data-m=a]').onclick=()=>{closeModal();if(current)current.stop();runL1(g)};
@@ -6922,6 +6927,19 @@ ACT.edmode=el=>{const w=el.dataset.w;editMode[w]=editMode[w]?0:1;SFX.tap();if(ed
 go=(f=>function(v,n){if(v!=='house')editMode.house=0;if(v!=='tank')editMode.tank=0;return f.apply(this,arguments)})(go);
 /* 佈置時不演設備小劇場 */
 devFxPlay=(f=>k=>{const sc=document.getElementById('scene');if(sc&&sc.classList.contains('editing'))return;return f(k)})(devFxPlay);
+/* ---- economy helpers: slower needs for grown pets, backyard garden, forest-game item drops ---- */
+/* 1. grown-up pets get hungry slower, and needs never fall below 30 */
+const NEED_FLOOR=30;
+petTick=function(p){if(stageOf(p)===0){p.food=p.clean=p.joy=100;p.t=Date.now();return}
+ const now=Date.now(),h=Math.max(0,(now-(p.t||now))/3.6e6);if(h<=0.02)return;
+ const rate=stageOf(p)===3?1:3;
+ ['food','clean','joy'].forEach(s=>{const v=p[s]??80;p[s]=Math.max(Math.min(v,NEED_FLOOR),Math.round(v-h*rate))});p.t=now};
+
+/* 5b. forest games sometimes drop a care item (up to 5 a day) */
+const DROP_MAX=5,DROP_P=.5;
+function forestDrop(k,ok){if(!ok)return null;if(!k.dropD||k.dropD.d!==today())k.dropD={d:today(),n:0};if(k.dropD.n>=DROP_MAX||Math.random()>DROP_P)return null;
+ const pool=CARE.filter(x=>x[3]<=5),w=pool.map(x=>x[4]==='food'?1:2),t=w.reduce((a,b)=>a+b,0);let r=Math.random()*t,x=pool[0];for(let i=0;i<pool.length;i++){if((r-=w[i])<0){x=pool[i];break}}
+ k.inv.items[x[0]]=(k.inv.items[x[0]]||0)+1;k.dropD.n++;return x}
 [...L1,...L2].forEach(g=>{if(g.pic)g.pic=glossify(g.pic)});
 /* ================= family sync (standalone build): one shared save across phones and iPads, via Firebase ================= */
 /* Paste the web-app config from the Firebase console here. It is not a secret: access is protected by the family code and the security rules. */
