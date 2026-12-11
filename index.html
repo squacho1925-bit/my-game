@@ -1637,6 +1637,8 @@ body:is([data-ph=night],[data-ph=dusk]):has(#bg.p-night,#bg.p-dusk) :is(.sub,.hi
 .codein:focus{outline:none;border-color:#7cd46a}
 .codemsg{margin-top:12px;display:flex;flex-direction:column;gap:6px;font-weight:800;text-align:center}.codemsg .good{color:#2a9a48}.codemsg .bad{color:#d8283e}.codemsg small{font-weight:600;color:#6a5a4a}
 .packopen{text-align:center}.packbox{font-size:72px;line-height:1;animation:obpop2 .7s ease-out}.packg{margin:10px 0}
+.cdbtn{position:absolute;z-index:6;left:6px;bottom:64px;width:46px;height:46px;border-radius:50%;border:3px solid #fff;background:linear-gradient(135deg,#ffe27a,#ff9a6a);font-size:22px;box-shadow:0 4px 10px rgba(200,100,40,.35);cursor:pointer;padding:0}
+.kcode{text-align:center}
 </style>
 </head>
 <body>
@@ -7411,7 +7413,7 @@ const packExpired=p=>p.until&&today().split('-').map(Number).reduce((a,v,i)=>a+v
 /* 發給小朋友：已擁有的東西不重複給 */
 function packGive(k,id){const P=CODE_PACKS[id];k.codes=k.codes||[];if(k.codes.includes(id))return null;
  const got=[];P.items().forEach(x=>{if(xmOwned(k,x))return;if(x.t==='acc'){k.inv.acc=k.inv.acc||[];k.inv.acc.push(x.id)}else grantItem(k,'house',x.id,1);got.push(x)});
- k.codes.push(id);k.packs=k.packs||[];k.packs.push({id,got:got.map(x=>({t:x.t,id:x.id}))});log(`爸爸媽媽用兌換碼送了「${P.name}」`,k);return got}
+ k.codes.push(id);k.packs=k.packs||[];k.packs.push({id,got:got.map(x=>({t:x.t,id:x.id}))});log(`用兌換碼領到「${P.name}」`,k);return got}
 
 let codeSel=[],codeMsg='';
 {const P=VIEWS.parent;VIEWS.parent=function(){let h=P.apply(this,arguments);
@@ -7439,13 +7441,29 @@ ACT.coderedeem=()=>{const inp=$('#codein'),c=(inp&&inp.value||'').trim();
  codeMsg=`${ok.length?`<span class="good">✅ 已送出「${P.icon} ${P.name}」給 ${ok.map(esc).join('、')}</span><small>${P.desc}<br>小朋友下次打開自己的畫面時就會收到。</small>`:''}${dup.length?`<span class="bad">${dup.map(esc).join('、')} 已經領過這個禮包了</span>`:''}`;
  render()};
 /* 小朋友打開首頁時，打開禮包 */
-function showPacks(){const k=kid();if(!k||!k.packs||!k.packs.length||view!=='home'||!$('#modal').hidden)return;
+function showPacks(tries=0){const k=kid();if(!k||!k.packs||!k.packs.length||view!=='home')return;if(!$('#modal').hidden){if(tries<12)setTimeout(()=>showPacks(tries+1),200);return}
  const pk=k.packs.shift();save();const P=CODE_PACKS[pk.id];if(!P)return;
  SFX.win();confetti(100);
- openModal(`<div class="packopen"><div class="packbox">${P.icon}</div><h2>收到「${P.name}」！</h2><p>爸爸媽媽送你的禮物</p>
-  ${pk.got.length?`<div class="xmgrid packg">${pk.got.map(x=>`<div class="xmit"><div class="xma">${xmArt(k,x)}</div><b>${xmName(x)}</b></div>`).join('')}</div><p class="tip">家具到小屋「佈置」擺擺看，聖誕帽到寵物「打扮」戴上吧！</p>`:'<p>裡面的東西你都已經有囉！</p>'}
-  <button class="btn big b-green" data-m="ok">謝謝爸爸媽媽！</button></div>`,p=>p.querySelector('[data-m]').onclick=()=>{closeModal();setTimeout(showPacks,400)})}
-{const A=AFTER.home;AFTER.home=()=>{A&&A();setTimeout(showPacks,700)}}
+ openModal(`<div class="packopen"><div class="packbox">${P.icon}</div><h2>收到「${P.name}」！</h2><p>${pk.self?'兌換成功！':'爸爸媽媽送你的禮物'}</p>
+  ${pk.got.length?`<div class="xmgrid packg">${pk.got.map(g=>XM_SHOP.find(s=>s.id===g.id)||g).map(x=>`<div class="xmit"><div class="xma">${xmArt(k,x)}</div><b>${xmName(x)}</b></div>`).join('')}</div><p class="tip">家具到小屋「佈置」擺擺看，聖誕帽到寵物「打扮」戴上吧！</p>`:'<p>裡面的東西你都已經有囉！</p>'}
+  <button class="btn big b-green" data-m="ok">${pk.self?'太棒了！':'謝謝爸爸媽媽！'}</button></div>`,p=>p.querySelector('[data-m]').onclick=()=>{closeModal();const y=window.scrollY;render();window.scrollTo(0,y);setTimeout(()=>showPacks(12),400)})}
+{const A=AFTER.home;AFTER.home=()=>{A&&A();setTimeout(()=>showPacks(12),700)}}
+
+/* ===== 一般玩家也能輸入：首頁左下「🎁」按鈕（送給目前的小朋友） ===== */
+{const H=VIEWS.home;VIEWS.home=function(){const h=H.apply(this,arguments);return h.replace('<div class="homestage">','<div class="homestage"><button class="cdbtn" data-act="kidcode" aria-label="兌換碼">🎁</button>')}}
+ACT.kidcode=()=>{const k=kid();if(!k)return;SFX.tap&&SFX.tap();
+ const draw=(p,msg='',v='')=>{p.innerHTML=`<div class="packbox" style="font-size:56px">🎁</div><h2>輸入兌換碼</h2><p class="tip">有兌換碼的話，輸入就能領禮物喔！<br>不會打字可以請爸爸媽媽幫忙～</p>
+  <input id="kcodein" class="codein" placeholder="請輸入兌換碼" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" value="${esc(v)}">
+  ${msg?`<div class="codemsg">${msg}</div>`:''}
+  <div class="two" style="margin-top:12px"><button class="btn" data-m="x">關閉</button><button class="btn b-green" data-m="ok">兌換</button></div>`;
+  p.querySelector('[data-m=x]').onclick=closeModal;
+  const go=()=>{const c=p.querySelector('#kcodein').value.trim();if(!c){draw(p,'<span class="bad">請先輸入兌換碼</span>');return}
+   const f=codeFind(c);if(!f){SFX.sad();draw(p,'<span class="bad">❌ 兌換碼不對喔，再檢查一次</span>',c);return}
+   const [id,P]=f;if(packExpired(P)){SFX.sad();draw(p,`<span class="bad">⏰ 這個兌換碼已經過期了</span>`,c);return}
+   if((k.codes||[]).includes(id)){SFX.sad();draw(p,`<span class="bad">你已經領過「${P.name}」囉！</span>`,c);return}
+   packGive(k,id);k.packs[k.packs.length-1].self=1;save();closeModal();setTimeout(()=>showPacks(0),250)};
+  p.querySelector('[data-m=ok]').onclick=go;p.querySelector('#kcodein').onkeydown=e=>{if(e.key==='Enter')go()}};
+ openModal('<div class="kcode"></div>',p=>draw(p.querySelector('.kcode')))};
 /* ================= 照顧全部、自動照顧設備 =================
    一鍵照顧全部：成長中的寵物優先，餵食→洗澡→玩耍，用便宜的照顧用品先。
    自動照顧設備（扭蛋 UR 大獎）：寵物數值低於 50 時，自動用庫存的照顧用品照顧。 */
