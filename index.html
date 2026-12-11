@@ -1639,6 +1639,9 @@ body:is([data-ph=night],[data-ph=dusk]):has(#bg.p-night,#bg.p-dusk) :is(.sub,.hi
 .packopen{text-align:center}.packbox{font-size:72px;line-height:1;animation:obpop2 .7s ease-out}.packg{margin:10px 0}
 .cdbtn{position:absolute;z-index:6;left:6px;bottom:64px;width:46px;height:46px;border-radius:50%;border:3px solid #fff;background:linear-gradient(135deg,#ffe27a,#ff9a6a);font-size:22px;box-shadow:0 4px 10px rgba(200,100,40,.35);cursor:pointer;padding:0}
 .kcode{text-align:center}
+.room .rpet.wander{animation:none!important;transform:scaleX(var(--fx,1));transition:left var(--dur,3s) ease-in-out,bottom var(--dur,3s) ease-in-out,width var(--dur,3s) ease-in-out,transform .25s}
+.room .rpet.wander.walk .pin{animation:petwalk .32s ease-in-out infinite alternate}
+@keyframes petwalk{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-6%) rotate(3deg)}}
 </style>
 </head>
 <body>
@@ -3180,14 +3183,21 @@ function bindScene(){
  sc.querySelectorAll('.dg').forEach(el=>{
   el.addEventListener('pointerdown',e=>{
    e.preventDefault();e.stopPropagation();unlock();
-   const id=el.dataset.id,reg=regOf(t,id),sx=e.clientX,sy=e.clientY;let moved=false,over=false,cur=Object.assign({},box.pos[id]||posOf(t,id));
+   const id=el.dataset.id,reg0=regOf(t,id),sx=e.clientX,sy=e.clientY;let moved=false,over=false,cur=Object.assign({},box.pos[id]||posOf(t,id));
+   /* 依家具實際大小決定能拖到哪：地上家具只要「底部」還在地板上就可以，越大的家具能往上放得越高 */
+   const reg=(()=>{const R=sc.getBoundingClientRect(),E=el.getBoundingClientRect(),w=E.width/R.width*100,h=E.height/R.height*100,g=Object.assign({},reg0);
+    g.x0=Math.min(reg0.x0,Math.max(2,w*.42));g.x1=Math.max(reg0.x1,100-g.x0);
+    if(t==='house'&&reg0===REG.f){const fl=sc.querySelector('.floorz'),ft=fl?(fl.getBoundingClientRect().top-R.top)/R.height*100:55;g.y0=Math.min(reg0.y0,Math.max(h*.3,ft+3-h*.42));g.y1=Math.max(reg0.y1,Math.min(97,100-h*.4))}
+    else if(t==='house'&&reg0===REG.w){const fl=sc.querySelector('.floorz'),ft=fl?(fl.getBoundingClientRect().top-R.top)/R.height*100:55;g.y0=Math.min(reg0.y0,Math.max(2,h*.45));g.y1=Math.max(reg0.y1,ft-h*.3)}
+    return g})();
+   const st0=Object.assign({},cur);
    try{el.setPointerCapture(e.pointerId)}catch(_){}
    el.classList.remove('drop','wig');el.classList.add('lift');el.style.zIndex=999;const wasPicked=picked===el;tone([520],.05,'sine',.12);
    const move=ev=>{
     if(!moved&&Math.hypot(ev.clientX-sx,ev.clientY-sy)<7)return;
     if(!moved){moved=true;bin.classList.add('vis');unpick()}
     const r=sc.getBoundingClientRect();
-    cur={x:Math.round(clampR((ev.clientX-r.left)/r.width*100,reg.x0,reg.x1)),y:Math.round(clampR((ev.clientY-r.top)/r.height*100,reg.y0,reg.y1))};
+    cur={x:Math.round(clampR(st0.x+(ev.clientX-sx)/r.width*100,reg.x0,reg.x1)),y:Math.round(clampR(st0.y+(ev.clientY-sy)/r.height*100,reg.y0,reg.y1))};
     el.style.left=cur.x+'%';el.style.top=cur.y+'%';
     const b=bin.getBoundingClientRect();over=ev.clientX>b.left-10&&ev.clientX<b.right+10&&ev.clientY>b.top-10&&ev.clientY<b.bottom+20;bin.classList.toggle('hot',over);
    };
@@ -7258,7 +7268,19 @@ Object.assign(HSIZE,{xm_tree:24,xm_snowman:17,xm_gifts:16,xm_gbhouse:19,xm_deer:
 [['xm_tree','大聖誕樹','f'],['xm_snowman','雪人','f'],['xm_gifts','聖誕禮物堆','f'],['xm_gbhouse','薑餅屋','f'],['xm_deer','小馴鹿','f'],['xm_stock','聖誕襪','w'],['xm_wreath','聖誕花圈','w']].forEach(([id,n,w])=>HOUSE.items.push([id,furnSVG(id),n,0,w,'xmas']));
 /* 寵物聖誕帽 */
 ACCS.santahat='聖誕帽';
-const SANTA_HAT=`<g class="santa"><path d="M28 34Q30 10 54 8Q72 8 80 26L72 30Q66 18 56 20Q42 22 40 34Z" fill="#ff3a4a" stroke="#2b2420" stroke-width="2.6" stroke-linejoin="round"/><path d="M80 26Q86 36 82 42" fill="none" stroke="#ff3a4a" stroke-width="6" stroke-linecap="round"/><circle cx="82" cy="44" r="6" fill="#fff" stroke="#2b2420" stroke-width="2.2"/><rect x="24" y="30" width="52" height="10" rx="5" fill="#fff" stroke="#2b2420" stroke-width="2.6"/><path d="M40 16Q48 12 56 14" fill="none" stroke="#ff8a9a" stroke-width="2" stroke-linecap="round"/></g>`;
+const SANTA_HAT=`<g class="santa"><defs><linearGradient id="shR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5d6d"/><stop offset=".6" stop-color="#e01e3e"/><stop offset="1" stop-color="#a00e2a"/></linearGradient><radialGradient id="shPom" cx=".38" cy=".35"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#f4f8ff"/><stop offset="1" stop-color="#d0def0"/></radialGradient><linearGradient id="shGd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".5" stop-color="#ffc82a"/><stop offset="1" stop-color="#c0800a"/></linearGradient><clipPath id="shC"><path d="M26 34Q24 14 46 9Q66 5 78 14Q88 22 90 36Q92 48 86 58L80 56Q82 44 76 36Q70 30 74 34L74 34Z"/></clipPath></defs>
+<path d="M26 34Q24 14 46 9Q66 5 78 14Q88 22 90 36Q92 48 86 58L79 55Q82 44 76 36Q72 32 70 34Z" fill="url(#shR)" stroke="#2b2420" stroke-width="2.6" stroke-linejoin="round"/>
+<g clip-path="url(#shC)" opacity=".28" stroke="#7a0a20" stroke-width="1.4" fill="none">${[32,38,44,50,56,62,68,74,80,86].map(x=>`<path d="M${x} 6Q${x+4} 30 ${x+2} 60"/>`).join('')}</g>
+<path d="M34 24Q40 12 54 10" fill="none" stroke="#fff" stroke-width="2.6" opacity=".5" stroke-linecap="round"/>
+<path d="M22 37Q21 30 27 30Q29 26 34 28Q37 25 41 27Q45 24 49 27Q53 24 57 27Q61 24 65 27Q69 25 72 28Q77 27 78 32Q81 36 77 40Q76 44 71 43Q67 46 63 43Q59 46 55 43Q51 46 47 43Q43 46 39 43Q35 46 31 43Q26 44 25 40Q20 40 22 37Z" fill="#fff" stroke="#2b2420" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M26 36Q50 42 76 36" fill="none" stroke="url(#shGd)" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M30 33q2 2 4 0M54 33q2 2 4 0M66 34q2 2 4 0" fill="none" stroke="#d0def0" stroke-width="1.5" stroke-linecap="round"/>
+<g transform="translate(36 36)"><path d="M0 0L-9 -6Q-12 0 -9 6Z" fill="#2a9a48" stroke="#2b2420" stroke-width="1.4" stroke-linejoin="round"/><path d="M0 0L9 -6Q12 0 9 6Z" fill="#2a9a48" stroke="#2b2420" stroke-width="1.4" stroke-linejoin="round"/><path d="M-1 1L-5 9M1 1L5 9" stroke="#2a9a48" stroke-width="2.6" stroke-linecap="round"/><circle r="3.2" fill="#2a9a48" stroke="#2b2420" stroke-width="1.4"/><circle cx="-6" cy="-9" r="2.6" fill="#e8283a" stroke="#2b2420" stroke-width="1"/><circle cx="-2" cy="-11" r="2.6" fill="#e8283a" stroke="#2b2420" stroke-width="1"/><circle cx="-6.8" cy="-9.8" r=".8" fill="#fff"/></g>
+<g><animateTransform attributeName="transform" type="rotate" values="-6 84 56;6 84 56;-6 84 56" dur="2.2s" repeatCount="indefinite"/>
+<path d="M76 60Q73 54 78 52Q79 47 84 49Q88 46 91 50Q96 51 95 56Q98 60 94 63Q93 68 88 67Q84 70 80 67Q75 67 76 63Q72 62 76 60Z" fill="url(#shPom)" stroke="#2b2420" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M80 55q2-2 5-1" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+${_xstar(86,73,4.4)}</g>
+${_xtw(16,24,.9,0)}${_xtw(60,0,.8,.7)}${_xtw(98,38,.8,1.3)}</g>`;
 avatarSVG=(f=>(a,cls)=>a&&a.acc==='santahat'?f(Object.assign({},a,{acc:'none'}),cls).replace(MERCROWN,'').replace(/<\/svg>$/,SANTA_HAT+'</svg>'):f(a,cls))(avatarSVG);
 
 /* 聖誕小舖的商品 */
@@ -7415,7 +7437,7 @@ openStage=(f=>function(){const r=f.apply(this,arguments);let o=document.getEleme
   o.innerHTML=SNOW();o.hidden=false}
  return r})(openStage);
 {const st=document.getElementById('stage');if(st)new MutationObserver(()=>{const o=document.getElementById('xstage');if(o&&st.hidden&&!o.hidden){o.hidden=true;o.innerHTML=''}}).observe(st,{attributes:true,attributeFilter:['hidden']})}
-/* ================= 家長區：兌換碼 → 禮包 =================
+/* ================= 兌換碼 → 禮包（首頁 🎁 按鈕） =================
    兌換碼只存雜湊，不會在程式裡直接看到碼。每個小朋友每個禮包只能領一次。
    之後要新增禮包：在 CODE_PACKS 加一筆，並把兌換碼的 codeHash() 結果放進 h。 */
 const codeHash=s=>{let h=5381;s=String(s).toUpperCase().replace(/[\s-]/g,'');for(let i=0;i<s.length;i++)h=((h*33)^s.charCodeAt(i))>>>0;return h.toString(36)};
@@ -7431,31 +7453,6 @@ function packGive(k,id){const P=CODE_PACKS[id];k.codes=k.codes||[];if(k.codes.in
  const got=[];P.items().forEach(x=>{if(xmOwned(k,x))return;if(x.t==='acc'){k.inv.acc=k.inv.acc||[];k.inv.acc.push(x.id)}else grantItem(k,'house',x.id,1);got.push(x)});
  k.codes.push(id);k.packs=k.packs||[];k.packs.push({id,got:got.map(x=>({t:x.t,id:x.id}))});log(`用兌換碼領到「${P.name}」`,k);return got}
 
-let codeSel=[],codeMsg='';
-{const P=VIEWS.parent;VIEWS.parent=function(){let h=P.apply(this,arguments);
- h=h.replace('data-v="dep">儲值</button>',`data-v="dep">儲值</button><button class="btn sm ${ptab==='code'?'on':''}" data-act="ptab" data-v="code">🎁 兌換碼</button>`);
- if(ptab!=='code')return h;
- const cut=h.indexOf('</div>',h.indexOf('data-v="log"'))+6,last=h.lastIndexOf('</div>');
- if(!codeSel.length&&S.kids[0])codeSel=S.kids.map(k=>k.id);
- const body=`<div class="card codecard"><h2>🎁 輸入兌換碼</h2><p class="tip">輸入兌換碼，就能幫小朋友領取對應的禮包。每個禮包，每位小朋友只能領一次。</p>
-  <input id="codein" class="codein" placeholder="請輸入兌換碼" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24">
-  ${S.kids.length>1?`<p style="font-weight:800;margin:10px 0 6px">要送給誰？</p><div class="chips">${S.kids.map(k=>`<button class="chip ${codeSel.includes(k.id)?'on':''}" data-act="codekid" data-id="${k.id}">${esc(k.name)}</button>`).join('')}</div>`:''}
-  <button class="btn big b-green" data-act="coderedeem" style="margin-top:12px;width:100%">兌換</button>
-  ${codeMsg?`<div class="codemsg">${codeMsg}</div>`:''}</div>
-  <div class="card"><h3 style="margin-top:0">已領取的禮包</h3>${S.kids.map(k=>`<p><b>${esc(k.name)}</b>：${(k.codes||[]).map(c=>CODE_PACKS[c]?`${CODE_PACKS[c].icon} ${CODE_PACKS[c].name}`:'').filter(Boolean).join('、')||'還沒有'}</p>`).join('')}</div>`;
- return h.slice(0,cut)+body+h.slice(last)}}
-ACT.codekid=el=>{const id=el.dataset.id;codeSel=codeSel.includes(id)?codeSel.filter(x=>x!==id):[...codeSel,id];const v=($('#codein')||{}).value||'';render();const i=$('#codein');if(i)i.value=v};
-ACT.coderedeem=()=>{const inp=$('#codein'),c=(inp&&inp.value||'').trim();
- if(!c){codeMsg='<span class="bad">請先輸入兌換碼</span>';render();return}
- const f=codeFind(c);
- if(!f){SFX.sad();codeMsg='<span class="bad">❌ 兌換碼不正確，請再檢查一次</span>';render();const i=$('#codein');if(i)i.value=c;return}
- const [id,P]=f;if(packExpired(P)){SFX.sad();codeMsg=`<span class="bad">⏰ 這個兌換碼已經過期了（${P.until.replace(/^\d+-/,'').replace('-','/')} 截止）</span>`;render();return}
- const kids=S.kids.filter(k=>codeSel.includes(k.id)||S.kids.length===1);
- if(!kids.length){codeMsg='<span class="bad">請選擇要送給哪位小朋友</span>';render();return}
- const ok=[],dup=[];kids.forEach(k=>{const g=packGive(k,id);(g?ok:dup).push(k.name)});save();
- if(ok.length){SFX.win();confetti(60)}else SFX.sad();
- codeMsg=`${ok.length?`<span class="good">✅ 已送出「${P.icon} ${P.name}」給 ${ok.map(esc).join('、')}</span><small>${P.desc}<br>小朋友下次打開自己的畫面時就會收到。</small>`:''}${dup.length?`<span class="bad">${dup.map(esc).join('、')} 已經領過這個禮包了</span>`:''}`;
- render()};
 /* 小朋友打開首頁時，打開禮包 */
 function showPacks(tries=0){const k=kid();if(!k||!k.packs||!k.packs.length||view!=='home')return;if(!$('#modal').hidden){if(tries<12)setTimeout(()=>showPacks(tries+1),200);return}
  const pk=k.packs.shift();save();const P=CODE_PACKS[pk.id];if(!P)return;
@@ -7480,6 +7477,33 @@ ACT.kidcode=()=>{const k=kid();if(!k)return;SFX.tap&&SFX.tap();
    packGive(k,id);k.packs[k.packs.length-1].self=1;save();closeModal();setTimeout(()=>showPacks(0),250)};
   p.querySelector('[data-m=ok]').onclick=go;p.querySelector('#kcodein').onkeydown=e=>{if(e.key==='Enter')go()}};
  openModal('<div class="kcode"></div>',p=>draw(p.querySelector('.kcode')))};
+/* ================= 小屋裡的寵物：隨機走動 =================
+   不再排成一條一條的橫線：每隻寵物在地板上隨機挑地點慢慢走過去，
+   越靠近前面看起來越大；睡覺或靜止的寵物會待在原地。 */
+let _roamT=null;
+function roamStart(){clearInterval(_roamT);const sc=$('#scene');if(!sc||sc.dataset.k!=='house')return;
+ const k=kid();if(!k)return;const L=petLayout(k);
+ const R=()=>{const r=sc.getBoundingClientRect(),fl=sc.querySelector('.floorz'),ft=fl?(fl.getBoundingClientRect().top-r.top)/r.height*100:55;return {r,ft}};
+ const st={};
+ const place=(el,i,x,y,first)=>{const {ft}=R(),base=L[i]?L[i].w:18,ph=base*1.33*(sc.clientWidth/Math.max(1,sc.clientHeight)),
+   y0=Math.min(95,ft+ph*.55),t=Math.max(0,Math.min(1,(y-y0)/Math.max(1,97-y0))),w=base*(.84+.22*t);
+  el.style.left=x.toFixed(1)+'%';el.style.bottom=(100-y).toFixed(1)+'%';el.style.width=w.toFixed(1)+'%';el.style.zIndex=Math.round(y);
+  const s=st[el.dataset.pid]||{};if(!first&&s.x!=null)el.style.setProperty('--fx',x<s.x?1:-1);st[el.dataset.pid]={x,y,w}};
+ const pick=(el,i)=>{const {ft}=R(),base=L[i]?L[i].w:18,ph=base*1.33*(sc.clientWidth/Math.max(1,sc.clientHeight)),y0=Math.min(95,ft+ph*.55);
+  const others=Object.entries(st).filter(([id])=>id!==el.dataset.pid).map(([,v])=>v);let best=null;
+  for(let n=0;n<8;n++){const x=1+Math.random()*(98-base),y=y0+Math.random()*(97-y0);const d=others.reduce((m,o)=>Math.min(m,Math.hypot((o.x-x)*.6,o.y-y)),99);if(!best||d>best.d)best={x,y,d}}
+  return best};
+ const pets=[...sc.querySelectorAll('.rpet')];
+ pets.forEach(el=>{const i=k.pets.findIndex(p=>p.id===el.dataset.pid);el.classList.add('wander');el.style.transition='none';
+  const p=pick(el,i);place(el,i,p.x,p.y,true);el.dataset.next=Date.now()+800+Math.random()*3500;void el.offsetWidth;el.style.transition=''});
+ _roamT=setInterval(()=>{if(!sc.isConnected||document.hidden){if(!sc.isConnected)clearInterval(_roamT);return}
+  const now=Date.now();
+  sc.querySelectorAll('.rpet.wander').forEach(el=>{if(el.classList.contains('st-sleep')||el.classList.contains('st-still')||+el.dataset.next>now)return;
+   const i=k.pets.findIndex(p=>p.id===el.dataset.pid),cur=st[el.dataset.pid]||{x:50,y:90},p=pick(el,i),dist=Math.hypot(p.x-cur.x,(p.y-cur.y)*1.4),dur=Math.max(1.8,Math.min(6,dist/9));
+   el.style.setProperty('--dur',dur.toFixed(1)+'s');el.classList.add('walk');place(el,i,p.x,p.y);
+   setTimeout(()=>el.classList.remove('walk'),dur*1000);el.dataset.next=now+dur*1000+2000+Math.random()*5000})},500)}
+{const A=AFTER.house;AFTER.house=function(){const r=A&&A.apply(this,arguments);setTimeout(roamStart,30);return r}}
+relayPets=(f=>function(){const r=f.apply(this,arguments);const sc=$('#scene');if(sc&&sc.dataset.k==='house')setTimeout(roamStart,30);return r})(relayPets);
 /* ================= 照顧全部、自動照顧設備 =================
    一鍵照顧全部：成長中的寵物優先，餵食→洗澡→玩耍，用便宜的照顧用品先。
    自動照顧設備（扭蛋 UR 大獎）：寵物數值低於 50 時，自動用庫存的照顧用品照顧。 */
