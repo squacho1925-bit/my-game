@@ -1610,6 +1610,33 @@ body:is([data-ph=night],[data-ph=dusk]):has(#bg.p-night,#bg.p-dusk) :is(.sub,.hi
 .owhow{margin:0 0 8px;padding:8px 10px;border-radius:12px;background:#fff4fa;font-size:13px;font-weight:700;color:#7a4a8a;line-height:1.5}
 .owcur{width:110px;margin:0 auto 4px}.owcur svg{width:100%;height:auto;overflow:visible}.owcol{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:4px 0 10px}.owh{width:56px;padding:4px;border-radius:14px;border:3px solid #eadff0;background:#fff;cursor:pointer}.owh.on{border-color:#57c443;box-shadow:0 0 0 3px #c8f0b8}.owh svg{width:100%;height:auto;overflow:visible}
 .owacc{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;margin:4px 0 10px}.owa{display:flex;flex-direction:column;align-items:center;padding:4px 2px;border-radius:14px;border:3px solid #eadff0;background:#fff;cursor:pointer;font:inherit}.owa svg{width:100%;max-width:54px;height:auto}.owa small{font-size:11px;font-weight:800;line-height:1.2;text-align:center}.owa.on{border-color:#57c443;box-shadow:0 0 0 3px #c8f0b8}
+.xsnow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3}.xsnow i{position:absolute;top:-20px;color:#fff;text-shadow:0 0 4px #9ad0ff;font-style:normal;animation:xfall linear infinite;opacity:.9}
+@keyframes xfall{0%{transform:translate(0,-10px) rotate(0)}100%{transform:translate(20px,110vh) rotate(360deg)}}
+.room .xsnow i{animation-name:xfall2}@keyframes xfall2{0%{transform:translate(0,-10px) rotate(0)}100%{transform:translate(16px,600px) rotate(360deg)}}
+.xmban{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px;padding:10px 12px;cursor:pointer;background:linear-gradient(135deg,#d8283e,#a8142e);color:#fff;border:3px solid #ffd23a;box-shadow:0 4px 14px rgba(200,30,60,.3);position:relative;overflow:hidden}
+.xmban::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 10% 20%,#ffffff40 2px,transparent 3px),radial-gradient(circle at 60% 70%,#ffffff40 2px,transparent 3px),radial-gradient(circle at 85% 30%,#ffffff40 2px,transparent 3px);pointer-events:none}
+.xmb-l{flex:1;min-width:140px;display:flex;flex-direction:column}.xmb-l b{font-size:18px}.xmb-l small{opacity:.9;font-weight:700}
+.xmb-m{font-size:18px;background:#fff;color:#a8142e;border-radius:99px;padding:2px 12px;font-weight:900}
+.xmhave{text-align:center;font-size:18px;margin:0 0 6px}.xmhow{display:flex;flex-direction:column;gap:4px;background:#fff6f0;border-radius:14px;padding:10px;margin-bottom:10px;font-size:13px;font-weight:700}.xmhow span{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.xmgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-bottom:8px}
+.xmit{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:16px;border:3px solid #f0dcd0;background:#fff}.xmit.own{opacity:.7}.xmit b{font-size:13px;text-align:center}
+.xma{width:64px;height:64px}.xma svg{width:100%;height:100%;overflow:visible}
+.xmcal{text-align:center}.xmcd{width:90px;height:90px;margin:0 auto 6px;border-radius:18px;background:linear-gradient(#d8283e,#a8142e);color:#fff;font:900 46px/90px Fredoka,sans-serif;border:4px solid #ffd23a;box-shadow:0 6px 16px rgba(200,30,60,.35);animation:obpop2 .6s ease-out}
+@keyframes obpop2{0%{transform:scale(.3) rotate(-20deg)}70%{transform:scale(1.1)}100%{transform:scale(1)}}
+.xfly{position:absolute;left:0;right:0;top:0;bottom:30%;z-index:1;pointer-events:none;overflow:hidden}
+.xsl{position:absolute;left:-100%;top:20%;width:min(80%,420px);animation:xsl 13s linear .5s infinite;will-change:left,transform}
+.xsl svg{width:100%;height:auto;display:block;overflow:visible;filter:drop-shadow(0 8px 12px rgba(40,10,60,.22))}
+@keyframes xsl{0%{left:-85%;transform:translateY(30%) rotate(-4deg)}35%{left:10%;transform:translateY(0) rotate(-3deg)}65%{left:45%;transform:translateY(-25%) rotate(-6deg)}100%{left:105%;transform:translateY(-70%) rotate(-8deg)}}
+.rdbob{animation:rdb .9s ease-in-out infinite alternate}@keyframes rdb{from{transform:translateY(-3px)}to{transform:translateY(3px)}}
+.rleg{transform-box:fill-box;animation:rlg .6s ease-in-out infinite alternate}.rlf,.rlf2{transform-origin:0 0}.rlb,.rlb2{transform-origin:100% 0}.rlb2,.rlf2{animation-direction:alternate-reverse}
+@keyframes rlg{from{transform:rotate(-10deg)}to{transform:rotate(10deg)}}
+.xpg{position:fixed;z-index:24}
+#xstage{position:fixed;inset:0;z-index:31;pointer-events:none;overflow:hidden}#xstage[hidden]{display:none}
+#xstage .xsnow{z-index:1}#xstage .xsnow i{opacity:.75}
+.codein{width:100%;box-sizing:border-box;font:800 22px/1.2 Fredoka,system-ui,sans-serif;letter-spacing:2px;text-align:center;text-transform:uppercase;padding:12px;border-radius:14px;border:3px solid #e0d4c4;background:#fffdf8;margin-top:8px}
+.codein:focus{outline:none;border-color:#7cd46a}
+.codemsg{margin-top:12px;display:flex;flex-direction:column;gap:6px;font-weight:800;text-align:center}.codemsg .good{color:#2a9a48}.codemsg .bad{color:#d8283e}.codemsg small{font-weight:600;color:#6a5a4a}
+.packopen{text-align:center}.packbox{font-size:72px;line-height:1;animation:obpop2 .7s ease-out}.packg{margin:10px 0}
 </style>
 </head>
 <body>
@@ -7166,6 +7193,259 @@ ACT.wardrobe=()=>{const k=kid(),own=outOwn(k);
   p.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>set({acc:b.dataset.a}));
   p.querySelector('[data-m=x]').onclick=()=>{closeModal();const y=window.scrollY;render();window.scrollTo(0,y)}};
  openModal('<div class="owwrap"></div>',p=>draw(p.querySelector('.owwrap')||p))};
+/* ================= 季節活動：聖誕節（12/11～12/25） =================
+   活動貨幣「聖誕薑餅」：每天開聖誕月曆、玩森林遊戲、照顧寵物都能拿（每天有上限），
+   拿去「聖誕小舖」換限定家具和寵物聖誕帽。活動結束後商店關閉，剩下的薑餅自動換成彩票。 */
+const XM={key:'xm',from:[12,11],to:[12,25],shopTo:31,
+ CAL:5,CAL25:10,GAME:1,GAME_MAX:5,CARE_P:.3,CARE_MAX:3,TIX_PRICE:15,TIX_MAX:10,LEFT_RATE:2};
+const _xmIn=(end,d=new Date())=>{const m=d.getMonth()+1,day=d.getDate();return m===XM.from[0]&&day>=XM.from[1]&&day<=end};
+const xmActive=d=>_xmIn(XM.to[1],d);/* 可以拿薑餅：到 12/25 */
+const xmOpen=d=>_xmIn(XM.shopTo,d);/* 小舖開放：到 12/31 */
+const xmDaysLeft=(end=XM.to[1])=>{const d=new Date();return Math.max(0,end-d.getDate())};
+const xmS=k=>{const y=new Date().getFullYear();if(!k.xm||k.xm.y!==y)k.xm={y,c:0,day:{},cal:{},conv:0};return k.xm};
+const xmDay=k=>{const S=xmS(k),t=today();if(!S.day[t])S.day={[t]:{game:0,care:0,tix:0}};return S.day[t]};
+const xmGive=(k,n,why)=>{if(!n)return;xmS(k).c+=n;xmToast(n,why)};
+let _xmT=null;const xmToast=(n,why)=>{clearTimeout(_xmT);_xmT=setTimeout(()=>toast(`🍪 ${why}，拿到 ${n} 塊聖誕薑餅！`),350)};
+const OX='stroke="#2b2420" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+const _xsh=w=>`<ellipse cx="50" cy="94" rx="${w}" ry="5" fill="#2a1a3a" opacity=".15"/>`;
+const _orn=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="4" fill="${c}" stroke="#2b2420" stroke-width="1.6"/><circle cx="${x-1.3}" cy="${y-1.3}" r="1.2" fill="#fff" opacity=".8"/>`;
+const _xstar=(x,y,r,f='#ffd23a')=>{let p='';for(let i=0;i<10;i++){const t=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;p+=`${i?'L':'M'}${(x+rr*Math.cos(t)).toFixed(1)} ${(y+rr*Math.sin(t)).toFixed(1)}`}return `<path d="${p}Z" fill="${f}" ${OX.replace('3"','2"')}/>`};
+const _box=(x,y,w,h,c,r)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${c}" ${OX}/><path d="M${x+w/2} ${y}V${y+h}M${x} ${y+h*.4}H${x+w}" stroke="${r}" stroke-width="4"/><path d="M${x+w/2} ${y}C${x+w/2-10} ${y-10} ${x+w/2-12} ${y-2} ${x+w/2} ${y}C${x+w/2+10} ${y-10} ${x+w/2+12} ${y-2} ${x+w/2} ${y}Z" fill="${r}" stroke="#2b2420" stroke-width="2"/>`;
+const _xtw=(x,y,s=1,d=0,c='#fff')=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 -6l1.5 4.5 4.5 1.5-4.5 1.5-1.5 4.5-1.5-4.5-4.5-1.5 4.5-1.5z" fill="${c}" stroke="#ffd23a" stroke-width=".6" opacity="0"><animate attributeName="opacity" values="0;1;0" dur="1.8s" begin="${d}s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="scale" additive="sum" values=".5;1.1;.5" dur="1.8s" begin="${d}s" repeatCount="indefinite"/></path>`;
+const _xbl=(x,y,c,d=0,r=3.6)=>`<circle cx="${x}" cy="${y}" r="${r+3}" fill="${c}" opacity=".2"><animate attributeName="opacity" values=".1;.7;.1" dur="1.4s" begin="${d}s" repeatCount="indefinite"/></circle><circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="#2b2420" stroke-width="1.4"/><circle cx="${x-1}" cy="${y-1}" r="${r*.4}" fill="#fff"><animate attributeName="opacity" values=".3;1;.3" dur="1.4s" begin="${d}s" repeatCount="indefinite"/></circle>`;
+const _xglow=(x,y,r,c='#ffe680',d=0)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" opacity=".3"><animate attributeName="opacity" values=".15;.6;.15" dur="2s" begin="${d}s" repeatCount="indefinite"/></circle>`;
+Object.assign(FURN_ART,{
+ xm_tree:`${_xsh(30)}<defs><radialGradient id="xglow"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#fff6a0" stop-opacity=".9"/><stop offset="1" stop-color="#ffd23a" stop-opacity="0"/></radialGradient><linearGradient id="xtreeG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5ad46a"/><stop offset="1" stop-color="#1e8a3e"/></linearGradient></defs><rect x="44" y="78" width="12" height="12" fill="#8a5a3a" ${OX}/><path d="M50 10L74 44H64L80 66H66L84 84H16L34 66H20L36 44H26Z" fill="url(#xtreeG)" ${OX}/><path d="M30 64Q50 72 70 62M36 44Q50 50 64 42M24 82Q50 90 76 80" fill="none" stroke="#2b2420" stroke-width=".8" opacity=".5"/><path d="M38 46Q50 52 62 45M31 66Q50 74 68 65M24 82Q50 90 76 81M44 30Q50 34 56 32" fill="none" stroke="#3a2a20" stroke-width="1.2" opacity=".7"/>${[[38,46,'#ff4a6a'],[50,49,'#4ab8ff'],[62,45,'#ffd23a'],[31,66,'#ffd23a'],[42,69,'#b07aff'],[55,69,'#ff4a6a'],[68,65,'#7cf0ff'],[24,82,'#4ab8ff'],[37,85,'#ff4a6a'],[50,86,'#ffd23a'],[63,85,'#b07aff'],[76,81,'#7cf0ff'],[44,30,'#ff4a6a'],[56,32,'#7cf0ff']].map(([x,y,c],i)=>{const d=(i%4)*.35;return `<circle cx="${x}" cy="${y}" r="7" fill="${c}" opacity=".15" style="mix-blend-mode:screen"><animate attributeName="opacity" values=".1;.75;.1" dur="1.4s" begin="${d}s" repeatCount="indefinite"/><animate attributeName="r" values="4;8;4" dur="1.4s" begin="${d}s" repeatCount="indefinite"/></circle><circle cx="${x}" cy="${y}" r="3" fill="${c}" stroke="#2b2420" stroke-width="1.2"/><circle cx="${x-.8}" cy="${y-.8}" r="1.3" fill="#fff"><animate attributeName="opacity" values=".3;1;.3" dur="1.4s" begin="${d}s" repeatCount="indefinite"/></circle>`}).join('')}<circle cx="50" cy="10" r="16" fill="url(#xglow)"><animate attributeName="r" values="12;18;12" dur="1.6s" repeatCount="indefinite"/></circle>${_xstar(50,10,9)}<g fill="#fff"><path d="M30 34l1.5-4 1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5z"><animate attributeName="opacity" values="0;1;0" dur="1.8s" repeatCount="indefinite"/></path><path d="M70 56l1.5-4 1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5z"><animate attributeName="opacity" values="0;1;0" dur="1.8s" begin=".9s" repeatCount="indefinite"/></path></g>`,
+ xm_snowman:`${_xsh(26)}${_xglow(50,62,36,'#cfeaff')}<circle cx="50" cy="70" r="22" fill="#fff" ${OX}/><circle cx="50" cy="36" r="15" fill="#fff" ${OX}/><path d="M36 14H64L62 24H38Z" fill="#2b2a3a" ${OX}/><rect x="32" y="22" width="36" height="5" rx="2" fill="#2b2a3a" ${OX}/><rect x="36" y="18" width="28" height="3" fill="#ff4a6a"/><circle cx="44" cy="34" r="2" fill="#2b2420"/><circle cx="56" cy="34" r="2" fill="#2b2420"/><path d="M50 38L64 41L50 42Z" fill="#ff9a2e" stroke="#2b2420" stroke-width="1.4"/><path d="M34 50Q50 56 66 50L64 56Q50 60 36 56Z" fill="#ff4a6a" ${OX}/><path d="M60 56l4 14h-6z" fill="#ff4a6a" ${OX}/><circle cx="50" cy="64" r="2" fill="#2b2420"/><circle cx="50" cy="74" r="2" fill="#2b2420"/><path d="M28 66L14 56M72 66L86 56" stroke="#8a5a3a" stroke-width="3" stroke-linecap="round"/>${_xtw(22,40,1.2,0)}${_xtw(80,46,1,.6)}${_xtw(30,88,.9,1.2)}${_xtw(76,84,1.1,.3)}${_xtw(56,60,.6,.9)}${_xtw(42,78,.5,1.5)}`,
+ xm_gifts:`${_xsh(32)}${_box(16,56,30,32,'#ff4a6a','#ffd23a')}${_box(52,50,32,38,'#4ab8ff','#fff')}${_box(34,70,24,20,'#7cd46a','#ff4a6a')}${_xtw(31,52,.9,.2,'#fff')}${_xtw(68,46,1,.9,'#fff')}${_xtw(46,66,.7,1.5,'#fff')}${_xtw(12,48,1.1,0)}${_xtw(88,42,1.2,.5)}${_xtw(50,40,.9,1)}${_xtw(86,80,.8,1.4)}`,
+ xm_gbhouse:`${_xsh(30)}<rect x="22" y="44" width="56" height="44" fill="#c8844a" ${OX}/><path d="M14 48L50 16L86 48Z" fill="#a8683a" ${OX}/><path d="M16 46Q22 52 28 46Q34 52 40 46Q46 52 52 46Q58 52 64 46Q70 52 76 46Q82 52 84 46" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><path d="M42 88V66A8 8 0 0 1 58 66V88Z" fill="#7a4a2a" ${OX}/><rect x="28" y="56" width="10" height="10" fill="#ffe8a0" ${OX}/><rect x="62" y="56" width="10" height="10" fill="#ffe8a0" ${OX}/>${[[34,78,'#ff4a6a'],[66,78,'#7cd46a'],[50,30,'#4ab8ff']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="3.4" fill="${c}" stroke="#2b2420" stroke-width="1.4"/>`).join('')}<path d="M24 86H76" stroke="#fff" stroke-width="2" stroke-dasharray="3 3"/>${[[18,47,'#ff4a6a'],[28,39,'#ffd23a'],[38,30,'#4ab8ff'],[50,20,'#7cd46a'],[62,30,'#ff4a6a'],[72,39,'#ffd23a'],[82,47,'#4ab8ff']].map(([x,y,c],i)=>_xbl(x,y,c,(i%3)*.45,2.6)).join('')}<rect x="28" y="56" width="10" height="10" fill="#ffe8a0" opacity=".0"><animate attributeName="opacity" values="0;.8;0" dur="2.4s" repeatCount="indefinite"/></rect><rect x="62" y="56" width="10" height="10" fill="#fff6c0" opacity="0"><animate attributeName="opacity" values="0;.8;0" dur="2.4s" begin="1.2s" repeatCount="indefinite"/></rect>${_xglow(33,61,9,'#ffd060',0)}${_xglow(67,61,9,'#ffd060',1.2)}${_xtw(12,30,1.1,.3)}${_xtw(88,26,1,1)}${_xtw(90,70,.8,1.5)}`,
+ xm_deer:`${_xsh(26)}<path d="M36 38L30 20L24 22M30 20L32 12M64 38L70 20L76 22M70 20L68 12" fill="none" stroke="#8a5a3a" stroke-width="3.4" stroke-linecap="round"/><ellipse cx="50" cy="74" rx="22" ry="16" fill="#b8814e" ${OX}/><ellipse cx="50" cy="78" rx="12" ry="9" fill="#f2d8b8"/><circle cx="50" cy="46" r="16" fill="#b8814e" ${OX}/><path d="M34 40L26 34L32 46Z M66 40L74 34L68 46Z" fill="#b8814e" ${OX}/><ellipse cx="50" cy="52" rx="9" ry="7" fill="#f2d8b8"/><circle cx="44" cy="44" r="2.2" fill="#2b2420"/><circle cx="56" cy="44" r="2.2" fill="#2b2420"/><circle cx="50" cy="51" r="4" fill="#ff3a4a" stroke="#2b2420" stroke-width="1.6"><animate attributeName="opacity" values="1;.6;1" dur="1.2s" repeatCount="indefinite"/></circle><path d="M36 60Q50 66 64 60" fill="none" stroke="#ff4a6a" stroke-width="4"/><circle cx="50" cy="64" r="3" fill="#ffd23a" stroke="#2b2420" stroke-width="1.2"/><rect x="36" y="86" width="8" height="6" rx="2" fill="#5a3a2a"/><rect x="56" y="86" width="8" height="6" rx="2" fill="#5a3a2a"/>${_xtw(50,64,.8,.5)}${_xtw(18,30,1.1,0)}${_xtw(84,30,1,.7)}${_xtw(80,74,.8,1.3)}${_xtw(20,70,.9,.4)}`,
+ xm_stock:`<path d="M40 18H64V60Q64 70 56 76L40 88Q28 92 26 82Q24 74 34 70L40 64Z" fill="#ff4a6a" ${OX}/><rect x="36" y="12" width="32" height="12" rx="4" fill="#fff" ${OX}/><path d="M42 40H62M42 50H62" stroke="#fff" stroke-width="2.4" stroke-dasharray="4 3"/>${_xstar(52,32,4,'#ffd23a')}<path d="M52 12V4" stroke="#2b2420" stroke-width="2"/>${_xtw(52,32,1.1,.2)}${_xtw(30,20,1,0)}${_xtw(72,40,1.1,.6)}${_xtw(22,70,.9,1.2)}${_xtw(60,84,.8,.3)}`,
+ xm_wreath:`<defs><linearGradient id="wrG1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4ccf6a"/><stop offset="1" stop-color="#1c8a3c"/></linearGradient><linearGradient id="wrG2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fae58"/><stop offset="1" stop-color="#136a2e"/></linearGradient><linearGradient id="wrBow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a6a"/><stop offset="1" stop-color="#c0102e"/></linearGradient><linearGradient id="wrGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".5" stop-color="#ffc82a"/><stop offset="1" stop-color="#c0800a"/></linearGradient></defs>
+<circle cx="50" cy="48" r="33" fill="none" stroke="#2b2420" stroke-width="22"/><circle cx="50" cy="48" r="33" fill="none" stroke="url(#wrG2)" stroke-width="18"/>
+${Array.from({length:30},(_,i)=>{const t=i/30*Math.PI*2,r=33+(i%2?5:-5),x=50+r*Math.cos(t),y=48+r*Math.sin(t),ang=t*180/Math.PI+(i%2?60:-60);return `<path transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${ang.toFixed(0)})" d="M0 0Q5 -4 10 0Q5 4 0 0Z" fill="${i%3?'url(#wrG1)':'url(#wrG2)'}" stroke="#2b2420" stroke-width="1.3" stroke-linejoin="round"/>`}).join('')}
+<circle cx="50" cy="48" r="33" fill="none" stroke="#7a1a2a" stroke-width="5.4" stroke-dasharray="9 12" opacity=".0"/>
+<path d="M8.7 33.0A44 44 0 0 1 91.3 33.0L83.8 35.7 L77.4 29.5 L74.1 21.2 L65.5 18.9 L58.7 13.1 L50.0 15.0 L41.3 13.1 L34.5 18.9 L25.9 21.2 L22.6 29.5 L16.2 35.7Z" fill="#fff" stroke="#2b2420" stroke-width="1.8" stroke-linejoin="round"/><path d="M16.4 24.5A41 41 0 0 1 50.0 7.0" fill="none" stroke="#e0f2ff" stroke-width="2.2" stroke-linecap="round"/>
+${Array.from({length:20},(_,i)=>{const t=(i/20+.025)*Math.PI*2,x=50+30*Math.cos(t),y=48+30*Math.sin(t);return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.9" fill="url(#wrGold)" stroke="#2b2420" stroke-width=".8"/>`}).join('')}
+${[[18,50],[82,50],[34,22]].map(([x,y],i)=>`<g transform="translate(${x} ${y}) rotate(${[20,-30,-10][i]})"><path d="M0 0Q-9 -6 -14 2Q-10 0 -8 4Q-12 6 -10 10Q-4 6 0 0Z" fill="#3cae55" stroke="#2b2420" stroke-width="1.3" stroke-linejoin="round"/><path d="M0 0Q9 -6 14 2Q10 0 8 4Q12 6 10 10Q4 6 0 0Z" fill="#2a9a48" stroke="#2b2420" stroke-width="1.3" stroke-linejoin="round"/>${[[-2,-1],[2,-2],[0,2]].map(([u,v])=>`<circle cx="${u}" cy="${v}" r="2.6" fill="#e8283a" stroke="#2b2420" stroke-width="1"/><circle cx="${u-.8}" cy="${v-.8}" r=".9" fill="#fff"/>`).join('')}</g>`).join('')}
+${[[26,72,-30],[78,26,40]].map(([x,y,r])=>`<g transform="translate(${x} ${y}) rotate(${r})"><ellipse rx="5" ry="7" fill="#9a6030" stroke="#2b2420" stroke-width="1.4"/><path d="M-4 -3h8M-5 1h10M-4 5h8" stroke="#6a3a1a" stroke-width="1.2"/></g>`).join('')}
+${[10,55,95,170,215,265].map((a,i)=>{const r=a*Math.PI/180;return _xbl(50+36*Math.cos(r),48+36*Math.sin(r),['#ffd23a','#4ab8ff','#ff4a6a','#7cf0ff','#ffd23a','#b07aff'][i],(i%3)*.45,3)}).join('')}
+<path d="M44 84L36 98L42 96L44 102L50 86M56 84L64 98L58 96L56 102L50 86" fill="url(#wrBow)" stroke="#2b2420" stroke-width="2" stroke-linejoin="round"/>
+<path d="M50 82C40 70 24 72 28 84C32 94 44 88 50 82Z" fill="url(#wrBow)" stroke="#2b2420" stroke-width="2.4" stroke-linejoin="round"/><path d="M50 82C60 70 76 72 72 84C68 94 56 88 50 82Z" fill="url(#wrBow)" stroke="#2b2420" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M33 80Q38 76 44 80M67 80Q62 76 56 80" fill="none" stroke="url(#wrGold)" stroke-width="2"/><path d="M32 78Q36 74 40 76" fill="none" stroke="#fff" stroke-width="1.6" opacity=".6"/>
+<rect x="45" y="77" width="10" height="10" rx="3" fill="url(#wrBow)" stroke="#2b2420" stroke-width="2.2"/><path d="M47 80h6" stroke="#fff" stroke-width="1.2" opacity=".6"/>
+<circle cx="50" cy="96" r="3.4" fill="url(#wrGold)" stroke="#2b2420" stroke-width="1.2"><animate attributeName="r" values="3.2;3.8;3.2" dur="1.2s" repeatCount="indefinite"/></circle>
+${_xtw(14,22,1.2,0)}${_xtw(88,18,1,.6)}${_xtw(90,70,.9,1.2)}${_xtw(12,74,1,.4)}${_xtw(50,10,.8,.9)}`});
+Object.assign(HSIZE,{xm_tree:24,xm_snowman:17,xm_gifts:16,xm_gbhouse:19,xm_deer:16,xm_stock:11,xm_wreath:12});
+[['xm_tree','大聖誕樹','f'],['xm_snowman','雪人','f'],['xm_gifts','聖誕禮物堆','f'],['xm_gbhouse','薑餅屋','f'],['xm_deer','小馴鹿','f'],['xm_stock','聖誕襪','w'],['xm_wreath','聖誕花圈','w']].forEach(([id,n,w])=>HOUSE.items.push([id,furnSVG(id),n,0,w,'xmas']));
+/* 寵物聖誕帽 */
+ACCS.santahat='聖誕帽';
+const SANTA_HAT=`<g class="santa"><path d="M28 34Q30 10 54 8Q72 8 80 26L72 30Q66 18 56 20Q42 22 40 34Z" fill="#ff3a4a" stroke="#2b2420" stroke-width="2.6" stroke-linejoin="round"/><path d="M80 26Q86 36 82 42" fill="none" stroke="#ff3a4a" stroke-width="6" stroke-linecap="round"/><circle cx="82" cy="44" r="6" fill="#fff" stroke="#2b2420" stroke-width="2.2"/><rect x="24" y="30" width="52" height="10" rx="5" fill="#fff" stroke="#2b2420" stroke-width="2.6"/><path d="M40 16Q48 12 56 14" fill="none" stroke="#ff8a9a" stroke-width="2" stroke-linecap="round"/></g>`;
+avatarSVG=(f=>(a,cls)=>a&&a.acc==='santahat'?f(Object.assign({},a,{acc:'none'}),cls).replace(MERCROWN,'').replace(/<\/svg>$/,SANTA_HAT+'</svg>'):f(a,cls))(avatarSVG);
+
+/* 聖誕小舖的商品 */
+const XM_SHOP=[{t:'house',id:'xm_tree',c:40},{t:'house',id:'xm_deer',c:35},{t:'house',id:'xm_gbhouse',c:30},{t:'house',id:'xm_snowman',c:30},{t:'acc',id:'santahat',c:25,n:'寵物聖誕帽'},{t:'house',id:'xm_gifts',c:15},{t:'house',id:'xm_stock',c:12},{t:'house',id:'xm_wreath',c:12}];
+const xmName=x=>x.n||ITEM(HOUSE.items,x.id)[2];
+const xmOwned=(k,x)=>x.t==='acc'?(k.inv.acc||[]).includes(x.id):(k.inv.house.own||[]).some(o=>baseId(o)===x.id);
+const xmArt=(k,x)=>x.t==='acc'?petSVG(Object.assign({},k.pet,{acc:x.id})):furnSVG(x.id);
+function xmBuy(k,x){if(xmOwned(k,x)||xmS(k).c<x.c)return false;xmS(k).c-=x.c;
+ if(x.t==='acc'){k.inv.acc=k.inv.acc||[];k.inv.acc.push(x.id)}else grantItem(k,'house',x.id,1);
+ log(`聖誕小舖換到了「${xmName(x)}」`,k);save();return true}
+
+/* 拿薑餅的地方 */
+forestDrop=(f=>(k,ok)=>{const r=f(k,ok);if(ok&&xmActive()){const D=xmDay(k);if(D.game<XM.GAME_MAX){D.game++;xmGive(k,XM.GAME,'森林遊戲過關')}}return r})(forestDrop);
+ACT.usecare=(f=>function(el){const k=kid(),before=JSON.stringify(k.inv.items);const r=f.apply(this,arguments);
+ if(xmActive()&&JSON.stringify(k.inv.items)!==before){const D=xmDay(k);if(D.care<XM.CARE_MAX&&Math.random()<XM.CARE_P){D.care++;xmGive(k,1,'照顧寵物');save()}}return r})(ACT.usecare);
+
+/* 活動結束後：剩下的薑餅換成彩票（只換一次） */
+function xmSettle(k){const S=k.xm;if(!S||S.conv||xmOpen())return;const d=new Date();if(S.y===d.getFullYear()&&d.getMonth()===11&&d.getDate()<XM.from[1])return;
+ S.conv=1;if(S.c>0){const t=S.c*XM.LEFT_RATE;k.tickets+=t;log(`聖誕小舖關門了，${S.c} 塊薑餅換成 ${t} 張彩票`,k);setTimeout(()=>toast(`🎄 聖誕小舖關門囉！剩下的 ${S.c} 塊薑餅換成了 ${t} 張彩票`),800);S.c=0}save()}
+
+/* 首頁：活動橫幅＋雪花 */
+const SNOW=()=>`<div class="xsnow" aria-hidden="true">${[...Array(18)].map((_,i)=>`<i style="left:${(i*37)%100}%;animation-delay:-${(i*.7)%6}s;animation-duration:${5+(i%5)}s;font-size:${8+(i%4)*4}px">❄</i>`).join('')}</div>`;
+function xmBanner(k){const S=xmS(k),t=today(),calDone=S.cal[t],earn=xmActive();
+ if(!earn){const left=xmDaysLeft(XM.shopTo);return `<div class="card xmban" data-act="xmshop"><div class="xmb-l"><b>🎄 聖誕小舖兌換期</b><small>${left?`薑餅已停止發放・小舖開到 12/31（還有 ${left} 天）`:'今天是小舖最後一天！'}</small></div>
+  <div class="xmb-m">🍪 <b>${S.c}</b></div><button class="btn sm b-yellow">去換禮物</button></div>`}
+ const left=xmDaysLeft();
+ return `<div class="card xmban" data-act="xmshop"><div class="xmb-l"><b>🎄 聖誕節活動</b><small>${left?`拿薑餅到 12/25（還有 ${left} 天）・小舖開到 12/31`:'今天是聖誕節！最後一天拿薑餅'}</small></div>
+  <div class="xmb-m">🍪 <b>${S.c}</b></div>
+  <button class="btn sm ${calDone?'':'b-pink pulse'}" data-act="xmcal">${calDone?'✔ 今天的月曆開過了':'🎁 開今天的聖誕月曆'}</button></div>`}
+{const H=VIEWS.home;VIEWS.home=function(){const k=kid();xmSettle(k);let h=H.apply(this,arguments);if(!xmOpen())return h;
+ h=h.replace('<div class="hright">','<div class="hright">'+xmBanner(k));
+ return h.replace('<div class="homestage">','<div class="homestage">'+SNOW())}}
+{const H=VIEWS.house;VIEWS.house=function(){let h=H.apply(this,arguments);if(!xmOpen())return h;return h.replace(/(<div class="room r\d+" id="scene" data-k="house">)/,'$1'+SNOW())}}
+ACT.xmcal=async(el,ev)=>{ev&&ev.stopPropagation&&ev.stopPropagation();const k=kid(),S=xmS(k),t=today();if(!xmActive())return;
+ if(S.cal[t]){ACT.xmshop();return}
+ const n=new Date().getDate()===25?XM.CAL25:XM.CAL;S.cal[t]=1;S.c+=n;log(`開了聖誕月曆，拿到 ${n} 塊薑餅`,k);save();
+ SFX.win();confetti(80);
+ await new Promise(done=>openModal(`<div class="xmcal"><div class="xmcd">${new Date().getDate()}</div><h2>聖誕月曆</h2><p>今天的禮物是 <b>🍪 ${n} 塊聖誕薑餅</b>！</p><p class="tip">明天記得再來開喔～</p><button class="btn big b-green" data-m="ok">好棒！</button></div>`,p=>p.querySelector('[data-m=ok]').onclick=()=>{closeModal();done()}));
+ const y=window.scrollY;render();window.scrollTo(0,y)};
+/* 聖誕小舖 */
+ACT.xmshop=()=>{const k=kid();if(!xmOpen())return;
+ const draw=p=>{const S=xmS(k),D=xmDay(k);
+  p.innerHTML=`<h2>🎄 聖誕小舖</h2><p class="xmhave">我有 🍪 <b>${S.c}</b> 塊聖誕薑餅</p>
+   ${xmActive()?`<div class="xmhow"><b>怎麼拿薑餅？</b>
+    <span>🎁 每天開聖誕月曆 ${XM.CAL} 塊（12/25 當天 ${XM.CAL25} 塊）${S.cal[today()]?'・今天已開':''}</span>
+    <span>🌲 森林遊戲過關 1 塊・今天 ${D.game}/${XM.GAME_MAX}</span>
+    <span>🍼 照顧寵物有機會拿到・今天 ${D.care}/${XM.CARE_MAX}</span>
+    <span>🎟️ 用彩票換・每塊 ${XM.TIX_PRICE} 張・今天 ${D.tix}/${XM.TIX_MAX} <button class="btn sm" data-m="tix" ${D.tix>=XM.TIX_MAX||k.tickets<XM.TIX_PRICE?'disabled':''}>換 1 塊</button></span>
+   </div>`:`<div class="xmhow"><b>薑餅已經停止發放囉</b><span>🎁 12/31 前把薑餅換成禮物吧！沒換完的薑餅，之後會自動變成彩票（1 塊 = ${XM.LEFT_RATE} 張）</span></div>`}
+   <div class="xmgrid">${XM_SHOP.map((x,i)=>{const own=xmOwned(k,x);return `<div class="xmit ${own?'own':''}"><div class="xma">${xmArt(k,x)}</div><b>${xmName(x)}</b>${own?'<span class="own">已擁有</span>':`<button class="btn sm ${S.c>=x.c?'b-yellow':''}" data-i="${i}" ${S.c<x.c?'disabled':''}>🍪 ${x.c}</button>`}</div>`}).join('')}</div>
+   <p class="tip" style="text-align:center">薑餅發到 12/25，小舖開到 12/31，換到的東西會一直保留。<br>小舖關門後，剩下的薑餅會自動換成彩票（1 塊 = ${XM.LEFT_RATE} 張）</p>
+   <button class="btn" data-m="x">關閉</button>`;
+  p.querySelector('[data-m=x]').onclick=()=>{closeModal();const y=window.scrollY;render();window.scrollTo(0,y)};
+  const tb=p.querySelector('[data-m=tix]');if(tb)tb.onclick=()=>{const D=xmDay(k);if(!xmActive()||D.tix>=XM.TIX_MAX||k.tickets<XM.TIX_PRICE)return;k.tickets-=XM.TIX_PRICE;D.tix++;S.c++;log(`用 ${XM.TIX_PRICE} 張彩票換了 1 塊薑餅`,k);save();SFX.coin();draw(p)};
+  p.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const x=XM_SHOP[+b.dataset.i];if(xmBuy(k,x)){SFX.win();confetti(60);toast(`換到「${xmName(x)}」了！${x.t==='acc'?'到小屋幫寵物打扮戴上吧':'到小屋擺擺看吧'}`);draw(p)}})};
+ openModal('<div class="xmwrap"></div>',p=>draw(p.querySelector('.xmwrap')))};
+
+const _XK='#3a2418';
+const _XO3=(w=3)=>`stroke="${_XK}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+const _xlg=(d,w,f)=>`<path d="${d}" fill="none" stroke="${_XK}" stroke-width="${w+3.4}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${f}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const _xhf=(x,y,r=4.4)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.85}" fill="#3e2416" ${_XO3(2)}/>`;
+const _xant=(d)=>`<path d="${d}" fill="none" stroke="${_XK}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="url(#ant)" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+const _xdeer3=(x,y,s,lead,far)=>{const B=far?'url(#rdB2)':'url(#rdB)',L=far?'#8a5228':'#a8683a',L2=far?'#6e3e1c':'#8a5228';return `<g transform="translate(${x} ${y}) scale(${s})"><g class="rdbob">
+<g class="rleg rlb2">${_xlg('M-18 12Q-34 24 -50 28',7,L2)}${_xhf(-53,28)}</g>
+<g class="rleg rlf2">${_xlg('M16 14Q30 22 42 20',7,L2)}${_xhf(45,19)}</g>
+<path d="M-32 -6Q-48 -18 -50 -6Q-46 4 -34 2Z" fill="#fffaf2" ${_XO3(2.6)}/><path d="M-42 -8q2-4 6-2" fill="none" stroke="#e8d8c0" stroke-width="2" stroke-linecap="round"/>
+<path d="M-34 0C-34 -18 -14 -22 6 -20C24 -18 34 -10 34 2C34 16 20 22 2 22C-18 22 -34 16 -34 0Z" fill="${B}" ${_XO3()}/>
+<path d="M-22 16C-8 22 14 22 26 14C20 20 4 24 -10 22Z" fill="#f4dcc0" opacity=".9"/>
+<path d="M-26 -10C-12 -18 8 -18 20 -14" fill="none" stroke="#fff" stroke-width="3" opacity=".4" stroke-linecap="round"/>
+<g class="rleg rlb">${_xlg('M-22 10Q-38 16 -58 14',7.6,L)}${_xhf(-61,14)}</g>
+<g class="rleg rlf">${_xlg('M20 10Q34 18 32 30Q30 34 24 34',7.6,L)}${_xhf(22,35)}</g>
+<path d="M16 -14C22 -30 30 -40 38 -48L52 -40C44 -32 38 -20 32 -2Z" fill="${B}" ${_XO3()}/>
+<path d="M26 -4Q36 -10 40 -22Q44 -16 40 -10Q46 -6 40 0Q34 6 26 2Z" fill="#fffaf2" ${_XO3(2.4)}/>
+${_xant('M44 -62Q40 -76 30 -82M40 -72Q44 -82 40 -90M34 -79Q26 -80 22 -86')}
+${_xant('M54 -64Q58 -80 68 -86M58 -74Q66 -76 72 -84M64 -82Q66 -92 62 -98')}
+<path d="M40 -56Q24 -66 24 -54Q28 -48 40 -50Z" fill="${B}" ${_XO3(2.6)}/><path d="M36 -54Q29 -59 28 -54" fill="none" stroke="#ffb0a0" stroke-width="2.6" stroke-linecap="round"/>
+<g transform="rotate(-12 54 -48)"><ellipse cx="54" cy="-48" rx="18" ry="15.5" fill="${B}" ${_XO3()}/></g>
+<ellipse cx="68" cy="-42" rx="12" ry="9.5" fill="#f6e2c8" ${_XO3(2.6)}/>
+<path d="M44 -58Q52 -62 58 -58" fill="none" stroke="#fff" stroke-width="2.6" opacity=".45" stroke-linecap="round"/>
+<ellipse cx="55" cy="-50" rx="4.8" ry="5.8" fill="#2a1810"/><circle cx="56.8" cy="-52.6" r="2.1" fill="#fff"/><circle cx="53.6" cy="-47.6" r="1" fill="#fff"/>
+
+<ellipse cx="46" cy="-42" rx="5" ry="3" fill="#ff8a9a" opacity=".55"/>
+<path d="M64 -36Q68 -33 72 -36" fill="none" stroke="${_XK}" stroke-width="1.8" stroke-linecap="round"/>
+${lead?`<circle cx="78" cy="-45" r="13" fill="url(#rnG)"><animate attributeName="r" values="10;16;10" dur="1.1s" repeatCount="indefinite"/></circle><circle cx="78" cy="-45" r="6.4" fill="url(#rnose)" ${_XO3(2)}/><circle cx="76" cy="-47" r="2" fill="#fff"/>`:`<ellipse cx="78" cy="-45" rx="5.2" ry="4.4" fill="#3e2416" ${_XO3(2)}/><circle cx="76.6" cy="-46.6" r="1.4" fill="#fff" opacity=".8"/>`}
+<path d="M18 -18Q32 -8 44 -22" fill="none" stroke="${_XK}" stroke-width="10" stroke-linecap="round"/><path d="M18 -18Q32 -8 44 -22" fill="none" stroke="${lead?'url(#scR)':'url(#scG)'}" stroke-width="7" stroke-linecap="round"/>
+<circle cx="31" cy="-9" r="6" fill="url(#bellG)" ${_XO3(2)}/><path d="M28.4 -7h5.2" stroke="${_XK}" stroke-width="1.4"/><circle cx="31" cy="-5.6" r="1" fill="${_XK}"/>
+<path d="M-8 -21Q-4 0 -10 22" fill="none" stroke="${_XK}" stroke-width="9" stroke-linecap="round"/><path d="M-8 -21Q-4 0 -10 22" fill="none" stroke="url(#scR)" stroke-width="6" stroke-linecap="round"/>
+${[-12,-2,8,16].map(t=>`<circle cx="${-6+t*-.05}" cy="${t}" r="2.4" fill="url(#bellG)" stroke="${_XK}" stroke-width="1.1"/>`).join('')}
+</g></g>`};
+const _xbx=(x,y,w,h,c,rb,{rot=0,pat=''}={})=>`<g transform="rotate(${rot} ${x+w/2} ${y+h/2})"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${c}" ${_XO3(2.6)}/>${pat}<rect x="${x+2}" y="${y+2}" width="${w-4}" height="${Math.min(8,h*.22)}" rx="2" fill="#fff" opacity=".35"/><rect x="${x+w/2-w*.09}" y="${y}" width="${w*.18}" height="${h}" fill="${rb}" ${_XO3(1.6)}/><path d="M${x+w/2} ${y+1}c-${w*.36} -${w*.36} -${w*.46} ${w*.02} 0 0c${w*.36} -${w*.36} ${w*.46} ${w*.02} 0 0z" fill="${rb}" ${_XO3(2.2)}/><path d="M${x+w/2} ${y+1}l-${w*.16} ${w*.3}M${x+w/2} ${y+1}l${w*.16} ${w*.3}" stroke="${rb}" stroke-width="3.4"/></g>`;
+const _xstr=(x,y,w,h,c)=>`<g clip-path="inset(0)"><path d="${Array.from({length:Math.ceil((w+h)/10)},(_,i)=>`M${x+i*10} ${y}l-${h} ${h}`).join('')}" stroke="${c}" stroke-width="4" opacity=".8" fill="none"/></g>`;
+const _xdots=(x,y,w,h,c)=>Array.from({length:12},(_,i)=>{const cx=x+6+((i*13)%(w-10)),cy=y+6+((i*7)%(h-10));return `<circle cx="${cx}" cy="${cy}" r="2.2" fill="${c}" stroke="none"/>`}).join('');
+const SLEIGH_SVG=`<svg viewBox="0 0 690 250" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<linearGradient id="rdB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0aa72"/><stop offset=".6" stop-color="#c08048"/><stop offset="1" stop-color="#9a5e30"/></linearGradient>
+<linearGradient id="rdB2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8925c"/><stop offset="1" stop-color="#86502a"/></linearGradient>
+<linearGradient id="ant" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4dc"/><stop offset="1" stop-color="#d8b480"/></linearGradient>
+<linearGradient id="scR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a6a"/><stop offset="1" stop-color="#c8102e"/></linearGradient>
+<linearGradient id="scG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4ad48a"/><stop offset="1" stop-color="#1a8a4a"/></linearGradient>
+<radialGradient id="rnG"><stop offset="0" stop-color="#ff8a8a" stop-opacity=".95"/><stop offset="1" stop-color="#ff2a3a" stop-opacity="0"/></radialGradient>
+<radialGradient id="rnose" cx=".35" cy=".35"><stop offset="0" stop-color="#ff9a9a"/><stop offset="1" stop-color="#e01a2a"/></radialGradient>
+<radialGradient id="bellG" cx=".35" cy=".35"><stop offset="0" stop-color="#fffbd0"/><stop offset=".45" stop-color="#ffd23a"/><stop offset="1" stop-color="#b87a08"/></radialGradient>
+<linearGradient id="slB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6070"/><stop offset=".5" stop-color="#e01e3e"/><stop offset="1" stop-color="#8a0a26"/></linearGradient>
+<linearGradient id="slI" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a0a20"/><stop offset="1" stop-color="#b8142e"/></linearGradient>
+<linearGradient id="slG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6c0"/><stop offset=".45" stop-color="#ffcc30"/><stop offset="1" stop-color="#c0800a"/></linearGradient>
+<linearGradient id="trl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe680" stop-opacity="0"/><stop offset="1" stop-color="#fff2a0" stop-opacity=".9"/></linearGradient>
+<radialGradient id="spk"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#fff6b0"/><stop offset="1" stop-color="#ffd23a" stop-opacity="0"/></radialGradient>
+</defs>
+<path d="M0 214Q40 200 70 196" fill="none" stroke="url(#trl)" stroke-width="10" stroke-linecap="round" opacity=".55"/>
+<path d="M4 196Q40 186 74 184" fill="none" stroke="url(#trl)" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 10"><animate attributeName="stroke-dashoffset" values="0;-24" dur=".6s" repeatCount="indefinite"/></path>
+${[[18,206,11],[46,192,8],[30,224,6],[64,210,7],[8,186,5],[86,196,5]].map(([x,y,r],i)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#spk)"><animate attributeName="opacity" values="1;.15;1" dur="${.7+i*.17}s" repeatCount="indefinite"/></circle>`).join('')}
+${[[26,190,1],[70,222,.8],[50,170,.6]].map(([x,y,s],i)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 -10l2.6 7.4 7.4 2.6-7.4 2.6-2.6 7.4-2.6-7.4-7.4-2.6 7.4-2.6z" fill="#fff"><animate attributeName="opacity" values="0;1;0" dur="1.6s" begin="${i*.5}s" repeatCount="indefinite"/></path>`).join('')}
+<g fill="none" stroke-linecap="round"><path d="M300 150Q360 136 420 136Q470 134 540 116" stroke="${_XK}" stroke-width="5"/><path d="M300 150Q360 136 420 136Q470 134 540 116" stroke="url(#slG)" stroke-width="2.6"/></g>
+${[340,380,500].map((x,i)=>`<circle cx="${x}" cy="${[141,136,123][i]}" r="4" fill="url(#bellG)" stroke="${_XK}" stroke-width="1.4"/>`).join('')}
+${_xdeer3(440,138,.92,false,true)}
+${_xdeer3(578,124,1.04,true,false)}
+<g ${_XO3()}>
+<path d="M76 122Q70 60 98 50Q116 46 120 66L118 104Z" fill="url(#slB)" ${_XO3(3.4)}/>
+<path d="M84 104Q80 70 98 60Q110 58 112 72" fill="none" stroke="url(#slG)" stroke-width="3"/>
+<circle cx="99" cy="57" r="5" fill="url(#slG)" ${_XO3(2)}/>
+${_xbx(110,74,38,40,'#4ab8ff','#ffd23a',{rot:-8,pat:_xdots(110,74,38,40,'#fff')})}
+${_xbx(214,66,40,46,'#b07aff','#fff',{rot:6,pat:_xdots(214,66,40,46,'#ffe066')})}
+${_xbx(146,50,40,64,'#ff6a9a','#fff',{rot:-3})}
+<g transform="rotate(4 205 92)"><rect x="184" y="70" width="42" height="44" rx="3" fill="#7cd46a" ${_XO3(2.6)}/>${[0,1,2,3].map(i=>`<path d="M${186+i*11} 70l-6 44" stroke="#fff" stroke-width="4" opacity=".7"/>`).join('')}<rect x="186" y="72" width="38" height="8" rx="2" fill="#fff" opacity=".3" stroke="none"/><path d="M184 90H226" stroke="#e8283a" stroke-width="6"/><path d="M205 90c-14-12-18 0 0 0c14-12 18 0 0 0z" fill="#e8283a" ${_XO3(2.2)}/></g>
+<g transform="rotate(-6 168 40)"><ellipse cx="168" cy="50" rx="20" ry="6" fill="#ffd23a"/><path d="M148 50V30A20 6 0 0 1 188 30V50" fill="#ffd23a" ${_XO3(2.6)}/><ellipse cx="168" cy="30" rx="20" ry="6" fill="#ffe680" ${_XO3(2.6)}/><path d="M148 40Q168 46 188 40" fill="none" stroke="#ff4a6a" stroke-width="4"/><path d="M168 24c-8-10-14-2 0 0c8-10 14-2 0 0z" fill="#ff4a6a" ${_XO3(2)}/></g>
+<path d="M232 66Q232 34 248 34Q262 34 262 48" fill="none" stroke="${_XK}" stroke-width="9"/><path d="M232 66Q232 34 248 34Q262 34 262 48" fill="none" stroke="#fff" stroke-width="5.4"/><path d="M232 60Q233 50 236 44M240 36Q248 33 254 36" fill="none" stroke="#e8283a" stroke-width="5.4" stroke-linecap="butt"/>
+<g transform="translate(126 52) rotate(-10)"><circle cx="-6" cy="-14" r="6" fill="#c8945a" ${_XO3(2.4)}/><circle cx="14" cy="-14" r="6" fill="#c8945a" ${_XO3(2.4)}/><circle cx="4" cy="0" r="15" fill="#c8945a" ${_XO3(2.6)}/><ellipse cx="4" cy="5" rx="7" ry="5" fill="#f2d6b4" stroke="none"/><circle cx="-1" cy="-2" r="2" fill="${_XK}" stroke="none"/><circle cx="9" cy="-2" r="2" fill="${_XK}" stroke="none"/><circle cx="4" cy="3" r="2" fill="${_XK}" stroke="none"/><path d="M-4 12l8 3 8-3" fill="#e8283a" stroke-width="2"/></g>
+${_xbx(94,98,30,24,'#ffd23a','#e8283a',{rot:-4})}
+${_xbx(250,96,30,22,'#ff4a5a','#7cd46a',{rot:10})}
+<path d="M66 124Q62 98 80 98Q92 100 96 114L102 122H262Q282 120 290 104Q300 88 316 92Q326 98 318 112Q300 162 254 168H112Q72 164 66 124Z" fill="url(#slB)" ${_XO3(3.6)}/>
+<path d="M100 124H264" fill="none" stroke="${_XK}" stroke-width="13"/>
+<path d="M100 124H264" fill="none" stroke="#fffaf2" stroke-width="9.4"/>
+<path d="M104 121h8M124 127h6M146 121h8M170 127h6M194 121h8M218 127h6M242 121h8" stroke="#e8dcc8" stroke-width="2"/>
+<path d="M74 110Q80 104 86 110" fill="none" stroke="#fff" stroke-width="3" opacity=".55"/>
+<path d="M88 142Q130 162 180 146Q222 134 262 144" fill="none" stroke="url(#slG)" stroke-width="3.6"/>
+<path d="M162 146q-12-16-28-8q-8 6 2 12M198 146q12-16 28-8q8 6-2 12" fill="none" stroke="url(#slG)" stroke-width="3.2"/>
+<path d="M180 136l3 7 7 2-7 2-3 7-3-7-7-2 7-2z" fill="url(#slG)" ${_XO3(1.8)}/>
+<path d="M80 106Q74 116 82 120M312 100Q320 102 314 110" fill="none" stroke="url(#slG)" stroke-width="3.2"/>
+<path d="M122 168L116 188M246 168L252 188" stroke="${_XK}" stroke-width="7"/><path d="M122 168L116 188M246 168L252 188" stroke="url(#slG)" stroke-width="3.6"/>
+<path d="M60 172Q38 170 42 184Q48 196 74 196H262Q292 196 304 176Q310 162 298 158Q288 158 290 168" fill="none" stroke="${_XK}" stroke-width="10"/>
+<path d="M60 172Q38 170 42 184Q48 196 74 196H262Q292 196 304 176Q310 162 298 158Q288 158 290 168" fill="none" stroke="url(#slG)" stroke-width="6"/>
+<path d="M80 192H250" fill="none" stroke="#fff" stroke-width="1.6" opacity=".6"/>
+</g>
+</svg>`;
+
+
+/* 雪橇和馴鹿只在首頁天空飛過；森林、夜市、遊戲中只下雪 */
+const xmFly=cls=>`<div class="xfly ${cls||''}" aria-hidden="true"><div class="xsl">${SLEIGH_SVG}</div></div>`;
+{const F=VIEWS.forest;VIEWS.forest=function(){const h=F.apply(this,arguments);return xmOpen()?SNOW().replace('xsnow','xsnow xpg')+h:h}}
+{const N=VIEWS.night;VIEWS.night=function(){const h=N.apply(this,arguments);return xmOpen()?SNOW().replace('xsnow','xsnow xpg')+h:h}}
+{const H=VIEWS.home;VIEWS.home=function(){const h=H.apply(this,arguments);return xmOpen()?h.replace('<div class="homestage">','<div class="homestage">'+xmFly('xh')):h}}
+openStage=(f=>function(){const r=f.apply(this,arguments);let o=document.getElementById('xstage');
+ if(xmOpen()){if(!o){o=document.createElement('div');o.id='xstage';o.setAttribute('aria-hidden','true');document.body.appendChild(o)}
+  o.innerHTML=SNOW();o.hidden=false}
+ return r})(openStage);
+{const st=document.getElementById('stage');if(st)new MutationObserver(()=>{const o=document.getElementById('xstage');if(o&&st.hidden&&!o.hidden){o.hidden=true;o.innerHTML=''}}).observe(st,{attributes:true,attributeFilter:['hidden']})}
+/* ================= 家長區：兌換碼 → 禮包 =================
+   兌換碼只存雜湊，不會在程式裡直接看到碼。每個小朋友每個禮包只能領一次。
+   之後要新增禮包：在 CODE_PACKS 加一筆，並把兌換碼的 codeHash() 結果放進 h。 */
+const codeHash=s=>{let h=5381;s=String(s).toUpperCase().replace(/[\s-]/g,'');for(let i=0;i<s.length;i++)h=((h*33)^s.charCodeAt(i))>>>0;return h.toString(36)};
+const CODE_PACKS={
+ xmas2026:{h:['tdy3ed'],name:'聖誕大禮包',icon:'🎄',until:'2026-12-31',
+  desc:'聖誕小舖的全部限定獎品：大聖誕樹、小馴鹿、薑餅屋、雪人、寵物聖誕帽、聖誕禮物堆、聖誕襪、聖誕花圈',
+  items:()=>XM_SHOP.map(x=>({t:x.t,id:x.id}))}
+};
+const codeFind=c=>{const h=codeHash(c);return Object.entries(CODE_PACKS).find(([,p])=>p.h.includes(h))};
+const packExpired=p=>p.until&&today().split('-').map(Number).reduce((a,v,i)=>a+v*[10000,100,1][i],0)>p.until.split('-').map(Number).reduce((a,v,i)=>a+v*[10000,100,1][i],0);
+/* 發給小朋友：已擁有的東西不重複給 */
+function packGive(k,id){const P=CODE_PACKS[id];k.codes=k.codes||[];if(k.codes.includes(id))return null;
+ const got=[];P.items().forEach(x=>{if(xmOwned(k,x))return;if(x.t==='acc'){k.inv.acc=k.inv.acc||[];k.inv.acc.push(x.id)}else grantItem(k,'house',x.id,1);got.push(x)});
+ k.codes.push(id);k.packs=k.packs||[];k.packs.push({id,got:got.map(x=>({t:x.t,id:x.id}))});log(`爸爸媽媽用兌換碼送了「${P.name}」`,k);return got}
+
+let codeSel=[],codeMsg='';
+{const P=VIEWS.parent;VIEWS.parent=function(){let h=P.apply(this,arguments);
+ h=h.replace('data-v="dep">儲值</button>',`data-v="dep">儲值</button><button class="btn sm ${ptab==='code'?'on':''}" data-act="ptab" data-v="code">🎁 兌換碼</button>`);
+ if(ptab!=='code')return h;
+ const cut=h.indexOf('</div>',h.indexOf('data-v="log"'))+6,last=h.lastIndexOf('</div>');
+ if(!codeSel.length&&S.kids[0])codeSel=S.kids.map(k=>k.id);
+ const body=`<div class="card codecard"><h2>🎁 輸入兌換碼</h2><p class="tip">輸入兌換碼，就能幫小朋友領取對應的禮包。每個禮包，每位小朋友只能領一次。</p>
+  <input id="codein" class="codein" placeholder="請輸入兌換碼" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24">
+  ${S.kids.length>1?`<p style="font-weight:800;margin:10px 0 6px">要送給誰？</p><div class="chips">${S.kids.map(k=>`<button class="chip ${codeSel.includes(k.id)?'on':''}" data-act="codekid" data-id="${k.id}">${esc(k.name)}</button>`).join('')}</div>`:''}
+  <button class="btn big b-green" data-act="coderedeem" style="margin-top:12px;width:100%">兌換</button>
+  ${codeMsg?`<div class="codemsg">${codeMsg}</div>`:''}</div>
+  <div class="card"><h3 style="margin-top:0">已領取的禮包</h3>${S.kids.map(k=>`<p><b>${esc(k.name)}</b>：${(k.codes||[]).map(c=>CODE_PACKS[c]?`${CODE_PACKS[c].icon} ${CODE_PACKS[c].name}`:'').filter(Boolean).join('、')||'還沒有'}</p>`).join('')}</div>`;
+ return h.slice(0,cut)+body+h.slice(last)}}
+ACT.codekid=el=>{const id=el.dataset.id;codeSel=codeSel.includes(id)?codeSel.filter(x=>x!==id):[...codeSel,id];const v=($('#codein')||{}).value||'';render();const i=$('#codein');if(i)i.value=v};
+ACT.coderedeem=()=>{const inp=$('#codein'),c=(inp&&inp.value||'').trim();
+ if(!c){codeMsg='<span class="bad">請先輸入兌換碼</span>';render();return}
+ const f=codeFind(c);
+ if(!f){SFX.sad();codeMsg='<span class="bad">❌ 兌換碼不正確，請再檢查一次</span>';render();const i=$('#codein');if(i)i.value=c;return}
+ const [id,P]=f;if(packExpired(P)){SFX.sad();codeMsg=`<span class="bad">⏰ 這個兌換碼已經過期了（${P.until.replace(/^\d+-/,'').replace('-','/')} 截止）</span>`;render();return}
+ const kids=S.kids.filter(k=>codeSel.includes(k.id)||S.kids.length===1);
+ if(!kids.length){codeMsg='<span class="bad">請選擇要送給哪位小朋友</span>';render();return}
+ const ok=[],dup=[];kids.forEach(k=>{const g=packGive(k,id);(g?ok:dup).push(k.name)});save();
+ if(ok.length){SFX.win();confetti(60)}else SFX.sad();
+ codeMsg=`${ok.length?`<span class="good">✅ 已送出「${P.icon} ${P.name}」給 ${ok.map(esc).join('、')}</span><small>${P.desc}<br>小朋友下次打開自己的畫面時就會收到。</small>`:''}${dup.length?`<span class="bad">${dup.map(esc).join('、')} 已經領過這個禮包了</span>`:''}`;
+ render()};
+/* 小朋友打開首頁時，打開禮包 */
+function showPacks(){const k=kid();if(!k||!k.packs||!k.packs.length||view!=='home'||!$('#modal').hidden)return;
+ const pk=k.packs.shift();save();const P=CODE_PACKS[pk.id];if(!P)return;
+ SFX.win();confetti(100);
+ openModal(`<div class="packopen"><div class="packbox">${P.icon}</div><h2>收到「${P.name}」！</h2><p>爸爸媽媽送你的禮物</p>
+  ${pk.got.length?`<div class="xmgrid packg">${pk.got.map(x=>`<div class="xmit"><div class="xma">${xmArt(k,x)}</div><b>${xmName(x)}</b></div>`).join('')}</div><p class="tip">家具到小屋「佈置」擺擺看，聖誕帽到寵物「打扮」戴上吧！</p>`:'<p>裡面的東西你都已經有囉！</p>'}
+  <button class="btn big b-green" data-m="ok">謝謝爸爸媽媽！</button></div>`,p=>p.querySelector('[data-m]').onclick=()=>{closeModal();setTimeout(showPacks,400)})}
+{const A=AFTER.home;AFTER.home=()=>{A&&A();setTimeout(showPacks,700)}}
 /* ================= 照顧全部、自動照顧設備 =================
    一鍵照顧全部：成長中的寵物優先，餵食→洗澡→玩耍，用便宜的照顧用品先。
    自動照顧設備（扭蛋 UR 大獎）：寵物數值低於 50 時，自動用庫存的照顧用品照顧。 */
