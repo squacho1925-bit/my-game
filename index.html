@@ -886,7 +886,9 @@ body.hastabs .toast{bottom:calc(90px + env(safe-area-inset-bottom))}
 .tmzz .tmk svg{height:140px;width:auto}.tmzz .tmk .eo{display:none}.tmzz .tmk .ec{display:inline}.tmzz .tmp svg{height:110px;width:auto}
 .zz{position:absolute;right:16%;top:0;font:900 30px Fredoka,sans-serif;color:#7b4fd0;animation:zz 2s ease-in-out infinite}.zz small{font-size:.7em;margin-left:2px}
 @keyframes zz{50%{transform:translate(6px,-8px);opacity:.6}}
-.tmbox .btn.big{width:100%;margin-top:10px}.tmparent{margin-top:14px;opacity:.7}
+.tmbox .btn.big{width:100%;margin-top:10px}.tmcol{position:relative;width:min(420px,100%);display:flex;flex-direction:column;align-items:center;gap:36px}.tmcol .tmbox{width:100%}
+.tmzz>.em{font-size:90px;line-height:1;align-self:center}
+.tmparent{position:relative;z-index:2;min-height:54px;padding:0 26px;font-size:18px;--c:rgba(255,255,255,.92);touch-action:manipulation}
 .tmkid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}.tmkid .btn{flex:1;flex-direction:column;display:flex;align-items:center;padding:14px 4px}.tmkid b{font:900 34px Fredoka,sans-serif}.tmkid small{font-size:14px}
 .tmbtn{margin-left:8px;font-size:22px}
 /* 每日拉霸（三行，中間那行是獎品；上下各露一半） */
@@ -4392,10 +4394,10 @@ function tmLock(){
  if(tmLocked)return;tmLocked=true;
  const k=kid();try{if(typeof closeModal==='function'&&!$('#modal').hidden)closeModal()}catch(e){}
  const o=document.createElement('div');o.id='tmlock';o.className='tmlock';
- o.innerHTML=`<div class="tmbox"><div class="tmzz">${k?`<div class="tmk">${kidSVG(k.look)}</div><div class="tmp">${petSleepSVG(k.pet)}</div>`:'<span class="em">😴</span>'}<span class="zz">Z<small>z</small><small>z</small></span></div>
+ o.innerHTML=`<div class="tmcol"><div class="tmbox"><div class="tmzz">${k?`<div class="tmk">${kidSVG(k.look)}</div><div class="tmp">${petSleepSVG(k.pet)}</div>`:'<span class="em">😴</span>'}<span class="zz">Z<small>z</small><small>z</small></span></div>
   <h2>時間到囉！</h2><p class="tmsay">${k?`${esc(k.pet.name||ALLP[k.pet.animal])}累了，想休息一下。<br>`:''}我們明天再一起玩吧！</p>
   <button class="btn big b-yellow" data-tm="say">🔊 聽聽看</button>
-  <button class="btn tmparent" data-tm="p">🔒 家長</button></div>`;
+  </div><button class="btn tmparent" data-tm="p">🔒 家長解鎖</button></div>`;
  document.body.appendChild(o);
  const msg=`時間到囉！${k?(k.pet.name||ALLP[k.pet.animal])+'累了，想休息一下。':''}我們明天再一起玩吧`;
  /* 先綁好按鈕，再播音效／語音：有些手機的語音或音效會出錯，之前出錯時後面的按鈕就沒綁到，按了沒反應 */
@@ -4403,6 +4405,7 @@ function tmLock(){
  o.querySelector('[data-tm=p]').onclick=async()=>{
   try{try{speechSynthesis&&speechSynthesis.cancel()}catch(e){}
   o.style.zIndex=55;if(!await askPin('解除休息時間')){o.style.zIndex='';return}o.style.zIndex='';}catch(e){o.style.zIndex='';console.error(e);return}
+  const pb=o.querySelector('.tmparent');if(pb)pb.remove();
   o.querySelector('.tmbox').innerHTML=`<h2>家長：要再玩一下嗎？</h2><div class="tmq">${[5,10,15,20,25,30].map(m=>`<button class="btn b-green" data-tm="add" data-v="${m}">再 ${m} 分鐘</button>`).join('')}</div>
    <button class="btn b-blue" data-tm="free" style="width:100%;margin-top:8px">不限時間</button><button class="btn" data-tm="keep" style="width:100%;margin-top:8px">維持休息</button>`;
   o.querySelectorAll('[data-tm=add]').forEach(b=>b.onclick=()=>{tmStart(+b.dataset.v);toast(`再玩 ${b.dataset.v} 分鐘`)});
