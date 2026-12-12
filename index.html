@@ -1642,6 +1642,29 @@ body:is([data-ph=night],[data-ph=dusk]):has(#bg.p-night,#bg.p-dusk) :is(.sub,.hi
 .room .rpet.wander{animation:none!important;transform:scaleX(var(--fx,1));transition:left var(--dur,3s) ease-in-out,bottom var(--dur,3s) ease-in-out,width var(--dur,3s) ease-in-out,transform .25s}
 .room .rpet.wander.walk .pin{animation:petwalk .32s ease-in-out infinite alternate}
 @keyframes petwalk{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-6%) rotate(3deg)}}
+.tutbtn{position:absolute;z-index:6;right:8px;top:64px;width:42px;height:42px;border-radius:50%;border:3px solid #fff;background:linear-gradient(135deg,#8ad8ff,#5a9cff);font-size:20px;box-shadow:0 4px 10px rgba(40,90,180,.35);cursor:pointer;padding:0}
+.tutintro{text-align:center}.tutintro h2{margin:8px 0 4px;font-size:24px}
+.ti-art{height:170px;display:flex;align-items:center;justify-content:center;animation:tiin .45s ease-out}
+@keyframes tiin{from{opacity:0;transform:translateY(12px) scale(.94)}to{opacity:1;transform:none}}
+.ti-duo{display:flex;align-items:flex-end;gap:6px;height:100%}.ti-duo>div{height:100%}.ti-duo>div:last-child{height:70%}.ti-duo svg{height:100%;width:auto}
+.ti-care{position:relative;height:100%;display:flex;align-items:center}.ti-care svg{height:82%;width:auto}.ti-care span{position:absolute;font-size:34px;animation:tibob 1.4s ease-in-out infinite alternate}
+.ti-care span:nth-of-type(1){left:-36px;top:20%}.ti-care span:nth-of-type(2){right:-40px;top:14%;animation-delay:.4s}.ti-care span:nth-of-type(3){right:-30px;bottom:6%;animation-delay:.8s}
+@keyframes tibob{to{transform:translateY(-10px) rotate(8deg)}}
+.ti-card{height:100%;aspect-ratio:1.3;border-radius:22px;overflow:hidden;box-shadow:0 6px 16px rgba(0,0,0,.15)}.ti-card svg{width:100%;height:100%}
+.ti-row{display:flex;gap:10px;height:78%}.ti-row .ti-card{height:100%}
+.ti-big{font-size:96px;animation:tibob 1.6s ease-in-out infinite alternate}
+.ti-d{font-size:17px;line-height:1.6;font-weight:700;color:#5a4a3a;min-height:4.8em;margin:4px 0 8px}
+.ti-ic{width:1.2em;height:1.2em;vertical-align:-.25em}
+.ti-dots{display:flex;justify-content:center;gap:7px;margin:4px 0 12px}.ti-dots i{width:9px;height:9px;border-radius:50%;background:#e0d4c4}.ti-dots i.on{background:#7cd46a;width:22px;border-radius:9px}
+.ti-btns{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}.ti-btns .big{flex:1;max-width:240px}
+#tutov{position:fixed;inset:0;z-index:300}
+.tut-hole,.tut-hole2{position:fixed;border-radius:20px;box-shadow:0 0 0 4px #ffd23a,0 0 18px 6px rgba(255,210,58,.8);transition:all .35s ease;pointer-events:none;animation:tutglow 1.2s ease-in-out infinite alternate}
+.tut-hole{box-shadow:0 0 0 4px #ffd23a,0 0 18px 6px rgba(255,210,58,.8),0 0 0 9999px rgba(20,16,40,.62)}
+@keyframes tutglow{to{outline:4px solid rgba(255,210,58,.0);outline-offset:6px;filter:brightness(1.1)}}
+.tut-tip{position:fixed;background:#fff;border-radius:20px;padding:12px 16px 14px;box-shadow:0 10px 30px rgba(0,0,0,.3);border:3px solid #ffd23a;transition:top .3s,left .3s}
+.tut-tip.tpop{animation:tiin .35s ease-out}.tut-tip b{font-size:19px;display:block;margin-bottom:2px}.tut-tip p{margin:0 0 10px;font-size:16px;line-height:1.5;font-weight:700;color:#5a4a3a}
+.tut-step{position:absolute;top:-12px;right:14px;background:#ffd23a;color:#5a3a00;font:900 12px Fredoka,sans-serif;padding:2px 10px;border-radius:99px}
+.tut-btns{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -2506,7 +2529,7 @@ const ACT={
  dname(el){const f=el.dataset.f;$('#'+f).value=el.dataset.v;keepNames();SFX.tap()},
  savekid(){
   keepNames();const name=(draft.name||'').trim()||'小朋友',pet=Object.assign({},draft.pet,{name:(draft.pet.name||'').trim()});
-  if(draft.isNew){const p0=mkPet(Object.assign({},pet,{g:starterG(pet.animal)})),k=attachPet({id:rid(),name,look:Object.assign({},draft.look),pets:[p0],petId:p0.id,coins:0,tickets:0,stamps:0,medals:0,best:{},daily:{d:'',n:0},rewards:DEF_REWARDS(),goal:null,inv:invFix(null,pet)});
+  if(draft.isNew){const p0=mkPet(Object.assign({},pet,{g:starterG(pet.animal)})),k=attachPet({id:rid(),name,look:Object.assign({},draft.look),pets:[p0],petId:p0.id,coins:0,tickets:0,stamps:0,medals:0,tutNew:1,best:{},daily:{d:'',n:0},rewards:DEF_REWARDS(),goal:null,inv:invFix(null,pet)});
    S.kids.push(k);curId=k.id;log('新增了角色',k);save();SFX.win();confetti();go('home')}
   else{const k=S.kids.find(x=>x.id===draft.id);k.name=name;k.look=Object.assign({},draft.look);Object.assign(k.pet,{color:pet.color,acc:pet.acc,name:pet.name});save();SFX.ok();go(parentOK?'parent':'home')}
  },
@@ -7504,6 +7527,82 @@ function roamStart(){clearInterval(_roamT);const sc=$('#scene');if(!sc||sc.datas
    setTimeout(()=>el.classList.remove('walk'),dur*1000);el.dataset.next=now+dur*1000+2000+Math.random()*5000})},500)}
 {const A=AFTER.house;AFTER.house=function(){const r=A&&A.apply(this,arguments);setTimeout(roamStart,30);return r}}
 relayPets=(f=>function(){const r=f.apply(this,arguments);const sc=$('#scene');if(sc&&sc.dataset.k==='house')setTimeout(roamStart,30);return r})(relayPets);
+/* ================= 新手：遊戲介紹 ＋ 互動教學 =================
+   第一次建立角色進到首頁：先跳「遊戲介紹」（可左右翻頁），最後可選「開始教學」或「直接開始玩」。
+   互動教學會把畫面變暗、只亮出要介紹的地方，一步一步說明。
+   首頁右上角的「❓」可以隨時再看一次。 */
+const TUT_INTRO=k=>[
+ {art:`<div class="ti-duo"><div>${kidSVG(k.look)}</div><div>${petSVG(k.pet)}</div></div>`,t:`歡迎來到萌寵樂園！`,d:`嗨 ${esc(k.name)}！這是你的好朋友「${esc(petName(k).replace(/：.*/,''))}」。<br>在這裡可以養寵物、玩遊戲，還能佈置自己的小屋喔！`},
+ {art:`<div class="ti-care">${petSVG(k.pet)}<span>🍖</span><span>🛁</span><span>⚽</span></div>`,t:`照顧你的寵物`,d:`寵物會肚子餓、變髒、想玩耍。<br>記得到「寵物小屋」餵牠吃飯、幫牠洗澡、陪牠玩，牠就會慢慢長大喔！`},
+ {art:`<div class="ti-card f">${ART.forest||''}</div>`,t:`森林遊戲區：賺代幣`,d:`在森林玩小遊戲，玩得越好，拿到的 ${icon('coin','ti-ic')} 代幣越多！`},
+ {art:`<div class="ti-card n">${ART.night||''}</div>`,t:`夜市遊樂場：贏彩票`,d:`用代幣玩夜市遊戲，可以贏到 ${icon('ticket','ti-ic')} 彩票，還能夾娃娃、撈金魚！`},
+ {art:`<div class="ti-row"><div class="ti-card h">${ART.shop||''}</div><div class="ti-card g">${ART.gacha||''}</div></div>`,t:`商店和扭蛋機`,d:`彩票可以到小商店買食物、家具和新寵物；<br>代幣可以去扭蛋機轉轉看，有機會抽到超稀有的大獎！`},
+ {art:`<div class="ti-big">📜</div>`,t:`生活約定卡`,d:`和爸爸媽媽約好一個好習慣，做到了就能蓋章 ${icon('paw','ti-ic')}，<br>集滿章就能拿到獎勵喔！`},
+ {art:`<div class="ti-big">🎮</div>`,t:`準備好了嗎？`,d:`要不要讓我帶你看看每個地方怎麼用？<br>之後想再看，按首頁右上角的「❓」就可以囉！`,last:1}
+];
+const _tutPlain=h=>String(h).replace(/<br>/g,'，').replace(/<[^>]+>/g,'').replace(/\s+/g,' ');
+function tutSay(t){try{if(S.settings.speech!==false)speak(_tutPlain(t))}catch(e){}}
+function tutIntro(onEnd){const k=kid();if(!k)return;const P=TUT_INTRO(k);let i=0;
+ const draw=p=>{const x=P[i];p.innerHTML=`<div class="ti-art">${x.art}</div><h2>${x.t}</h2><p class="ti-d">${x.d}</p>
+  <div class="ti-dots">${P.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div>
+  ${x.last?`<div class="ti-btns"><button class="btn" data-m="skip">直接開始玩</button><button class="btn big b-green pulse" data-m="tour">👉 開始教學</button></div>`:
+  `<div class="ti-btns">${i?'<button class="btn" data-m="prev">◀ 上一頁</button>':'<button class="btn ghost" data-m="skip">略過</button>'}<button class="btn big b-green" data-m="next">下一頁 ▶</button></div>`}`;
+  const on=(m,f)=>{const b=p.querySelector(`[data-m=${m}]`);if(b)b.onclick=f};
+  on('next',()=>{i++;SFX.tap&&SFX.tap();draw(p);tutSay(P[i].t+'。'+P[i].d)});
+  on('prev',()=>{i--;draw(p);tutSay(P[i].t+'。'+P[i].d)});
+  on('skip',()=>{closeModal();onEnd&&onEnd(false)});
+  on('tour',()=>{closeModal();onEnd&&onEnd(true)});
+  let sx=null;p.ontouchstart=e=>{sx=e.touches[0].clientX};p.ontouchend=e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)<50)return;if(dx<0&&!P[i].last){i++;draw(p)}else if(dx>0&&i){i--;draw(p)}}};
+ openModal('<div class="tutintro"></div>',p=>{draw(p.querySelector('.tutintro'));tutSay(P[0].t+'。'+P[0].d)})}
+
+/* ---- 互動教學（聚光燈） ---- */
+const TUT_STEPS=[
+ {sel:'.homestage .petw',t:'這是你的寵物',d:'點一下牠，牠會跟你玩、跟你說話喔！'},
+ {sel:'.hud .pills',t:'你的寶物',d:'這裡可以看到你有多少代幣、彩票和約定章。'},
+ {sel:'.menu .mc.f',t:'森林遊戲區',d:'先來這裡玩遊戲賺代幣吧！'},
+ {sel:'.menu .mc.n',t:'夜市遊樂場',d:'用代幣玩遊戲，贏到彩票！'},
+ {sel:'.menu .mc.h',t:'小商店',d:'用彩票買寵物的食物、家具和新寵物。'},
+ {sel:'.menu .mc.g',t:'扭蛋機',d:'用代幣轉扭蛋，看看會抽到什麼驚喜！'},
+ {sel:'.trio .m1',t:'寵物小屋',d:'寵物餓了、髒了，就到這裡照顧牠，還可以佈置房間喔！'},
+ {sel:'.trio .m2',t:'娃娃櫃和魚缸',d:'在夜市夾到的娃娃、撈到的金魚，都會放在這裡。',pad:[0,0,0,0],also:'.trio .m3'},
+ {sel:'.owbtn',t:'換裝打扮',d:'按這裡可以幫自己換衣服、換顏色。'},
+ {sel:'.cdbtn',t:'兌換碼',d:'拿到兌換碼的時候，按這裡輸入就能領禮物！'},
+ {sel:'.tutbtn',t:'需要幫忙嗎？',d:'忘記怎麼玩的時候，按這個「❓」就能再看一次說明。'},
+ {sel:'.menu .mc.f',t:'出發囉！',d:'先去森林玩遊戲，賺第一筆代幣吧！加油！',last:1}
+];
+let _tut=null;
+function tutTour(){const els=TUT_STEPS.filter(s=>document.querySelector(s.sel));if(!els.length)return;
+ tutEnd();const ov=document.createElement('div');ov.id='tutov';ov.innerHTML='<div class="tut-hole"></div><div class="tut-hole2" hidden></div><div class="tut-tip"></div>';document.body.appendChild(ov);
+ _tut={i:0,steps:els,ov};
+ ov.addEventListener('click',e=>{const b=e.target.closest('[data-tm]');if(!b)return;const m=b.dataset.tm;
+  if(m==='next'){_tut.i++;if(_tut.i>=_tut.steps.length)tutEnd(true);else tutShow()}
+  else if(m==='prev'){_tut.i=Math.max(0,_tut.i-1);tutShow()}
+  else if(m==='skip')tutEnd(true)
+  else if(m==='go'){tutEnd(true);SFX.tap&&SFX.tap();go('forest')}});
+ window.addEventListener('resize',tutPos);window.addEventListener('scroll',tutPos,{passive:true});tutShow()}
+function tutRect(sel,pad=8){const e=document.querySelector(sel);if(!e)return null;const r=e.getBoundingClientRect();return {x:r.left-pad,y:r.top-pad,w:r.width+pad*2,h:r.height+pad*2}}
+function tutPos(){if(!_tut)return;const s=_tut.steps[_tut.i],ov=_tut.ov,R=tutRect(s.sel),hole=ov.querySelector('.tut-hole'),h2=ov.querySelector('.tut-hole2'),tip=ov.querySelector('.tut-tip');if(!R)return;
+ Object.assign(hole.style,{left:R.x+'px',top:R.y+'px',width:R.w+'px',height:R.h+'px'});
+ const R2=s.also&&tutRect(s.also);h2.hidden=!R2;if(R2)Object.assign(h2.style,{left:R2.x+'px',top:R2.y+'px',width:R2.w+'px',height:R2.h+'px'});
+ const vh=innerHeight,vw=innerWidth,below=R.y+R.h+14,tw=Math.min(340,vw-24);tip.style.width=tw+'px';
+ const th=tip.offsetHeight||150;let top=below+th<vh-10?below:Math.max(10,R.y-th-14);if(top<10)top=10;
+ tip.style.top=top+'px';tip.style.left=Math.max(12,Math.min(vw-tw-12,R.x+R.w/2-tw/2))+'px';
+ tip.classList.toggle('up',top<R.y)}
+function tutShow(){const s=_tut.steps[_tut.i],n=_tut.steps.length,el=document.querySelector(s.sel);
+ if(el){const r=el.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-180)window.scrollTo({top:window.scrollY+r.top-innerHeight*.3,behavior:'instant'})}
+ const tip=_tut.ov.querySelector('.tut-tip');
+ tip.innerHTML=`<div class="tut-step">${_tut.i+1} / ${n}</div><b>${s.t}</b><p>${s.d}</p><div class="tut-btns">${_tut.i?'<button class="btn sm" data-tm="prev">◀</button>':'<button class="btn sm ghost" data-tm="skip">略過教學</button>'}${s.last?'<button class="btn b-green pulse" data-tm="go">🌲 去森林！</button><button class="btn sm" data-tm="next">先逛逛</button>':'<button class="btn b-green" data-tm="next">下一步 ▶</button>'}</div>`;
+ tip.classList.remove('tpop');void tip.offsetWidth;tip.classList.add('tpop');
+ requestAnimationFrame(tutPos);setTimeout(tutPos,120);tutSay(s.t+'。'+s.d)}
+function tutEnd(done){window.removeEventListener('resize',tutPos);window.removeEventListener('scroll',tutPos);const o=document.getElementById('tutov');if(o)o.remove();
+ if(_tut&&done){const k=kid();if(k){k.tutDone=1;save()}}_tut=null}
+function tutRun(){const k=kid();if(!k)return;delete k.tutNew;save();tutIntro(tour=>{if(tour)setTimeout(tutTour,350);else{k.tutDone=1;save()}})}
+ACT.tuthelp=()=>{SFX.tap&&SFX.tap();tutRun()};
+/* 首頁加上「❓」按鈕；新角色第一次進首頁自動開始 */
+{const H=VIEWS.home;VIEWS.home=function(){const h=H.apply(this,arguments);return h.replace('<div class="homestage">','<div class="homestage"><button class="tutbtn" data-act="tuthelp" aria-label="遊戲說明">❓</button>')}}
+{const A=AFTER.home;AFTER.home=function(){const r=A&&A.apply(this,arguments);const k=kid();if(k&&k.tutNew)setTimeout(()=>{if(view==='home'&&$('#modal').hidden)tutRun();else if(view==='home')setTimeout(()=>{if($('#modal').hidden)tutRun()},1500)},500);return r}}
+/* 離開首頁時收掉教學 */
+{const R=render;render=function(){if(_tut&&view!=='home')tutEnd(false);return R.apply(this,arguments)}}
 /* ================= 照顧全部、自動照顧設備 =================
    一鍵照顧全部：成長中的寵物優先，餵食→洗澡→玩耍，用便宜的照顧用品先。
    自動照顧設備（扭蛋 UR 大獎）：寵物數值低於 50 時，自動用庫存的照顧用品照顧。 */
