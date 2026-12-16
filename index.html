@@ -9281,7 +9281,7 @@ if(window.MINIBG&&IMG.mini_house){const mb=k=>`<svg class="mbg" viewBox="0 0 100
 {const T=VIEWS.title;
  const B={LR:'linear-gradient(135deg,#ff5fa2,#ffb347,#ffe66a,#7ae8b0,#6ab8ff,#b48aff)',傳說:'linear-gradient(135deg,#ff8a3a,#ffd23a)',限定:'linear-gradient(135deg,#a77bff,#ff8ad8)'};
  const P=[ /* [寵物, x%, 底部%, 高px, 標籤, 光色, 浮空]：只放扭蛋抽得到的稀有寵物 */
-  ['mercat',0,3,80,'','#a8e8ff',0],['robodog',78,30,76,'','#ffe48a',0],['ninefox',57,0,124,'LR','#ffd0f0',0]];
+  ['robodog',0,15,66,'','#ffe48a',0],['mercat',7,0,74,'','#a8e8ff',0],['ninefox',61,0,116,'LR','#ffd0f0',0]];
  const pet=([a,x,b,h,tag,c,fl],i)=>`<div class="tkp ${fl?'fly':''} ${tag==='LR'?'lr':''}" style="left:${x}%;bottom:${b}%;--h:${h}px;--c:${c};animation-delay:-${i*.6}s"><i class="tka"></i>${tag==='LR'?'<i class="tkr"></i>':''}${petSVG({animal:a,color:'',acc:'none',g:99999})}${tag?`<b class="tkb" style="background:${B[tag]}">${tag}</b>`:''}</div>`;
  VIEWS.title=function(){let h=T.apply(this,arguments);if(!IMG.title_kv)return h;
   const st=h.indexOf('<div class="tscene">'),en=h.indexOf('<div class="tbtns">');if(st<0||en<0)return h;
@@ -9331,8 +9331,8 @@ if(window.MINIBG&&IMG.mini_house){const mb=k=>`<svg class="mbg" viewBox="0 0 100
 .tkv.p-night::after{background:linear-gradient(rgba(10,10,40,.15),transparent 40%,rgba(10,10,40,.25))!important}
 .tscreen.tkx{min-height:100vh;min-height:100dvh;justify-content:space-between;gap:0;padding-top:max(78px,calc(env(safe-area-inset-top) + 66px));padding-bottom:max(26px,env(safe-area-inset-bottom))}
 .tkx .tktop{display:flex;flex-direction:column;align-items:center;gap:8px}
-.tscene.tkv2{flex:1;height:auto;min-height:300px;max-height:440px;max-width:460px;margin:8px auto 10px;width:100%}
-.tkv2 .tkid{left:19%;transform:none;bottom:0}
+.tscene.tkv2{overflow:visible;flex:1;height:auto;min-height:300px;max-height:440px;max-width:460px;margin:8px auto 10px;width:100%}
+.tkv2 .tkid{left:46%;transform:translateX(-50%);bottom:2%}
 .tkv2 .tkid svg{height:clamp(230px,64vw,290px)}
 .tkp.lr{transform:none}
 .tkx .tbtns{margin-bottom:6px}
