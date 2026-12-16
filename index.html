@@ -4938,12 +4938,23 @@ function bubbleGame(stage,ctx){
 
 /* --- 2. 翻翻記憶卡: find the matching pairs --- */
 const MEM_PIC=`<svg class="pic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#ffe7c2"/><rect x="12" y="14" width="36" height="36" rx="8" fill="#fff" stroke="#2b2420" stroke-width="2.5"/><rect x="52" y="14" width="36" height="36" rx="8" fill="#ff9be6" stroke="#2b2420" stroke-width="2.5"/><rect x="12" y="52" width="36" height="36" rx="8" fill="#ff9be6" stroke="#2b2420" stroke-width="2.5"/><rect x="52" y="52" width="36" height="36" rx="8" fill="#fff" stroke="#2b2420" stroke-width="2.5"/><text x="30" y="33" font-size="22" text-anchor="middle" dominant-baseline="central">🐼</text><text x="70" y="71" font-size="22" text-anchor="middle" dominant-baseline="central">🐼</text><text x="70" y="33" font-size="16" text-anchor="middle" dominant-baseline="central">🐾</text><text x="30" y="71" font-size="16" text-anchor="middle" dominant-baseline="central">🐾</text></svg>`;
+/* 記憶卡：只用遊戲裡真的有的寵物、娃娃插畫 */
+const MEM_NO=new Set(['dragon','phoenix','rbunicorn']);
+function memPool(){const L=[];
+ try{Object.keys(ALLP).forEach(a=>{if(MEM_NO.has(a))return;if(typeof PIMG!=='undefined'&&!PIMG[a])return;L.push({id:'p:'+a,b:a})})}catch(e){}
+ try{Object.keys(DOLLS).forEach(t=>{const D=DOLLS[t];L.push({id:'d:'+t,b:D.art?'doll_'+t:(D.a||t)})})}catch(e){}
+ return L.length>=8?L:['bunny','bear','cat','dog','panda','frog','chick','fox','pig','koala'].map(a=>({id:'p:'+a,b:a}))}
+const MEM_CACHE={};
+function memFace(id){if(MEM_CACHE[id])return MEM_CACHE[id];const [k,v]=id.split(':');let h='';
+ try{h=k==='p'?petSVG({animal:v,color:'',acc:'none',g:99999},'memsvg'):dollSVG({t:v},'memsvg')}catch(e){h=''}
+ return MEM_CACHE[id]=h}
+{const st=document.createElement('style');st.textContent='.mc2 .mf .memsvg{width:86%;height:86%;display:block;margin:auto;object-fit:contain}.mc2 .mf{display:flex;align-items:center;justify-content:center}';document.head.appendChild(st)}
 function memoryGame(stage,ctx){
- const AN=['🐰','🐻','🐱','🐶','🐼','🐸','🐥','🦊','🐷','🐨','🦁','🐯','🐮','🐵'],SIZES=[[3,2],[4,2],[4,3],[4,3],[4,4]];let lvl=0,open=[],lock=false,left=0;
+ const AN=memPool(),SIZES=[[3,2],[4,2],[4,3],[4,3],[4,4]];let lvl=0,open=[],lock=false,left=0;
  const F=l1Frame(stage,ctx,{bud:{hello:'一起找一樣的！',idle:['記住在哪裡喔！','加油加油！','你好厲害！']},intro:'翻開兩張一樣的小動物！',cls:'memf',aspect:1.15});
  function deal(){
-  const [c,r]=SIZES[Math.min(lvl,SIZES.length-1)],n=c*r/2,pool=[...AN].sort(()=>Math.random()-.5).slice(0,n),cards=[...pool,...pool].sort(()=>Math.random()-.5);left=n;
-  F.field.innerHTML=`<div class="memg" style="grid-template-columns:repeat(${c},1fr);grid-template-rows:repeat(${r},1fr)">${cards.map((e,i)=>`<button class="mc2" data-e="${e}" aria-label="卡片"><span class="mf">${e}</span><span class="mb">🐾</span></button>`).join('')}</div>`;
+  const [c,r]=SIZES[Math.min(lvl,SIZES.length-1)],n=c*r/2,pool=(()=>{const seen=new Set(),out=[];for(const x of [...AN].sort(()=>Math.random()-.5)){if(seen.has(x.b))continue;seen.add(x.b);out.push(x.id);if(out.length>=n)break}return out})(),cards=[...pool,...pool].sort(()=>Math.random()-.5);left=n;
+  F.field.innerHTML=`<div class="memg" style="grid-template-columns:repeat(${c},1fr);grid-template-rows:repeat(${r},1fr)">${cards.map((e,i)=>`<button class="mc2" data-e="${e}" aria-label="卡片"><span class="mf">${memFace(e)}</span><span class="mb">🐾</span></button>`).join('')}</div>`;
   F.field.querySelectorAll('.mc2').forEach(b=>b.onclick=()=>flip(b));
   F.st(lvl?`第 ${lvl+1} 關！有 ${n} 對`:'翻開兩張一樣的小動物！');
  }
