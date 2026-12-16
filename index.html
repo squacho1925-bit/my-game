@@ -9292,8 +9292,8 @@ if(window.MINIBG&&IMG.mini_house){const mb=k=>`<svg class="mbg" viewBox="0 0 100
 {const T=VIEWS.title;
  const B={LR:'linear-gradient(135deg,#ff5fa2,#ffb347,#ffe66a,#7ae8b0,#6ab8ff,#b48aff)',傳說:'linear-gradient(135deg,#ff8a3a,#ffd23a)',限定:'linear-gradient(135deg,#a77bff,#ff8ad8)'};
  const P=[ /* [寵物, x%, 底部%, 高px, 標籤, 光色, 浮空]：只放扭蛋抽得到的稀有寵物 */
-  ['robodog',0,15,66,'','#ffe48a',0],['mercat',7,0,74,'','#a8e8ff',0],['ninefox',61,0,116,'LR','#ffd0f0',0]];
- const pet=([a,x,b,h,tag,c,fl],i)=>`<div class="tkp ${fl?'fly':''} ${tag==='LR'?'lr':''}" style="left:${x}%;bottom:${b}%;--h:${h}px;--c:${c};animation-delay:-${i*.6}s"><i class="tka"></i>${tag==='LR'?'<i class="tkr"></i>':''}${petSVG({animal:a,color:'',acc:'none',g:99999})}${tag?`<b class="tkb" style="background:${B[tag]}">${tag}</b>`:''}</div>`;
+  ['robodog',0,15,66,'','#ffe48a',0],['mercat',7,0,74,'','#a8e8ff',0],['ninefox',53,3,120,'LR','#ffd0f0',0]];
+ const pet=([a,x,b,h,tag,c,fl],i)=>`<div class="tkp ${fl?'fly':''} ${tag==='LR'?'lr':''}" style="left:${x}%;bottom:${b}%;--h:${h}px;--c:${c};animation-delay:-${i*.6}s"><i class="tka"></i>${tag==='LR'?'<i class="tkr"></i>':''}${petSVG({animal:a,color:'',acc:'none',g:99999}).replace('viewBox="0 0 100 128"','viewBox="-22 -6 144 134"')}${tag?`<b class="tkb" style="background:${B[tag]}">${tag}</b>`:''}</div>`;
  VIEWS.title=function(){let h=T.apply(this,arguments);if(!IMG.title_kv)return h;
   const st=h.indexOf('<div class="tscene">'),en=h.indexOf('<div class="tbtns">');if(st<0||en<0)return h;
   const kid=kidSVG({skin:'#ffe3cf',hair:'long',hairColor:'#6b4226',outfit:'os_lr_f',acc:'none'});
@@ -9324,7 +9324,7 @@ if(window.MINIBG&&IMG.mini_house){const mb=k=>`<svg class="mbg" viewBox="0 0 100
 .tkp{position:absolute;z-index:3;transform:translateX(0);animation:tkbob 2.6s ease-in-out infinite}
 .tkp.fly{z-index:1;animation:tkfly 4s ease-in-out infinite}
 .tkp.lr{z-index:4;transform:translateX(-10%)}
-.tkp svg{height:var(--h);width:auto;display:block;position:relative;filter:drop-shadow(0 6px 6px rgba(60,20,70,.25))}
+.tkp{filter:drop-shadow(0 6px 6px rgba(60,20,70,.25))}.tkp svg{height:calc(var(--h)*1.2);width:auto;display:block;position:relative;overflow:visible}
 .tkp .tka{position:absolute;left:50%;top:55%;width:calc(var(--h)*1.25);height:calc(var(--h)*1.25);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,var(--c) 0,color-mix(in srgb,var(--c) 40%,transparent) 40%,transparent 70%);animation:tkglow 2.4s ease-in-out infinite alternate}
 .tkp .tkr{position:absolute;left:50%;top:55%;width:calc(var(--h)*1.9);height:calc(var(--h)*1.9);margin:calc(var(--h)*-.95) 0 0 calc(var(--h)*-.95);border-radius:50%;background:repeating-conic-gradient(rgba(255,220,250,.55) 0 7deg,transparent 7deg 20deg);-webkit-mask-image:radial-gradient(circle,#000 20%,transparent 66%);mask-image:radial-gradient(circle,#000 20%,transparent 66%);animation:tkspin 9s linear infinite}
 @keyframes tkglow{from{opacity:.55;transform:translate(-50%,-50%) scale(.9)}to{opacity:1;transform:translate(-50%,-50%) scale(1.08)}}
