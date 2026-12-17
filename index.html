@@ -4549,7 +4549,7 @@ function visitBtn(k,label='去朋友家'){
  const fr=friendsOf(k);if(!fr.length)return '';const gift=fr.some(f=>!visitedToday(k,f));
  return `<button class="btn sm vbtn" data-act="vgo">🚪 ${label}${gift?'<i class="vdot" aria-label="有禮物"></i>':''}</button>`;
 }
-function startVisit(id,tab){visitTab=tab||(view==='tank'?'tank':view==='cabinet'?'cab':view==='visit'?visitTab:'house');visitId=id;resetFeed();go('visit')}
+function startVisit(id,tab){visitTab=tab||(view==='tank'?'tank':view==='garden'?'garden':view==='cabinet'?'cab':view==='visit'?visitTab:'house');visitId=id;resetFeed();go('visit')}
 const vGot=(k,f)=>visitedToday(k,f)?`今天已經領過 ${esc(f.name)} 家的禮包囉，還是可以繼續餵！`:'餵寵物吃點心或餵魚吃飼料，就能領拜訪禮包！';
 function visitPicker(){
  const k=kid(),fr=friendsOf(k).filter(f=>f.id!==(view==='visit'?visitId:''));if(!fr.length)return;SFX.tap();
@@ -4563,8 +4563,9 @@ const VISIT_HI=['歡迎來我家玩！','你好呀～','一起玩吧！','好開
 Object.assign(VIEWS,{
  visit(){
   const k=kid(),f=S.kids.find(x=>x.id===visitId);if(!f){setTimeout(()=>go('house'),0);return '<div class="wrap"></div>'}
-  const nav=`<div class="seg3 seg2">${[['house','寵物小屋'],['tank','魚缸']].map(([v,n])=>`<button class="${visitTab===v?'on':''}" data-act="vtab" data-v="${v}">${esc(f.name)}的${n}</button>`).join('')}</div>`;
+  const nav=`<div class="seg3 seg2">${[['house','寵物小屋'],['tank','魚缸'],['garden','蝴蝶谷']].map(([v,n])=>`<button class="${visitTab===v?'on':''}" data-act="vtab" data-v="${v}">${n}</button>`).join('')}</div>`;
   const foot=`<div class="vbar"><button class="btn big b-green" data-act="go" data-v="${visitTab}">🏠 回自己家</button>${friendsOf(k).length>1?visitBtn(k,'去別的朋友家'):''}</div>`;
+  if(visitTab==='garden')return bfVisit(k,f,nav,foot);
   if(visitTab==='tank'){
    const T=f.inv.tank,TL=TANK.lv[T.lv]||TANK.lv[0];tankTick(T);const sz=[1.15,1,.82,.7][T.lv]||.7;
    const fishHTML=T.fish.map((t,i)=>`<div class="tf" data-i="${i}" data-t="${t}" style="width:${(FISH_SIZE[t]||18)*sz}%;left:${10+((i*37)%70)}%;top:${14+((i*53)%54)}%">${fishSVG(t)}</div>`).join('');
@@ -4607,6 +4608,7 @@ Object.assign(ACT,{
 function onVisitFishFed(){const k=kid(),f=S.kids.find(x=>x.id===visitId);tankFeed.src=null;const b=document.querySelector('[data-act=vfish]');if(b){b.disabled=false;b.textContent='🦐 再撒一次'}
  if(f&&!visitedToday(k,f))giveVisitGift(k,f,'fish')}
 AFTER.visit=()=>{
+ if(visitTab==='garden'){bfTaps($('#bfg'));return}
  const sc=$('#scene');if(!sc)return;const k=kid(),f=S.kids.find(x=>x.id===visitId);if(!f)return;
  if(visitTab==='tank'){bindTankTaps(sc);startSwim(f.inv.tank);if(!visitedToday(k,f)&&f.inv.tank.fish.length)setTimeout(()=>{const t=sc.isConnected&&$('.vfeed .tip');if(t)t.classList.add('vhint')},1200);return}
  sc.querySelectorAll('.rpet').forEach(p=>p.addEventListener('pointerdown',e=>{e.preventDefault();unlock();p.classList.remove('hop');void p.offsetWidth;p.classList.add('hop');tone([880,1175,1568],.07,'triangle',.18);
@@ -4615,10 +4617,10 @@ AFTER.visit=()=>{
  if(!visitedToday(k,f))setTimeout(()=>{const t=sc.isConnected&&$('.vfeed .tip');if(t){t.classList.add('vhint')}},1200);
 };
 function giveVisitGift(k,f,kind){
- visitLog(k).ids.push(f.id);const pack=dailyGiftPick(k,false);pack.forEach(it=>giveItem(k,it));log(`拜訪${f.name}的家餵了${kind==='fish'?'魚':'寵物'}，領到寵物飼養禮包`,k);save();
+ visitLog(k).ids.push(f.id);const pack=dailyGiftPick(k,false);pack.forEach(it=>giveItem(k,it));log(`拜訪${f.name}的家${kind==='bf'?'給蝴蝶撒了花蜜':`餵了${kind==='fish'?'魚':'寵物'}`}，領到寵物飼養禮包`,k);save();
  document.querySelectorAll('.vfeed .tip').forEach(t=>{t.classList.remove('vhint');t.textContent=vGot(k,f)});
  setTimeout(()=>{if(view!=='visit')return;SFX.win();confetti(50);
-  openModal(`<h2>🎁 拜訪禮包</h2><p>謝謝你餵 ${esc(f.name)} 家的${kind==='fish'?'魚吃飼料':'寵物吃點心'}！送你寵物飼養禮包</p><div class="rwon gpack">${pack.map(i=>`<div><span class="em">${i.em}</span><small>${i.n}${i.q>1?' ×'+i.q:''}</small></div>`).join('')}</div><p class="tip">放在寵物小屋的照顧箱裡囉</p><button class="btn big b-green" data-m="y" style="width:100%">收下！</button>`,p=>{p.querySelector('[data-m=y]').onclick=()=>{closeModal();SFX.coin()}});
+  openModal(`<h2>🎁 拜訪禮包</h2><p>謝謝你餵 ${esc(f.name)} 家的${kind==='bf'?'蝴蝶花蜜':kind==='fish'?'魚吃飼料':'寵物吃點心'}！送你寵物飼養禮包</p><div class="rwon gpack">${pack.map(i=>`<div><span class="em">${i.em}</span><small>${i.n}${i.q>1?' ×'+i.q:''}</small></div>`).join('')}</div><p class="tip">放在寵物小屋的照顧箱裡囉</p><button class="btn big b-green" data-m="y" style="width:100%">收下！</button>`,p=>{p.querySelector('[data-m=y]').onclick=()=>{closeModal();SFX.coin()}});
   if(speechOn())speak('拜訪禮包，收下吧！');
  },1300);
 }
@@ -8728,6 +8730,7 @@ function bfLove(s,kind){const d=today();s.lv=s.lv&&s.lv.d===d?s.lv:{d,feed:0,pat
 function bfPaths(n){let css='';for(let i=0;i<n;i++){let s=(i+1)*9301;const r=()=>(s=(s*49297+233280)%233280)/233280;
  const pts=Array.from({length:5},()=>[8+r()*80,8+r()*62]);pts.push(pts[0]);
  css+=`@keyframes bfp${i}{${pts.map((p,j)=>`${Math.round(j/5*100)}%{left:${p[0].toFixed(1)}%;top:${p[1].toFixed(1)}%}`).join('')}}`}return css}
+const bfFly=show=>show.map((t,i)=>`<div class="bfly ${BF[t].r?'rare':''}" data-t="${t}" style="animation:bfp${i} ${18+(i*7)%11}s ease-in-out ${-i*3.1}s infinite"><div class="bfw">${bfImg(t)}</div></div>`).join('');
 function bfSlot(s,i){
  const left=bfLeft(s),rdy=bfReady(s),love=s.love||0;let art='',info='',btns='';
  if(s.st==='egg'){art=`<div class="bfa egg ${rdy?'rdy':''}">${bfImg('egg')}</div>`;
@@ -8746,11 +8749,11 @@ function bfSlot(s,i){
 VIEWS.garden=function(){const k=kid(),B=bfS(k);
  const all=[];Object.entries(B.got).forEach(([t,n])=>{for(let i=0;i<n;i++)all.push(t)});
  const show=bfShow(B);
- const fly=show.map((t,i)=>`<div class="bfly ${BF[t].r?'rare':''}" data-t="${t}" style="animation:bfp${i} ${18+(i*7)%11}s ease-in-out ${-i*3.1}s infinite"><div class="bfw">${bfImg(t)}</div></div>`).join('');
+ const fly=bfFly(show);
  const free=BF_NEST-B.nest.length;
  const dex=Object.entries(BF).map(([t,D])=>{const got=B.dex.includes(t),[f,p]=t.split('_');const hint=D.r?`${BF_PLACE[p].e}＋💖`:`${bfImg(BF_FOOD[f].img.slice(3),'hi')}＋${BF_PLACE[p].e}`;
   return `<div class="dx bfdx ${got?'':'no'} ${D.r?'r4':'r1'}">${bfImg(t,got?'':'sil')}<b>${got?D.n:'？？？'}</b><small>${D.r?'🌟 稀有・':''}${got?`×${B.got[t]||0}`:hint}</small></div>`}).join('');
- return `<div class="wrap">${hud('home')}${colNav('garden')}<div class="trow"><h1 class="title">我的蝴蝶谷</h1></div>
+ return `<div class="wrap">${hud('home')}${colNav('garden')}<div class="trow"><h1 class="title">蝴蝶谷</h1>${typeof visitBtn==='function'?visitBtn(k):''}</div>
  <style>${bfPaths(show.length)}</style>
  <div class="bfg ${show.length>8?'many':''}" id="bfg"><img class="bfbg" src="${IMG.bg_garden}" alt="">${fly}${all.length?'':'<div class="empty">養大的蝴蝶會飛來這裡喔！</div>'}</div>
  ${all.length?`<details class="card bfpick" ${bfPickOpen?'open':''} data-bfpick><summary>🦋 選擇花園裡的蝴蝶 <b>${show.length}/${BF_MAX}</b></summary>
@@ -8763,9 +8766,20 @@ VIEWS.garden=function(){const k=kid(),B=bfS(k);
    ${B.eggs?`<button class="btn b-green" data-act="bfput" ${free?'':'disabled'}>${free?'放上葉床':'葉床滿了'}</button>`:`<button class="btn b-yellow" data-act="go" data-v="gacha">去轉盤</button>`}</div></div>
  <div class="card"><p class="tip">🍃 毛毛蟲吃什麼，翅膀就是什麼顏色・☀️ 蛹放在哪裡，翅膀就是什麼花紋<br>💖 每天來照顧、餵食、摸摸，愛心越滿越可能孵出稀有蝴蝶喔！・點蝴蝶會轉圈圈</p>
   <details class="dex" open><summary>📖 蝴蝶圖鑑 <b>${B.dex.length}/12</b></summary><div class="dexg">${dex}</div></details></div></div>`};
-AFTER.garden=()=>{const d=document.querySelector('[data-bfpick]');if(d)d.ontoggle=()=>{bfPickOpen=d.open};const g=$('#bfg');if(g)g.onclick=e=>{const b=e.target.closest('.bfly');if(!b)return;SFX.tap();b.classList.remove('spin');void b.offsetWidth;b.classList.add('spin');
-  const n=document.createElement('span');n.className='bfname';n.textContent=BF[b.dataset.t].n;b.appendChild(n);setTimeout(()=>n.remove(),1600)};
- clearInterval(AFTER.garden.h);const k=kid(),was=JSON.stringify(bfS(k).nest.map(bfReady));
+function bfTaps(g){if(g)g.onclick=e=>{const b=e.target.closest('.bfly');if(!b)return;SFX.tap();b.classList.remove('spin');void b.offsetWidth;b.classList.add('spin');
+  const n=document.createElement('span');n.className='bfname';n.textContent=BF[b.dataset.t].n;b.appendChild(n);setTimeout(()=>n.remove(),1600)}}
+function bfVisit(k,f,nav,foot){const B=bfS(f),show=bfShow(B),c=bfCount(f),kinds=Object.keys(BF).filter(t=>B.got[t]).sort((a,b)=>(BF[b].r||0)-(BF[a].r||0));
+ return `<div class="wrap">${hud('garden')}${nav}<h1 class="title">${esc(f.name)}的蝴蝶谷</h1><style>${bfPaths(show.length)}</style>
+ <div class="bfg ${show.length>8?'many':''} vbfg" id="bfg"><img class="bfbg" src="${IMG.bg_garden}" alt="">${bfFly(show)}${show.length?'':'<div class="empty">這裡還沒有蝴蝶喔</div>'}</div>
+ <div class="card vhost">${kidFace(f.look)}<div><b>${esc(f.name)} 的蝴蝶谷</b><small>養了 ${c} 隻蝴蝶・圖鑑 ${B.dex.length}/12・點點蝴蝶打招呼吧！</small></div></div>
+ ${kinds.length?`<div class="card"><div class="vbfk">${kinds.map(t=>`<span class="${BF[t].r?'rare':''}">${bfImg(t)}<b>${BF[t].n}</b><small>×${B.got[t]}</small></span>`).join('')}</div></div>`:''}
+ <div class="card vfeed"><h3>🌸 帶花蜜給蝴蝶</h3><p class="tip">${visitedToday(k,f)?`今天已經領過 ${esc(f.name)} 家的禮包囉，還是可以繼續撒花蜜！`:'撒花蜜給蝴蝶，就能領拜訪禮包！'}</p>
+  <button class="btn big b-pink" data-act="vbfnectar" style="width:100%;margin-top:8px" ${show.length?'':'disabled'}>🌸 撒花蜜</button></div>${foot}</div>`}
+ACT.vbfnectar=()=>{const k=kid(),f=S.kids.find(x=>x.id===visitId),g=$('#bfg');if(!f||!g)return;unlock();tone([784,988,1319],.07,'triangle',.16);
+ for(let i=0;i<14;i++){const d=document.createElement('i');d.className='bfnec';d.textContent=['🌸','✨','💧','🌼'][i%4];d.style.left=(8+Math.random()*84)+'%';d.style.animationDelay=(i*.06)+'s';g.appendChild(d);setTimeout(()=>d.remove(),1800)}
+ g.querySelectorAll('.bfly').forEach((b,i)=>setTimeout(()=>{b.classList.remove('spin');void b.offsetWidth;b.classList.add('spin')},300+i*80));
+ if(!visitedToday(k,f))giveVisitGift(k,f,'bf')};
+AFTER.garden=()=>{const d=document.querySelector('[data-bfpick]');if(d)d.ontoggle=()=>{bfPickOpen=d.open};const g=$('#bfg');bfTaps(g);clearInterval(AFTER.garden.h);const k=kid(),was=JSON.stringify(bfS(k).nest.map(bfReady));
  AFTER.garden.h=setInterval(()=>{if(view!=='garden'){clearInterval(AFTER.garden.h);return}if(JSON.stringify(bfS(kid()).nest.map(bfReady))!==was){const y=scrollY;render();scrollTo(0,y)}},20000)};
 let bfPickOpen=false;
 const bfEdit=fn=>{const B=bfS(kid());B.show=bfShow(B).slice();fn(B);SFX.tap();save();bfPickOpen=true;bfRe()};
@@ -8852,6 +8866,8 @@ TAB_OF.garden='house';
 .bfbasket{display:flex;align-items:center;gap:10px;background:#fff8e8;border-radius:18px;padding:8px 10px;border:2px dashed #f0d090}
 .bfbasket>img{height:52px}.bfbasket>div{flex:1;display:flex;flex-direction:column}.bfbasket b{font:900 16px "Noto Sans TC",sans-serif;color:#7a5a2a}.bfbasket small{font:700 12px "Noto Sans TC",sans-serif;color:#9a8a6a}
 .bfdx img{width:100%;max-width:86px;height:64px;object-fit:contain}.bfdx img.sil{filter:brightness(0) opacity(.28)}.bfdx small img.hi{width:18px;height:14px;vertical-align:-2px;display:inline}
+.bfnec{position:absolute;top:-6%;font-size:22px;font-style:normal;z-index:5;pointer-events:none;animation:bfnec 1.6s ease-in forwards}@keyframes bfnec{to{transform:translateY(420%) rotate(200deg);opacity:0}}
+.vbfk{display:flex;flex-wrap:wrap;gap:6px}.vbfk span{display:flex;flex-direction:column;align-items:center;width:calc(25% - 5px);background:#f4fbe8;border-radius:14px;padding:4px 2px}.vbfk span.rare{background:linear-gradient(160deg,#fff6d0,#ffe0ee)}.vbfk img{height:34px}.vbfk b{font:900 10px "Noto Sans TC",sans-serif;color:#4a4a3a}.vbfk small{font:700 10px "Noto Sans TC",sans-serif;color:#7a8a6a}
 .tgbf{position:relative;display:flex;align-items:center;gap:8px;margin:4px 2px 10px;padding:8px 10px;border-radius:18px;background:linear-gradient(110deg,#eafbe0,#fdf6ff);border:2.5px solid #fff;box-shadow:0 3px 0 #b8e0a4}
 .tgbfe img{height:46px;display:block;animation:bfeg 2.4s ease-in-out infinite;transform-origin:50% 90%}.tgbft{flex:1;text-align:left;display:flex;flex-direction:column}.tgbft b{font:900 16px "Noto Sans TC",sans-serif;color:#3a7a3a}.tgbft small{font:700 11px "Noto Sans TC",sans-serif;color:#6a8a5a}
 .tgbfs{display:flex;align-items:center}.tgbfs span{display:block;margin-left:-8px}.tgbfs img{height:30px;display:block;animation:bfflap .4s ease-in-out infinite alternate}.tgbfs span:nth-child(2) img{animation-delay:-.15s}.tgbfs span:nth-child(3) img{animation-delay:-.3s}
@@ -9697,14 +9713,14 @@ furnSVG=(f=>(id,...r)=>{let s=f(id,...r);const b=typeof baseId==='function'?base
 {const V=VIEWS.visit;
  const cut=h=>{const st=h.indexOf('<div class="cab ');if(st<0)return '';const tag=/<(\/?)div\b[^>]*>/g;tag.lastIndex=st;let dep=0,t;while((t=tag.exec(h))){dep+=t[1]?-1:1;if(dep===0)return h.slice(st,t.index+t[0].length)}return ''};
  VIEWS.visit=function(){const f=S.kids.find(x=>x.id===visitId);
-  if(visitTab!=='cab'||!f){return V.apply(this,arguments).replace(/(<div class="seg3 seg2">)([\s\S]*?)(<\/div>)/,(m,a,b,c)=>a+b.replace(/(<button[^>]*data-v="tank"[^>]*>[^<]*<\/button>)/,`<button class="" data-act="vtab" data-v="cab">${f?esc(f.name):''}的娃娃櫃</button>$1`)+c).replace('seg3 seg2','seg3 seg3v')}
+  if(visitTab!=='cab'||!f){return V.apply(this,arguments).replace(/(<div class="seg3 seg2">)([\s\S]*?)(<\/div>)/,(m,a,b,c)=>a+b.replace(/(<button[^>]*data-v="tank"[^>]*>[^<]*<\/button>)/,`<button class="" data-act="vtab" data-v="cab">娃娃櫃</button>$1`)+c).replace('seg3 seg2','seg3 seg3v')}
   const k=kid(),me=curId;let cab='';try{curId=f.id;cab=cut(VIEWS.cabinet()).replace(' id="scene" data-k="cab"',' data-k="vcab"').replace('class="cab ','class="cab vcab ').replace(/<div class="bin"[\s\S]*?<\/div>/,'')}finally{curId=me}
   const C=f.inv.cab,L=CAB.lv[C.lv]||CAB.lv[0];
-  const nav=`<div class="seg3 seg3v">${[['house','寵物小屋'],['cab','娃娃櫃'],['tank','魚缸']].map(([v,n])=>`<button class="${v==='cab'?'on':''}" data-act="vtab" data-v="${v}">${esc(f.name)}的${n}</button>`).join('')}</div>`;
+  const nav=`<div class="seg3 seg3v">${[['house','寵物小屋'],['cab','娃娃櫃'],['tank','魚缸'],['garden','蝴蝶谷']].map(([v,n])=>`<button class="${v==='cab'?'on':''}" data-act="vtab" data-v="${v}">${n}</button>`).join('')}</div>`;
   return `<div class="wrap">${hud('cabinet')}${nav}<h1 class="title">${esc(f.name)}的${L.n}</h1>${cab}
    <div class="card vhost">${kidFace(f.look)}<div><b>${esc(f.name)} 的娃娃櫃</b><small>收集了 ${C.dolls.length} 隻娃娃・${(C.dex||[]).length} 種</small></div></div>
    <div class="vbar"><button class="btn big b-green" data-act="go" data-v="cabinet">🏠 回自己家</button>${friendsOf(k).length>1?visitBtn(k,'去別的朋友家'):''}</div></div>`};
- const st=document.createElement('style');st.textContent=`.seg3v button{font-size:12px;padding:0 4px}`;document.head.appendChild(st)}
+ const st=document.createElement('style');st.textContent=`.seg3v{grid-template-columns:repeat(4,minmax(0,1fr))}.seg3v button{font-size:13px;padding:0 2px;white-space:nowrap}`;document.head.appendChild(st)}
 
 /* 娃娃櫃頂層裝飾：最多一排 5 個，多的換到第二排，不會超出櫃子 */
 
