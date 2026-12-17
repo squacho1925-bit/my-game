@@ -7354,11 +7354,23 @@ function oboxRoll(k){const S=oboxState(k),left=oboxLeft(k);if(!left.length)retur
 const OBOX_ART=`<svg class="oboxart" viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="92" rx="30" ry="5" fill="#00000022"/><rect x="18" y="44" width="64" height="44" rx="6" fill="url(#g4Pk)" ${oi(2.6)}/><rect x="14" y="34" width="72" height="14" rx="5" fill="#ff7aae" ${oi(2.6)}/><rect x="44" y="34" width="12" height="54" fill="url(#g2Gold)" ${oi(2)}/>
  <path d="M50 34C40 20 26 22 30 30C33 36 44 36 50 34C56 36 67 36 70 30C74 22 60 20 50 34Z" fill="url(#g2Gold)" ${oi(2)}/><text x="50" y="74" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="800" font-size="20" fill="#fff" stroke="${OK}" stroke-width="1.4" paint-order="stroke">?</text>
  ${sparkle(14,24,5,'#fff6b0',0)}${sparkle(88,20,4,'#fff',.6)}${sparkle(90,60,3.4,'#ffe39a',1.2)}</svg>`;
+const oboxPrizes=k=>`<div class="obprz"><h5>🎁 盲盒裡有什麼？</h5><div class="obpg">${Object.keys(OUT_SETS).sort((a,b)=>OUT_SETS[b].r-OUT_SETS[a].r).map(id=>{const S=OUT_SETS[id],own=outSetOwned(k,id);return `<div class="obp rk${S.r} ${own?'own':''}"><div class="obpa">${gcArt({k:'outfit',id})}</div><em>${GC_RANK[S.r]}</em><b>${S.n}</b><small>${own?'✅ 已擁有':`機率 ${Math.round(OBOX_P[id]*100)}%`}</small></div>`}).join('')}
+ <div class="obp miss"><div class="obpa obmc"><span>⭐</span><b>${OBOX_BACK}</b><span>${icon('ticket','')}</span><b>${OBOX_TIX}</b></div><em>沒開到</em><b>退回碎片＋彩票</b><small>不會白開喔</small></div></div></div>`;
 function oboxCard(k){const s=k.gstar||0,left=oboxLeft(k),S=oboxState(k);
- if(!left.length)return `<div class="obox done"><div class="oba">${OBOX_ART}</div><div class="obt"><h4>👗 服裝盲盒</h4><p>三套限定造型都收集完成了！到「👗 我的造型」隨時換穿</p></div></div>`;
+ if(!left.length)return `<div class="obox done"><div class="oba">${OBOX_ART}</div><div class="obt"><h4>👗 服裝盲盒</h4><p>三套限定造型都收集完成了！到「👗 我的造型」隨時換穿</p></div>${oboxPrizes(k)}</div>`;
  const pct=left.map(s=>`${GC_RANK[OUT_SETS[s].r]} ${Math.round(OBOX_P[s]*100)}%`).join('・');
  return `<div class="obox"><div class="oba">${OBOX_ART}</div><div class="obt"><h4>👗 服裝盲盒</h4><p>用星星碎片開盲盒，有機會拿到限定角色造型！</p><small>${pct}・沒開到會退回 ${OBOX_BACK} 顆碎片＋${OBOX_TIX} 張彩票・${S.miss>=OBOX_PITY?'這次一定開到造型！':`再 ${OBOX_PITY+1-S.miss} 次內一定開到`}</small>
-  <button class="btn ${s>=OBOX_COST?'b-yellow':''}" data-act="obox" ${s<OBOX_COST?'disabled':''}>⭐ ${OBOX_COST} 開盲盒</button></div></div>`}
+  <button class="btn ${s>=OBOX_COST?'b-yellow':''}" data-act="obox" ${s<OBOX_COST?'disabled':''}>⭐ ${OBOX_COST} 開盲盒</button></div>${oboxPrizes(k)}</div>`}
+{const st=document.createElement('style');st.textContent=`.obox{flex-wrap:wrap}.obprz{flex:1 0 100%;margin-top:10px;background:#ffffffb8;border-radius:18px;padding:8px}
+.obprz h5{margin:0 0 6px;font:900 15px "Noto Sans TC",sans-serif;color:#9a3a7a;text-align:left}
+.obpg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.obp{position:relative;border-radius:14px;padding:5px 2px 6px;background:linear-gradient(160deg,#fff6fb,#ffe6f2);display:flex;flex-direction:column;align-items:center;text-align:center;box-shadow:0 0 0 2px #ffc8e0}
+.obp.rk0{background:linear-gradient(160deg,#f6efff,#e4d8ff);box-shadow:0 0 0 2px #b89cff}.obp.rk-1{background:linear-gradient(160deg,#fff8d8,#ffe0b0);box-shadow:0 0 0 2.5px #ffc83a,0 0 10px #ffd86a}
+.obpa{width:100%;height:66px;display:flex;align-items:center;justify-content:center;overflow:hidden}.obpa .gcout svg{height:64px;width:auto;max-width:50%}
+.obp em{font:900 10px "Noto Sans TC",sans-serif;font-style:normal;color:#fff;background:#e0508a;border-radius:99px;padding:0 6px;margin-top:2px}.obp.rk0 em{background:#8a5ae0}.obp.rk-1 em{background:linear-gradient(90deg,#ff7aa8,#ffb040,#7ac8ff)}
+.obp b{font:900 11px/1.25 "Noto Sans TC",sans-serif;color:#5a2a4a;margin-top:2px}.obp small{font:700 10px "Noto Sans TC",sans-serif;color:#9a5a7a}
+.obp.own .obpa{opacity:.55}.obp.miss{background:#f6f2ea;box-shadow:0 0 0 2px #e6dcc8}.obp.miss em{background:#b0a080}
+.obmc{flex-wrap:wrap;gap:0 3px;align-content:center;font:900 15px "Noto Sans TC",sans-serif;color:#8a6a3a}.obmc span{font-size:18px}.obmc svg{width:24px;height:16px}.obmc b{font-size:15px;color:#8a6a3a;margin:0 4px 0 0}`;document.head.appendChild(st)}
 gcStarShop=(f=>k=>{const h=f(k);return h.replace('<h4 class="gsx4">🌟',oboxCard(k)+'<h4 class="gsx4">🌟')})(gcStarShop);
 ACT.obox=async()=>{const k=kid();if((k.gstar||0)<OBOX_COST||!oboxLeft(k).length)return;
  if(!await confirmBox(`用 ${OBOX_COST} 顆星星碎片開服裝盲盒？`,`開完還剩 ${(k.gstar||0)-OBOX_COST} 顆`,'開！','先不要'))return;
@@ -8543,10 +8555,10 @@ let gcTab='coin';
 ACT.gctab=el=>{gcTab=el.dataset.v;SFX.tap&&SFX.tap();render();window.scrollTo(0,0)};
 go=(f=>function(v){if(v!=='gacha')gcTab='coin';return f.apply(this,arguments)})(go);
 ACT.tgacha=async el=>{const k=kid(),n=+el.dataset.n||1,c=TG_COST*n;if((k.tickets||0)<c){SFX.sad();toast('彩票不夠喔，去夜市玩遊戲賺彩票吧！');return}
- unlock();k.tickets-=c;const res=[],eggs=[],had=new Set(TG_PETS.filter(a=>tgOwned(k,a)));for(let i=0;i<n;i++){const p=tgRoll(k);if(p.k==='pet'){eggs.push([p.id,had.has(p.id)]);had.add(p.id)}if(p.k==='coin')k.coins+=p.n;else gcGive(k,p);res.push(p)}
+ unlock();k.tickets-=c;const res=[],eggs=[],bfe=[],had=new Set(TG_PETS.filter(a=>tgOwned(k,a)));for(let i=0;i<n;i++){const p=tgRoll(k);if(p.k==='pet'){eggs.push([p.id,had.has(p.id)]);had.add(p.id)}if(p.k==='bfegg')bfe.push(['bfegg',false]);if(p.k==='coin')k.coins+=p.n;else gcGive(k,p);res.push(p)}
  k.pets.concat((k.mail||[]).map(m=>m.pet).filter(Boolean)).forEach(p=>{if(TG_PETS.includes(p.animal)&&p.color==='#ffffff')p.color=''});
  log(`幸運轉盤 ${n} 次：${res.map(p=>`${p.k==='coin'?'代幣':gcName(p)}${p.n>1?`×${p.n}`:''}`).join('、')}`,k);save();
- const top=eggs.length?'pet':res.some(p=>p.k==='coin'&&p.n===50)?'c50':res.some(p=>p.k==='coin')?'c30':'';
+ eggs.push(...bfe);const top=eggs.some(e=>e[0]!=='bfegg')?'pet':eggs.length?'egg':res.some(p=>p.k==='coin'&&p.n===50)?'c50':res.some(p=>p.k==='coin')?'c30':res.some(p=>p.k==='bfegg')?'egg':'';
  await tgWheel(n,top);for(let i=0;i<eggs.length;i++)await tgEgg(eggs[i][0],eggs[i][1],i+1,eggs.length);
  await tgResult(res);const y=window.scrollY;render();window.scrollTo(0,y)};
 {const st=document.createElement('style');st.textContent=`
@@ -8588,22 +8600,22 @@ ACT.tgacha=async el=>{const k=kid(),n=+el.dataset.n||1,c=TG_COST*n;if((k.tickets
 @media (prefers-reduced-motion:reduce){.tgbox *,.tgbox::before{animation:none!important}}`;document.head.appendChild(st)}
 /* ================= 彩票扭蛋：幸運大轉盤 → 神秘蛋孵化 ================= */
 const TGW=[{p:1},{e:'🍖'},{c:50},{e:'🧼'},{p:1},{e:'🧸'},{c:30},{e:'🎀'}];
-function tgWheel(n,top){const hasPet=top==='pet';return new Promise(done=>{
+function tgWheel(n,top){const hasPet=top==='pet'||top==='egg';return new Promise(done=>{
  const seg=TGW.length,A=360/seg,cols=['#ffd6e7','#fff2c2','#d6f0ff','#e6dcff'],P=(r,d)=>[100+r*Math.cos(d*Math.PI/180),100+r*Math.sin(d*Math.PI/180)];
  const sl=TGW.map((s,i)=>{const [x0,y0]=P(96,i*A-A/2-90),[x1,y1]=P(96,i*A+A/2-90),[tx,ty]=P(62,i*A-90);
-  return `<path d="M100 100L${x0.toFixed(1)} ${y0.toFixed(1)}A96 96 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}Z" fill="${s.p?'url(#tgwg)':s.c?(s.c===50?'#ffd0dc':'#fff0b0'):cols[i%4]}" stroke="#fff" stroke-width="2.5"/>`+
+  return `<path d="M100 100L${x0.toFixed(1)} ${y0.toFixed(1)}A96 96 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}Z" fill="${s.p?'url(#tgwg)':s.egg?'#d8f4d0':s.c?(s.c===50?'#ffd0dc':'#fff0b0'):cols[i%4]}" stroke="#fff" stroke-width="2.5"/>`+
    (s.p?`<g transform="translate(${tx.toFixed(1)} ${ty.toFixed(1)})" class="tgq0"><ellipse rx="15" ry="18" fill="#fffaf0" stroke="#c8601a" stroke-width="2"/><text text-anchor="middle" dy="7" font-size="19" font-weight="900" fill="#e8701a">？</text></g>`
    :s.c?`<g transform="translate(${tx.toFixed(1)} ${ty.toFixed(1)}) rotate(${i*A})"><svg x="-12" y="-24" width="24" height="24" viewBox="0 0 100 100" overflow="visible">${icon('coin','').replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'')}</svg><text y="16" text-anchor="middle" font-size="15" font-weight="900" fill="#c8501a" stroke="#fff" stroke-width="3" paint-order="stroke">${s.c}</text></g>`
-   :`<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="25" transform="rotate(${i*A} ${tx.toFixed(1)} ${ty.toFixed(1)})">${s.e}</text>`)}).join('');
+   :s.egg?`<g transform="translate(${tx.toFixed(1)} ${ty.toFixed(1)}) rotate(${i*A})"><image href="${IMG.bf_egg}" x="-15" y="-16" width="30" height="27"/><text y="20" text-anchor="middle" font-size="9" font-weight="900" fill="#3a8a4a" stroke="#fff" stroke-width="2.5" paint-order="stroke">蝴蝶卵</text></g>`:`<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="25" transform="rotate(${i*A} ${tx.toFixed(1)} ${ty.toFixed(1)})">${s.e}</text>`)}).join('');
  const bulbs=Array.from({length:16},(_,i)=>{const [x,y]=P(103,i*22.5);return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.8" class="tgb ${i%2?'b2':''}"/>`}).join('');
  openModal(`<h2 id="tgwh">${n>1?`🎟️ 幸運轉盤 ${n} 連轉！`:'幸運轉盤'}</h2>
   <div class="tgw"><i class="tgwptr"></i><svg viewBox="-10 -10 220 220" class="tgws"><defs><radialGradient id="tgwg" r="70%"><stop offset="0" stop-color="#fff6b0"/><stop offset="1" stop-color="#ffa630"/></radialGradient></defs>
    <circle cx="100" cy="100" r="109" fill="#e84a7a" stroke="#7a2a3a" stroke-width="4"/>${bulbs}<g class="tgwr">${sl}</g>
    <circle cx="100" cy="100" r="17" fill="#ffd23f" stroke="#7a3a10" stroke-width="3"/><circle cx="95" cy="95" r="5" fill="#fff" opacity=".8"/></svg></div>
-  <p id="tgwp">停在金色 <b>？</b> 會出現<b>神秘蛋</b>，還有代幣大獎！</p><button class="btn big b-pink" data-m="spin">轉轉盤！</button>`,p=>{
+  <p id="tgwp">停在金色 <b>？</b> 會出現<b>神秘蛋</b>（小動物或蝴蝶卵），還有代幣大獎！</p><button class="btn big b-pink" data-m="spin">轉轉盤！</button>`,p=>{
   const btn=p.querySelector('[data-m=spin]'),r=p.querySelector('.tgwr'),wh=p.querySelector('.tgw');
   btn.onclick=()=>{if(btn.disabled)return;btn.disabled=true;btn.textContent='轉轉轉…';unlock();wh.classList.add('spin');
-   const pets=TGW.map((s,i)=>s.p?i:-1).filter(i=>i>=0),others=TGW.map((s,i)=>s.p||s.c?-1:i).filter(i=>i>=0);
+   const pets=TGW.map((s,i)=>s.p?i:-1).filter(i=>i>=0),others=TGW.map((s,i)=>s.p||s.c||s.egg?-1:i).filter(i=>i>=0);
    let ti,jit;const ci=v=>TGW.findIndex(s=>s.c===v);
    if(hasPet){ti=pets[Math.floor(Math.random()*pets.length)];jit=(Math.random()-.5)*A*.5}
    else if(top==='c50'||top==='c30'){ti=ci(top==='c50'?50:30);jit=(Math.random()-.5)*A*.5}
@@ -8620,7 +8632,7 @@ function tgWheel(n,top){const hasPet=top==='pet';return new Promise(done=>{
 function tgEgg(a,dup,idx,tot){return new Promise(done=>{let hits=0;
  const spots=[[38,52,7,'#ffb3c8'],[80,40,6,'#b8e0ff'],[86,96,8,'#ffe08a'],[34,104,6,'#c8f0c0'],[62,120,5,'#d8c8ff'],[58,70,4,'#ffb3c8']].map(([x,y,r,c])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`).join('');
  openModal(`<h2 id="tgeh">${tot>1?`神秘蛋 ${idx}/${tot}`:'神秘蛋！'}</h2>
-  <div class="tge"><i class="tgeg"></i><i class="tgray"></i><div class="tgpet">${petSVG({animal:a,color:'',acc:'none',g:99999})}</div>
+  <div class="tge"><i class="tgeg"></i><i class="tgray"></i>${a==='bfegg'?`<div class="tgpet tgbfin">${bfImg('egg')}</div>`:`<div class="tgpet">${petSVG({animal:a,color:'',acc:'none',g:99999})}</div>`}
    <svg class="tgegg" viewBox="0 0 120 150"><defs><linearGradient id="tgeggg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdf6"/><stop offset="1" stop-color="#ffe0bc"/></linearGradient></defs>
     <path d="M60 6C30 6 8 52 8 92c0 32 24 52 52 52s52-20 52-52C112 52 90 6 60 6z" fill="url(#tgeggg)" stroke="#7a4a2a" stroke-width="3"/>${spots}
     <path d="M28 40Q40 22 56 16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/>
@@ -8631,9 +8643,9 @@ function tgEgg(a,dup,idx,tot){return new Promise(done=>{let hits=0;
    tone([440+hits*160],.07,'triangle',.16);
    if(hits<3){msg.innerHTML=hits===1?'裂開了！再點 <b>2</b> 下！':'快出來了！最後 <b>1</b> 下！';return}
    setTimeout(()=>{box.classList.add('open');SFX.win();confetti(120);setTimeout(()=>confetti(90),400);
-    p.querySelector('#tgeh').textContent=`是${ALLP[a]}！`;
-    msg.innerHTML=dup?`已經有${ALLP[a]}了，換成 ⭐ <b>6</b> 顆扭蛋星星！`:`${ALLP[a]}住進你的寵物小屋了！`;
-    if(speechOn&&speechOn())speak(`是${ALLP[a]}`);p.querySelector('[data-m=ok]').style.display=''},350)};
+    const nm=a==='bfegg'?'蝴蝶卵':ALLP[a];p.querySelector('#tgeh').textContent=`是${nm}！`;
+    msg.innerHTML=a==='bfegg'?'🦋 帶回「蝴蝶谷」孵孵看，會變成什麼蝴蝶呢？':dup?`已經有${ALLP[a]}了，換成 ⭐ <b>6</b> 顆扭蛋星星！`:`${ALLP[a]}住進你的寵物小屋了！`;
+    if(speechOn&&speechOn())speak(`是${nm}`);p.querySelector('[data-m=ok]').style.display=''},350)};
   p.querySelector('[data-m=ok]').onclick=()=>done();
  })})}
 {const st=document.createElement('style');st.textContent=`
@@ -8654,7 +8666,7 @@ function tgEgg(a,dup,idx,tot){return new Promise(done=>{let hits=0;
 .tge.h2 .tgeg{opacity:.6}.tge.h3 .tgeg{opacity:.9}
 .tge .tgray{position:absolute;left:50%;top:50%;width:320px;height:320px;margin:-160px 0 0 -160px;border-radius:50%;background:repeating-conic-gradient(rgba(255,230,140,.55) 0 8deg,transparent 8deg 22deg);-webkit-mask-image:radial-gradient(circle,#000 18%,transparent 62%);mask-image:radial-gradient(circle,#000 18%,transparent 62%);opacity:0;animation:tkspin 8s linear infinite}
 .tge .tgpet{position:absolute;left:20px;top:10px;width:160px;z-index:2;opacity:0;transform:scale(.4);filter:brightness(0);transition:transform .6s cubic-bezier(.3,1.6,.5,1),opacity .3s,filter 1.2s .5s}
-.tge .tgpet svg{width:100%;height:auto;overflow:visible;display:block}
+.tge .tgbfin{left:30px;top:40px;width:140px}.tge .tgbfin img{width:100%;display:block}.tge .tgpet svg{width:100%;height:auto;overflow:visible;display:block}
 .tge.open .tgegg{transform:scale(1.4);opacity:0;pointer-events:none}.tge.open .tgpet{opacity:1;transform:scale(1);filter:brightness(1)}.tge.open .tgray{opacity:1}.tge.open .tgeg{opacity:1;transform:scale(1.2)}
 @keyframes tkspin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.tgw *,.tge *{animation:none!important}}`;document.head.appendChild(st)}
@@ -8709,7 +8721,7 @@ function bfLove(s,kind){const d=today();s.lv=s.lv&&s.lv.d===d?s.lv:{d,feed:0,pat
 {const R=tgRoll;tgRoll=function(k){const p=R(k);if(p.tier===1&&Math.random()<BF_EGG_P)return {tier:2,k:'bfegg',id:'egg',n:1,name:'蝴蝶卵'};return p}}
 {const G=gcGive;gcGive=function(k,p){if(p&&p.k==='bfegg'){bfS(k).eggs+=p.n||1;return}return G.apply(this,arguments)}}
 {const A=gcArt;gcArt=function(p){return p&&p.k==='bfegg'?bfImg('egg','bfegg'):A.apply(this,arguments)}}
-{const B=tgBox;tgBox=function(k){return B(k).replace('代幣大獎 30 枚 4%、50 枚 2%','代幣大獎 30 枚 4%、50 枚 2%・🦋 蝴蝶卵約 13%').replace('神秘小動物和代幣大獎等你轉','神秘小動物、蝴蝶卵和代幣大獎等你轉')}}
+{const B=tgBox;tgBox=function(k){return B(k).replace('<div class="tgpity">',`<div class="tgbf"><div class="tgbfe">${bfImg('egg')}</div><div class="tgbft"><b>🦋 蝴蝶卵</b><small>帶回蝴蝶谷孵化，養出 12 種蝴蝶！</small></div><div class="tgbfs">${['leaf_sun','petal_moon','fruit_flower'].map((t,i)=>`<span style="animation-delay:${-i*.4}s">${bfImg(t)}</span>`).join('')}<i>？</i></div></div><div class="tgpity">`).replace('代幣大獎 30 枚 4%、50 枚 2%','代幣大獎 30 枚 4%、50 枚 2%・🦋 蝴蝶卵約 13%').replace('神秘小動物和代幣大獎等你轉','神秘小動物、蝴蝶卵和代幣大獎等你轉')}}
 {const T=tgResult;tgResult=function(res){const p=T(res);if(res.some(x=>x.k==='bfegg'))setTimeout(()=>{const t=document.querySelector('#mpanel .tip');if(t)t.innerHTML='獎品都放好了！🦋 蝴蝶卵可以去「蝴蝶谷」孵化喔'},30);return p}}
 
 /* ---- 畫面 ---- */
@@ -8840,6 +8852,10 @@ TAB_OF.garden='house';
 .bfbasket{display:flex;align-items:center;gap:10px;background:#fff8e8;border-radius:18px;padding:8px 10px;border:2px dashed #f0d090}
 .bfbasket>img{height:52px}.bfbasket>div{flex:1;display:flex;flex-direction:column}.bfbasket b{font:900 16px "Noto Sans TC",sans-serif;color:#7a5a2a}.bfbasket small{font:700 12px "Noto Sans TC",sans-serif;color:#9a8a6a}
 .bfdx img{width:100%;max-width:86px;height:64px;object-fit:contain}.bfdx img.sil{filter:brightness(0) opacity(.28)}.bfdx small img.hi{width:18px;height:14px;vertical-align:-2px;display:inline}
+.tgbf{position:relative;display:flex;align-items:center;gap:8px;margin:4px 2px 10px;padding:8px 10px;border-radius:18px;background:linear-gradient(110deg,#eafbe0,#fdf6ff);border:2.5px solid #fff;box-shadow:0 3px 0 #b8e0a4}
+.tgbfe img{height:46px;display:block;animation:bfeg 2.4s ease-in-out infinite;transform-origin:50% 90%}.tgbft{flex:1;text-align:left;display:flex;flex-direction:column}.tgbft b{font:900 16px "Noto Sans TC",sans-serif;color:#3a7a3a}.tgbft small{font:700 11px "Noto Sans TC",sans-serif;color:#6a8a5a}
+.tgbfs{display:flex;align-items:center}.tgbfs span{display:block;margin-left:-8px}.tgbfs img{height:30px;display:block;animation:bfflap .4s ease-in-out infinite alternate}.tgbfs span:nth-child(2) img{animation-delay:-.15s}.tgbfs span:nth-child(3) img{animation-delay:-.3s}
+.tgbfs i{font:900 16px "Noto Sans TC",sans-serif;font-style:normal;color:#fff;background:linear-gradient(145deg,#c9a8ff,#ff9fd0);width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-left:2px;border:2px solid #fff}
 .bfegg{width:100%;height:100%;object-fit:contain}.xma>img{width:100%;height:100%;object-fit:contain;display:block}
 .bfhm{text-align:center}.bfh2{margin:0 0 4px}.bfst{position:relative;width:220px;height:220px;margin:0 auto;cursor:pointer}
 .bfst img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}.bfp0{height:150px;filter:drop-shadow(0 0 14px var(--gc));transition:opacity .5s .3s,transform .5s .3s}
